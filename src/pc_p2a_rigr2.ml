@@ -162,7 +162,7 @@ let P2AU_WIN_PB_DERIV = prove
                  `Phi:real^N->real^(N,N)finite_sum`; `Z0:real^N`; `s:real`] P2AL_WOK_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt s1 r W a' b' U (phi:A->real^N) N Phi` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `s1:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z0:real^N`; `s:real`] P2AL_LWIN_JACOBI) THEN
@@ -192,7 +192,7 @@ let P2AU_WIN_PB_DERIV = prove
                                          (f has_real_derivative b) (atreal s)`) THEN
   SUBGOAL_THEN `metric_field (IMAGE (phi:A->real^N) (U INTER W))
                   (p2a_rlocal (V:p2alv) W b' (U INTER W,phi) (tt - s pow 2))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`IMAGE (phi:A->real^N) (U INTER W)`;
     `p2a_rlocal (V:p2alv) W b' (U INTER W,phi:A->real^N) (tt - s pow 2)`;
@@ -528,7 +528,7 @@ let P2AU_PBM_DERIV0 = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `e1:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "E1")) o
              last o CONJUNCTS) THEN
-  SUBGOAL_THEN `&0 <= s1` ASSUME_TAC THENL [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= s1` ASSUME_TAC THENL [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MATCH_MP_TAC HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL THEN
   MAP_EVERY EXISTS_TAC
    [`\s'. p2au_wq (V:p2alv) tt s1 r W b' U (phi:A->real^N) Phi Z (a:real^N) (c:real^N) s' /
@@ -666,7 +666,7 @@ let P2AU_LEXP_PARAM = prove
     (X_CHOOSE_THEN `phi:A->real^3` (X_CHOOSE_THEN `Phi:real^3->real^(3,3)finite_sum`
      STRIP_ASSUME_TAC))))))) THEN
   SUBGOAL_THEN `(U:A->bool,phi:A->real^3) IN atlas` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!w. w IN N ==> p2a_Lexp (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                               (real->A->real^3^3)) b p tau w IN FST(U:A->bool,phi:A->real^3) /\

@@ -112,7 +112,7 @@ let P3H_RETAINED_ISOMETRY = prove
                          (restrict_metric atlasY W gY) (\x. x) (\x. x)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in topX (W:A->bool) /\ open_in topY W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   REWRITE_TAC[mfd_isometry] THEN CONJ_TAC THENL
    [MP_TAC(ISPECL [`topX:A topology`; `atlasX:((A->bool)#(A->real^3))->bool`;
                    `topY:A topology`; `atlasY:((A->bool)#(A->real^3))->bool`;
@@ -177,7 +177,7 @@ let P3H_RETAINED_VOLUME = prove
              mfd_has_volume (topX,atlasX) gl S v)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open_in topX (W:A->bool) /\ open_in topY W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   MP_TAC(ISPECL [`topY:A topology`; `atlasY:((A->bool)#(A->real^3))->bool`;
                  `gY:A->real^3^3`; `W:A->bool`; `S:A->bool`; `v:real`]
                 P2BC_VOLUME_RESTRICT) THEN
@@ -573,12 +573,12 @@ let P3H_NECK_PLUS_BOXES = prove
     SUBGOAL_THEN `(z1:real^3) = z2` ASSUME_TAC THENL
      [SUBGOAL_THEN `(z1:real^3) IN rfs_neck_dom dl /\ z2 IN rfs_neck_dom dl` STRIP_ASSUME_TAC
       THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(SPECL [`i:num`; `n:num`] P3H_BOX_DISJOINT) THEN
     ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
     REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN
-    DISCH_THEN(MP_TAC o SPEC `z1:real^3`) THEN ASM_MESON_TAC[];
+    DISCH_THEN(MP_TAC o SPEC `z1:real^3`) THEN ASM_SMT_TAC[];
     REWRITE_TAC[GSYM REAL_OF_NUM_SUC; REAL_ADD_RDISTRIB; REAL_MUL_LID] THEN
     UNDISCH_TAC `&n * c <= v` THEN UNDISCH_TAC `c <= w` THEN
     EXPAND_TAC "c" THEN REWRITE_TAC[real_div; REAL_MUL_ASSOC] THEN REAL_ARITH_TAC]);;
@@ -669,7 +669,7 @@ let P3H_PB_VOLUME_UPPER = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `v:real`) THEN
   EXISTS_TAC `v:real` THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `riemannian_metric (open_set_atlas (:real^3)) (g0:real^3->real^3^3)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   MP_TAC(ISPECL [`euclidean:(real^3)topology`; `open_set_atlas (:real^3)`;
                  `g0:real^3->real^3^3`; `S:real^3->bool`] MFD_HAS_VOLUME_COMPACT) THEN
   ASM_REWRITE_TAC[GEOL_EUCLID_FACTS; COMPACT_IN_EUCLIDEAN] THEN
@@ -743,7 +743,7 @@ let P3H_CAP_VOLUME = prove
              v <= &2 * h(hs_time hs k) pow 3 * p3h_capvol g0 A0`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p3_cap_param]) THEN
-  SUBGOAL_THEN `&0 < A0` ASSUME_TAC THENL [ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < A0` ASSUME_TAC THENL [ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   ABBREV_TAC `ts = hs_time (hs:(A)rfs_history) k` THEN
   ABBREV_TAC `dd = inv(A0 + &5)` THEN
   SUBGOAL_THEN `&0 < dd /\ dd <= &1 / &4 /\ inv dd = A0 + &5` STRIP_ASSUME_TAC THENL
@@ -806,7 +806,7 @@ let P3H_HAS_VOLUME_UNIONS = prove
     X_GEN_TAC `p:A` THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `q:A->bool` MP_TAC)) THEN
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `m:num` STRIP_ASSUME_TAC) ASSUME_TAC) THEN
-    SUBGOAL_THEN `~(n:num = m)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `~(n:num = m)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`n:num`; `m:num`] o check (fun th ->
       can (find_term (fun t -> is_const t && fst(dest_const t) = "DISJOINT")) (concl th))) THEN
     ASM_REWRITE_TAC[IN_INSERT] THEN ASM SET_TAC[]]);;
@@ -898,7 +898,7 @@ let P3H_LIMIT_QF_NEAR = prove
         REWRITE_TAC[riemannian_metric] THEN DISCH_THEN MATCH_MP_TAC THEN
         ASM_REWRITE_TAC[];
         ALL_TAC] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[metric_field]; SET_TAC[]];
+      CONJ_TAC THENL [ASM_SMT_TAC[metric_field]; SET_TAC[]];
       MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_INTER];
       MATCH_MP_TAC REAL_LT_IMP_LE THEN EXPAND_TAC "c" THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];

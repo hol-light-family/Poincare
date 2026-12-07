@@ -1123,7 +1123,7 @@ let MOI_S4N_BALL_CHART = prove
       `!y. y IN V ==> (phi:real^3->real^3) (psi y) = y`] THEN
     REPEAT(POP_ASSUM(K ALL_TAC)) THEN
     REWRITE_TAC[EXTENSION; IN_INTER; IN_IMAGE; IN_ELIM_THM] THEN
-    MESON_TAC[]]);;
+    SMT_TAC[]]);;
 
 (* One side of the chart: the open half ball, and the half disk in the     *)
 (* second coordinate plane, are mapped by psi into one side of c, resp.     *)

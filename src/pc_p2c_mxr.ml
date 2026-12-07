@@ -411,7 +411,7 @@ let P2UM_UPTO_FROM_LIMIT = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `ball(y0:real^N,r)` THEN ASM_REWRITE_TAC[OPEN_BALL; CENTRE_IN_BALL] THEN
   SUBGOAL_THEN `ball(y0:real^N,r) SUBSET U` ASSUME_TAC THENL
-   [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
    `!l. ALL (\i. 1 <= i /\ i <= dimindex(:(1,N)finite_sum)) l
@@ -436,7 +436,7 @@ let P2UM_UPTO_FROM_LIMIT = prove
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `d:real` THEN
       STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]];
+      ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]];
     ALL_TAC] THEN
   CONJ_TAC THENL
    [USE_THEN "HC" (MP_TAC o SPEC `[]:num list`) THEN REWRITE_TAC[ALL; iterated_partial] THEN
@@ -524,7 +524,7 @@ let P2UM_STAGE_JETS = prove
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
       SUBGOAL_THEN `?x:A. x IN U INTER Om /\ (y:real^3) = (phi:A->real^3) x` STRIP_ASSUME_TAC THENL
        [UNDISCH_TAC `K SUBSET IMAGE (phi:A->real^3) (U INTER Om)` THEN
-        REWRITE_TAC[SUBSET; IN_IMAGE] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[SUBSET; IN_IMAGE] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                      `U:A->bool`; `phi:A->real^3`; `Om:A->bool`; `x:A`]
@@ -563,7 +563,7 @@ let P2UM_STAGE_JETS = prove
    [ALL_TAC;
     USE_THEN "DLIM" MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_IMAGE] THEN
     EXISTS_TAC `(phi:A->real^3) x0` THEN CONJ_TAC THENL
-     [ALL_TAC; ASM_MESON_TAC[]] THEN
+     [ALL_TAC; ASM_SMT_TAC[]] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                    `U:A->bool`; `phi:A->real^3`; `Om:A->bool`; `x0:A`]
                   MFDR_CHART_INV_RESTRICT) THEN

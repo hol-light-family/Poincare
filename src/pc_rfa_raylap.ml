@@ -95,7 +95,7 @@ let RFA_LNABLA_EVAL = prove
                                              else X y j))))) (at y)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`tf:real^N->(num->real^N)->real`; `X:real^N->num->real^N`;
                  `X':num->real^N->real^N`; `k:num`; `U:real^N->bool`; `y:real^N`]
          LRG_HAS_DERIVATIVE_MULTIFAM) THEN
@@ -440,7 +440,7 @@ let RFA_RAYLEIGH_LAP = prove
          ltlap 2 G tf y0 (\m. e)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`2`; `U:real^N->bool`; `G:real^N->real^N^N`;
                  `tf:real^N->(num->real^N)->real`] LNABLA_TENSOR_FIELD) THEN
   ASM_REWRITE_TAC[] THEN CONV_TAC NUM_REDUCE_CONV THEN STRIP_TAC THEN
@@ -851,7 +851,7 @@ let RFA_TF2_EVAL_SMOOTH = prove
 let RFA_TENSOR_FIELD_SUBSET = prove
  (`!k U V (tf:real^N->(num->real^N)->real).
      ltensor_field k U tf /\ V SUBSET U ==> ltensor_field k V tf`,
-  REWRITE_TAC[ltensor_field; SUBSET] THEN MESON_TAC[]);;
+  REWRITE_TAC[ltensor_field; SUBSET] THEN SMT_TAC[]);;
 
 let RFA_LTLAP2_METRIC = prove
  (`!U (G:real^N->real^N^N) y u.
@@ -878,7 +878,7 @@ let RFA_ZSHIFT_LAP = prove
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRG_LMETRIC2_FIELD) THEN
   ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `ltensor_field 2 U (\z u. &1 * lpcurv (G:real^N->real^N^N) z u +
                              --p1 * lmetric2 G z u) /\
@@ -946,7 +946,7 @@ let RFA_BARRIER_LAP = prove
      ==> llap G phi y0 = ltlap 2 G (lpcurv G) y0 (\m. e)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field W (G:real^N->real^N^N)` ASSUME_TAC THENL
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `U:real^N->bool` THEN
     ASM_REWRITE_TAC[];

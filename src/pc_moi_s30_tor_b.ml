@@ -625,7 +625,7 @@ let MOI_S3TB_LOCAL_EXT = prove
     SUBGOAL_THEN `(nh:real^3) dot ((l:real^2->real^3) v + t % nh) = &0` MP_TAC THENL
      [ASM_REWRITE_TAC[DOT_RZERO]; ALL_TAC] THEN
     ASM_REWRITE_TAC[DOT_RADD; DOT_RMUL; REAL_ADD_LID; REAL_ENTIRE] THEN
-    ASM_MESON_TAC[REAL_LT_IMP_NZ];
+    ASM_SMT_TAC[REAL_LT_IMP_NZ];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`v:real^2`; `t:real`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `((l:real^2->real^3) v + y + t % nh) - q = l(v - z0) + t % nh` ASSUME_TAC THENL
@@ -734,7 +734,7 @@ let MOI_S3TB_ORIENT = prove
     REWRITE_TAC[pl_homeomorphism; homeomorphism] THEN STRIP_TAC THEN CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `u:real^3->bool` THEN
       ASM_REWRITE_TAC[INTERIOR_SUBSET];
-      MP_TAC(ISPEC `u:real^3->bool` INTERIOR_SUBSET) THEN ASM_MESON_TAC[SUBSET]];
+      MP_TAC(ISPEC `u:real^3->bool` INTERIOR_SUBSET) THEN ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   REWRITE_TAC[moi_s35_same_orient] THEN
   MAP_EVERY X_GEN_TAC [`p:real^3`; `p':real^3`; `m0:real^3->real^3`; `m1:real^3->real^3`] THEN
@@ -1065,9 +1065,9 @@ let MOI_S3TB_GLUE = prove
      [UNDISCH_TAC `(ff:real^3->real^3) x = ff y` THEN ASM_SIMP_TAC[] THEN
       DISCH_THEN(MP_TAC o AP_TERM `f1':real^3->real^3`) THEN ASM_SIMP_TAC[];
       UNDISCH_TAC `(ff:real^3->real^3) x = ff y` THEN ASM_SIMP_TAC[] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       UNDISCH_TAC `(ff:real^3->real^3) x = ff y` THEN ASM_SIMP_TAC[] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       UNDISCH_TAC `(ff:real^3->real^3) x = ff y` THEN ASM_SIMP_TAC[] THEN
       DISCH_THEN(MP_TAC o AP_TERM `f2':real^3->real^3`) THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN

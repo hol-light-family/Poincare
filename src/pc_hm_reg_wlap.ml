@@ -390,7 +390,7 @@ let HMRW_TEST_W = prove
   (LABEL_TAC "locu") THENL
    [X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN USE_THEN "loc" MATCH_MP_TAC THEN
     MATCH_MP_TAC(REAL_ARITH `n <= Ru ==> n < Ru + &1`) THEN USE_THEN "ub" MATCH_MP_TAC THEN
-    ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL];
+    ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL];
     ALL_TAC] THEN
   (* the chain rule for V o u *)
   MP_TAC(REWRITE_RULE[WAN_CHAIN_W12_STATEMENT] (ISPECL [`(:2)`; `(:K)`; `(:K)`] WAN_CHAIN_W12)) THEN
@@ -451,7 +451,7 @@ let HMRW_TEST_W = prove
   ASM_CASES_TAC `(x:real^2) IN ball(a,r)` THEN ASM_REWRITE_TAC[] THEN
   USE_THEN "locu" (fun th -> MP_TAC(MP (SPEC `x:real^2` th)
                                        (ASSUME `(x:real^2) IN ball(a,r)`))) THEN
-  DISCH_THEN(CONJUNCTS_THEN (fun th -> REWRITE_TAC[th])) THEN MESON_TAC[]);;
+  DISCH_THEN(CONJUNCTS_THEN (fun th -> REWRITE_TAC[th])) THEN SMT_TAC[]);;
 
 (* One partial derivative: the Euler-Lagrange density of the test map splits *)
 (* a.e. into phi times the density hmrw_fq plus twice dphi times (D_i u)_j.  *)
@@ -498,7 +498,7 @@ let HMRW_EL_TERM = prove
       MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `s:real^2->bool` THEN
       ASM_REWRITE_TAC[];
       ASM SET_TAC[];
-      ASM_MESON_TAC[wan_w120]];
+      ASM_SMT_TAC[wan_w120]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `wan_wd (ball(a,r)) i (u:real^2->real^K) IN lspace (ball(a,r)) (&2) /\
@@ -564,7 +564,7 @@ let HMRW_EL_TERM = prove
       phi x % frechet_derivative (hmrw_gj G j) (at (u x)) ((q:real^2->real^K) x) /\
       jacobian (closest_point S) (at ((u:real^2->real^K) x)) ** (q:real^2->real^K) x = q x /\
       (V:real^K->real^K)(u x) = hmrw_gj G j (u x)`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC HMRW_ELD_TEST THEN EXISTS_TAC `d:real` THEN
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
@@ -711,7 +711,7 @@ let HMRW_FQ_MEAS = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_target]) THEN
   SUBGOAL_THEN `(q:real^2->real^K) measurable_on B` ASSUME_TAC THENL
-   [ASM_MESON_TAC[WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (:real^K) (hmrw_gj (G:real^K->real^K^K) j)` ASSUME_TAC THENL
    [MATCH_MP_TAC HMRW_GJ_SMOOTH THEN MAP_EVERY EXISTS_TAC [`S:real^K->bool`; `d:real`] THEN
     ASM_REWRITE_TAC[];
@@ -820,7 +820,7 @@ let HMRW_LAP_FORM = prove
     REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN X_GEN_TAC `x:real^2` THEN STRIP_TAC THEN
     SUBGOAL_THEN `wan_wd (ball(a,r)) i (\x. lift((u:real^2->real^K) x$j)) x =
                   lift(wan_wd (ball(a,r)) i u x$j)` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; REWRITE_TAC[LIFT_CMUL]];
+     [ASM_SMT_TAC[]; REWRITE_TAC[LIFT_CMUL]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `integral (ball(a,r)) (\x. lift((f:real^2->real) x * phi x)) =
@@ -899,11 +899,11 @@ let HMRW_LOCAL_SETUP = prove
   SUBGOAL_THEN `~((x:real^2) IN N1) /\ ~((x:real^2) IN N2) /\
                 wan_wd (ball(a,r)) 1 (u:real^2->real^K) x = wan_wd s 1 u x /\
                 wan_wd (ball(a,r)) 2 (u:real^2->real^K) x = wan_wd s 2 u x`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `i = 1 \/ i = 2` MP_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
   STRIP_TAC THEN FIRST_X_ASSUM SUBST_ALL_TAC THENL
    [SUBGOAL_THEN `wan_wd (ball(a,r)) 1 (u:real^2->real^K) x = wan_wd s 1 u x` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC(REAL_ARITH `n <= M1 ==> n <= abs M1 + abs M2`) THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       can (find_term (fun t -> t = `M1:real`)) (concl th) && is_forall (concl th))) THEN
@@ -1017,7 +1017,7 @@ let HMRW_COMP_LOGPOT = prove
    [ASM_REWRITE_TAC[] THEN X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `norm((u:real^2->real^K) x)` THEN
     REWRITE_TAC[COMPONENT_LE_NORM] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL];
+    ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `w:real^2->real` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `w:real^2->real` THEN
@@ -1197,6 +1197,6 @@ let HMRW_LAP_C1 = prove
   X_GEN_TAC `x:real^2` THEN REWRITE_TAC[IN_DIFF; IN_UNION; IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `wan_wd (ball(a,r)) 1 (u:real^2->real^K) x = partial_derivative 1 u x /\
                 wan_wd (ball(a,r)) 2 (u:real^2->real^K) x = partial_derivative 2 u x`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[SUM_2]);;
 

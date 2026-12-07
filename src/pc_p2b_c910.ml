@@ -123,7 +123,7 @@ let P2BX_CBFLOW_SLICE = prove
      p2a_cbflow (top,atlas) a b g /\ a <= t /\ t <= b
      ==> smooth_manifold_atlas top atlas /\ riemannian_metric atlas (g t)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[p2a_cbflow; ricci_flow_from; p2a_flow_upto] THEN
-  STRIP_TAC THEN CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_TAC THEN CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   ASM_CASES_TAC `t:real = a` THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   ASM_CASES_TAC `t:real = b` THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   UNDISCH_TAC `ricci_flow_on (top:A topology,atlas) a b (g:real->A->real^N^N)` THEN
@@ -296,7 +296,7 @@ let P2BX_LINE_GOOD = prove
     ABBREV_TAC `D = frechet_derivative (\w. lift((f:real^M->real) w)) (at (y + drop t % v))` THEN
     DISCH_TAC THEN
     SUBGOAL_THEN `linear(D:real^M->real^1)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+     [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
     SUBGOAL_THEN `((\t:real^1. (y:real^M) + drop t % (v:real^M)) has_derivative
                    (\h. vec 0 + drop h % v)) (at t)`
     ASSUME_TAC THENL
@@ -508,7 +508,7 @@ let P2BX_LGRAD2_CS = prove
     BETA_TAC THEN DISCH_THEN SUBST1_TAC THEN EXPAND_TAC "gr" THEN REFL_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `transp((G:real^N->real^N^N) y) = G y /\ invertible(G y)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN `transp(matrix_inv((G:real^N->real^N^N) y)) = matrix_inv(G y)` ASSUME_TAC THENL
    [MP_TAC(ISPEC `(G:real^N->real^N^N) y` SYMMETRIC_MATRIX_INV) THEN
     ASM_REWRITE_TAC[symmetric_matrix]; ALL_TAC] THEN
@@ -733,7 +733,7 @@ let P2BX_FL8_CHART = prove
   SUBGOAL_THEN `(q:B) IN FST(c:(B->bool)#(B->real^3)) /\ SND c q = x` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "q" THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(q:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `q:B`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   ABBREV_TAC `c' = chart_at (atlas:((B->bool)#(B->real^3))->bool) (q:B)` THEN
@@ -1129,7 +1129,7 @@ let P2BX_CHART_DIFF_BOUNDS = prove
                    `c:(B->bool)#(B->real^3)`] MFDM_CHART) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum)) IN FST c`
-    MP_TAC THENL [ASM_SIMP_TAC[]; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+    MP_TAC THENL [ASM_SIMP_TAC[]; ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= R` ASSUME_TAC THENL
    [EXPAND_TAC "R" THEN MATCH_MP_TAC P2BX_MFD_SCALAR_NONNEG THEN
@@ -1140,7 +1140,7 @@ let P2BX_CHART_DIFF_BOUNDS = prove
     SUBGOAL_THEN `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum)) IN
                   topspace top` ASSUME_TAC THENL
      [SUBGOAL_THEN `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum)) IN
-                    FST c` MP_TAC THENL [ASM_SIMP_TAC[]; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+                    FST c` MP_TAC THENL [ASM_SIMP_TAC[]; ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1284,12 +1284,12 @@ let P2BX_CHART_TID_UPPER = prove
   ABBREV_TAC `dt = drop((D:real^(3,1)finite_sum->real^1) (pastecart (vec 0) (lift(&1))))` THEN
   ABBREV_TAC `tau = drop(sndcart(z:real^(3,1)finite_sum))` THEN
   SUBGOAL_THEN `dt * rh = (RR * rh - bl) / &2 - LL / (&2 * tau) * rh` MP_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `dt <= RR / &2 - LL / (&2 * tau)` MP_TAC THENL
    [SUBGOAL_THEN `dt * rh <= (RR / &2 - LL / (&2 * tau)) * rh` MP_TAC THENL
      [UNDISCH_TAC `&0 <= bl` THEN
       SUBGOAL_THEN `dt * rh = (RR * rh - bl) / &2 - LL / (&2 * tau) * rh` SUBST1_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       REAL_ARITH_TAC;
       ASM_SIMP_TAC[REAL_LE_RMUL_EQ]];
     ALL_TAC] THEN
@@ -1499,7 +1499,7 @@ let P2BX_TIME_MONO_CHART = prove
     STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(\y. lift((L:real^(3,1)finite_sum->real) y)) differentiable at z` MP_TAC THENL
      [UNDISCH_TAC `~((z:real^(3,1)finite_sum) IN n)` THEN EXPAND_TAC "n" THEN
-      REWRITE_TAC[IN_UNION; IN_ELIM_THM; DE_MORGAN_THM] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[IN_UNION; IN_ELIM_THM; DE_MORGAN_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     REWRITE_TAC[differentiable] THEN MATCH_MP_TAC MONO_EXISTS THEN
     X_GEN_TAC `D:real^(3,1)finite_sum->real^1` THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
@@ -2084,7 +2084,7 @@ let P2BX_SQRT_CHART_LOCAL = prove
         MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
         REWRITE_TAC[p2bw_cdom; IN_ELIM_THM] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
         SUBGOAL_THEN `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum)) IN FST c`
-        MP_TAC THENL [ASM_SIMP_TAC[]; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+        MP_TAC THENL [ASM_SIMP_TAC[]; ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
         UNDISCH_TAC `wan_loclip (p2bw_cdom (c:(B->bool)#(B->real^3)) (&2 * t0))
                                 (L:real^(3,1)finite_sum->real)` THEN
         REWRITE_TAC[wan_loclip] THEN DISCH_TAC THEN
@@ -2121,7 +2121,7 @@ let P2BX_SQRT_CHART_LOCAL = prove
        [EXPAND_TAC "L" THEN REWRITE_TAC[p2bw_cfun] THEN MATCH_MP_TAC P2BX_KLX_NONNEG THEN
         MAP_EVERY EXISTS_TAC [`w:B->bool`; `kappa:real`] THEN ASM_REWRITE_TAC[] THEN
         SUBGOAL_THEN `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum)) IN FST c`
-        MP_TAC THENL [ASM_SIMP_TAC[]; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+        MP_TAC THENL [ASM_SIMP_TAC[]; ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`L:real^(3,1)finite_sum->real`; `D:real^(3,1)finite_sum->real^1`;
                      `z:real^(3,1)finite_sum`; `dl:real`] P2BX_SQRT_DERIV) THEN
@@ -2145,7 +2145,7 @@ let P2BX_SQRT_CHART_LOCAL = prove
         SUBGOAL_THEN `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum)) IN
                       topspace top` ASSUME_TAC THENL
          [SUBGOAL_THEN `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum)) IN
-                        FST c` MP_TAC THENL [ASM_SIMP_TAC[]; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+                        FST c` MP_TAC THENL [ASM_SIMP_TAC[]; ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
           ALL_TAC] THEN
         ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
          [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2429,7 +2429,7 @@ let P2BX_LIP_LOCAL_STEP = prove
    [EXPAND_TAC "x0" THEN ASM_SIMP_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field (IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c))
                              (metric_local atlas c (g:A->real^N^N))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+   [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   USE_THEN "LOC" (MP_TAC o SPECL [`c:(A->bool)#(A->real^N)`; `x0:real^N`; `K + e:real`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `rh:real` (CONJUNCTS_THEN2 ASSUME_TAC
@@ -2470,12 +2470,12 @@ let P2BX_LIP_LOCAL_STEP = prove
      [SUBGOAL_THEN `((vectorize:real^N^N->real^(N,N)finite_prod) o
                      metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N))
                     continuous_on IMAGE (SND c) (FST c)` ASSUME_TAC THENL
-       [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS THEN ASM_MESON_TAC[metric_field];
+       [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS THEN ASM_SMT_TAC[metric_field];
         ALL_TAC] THEN
       SUBGOAL_THEN `((vectorize:real^N^N->real^(N,N)finite_prod) o
                      metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N))
                     continuous at x0` MP_TAC THENL
-       [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; REWRITE_TAC[o_DEF]];
+       [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; REWRITE_TAC[o_DEF]];
       ALL_TAC] THEN
     REWRITE_TAC[continuous_at] THEN
     DISCH_THEN(MP_TAC o SPEC `c1 * ee / &(dimindex(:N)) pow 2`) THEN
@@ -2925,7 +2925,7 @@ let P2BX_SCALAR_CHART = prove
       STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(\y. lift((L:real^(3,1)finite_sum->real) y)) differentiable at z` MP_TAC THENL
        [UNDISCH_TAC `~((z:real^(3,1)finite_sum) IN n)` THEN EXPAND_TAC "n" THEN
-        REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       REWRITE_TAC[differentiable] THEN
       DISCH_THEN(X_CHOOSE_TAC `D:real^(3,1)finite_sum->real^1`) THEN

@@ -148,7 +148,7 @@ let P2BCC_BASIC = prove
   ASM_SIMP_TAC[REAL_LE_REFL] THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN MESON_TAC[MFD_JOINABLE_IN_TOPSPACE];
     ASM SET_TAC[];
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     MATCH_MP_TAC IMAGE_SUBSET THEN MATCH_MP_TAC P2BCC_SLAB_IN_DOM THEN ASM_REWRITE_TAC[]]);;
 
 let P2BCC_SCALAR_PINCH = prove
@@ -417,7 +417,7 @@ let P2BCC_DIST_IN_P = prove
                             `g:real->B->real^3^3`; `p:B`; `Y:B->bool`; `z3:B`; `e3:real^3->B`;
                             `w0:real^3`] THEN
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[REAL_LET_TRANS]];
+      ASM_SMT_TAC[REAL_LET_TRANS]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= D1 * (K1 * inv eps + &3 * inv eps + &5)` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -448,7 +448,7 @@ let P2BCC_DIST_IN_P = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   USE_THEN "ball" (MP_TAC o C MP (ASSUME `(e3:real^3->B) w0 IN Bp`) o SPEC `(e3:real^3->B) w0`) THEN
   STRIP_TAC THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_TRANS]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                  `(g:real->B->real^3^3) (&0)`; `U:B->bool`; `p:B`; `(e3:real^3->B) w0`;
                  `(e3:real^3->B) v`] MFD_DIST_IN_TRIANGLE) THEN
@@ -605,7 +605,7 @@ let P2BCC_DIAM = prove
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                    `(g:real->B->real^3^3) (&0)`; `U:B->bool`; `y1:B`; `p:B`; `y2:B`]
                   MFD_DIST_IN_TRIANGLE) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_SYM]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_SYM]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                    `(g:real->B->real^3^3) (&0)`; `U:B->bool`; `y1:B`; `p:B`] MFD_DIST_IN_SYM) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN ASM_REAL_ARITH_TAC;
@@ -702,7 +702,7 @@ let P2BCC_VOL = prove
                   `e3:real^3->B`; `w0:real^3`; `y:B`] P2BCC_DIST_IN_P) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN EXPAND_TAC "Bb" THEN
     REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_IMP]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_IMP]; ALL_TAC] THEN
     MATCH_MP_TAC REAL_LET_TRANS THEN
     EXISTS_TAC `mfd_dist_in (top,atlas) ((g:real->B->real^3^3) (&0)) U p y` THEN
     CONJ_TAC THENL [MATCH_MP_TAC MFD_DIST_LE_DIST_IN THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -833,7 +833,7 @@ let P2BCC_C7 = prove
     MP_TAC(ISPEC `IMAGE (mfd_scalar atlas ((g:real->B->real^3^3) (&0))) Bl` SUP) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[IMAGE_EQ_EMPTY; FORALL_IN_IMAGE] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; EXISTS_TAC `Bd:real` THEN ASM_SIMP_TAC[]];
+      CONJ_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY]; EXISTS_TAC `Bd:real` THEN ASM_SIMP_TAC[]];
       DISCH_THEN(MATCH_MP_TAC o CONJUNCT1) THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -842,14 +842,14 @@ let P2BCC_C7 = prove
     REWRITE_TAC[SUBSET] THEN X_GEN_TAC `q:B` THEN DISCH_TAC THEN
     MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
     SUBGOAL_THEN `(q:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN `mfd_dist (top,atlas) ((g:real->B->real^3^3) (&0)) y q <= r` ASSUME_TAC THENL
      [SUBGOAL_THEN `top closure_of (Bl:B->bool) SUBSET
                     mfd_cball (top,atlas) ((g:real->B->real^3^3) (&0)) y r` MP_TAC THENL
        [MATCH_MP_TAC CLOSURE_OF_MINIMAL THEN
         ASM_SIMP_TAC[MFD_CBALL_CLOSED] THEN EXPAND_TAC "Bl" THEN
         REWRITE_TAC[mfd_ball; mfd_cball; SUBSET; IN_ELIM_THM] THEN MESON_TAC[REAL_LT_IMP_LE];
-        REWRITE_TAC[SUBSET; mfd_cball; IN_ELIM_THM] THEN ASM_MESON_TAC[]];
+        REWRITE_TAC[SUBSET; mfd_cball; IN_ELIM_THM] THEN ASM_SMT_TAC[]];
       ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o C MP (CONJ (ASSUME `(y:B) IN Y`)
                                    (CONJ (ASSUME `(q:B) IN topspace top`) (ASSUME `~((q:B) IN U)`))) o
@@ -1087,7 +1087,7 @@ let P2BCC_MAIN = prove
                   `top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                   `g:real->B->real^3^3`; `p:B`; `U:B->bool`; `Y:B->bool`; `z3:B`;
                   `e3:real^3->B`; `w0:real^3`; `y:B`; `r:real`] P2BCC_C7) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]];
+    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]];
     (* derivative clauses *)
     REWRITE_TAC[rfs_sup_lt] THEN EXISTS_TAC `C71:real` THEN
     CONJ_TAC THENL [EXPAND_TAC "C" THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN

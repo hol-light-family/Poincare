@@ -81,7 +81,7 @@ let MOI_S4S_MAP_DEGREE = prove
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THEN
     TRY(MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `x:real^N->bool` THEN
-        ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SUBSET_TRANS]) THEN
+        ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET_TRANS]) THEN
     UNDISCH_TAC `~(vec 0 IN IMAGE (r:real^N->real^2) x)` THEN
     UNDISCH_TAC `path_image (k:real^1->real^N) SUBSET x` THEN
     UNDISCH_TAC `path_image (moi_s38_looppow (k:real^1->real^N) n) SUBSET
@@ -163,7 +163,7 @@ let MOI_S4S_CARRIED_BY_DEGREE = prove
     EXISTS_TAC `reversepath(moi_s38_looppow (c:real^1->real^N) n)`] THEN
   ASM_REWRITE_TAC[PATH_REVERSEPATH; PATHSTART_REVERSEPATH; PATHFINISH_REVERSEPATH;
                   PATH_IMAGE_REVERSEPATH] THEN
-  ASM_MESON_TAC[SUBSET_TRANS]);;
+  ASM_SMT_TAC[SUBSET_TRANS]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The face torus is a solid torus with spine Bd s (from the                *)

@@ -252,9 +252,9 @@ let P2AW_FLOW_LPROP_CHART = prove
                  IMAGE (phi2:A->real^3) (U2 INTER W2 INTER U)` THEN
     REWRITE_TAC[IN_IMAGE; IN_INTER] THEN
     DISCH_THEN(X_CHOOSE_THEN `q:A` STRIP_ASSUME_TAC) THEN
-    SUBGOAL_THEN `(q:A) = gm(s1 pow 2)` (fun th -> ASM_MESON_TAC[th]) THEN
+    SUBGOAL_THEN `(q:A) = gm(s1 pow 2)` (fun th -> ASM_SMT_TAC[th]) THEN
     UNDISCH_TAC `(gm:real->A)(s1 pow 2) IN U2 INTER W2` THEN REWRITE_TAC[IN_INTER] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[];
+    STRIP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(gm:real->A)(s1 pow 2) IN U2` ASSUME_TAC THENL
    [UNDISCH_TAC `(gm:real->A)(s1 pow 2) IN U2 INTER W2` THEN SIMP_TAC[IN_INTER]; ALL_TAC] THEN
@@ -267,11 +267,11 @@ let P2AW_FLOW_LPROP_CHART = prove
     ALL_TAC] THEN
   EXPAND_TAC "Phi" THEN REWRITE_TAC[SNDCART_PASTECART] THEN
   SUBGOAL_THEN `fstcart((Phi2:real^3->real^(3,3)finite_sum) Z) = (phi2:A->real^3)(gm(s1 pow 2))`
-  SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `p2a_Lgeod (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3)) b gm
               (s1 pow 2)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p2a_Lgeod_from]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p2a_Lgeod_from]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3)`;
                  `b:real`; `gm:real->A`; `s1 pow 2`; `s1:real`; `U2 INTER U:A->bool`]
                 P2A_LGEOD_CONT) THEN
@@ -396,8 +396,8 @@ let P2AW_FLOW_CWIN = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2AW_FLOW_FACTS) THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt tau /\ sqrt tau pow 2 = tau` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `sqrt tau < sqrt(b - a) /\ sqrt(b - a) pow 2 = b - a` STRIP_ASSUME_TAC THENL
@@ -502,13 +502,13 @@ let P2AW_FLOW_CWIN = prove
         ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
         FIRST_X_ASSUM(MP_TAC o SPEC `Z0:real^3` o check (fun th ->
           is_forall(concl th) && can (find_term ((=) `N:real^3->bool`)) (concl th))) THEN
-        ASM_REWRITE_TAC[] THEN MESON_TAC[];
+        ASM_REWRITE_TAC[] THEN SMT_TAC[];
         MP_TAC(ISPECL [`p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3)`;
                        `b:real`; `p:A`; `s1:real`; `r:real`; `U:A->bool`; `a:real`; `b:real`;
                        `U:A->bool`; `phi:A->real^3`; `N:real^3->bool`;
                        `Phi:real^3->real^(3,3)finite_sum`; `Z0:real^3`; `s:real`]
                       P2AL_LWIN_LGEOD) THEN
-        ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; MESON_TAC[]]];
+        ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; SMT_TAC[]]];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `gm:real->A` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `!t. &0 <= t /\ t <= s pow 2 ==> (gm:real->A) t = gamma t` ASSUME_TAC THENL
@@ -739,7 +739,7 @@ let P2AW_SQRTDET_LINE = prove
                 differentiable (at (x:real^N))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\t. (G:real^N->real^N^N)(x + t % v)`; `mderiv (G:real^N->real^N^N) x v`;
                  `&0`] CMPF_DET_DERIV) THEN
@@ -815,7 +815,7 @@ let P2AW_SQRTDET_DIFFERENTIABLE = prove
   MATCH_MP_TAC DIFFERENTIABLE_CHAIN_AT THEN CONJ_TAC THENL
    [MATCH_MP_TAC DIFFERENTIABLE_CHAIN_AT THEN REWRITE_TAC[LRG_DET_DIFFERENTIABLE] THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     REWRITE_TAC[o_THM; MATRIFY_VECTORIZE] THEN
     MP_TAC(SPEC `det((G:real^N->real^N^N) x)` HAS_REAL_DERIVATIVE_SQRT) THEN
     ASM_REWRITE_TAC[HAS_REAL_FRECHET_DERIVATIVE_AT; LIFT_DROP] THEN
@@ -989,7 +989,7 @@ let P2AW_FLOW_CA_FACTS = prove
     ASM_SIMP_TAC[] THEN
     REWRITE_TAC[smooth_map_on] THEN GEN_TAC THEN
     MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_DET_OPEN THEN ASM_REWRITE_TAC[DIMINDEX_3] THEN
-    ASM_MESON_TAC[smooth_map_on];
+    ASM_SMT_TAC[smooth_map_on];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [REPEAT STRIP_TAC THEN REWRITE_TAC[MATRIX_CMUL_COMPONENT] THEN
@@ -1047,7 +1047,7 @@ let P2AW_LTIL_SMOOTH = prove
    [MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
     EXISTS_TAC `{Z | Z IN N /\ p2al_lin (V:p2alv) tt s1 r W b' U (phi:A->real^N) Phi Z s}` THEN
     EXPAND_TAC "lf" THEN ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `Gs = p2a_rlocal (V:p2alv) W b' (U INTER W,phi:A->real^N) (tt - s pow 2)` THEN
   SUBGOAL_THEN `metric_field (IMAGE (phi:A->real^N) (U INTER W)) Gs` ASSUME_TAC THENL
@@ -1065,7 +1065,7 @@ let P2AW_LTIL_SMOOTH = prove
     FIRST_X_ASSUM(MP_TAC o SPECL [`Z:real^N`; `s:real`] o check (fun th ->
       is_forall(concl th) && can (find_term ((=) `IMAGE (phi:A->real^N) (U INTER W)`)) (concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "p2al_lin")) (concl th))) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC P2AW_SMOOTH_FROM_DERIV THEN
   EXISTS_TAC
@@ -1077,7 +1077,7 @@ let P2AW_LTIL_SMOOTH = prove
     MAP_EVERY EXPAND_TAC ["lf"; "Gs"] THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC P2AW_LTIL_HASDER THEN
     MAP_EVERY EXISTS_TAC [`b:real`; `a':real`; `N:real^N->bool`] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `c:real^N` THEN BETA_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DOT_OPEN THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -1106,9 +1106,9 @@ let P2AW_LTIL_SMOOTH = prove
       EXISTS_TAC `IMAGE (phi:A->real^N) (U INTER W)` THEN
       ASM_SIMP_TAC[SMOOTH_MAP_ON_FSTCART_OPEN] THEN
       REPEAT CONJ_TAC THENL
-       [ASM_MESON_TAC[metric_field];
+       [ASM_SMT_TAC[metric_field];
         REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; o_THM] THEN ASM_SIMP_TAC[];
-        ASM_MESON_TAC[metric_field]];
+        ASM_SMT_TAC[metric_field]];
       SUBGOAL_THEN `(\Z. sndcart((lf:real^N->real^(N,N)finite_sum) Z)) = sndcart o lf`
       SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
       ASM_SIMP_TAC[SMOOTH_MAP_ON_SNDCART_OPEN]]]);;
@@ -1353,8 +1353,8 @@ let P2AW_FLOW_BAR_SETUP = prove
   THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt tau /\ sqrt tau pow 2 = tau` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `sqrt tau < sqrt(b - a) /\ sqrt(b - a) pow 2 = b - a` STRIP_ASSUME_TAC THENL
@@ -1486,7 +1486,7 @@ let P2AW_FLOW_BAR_SETUP = prove
                    `U:A->bool`; `phi:A->real^3`; `N:real^3->bool`;
                    `Phi:real^3->real^(3,3)finite_sum`; `Z:real^3`; `sb':real`]
                   P2AL_LWIN_LGEOD) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; MESON_TAC[]];
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; SMT_TAC[]];
     UNDISCH_TAC `IMAGE (yf:real^3->real^3) t = u` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN X_GEN_TAC `Z:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(Z:real^3) IN O1` MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -1609,7 +1609,7 @@ let P2AW_BAR_DIVCALC = prove
    [EXPAND_TAC "B" THEN ASM_REWRITE_TAC[OPEN_BALL; CENTRE_IN_BALL]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (S:real^N->bool)
                   ((vectorize:real^N^N->real^(N,N)finite_prod) o (Gm:real^N->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `!y. y IN u ==> invertible((Gm:real^N->real^N^N) y)` ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MP_TAC(ISPECL [`S:real^N->bool`; `Gm:real^N->real^N^N`; `y:real^N`]
                                         LRG_METRIC_INVERTIBLE) THEN
@@ -2300,7 +2300,7 @@ let P2AW_FLOW_SHARP_BARRIER = prove
   STRIP_ASSUME_TAC THENL
    [MP_TAC(ISPECL [`(U:A->bool,phi:A->real^3)`; `b - a`] P2AW_CDOM_OPEN) THEN
     ANTS_TAC THENL
-     [REWRITE_TAC[FST; SND] THEN ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]; DISCH_TAC] THEN
+     [REWRITE_TAC[FST; SND] THEN ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]; DISCH_TAC] THEN
     SUBGOAL_THEN `open {w:real^(3,1)finite_sum | fstcart w IN u}` ASSUME_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_OPEN_PREIMAGE_UNIV THEN
       ASM_SIMP_TAC[LINEAR_CONTINUOUS_AT; LINEAR_FSTCART];
@@ -2387,7 +2387,7 @@ let P2AW_SMIN_OF_MIN = prove
      (!t. &0 <= t /\ t <= b ==> gamma t = p2a_Lgeo V tt x Z b t)
      ==> Z IN p2a_Smin V tt x b`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_min; p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_min; p2a_adm]; ALL_TAC] THEN
   REWRITE_TAC[p2a_Smin; IN_ELIM_THM] THEN ASM_REWRITE_TAC[p2a_min] THEN
   SUBGOAL_THEN
    `p2a_L_length (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
@@ -2402,7 +2402,7 @@ let P2AW_SMIN_OF_MIN = prove
       CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   CONJ_TAC THENL [MATCH_MP_TAC P2AL_LGEO_ADM THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  ASM_MESON_TAC[p2a_min]);;
+  ASM_SMT_TAC[p2a_min]);;
 
 let P2AW_WOK_LGEO_END = prove
  (`!(V:p2alv) tt (x:A) s1 r W a' b' U (phi:A->real^N) N Phi Z s.
@@ -2750,7 +2750,7 @@ let P2AW_FLOW_CONJ_NULL = prove
       ASM_SIMP_TAC[HAS_DERIVATIVE_AT_WITHIN]];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`x:real^3`; `tau:real`; `gamma:real->A`; `Z0:real^3`] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_min; p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_min; p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt tau /\ sqrt tau pow 2 = tau` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN

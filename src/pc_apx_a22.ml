@@ -137,7 +137,7 @@ let APX22_BALL_DATA = prove
       CONJ_TAC THENL
        [UNDISCH_TAC `(v:real^3) IN cball(vec 0,&1)` THEN
         REWRITE_TAC[IN_BALL_0; IN_CBALL_0] THEN REAL_ARITH_TAC;
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       UNDISCH_TAC `(v:real^3) IN annulus (&1) (&2)` THEN
       UNDISCH_TAC `(v:real^3) IN cball(vec 0,&1)` THEN
       REWRITE_TAC[IN_CBALL_0; annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC];
@@ -317,7 +317,7 @@ let APX22_TWISTED_DATA = prove
       REWRITE_TAC[annulus; IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     SUBGOAL_THEN `(p:real^3->A) u = p v` (fun th -> REWRITE_TAC[th]) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     STRIP_TAC THENL
      [FIRST_X_ASSUM(SUBST_ALL_TAC o check (fun th -> concl th = `v:real^3 = u`)) THEN
       UNDISCH_TAC `(u:real^3) IN annulus (&2) (&4)` THEN REWRITE_TAC[annulus; IN_ELIM_THM] THEN
@@ -656,7 +656,7 @@ let APX22_LEVEL_SPAN = prove
   REPEAT DISCH_TAC THEN
   SUBGOAL_THEN `&0 < h /\ &0 < h'` STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["h"; "h'"] THEN CONJ_TAC THEN MATCH_MP_TAC REAL_LT_INV THEN
-    MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[rfs_neck];
+    MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= sqrt(&2) * pi` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_MUL THEN MP_TAC PI_POS THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -689,7 +689,7 @@ let APX22_ENDS_FROM_SIDE = prove
   MP_TAC(SPEC `eps:real` APX22_COLLAR_DOM) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `mfd_param top atlas (rfs_neck_dom eps) (e0:real^3->A) /\
                 mfd_param top atlas (rfs_neck_dom eps) (e':real^3->A)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   (* the scale comparison *)
   SUBGOAL_THEN `&5 / &4 % basis 1:real^3 IN annulus (&1) (&2) /\
                 &5 / &4 % basis 1:real^3 IN rfs_neck_dom eps` STRIP_ASSUME_TAC THENL
@@ -834,7 +834,7 @@ let APX22_CAP_ENDS_RAW = prove
   MP_TAC(SPEC `eps:real` APX22_COLLAR_DOM) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `mfd_param top atlas (rfs_neck_dom eps) (e:real^3->A) /\
                 mfd_param top atlas (rfs_neck_dom eps) (e':real^3->A)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   (* facts about the collar of e' *)
   SUBGOAL_THEN `annulus (&1) (&2) SUBSET rfs_neck_dom eps /\
                 annulus (&1) (&3 / &2) SUBSET rfs_neck_dom eps /\
@@ -1058,7 +1058,7 @@ let APX22_CAP_ENDS = prove
   SUBGOAL_THEN `&0 < sqrt(&2)` ASSUME_TAC THENL
    [SIMP_TAC[SQRT_POS_LT; REAL_OF_NUM_LT; ARITH]; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_param top atlas (rfs_neck_dom eps) (e0:real^3->A)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `closed_in top (K:A->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC COMPACT_IN_IMP_CLOSED_IN THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1082,7 +1082,7 @@ let APX22_CAP_ENDS = prove
    [CONJ_TAC THENL
      [MAP_EVERY EXPAND_TAC ["Cl"; "CS"] THEN MATCH_MP_TAC IMAGE_SUBSET THEN
       REWRITE_TAC[SUBSET; annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC;
-      ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET_UNION; SUBSET_TRANS]];
+      ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET_UNION; SUBSET_TRANS]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(CS:A->bool) SUBSET IMAGE e0 (apx_slab (--inv eps) (&0)) /\
                 IMAGE (e0:real^3->A) (apx_slab (--inv eps) (&0)) SUBSET U DIFF K`
@@ -1245,7 +1245,7 @@ let APX22_TOP_CLOSURE_DIST = prove
   SUBGOAL_THEN `(A:A->bool) SUBSET topspace top` ASSUME_TAC THENL
    [EXPAND_TAC "A" THEN MATCH_MP_TAC MFD_PARAM_IMAGE_SUBSET THEN
     MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `rfs_neck_dom eps`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[rfs_neck];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   (* pairs of points of the slab *)
   SUBGOAL_THEN `!a1 a2:A. a1 IN A /\ a2 IN A
@@ -1269,7 +1269,7 @@ let APX22_TOP_CLOSURE_DIST = prove
     MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
      [MATCH_MP_TAC REAL_LE_INV THEN MATCH_MP_TAC SQRT_POS_LE THEN
-      MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_MESON_TAC[rfs_neck];
+      MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[rfs_neck];
       ALL_TAC] THEN
     MATCH_MP_TAC(REAL_ARITH `x <= &1 ==> x + p <= &1 + p`) THEN
     MAP_EVERY UNDISCH_TAC [`(y1:real^3) IN apx_slab (inv eps - &1) (inv eps)`;
@@ -1294,7 +1294,7 @@ let APX22_TOP_CLOSURE_DIST = prove
       REWRITE_TAC[SUBSET; FORALL_PAIR_THM; IN_CROSS; IN_ELIM_THM; TOPSPACE_PROD_TOPOLOGY] THEN
       CONV_TAC(TOP_DEPTH_CONV GEN_BETA_CONV) THEN
       MAP_EVERY X_GEN_TAC [`a1:A`; `a2:A`] THEN STRIP_TAC THEN
-      CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+      CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
       ALL_TAC] THEN
     REWRITE_TAC[CLOSURE_OF_CROSS; SUBSET; FORALL_PAIR_THM; IN_CROSS; IN_ELIM_THM] THEN
     DISCH_THEN(MP_TAC o SPECL [`f1:A`; `f2:A`]) THEN ASM_REWRITE_TAC[] THEN
@@ -1321,10 +1321,10 @@ let APX22_TOP_CLOSURE_DIST = prove
   DISCH_THEN(X_CHOOSE_THEN `a2:A` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) (a1:A) a2`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `a1:A` THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `a2:A` THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[MFD_JOINABLE_SYM]);;
+  ASM_SMT_TAC[MFD_JOINABLE_SYM]);;
 
 (* L2 for caps: two frontier points of a cap are joinable and close. *)
 
@@ -1579,7 +1579,7 @@ let APX22_DEEP_FRONTIER = prove
   ABBREV_TAC `h' = inv(sqrt(mfd_scalar atlas (g:A->real^3^3) z'))` THEN
   SUBGOAL_THEN `&0 < h /\ &0 < h'` STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["h"; "h'"] THEN CONJ_TAC THEN MATCH_MP_TAC REAL_LT_INV THEN
-    MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[rfs_neck];
+    MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= sqrt(&2) * pi` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_MUL THEN MP_TAC PI_POS THEN
@@ -1636,17 +1636,17 @@ let APX22_STEP = prove
    [CONJ_TAC THEN MATCH_MP_TAC IMAGE_SUBSET THENL
      [MATCH_MP_TAC APX_SLAB_SUB_DOM THEN
       SUBGOAL_THEN `&0 < inv eps` MP_TAC THENL
-       [MATCH_MP_TAC REAL_LT_INV THEN ASM_MESON_TAC[rfs_neck]; REAL_ARITH_TAC];
-      MATCH_MP_TAC APX_UNIT_SPHERE_NECK_DOM THEN ASM_MESON_TAC[rfs_neck]];
+       [MATCH_MP_TAC REAL_LT_INV THEN ASM_SMT_TAC[rfs_neck]; REAL_ARITH_TAC];
+      MATCH_MP_TAC APX_UNIT_SPHERE_NECK_DOM THEN ASM_SMT_TAC[rfs_neck]];
     ALL_TAC] THEN
   EXISTS_TAC `z:A` THEN REPEAT CONJ_TAC THENL
    [SUBGOAL_THEN `(z:A) IN IMAGE (e0:real^3->A) (sphere(vec 0,&1))` MP_TAC THENL
-     [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
     MAP_EVERY UNDISCH_TAC
      [`IMAGE (e0:real^3->A) (sphere(vec 0,&1)) SUBSET IMAGE e0 (rfs_neck_dom eps)`;
       `IMAGE (e0:real^3->A) (rfs_neck_dom eps) = U DIFF K`] THEN
     SET_TAC[];
-    ASM_MESON_TAC[rfs_neck];
+    ASM_SMT_TAC[rfs_neck];
     MATCH_MP_TAC APX22_EXIT_FAR THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `e0:real^3->A`; `K:A->bool`; `U:A->bool`] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL

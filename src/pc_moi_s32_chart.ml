@@ -204,18 +204,18 @@ let MODEL_V = prove
                    SUBSET interior w` THEN
       UNDISCH_TAC `(x:real^3) IN moi_s32_disk DIFF (vec 0 INSERT moi_s32_rim)` THEN
       SET_TAC[];
-      ASM_MESON_TAC[REAL_LT_REFL]];
+      ASM_SMT_TAC[REAL_LT_REFL]];
     ALL_TAC] THEN
   SUBGOAL_THEN `segment[moi_s32_qlo,a1:real^3] UNION segment[moi_s32_qhi,a2] SUBSET
                 moi_s32_cyl DIFF (vec 0 INSERT (moi_s32_rim UNION v))` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; IN_UNION; IN_DIFF; IN_INSERT] THEN
     X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:real^3) IN moi_s32_cyl /\ ~(x$2 = &0)` STRIP_ASSUME_TAC THENL
-     [FIRST_ASSUM DISJ_CASES_TAC THEN ASM_MESON_TAC[REAL_LT_IMP_NE]; ALL_TAC] THEN
+     [FIRST_ASSUM DISJ_CASES_TAC THEN ASM_SMT_TAC[REAL_LT_IMP_NE]; ALL_TAC] THEN
     CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     STRIP_TAC THENL
      [UNDISCH_TAC `~((x:real^3)$2 = &0)` THEN ASM_REWRITE_TAC[VEC_COMPONENT];
-      ASM_MESON_TAC[MOI_S3CH_RIM_2];
+      ASM_SMT_TAC[MOI_S3CH_RIM_2];
       UNDISCH_TAC `(x:real^3) IN v` THEN EXPAND_TAC "v" THEN
       REWRITE_TAC[IN_DIFF; IN_UNION] THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -961,7 +961,7 @@ let MOI_S3CH_PHI = prove
   SUBGOAL_THEN `convex (t:real^3->bool) /\ compact t /\ polytope t /\
                 convex (tq:real^3->bool) /\ compact tq /\ polytope tq`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SIMPLEX_IMP_CONVEX; SIMPLEX_IMP_COMPACT; SIMPLEX_IMP_POLYTOPE];
+   [ASM_SMT_TAC[SIMPLEX_IMP_CONVEX; SIMPLEX_IMP_COMPACT; SIMPLEX_IMP_POLYTOPE];
     ALL_TAC] THEN
   ABBREV_TAC `p' = (g:real^3->real^3) p` THEN
   SUBGOAL_THEN `(p':real^3) IN relative_interior t /\ ~(p' IN relative_frontier t)`
@@ -985,7 +985,7 @@ let MOI_S3CH_PHI = prove
     ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED; COMPACT_IMP_CLOSED] THEN SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `homeomorphism (tq,moi_s3ch_q) (fq:real^3->real^3,gq)` MP_TAC THENL
-   [ASM_MESON_TAC[pl_homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pl_homeomorphism]; ALL_TAC] THEN
   REWRITE_TAC[homeomorphism] THEN STRIP_TAC THEN
   SUBGOAL_THEN `IMAGE (gq:real^3->real^3) moi_s3ch_rq = relative_frontier tq` ASSUME_TAC THENL
    [MP_TAC(ISPEC `tq:real^3->bool` RELATIVE_FRONTIER_SUBSET) THEN
@@ -1106,7 +1106,7 @@ let MOI_S3CH_HALF = prove
   SUBGOAL_THEN `closed moi_s3ch_q /\ closed (l:real^3->bool) /\ closed (dd:real^3->bool) /\
                 closed (e:real^3->bool)` STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THEN MATCH_MP_TAC COMPACT_IMP_CLOSED THEN
-    ASM_MESON_TAC[MOI_S3CH_CELL_FACTS; MOI_S3CH_Q_FACTS];
+    ASM_SMT_TAC[MOI_S3CH_CELL_FACTS; MOI_S3CH_Q_FACTS];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`moi_s3ch_q`; `l:real^3->bool`; `dd:real^3->bool`; `e:real^3->bool`;
                  `phi:real^3->real^3`; `phi':real^3->real^3`;

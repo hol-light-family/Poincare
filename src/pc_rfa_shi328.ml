@@ -295,7 +295,7 @@ let RFA_MFD_SHI_STEP = prove
   SUBGOAL_THEN `open_in top (R:A->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "R" THEN MATCH_MP_TAC MFD_BALL_OPEN THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!z:A. z IN R ==> z IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:A) IN R` ASSUME_TAC THENL
    [EXPAND_TAC "R" THEN
     UNDISCH_TAC `(y:A) IN mfd_ball (top,atlas) ((g:real->A->real^N^N) b) x r2` THEN
@@ -309,7 +309,7 @@ let RFA_MFD_SHI_STEP = prove
    [X_GEN_TAC `z:A` THEN STRIP_TAC THEN EXPAND_TAC "R" THEN
     UNDISCH_TAC `(y:A) IN mfd_ball (top,atlas) ((g:real->A->real^N^N) b) x r2` THEN
     REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(g:real->A->real^N^N) b`; `x:A`; `y:A`; `z:A`] MFD_DIST_TRIANGLE) THEN
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;

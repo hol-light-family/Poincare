@@ -59,7 +59,7 @@ let CMW_ENDP_EQ = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[cmw_endp] THEN
   SUBGOAL_THEN `&0 IN real_interval[&0,&1] /\ &1 IN real_interval[&0,&1]`
   STRIP_ASSUME_TAC THENL [REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let CMW_INS_EQ = prove
  (`!S h k:real^3#real->B.
@@ -322,7 +322,7 @@ let CMW_REPARAM_MAP = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`y:real^3`; `t:real`] SMO_DESUSP_SPT) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(CONJUNCTS_THEN2 SUBST1_TAC STRIP_ASSUME_TAC) THEN
-    ASM_CASES_TAC `&0 < t /\ t < &1` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASM_CASES_TAC `&0 < t /\ t < &1` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC CMW_SPT_ENDS_EQ THEN
     UNDISCH_TAC `~(&0 < t /\ t < &1)` THEN UNDISCH_TAC `t IN real_interval[&0,&1]` THEN
     REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC;
@@ -392,7 +392,7 @@ let CMW_ESSENTIAL_REPARAM_IMP = prove
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; TOPSPACE_PROD_TOPOLOGY; FORALL_PAIR_THM;
                 IN_CROSS; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY;
                 TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `continuous_map (subtopology euclidean (sphere(vec 0:real^4,&1)),top)
@@ -421,7 +421,7 @@ let CMW_ESSENTIAL_REPARAM_IMP = prove
    [MP_TAC(ISPECL [`&3:int`; `subtopology euclidean (sphere(vec 0:real^4,&1))`;
                    `subtopology euclidean (sphere(vec 0:real^4,&1))`; `km:real^4->real^4`]
                   GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY) THEN
-    REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
     UNDISCH_TAC
      `~(hom_induced (&3) (subtopology euclidean (sphere(vec 0:real^4,&1)),{}) (top,{})
                     (p4_susp (\y t. (sigma:real^3->real->A) ((k:real->real^3->real^3) t y) t))
@@ -572,7 +572,7 @@ let CMW_ESSENTIAL_REPARAM = prove
   REPEAT GEN_TAC THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC))) THEN
-  EQ_TAC THENL [ASM_MESON_TAC[CMW_ESSENTIAL_REPARAM_IMP]; DISCH_TAC] THEN
+  EQ_TAC THENL [ASM_SMT_TAC[CMW_ESSENTIAL_REPARAM_IMP]; DISCH_TAC] THEN
   MP_TAC(SPEC `k:real->real^3->real^3` CMW_INVERSE_FAMILY) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `kinv:real->real^3->real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN
@@ -613,7 +613,7 @@ let CMW_ESSENTIAL_REPARAM = prove
     REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `&0 IN real_interval[&0,&1] /\ &1 IN real_interval[&0,&1]`
     STRIP_ASSUME_TAC THENL [REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     UNDISCH_TAC `p4_essential top (p4_susp (sigma:real^3->real->A))` THEN
     MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC CMW_ESSENTIAL_EQ THEN
     X_GEN_TAC `x:real^4` THEN DISCH_TAC THEN REWRITE_TAC[SMO_P4_SUSP] THEN
@@ -662,7 +662,7 @@ let CMW_SHOMOTOPIC = prove
   EQ_TAC THENL
    [DISCH_THEN(X_CHOOSE_THEN `H:real->real^3->real->real^K` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `\(s,(y,t)). (H:real->real^3->real->real^K) s y t` THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `h:real#(real^3#real)->real^K` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `\s y t. (h:real#(real^3#real)->real^K) (s,(y,t))` THEN
     ASM_SIMP_TAC[] THEN CONJ_TAC THENL
@@ -679,7 +679,7 @@ let CMW_SHOMOTOPIC = prove
 let CMW_SHOMOTOPIC_SYM = prove
  (`!S (s1:real^3->real->real^K) s2.
         cm_shomotopic S s1 s2 <=> cm_shomotopic S s2 s1`,
-  REWRITE_TAC[CMW_SHOMOTOPIC] THEN MESON_TAC[HOMOTOPIC_WITH_SYM]);;
+  REWRITE_TAC[CMW_SHOMOTOPIC] THEN SMT_TAC[HOMOTOPIC_WITH_SYM]);;
 
 let CMW_SHOMOTOPIC_TRANS = prove
  (`!S (s1:real^3->real->real^K) s2 s3.
@@ -701,7 +701,7 @@ let CMW_SHOMOTOPIC_REFL = prove
 let CMW_SWEEP_SHOMOTOPIC_REFL = prove
  (`!S (s:real^3->real->real^K). cm_sweep S s ==> cm_shomotopic S s s`,
   REWRITE_TAC[cm_sweep; cm_smap] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC CMW_SHOMOTOPIC_REFL THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  MATCH_MP_TAC CMW_SHOMOTOPIC_REFL THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Components: open and closed; the image of a component is compact and at *)
@@ -1092,7 +1092,7 @@ let CMW_CLOSE_SHOMOTOPIC = prove
     X_GEN_TAC `s:real` THEN DISCH_TAC THEN CONJ_TAC THENL
      [REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-      REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_MESON_TAC[]]]);;
+      REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_SMT_TAC[]]]);;
 
 (* ========================================================================= *)
 (* Slices of jointly C^1 maps on (R^3 - 0) x [0,1].                          *)

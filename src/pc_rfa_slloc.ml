@@ -870,7 +870,7 @@ let RFA_SLOC_STEP = prove
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
      (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "FH"))))) THEN
     SUBGOAL_THEN `norm(z:real^N) < rho` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_BALL_0]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_BALL_0]; ALL_TAC] THEN
     SUBGOAL_THEN
      `!s z. sg <= s /\ s <= sg + tau /\ norm z < rho
             ==> lrm_deriv_norm2 0 ((G:real->real^N->real^N^N) s) z <= (A:num->real) 0`

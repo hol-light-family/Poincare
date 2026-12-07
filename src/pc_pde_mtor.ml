@@ -230,7 +230,7 @@ let PDE_MT_SMOOTH_COMPWISE = prove
  (`!s (f:real^M->real^N).
      open s /\ (!k. 1 <= k /\ k <= dimindex(:N) ==> smooth_map_on s (\x. lift(f x$k)))
      ==> smooth_map_on s f`,
-  MESON_TAC[SMOOTH_MAP_ON_COMPONENTWISE]);;
+  SMT_TAC[SMOOTH_MAP_ON_COMPONENTWISE]);;
 
 let PDE_MT_COEFF_ST_SMOOTH = prove
  (`!S (U:real^N->bool) (KK:real^(1,N)finite_sum->real^N^N) H.
@@ -369,8 +369,8 @@ let PDE_MT_CHART_COEFF_UPTO = prove
       MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
       EXISTS_TAC `interval(lift(a - e),lift b) PCROSS
                   IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
-      ASM_REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
+      ASM_SMT_TAC[]];
     REWRITE_TAC[] THEN STRIP_TAC] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC PDE_MT_UPTO_FROM_OPEN THEN
@@ -634,7 +634,7 @@ let PDE_MT_TORUS_COEFF = prove
   DISCH_THEN(X_CHOOSE_THEN `psi:real^N->real` (X_CHOOSE_THEN `U1:real^N->bool`
     (X_CHOOSE_THEN `L1:real^N->bool` STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `(U1:real^N->bool) SUBSET L1` ASSUME_TAC THENL
-   [REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[REAL_ARITH `~(&1 = &0)`]; ALL_TAC] THEN
+   [REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[REAL_ARITH `~(&1 = &0)`]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `a:real`; `b:real`;
                  `b':real`; `k:real->A->real^N^N`; `c:(A->bool)#(A->real^N)`;
                  `L1:real^N->bool`] PDE_MT_CHART_ELLIPTIC) THEN
@@ -1050,7 +1050,7 @@ let PDE_MT_UNTRANS_EQ = prove
   MAP_EVERY X_GEN_TAC [`t:real`; `z:real^N`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_map_on (:real^N) ((w:real->real^N->real^K) (t - a))` ASSUME_TAC THENL
    [MATCH_MP_TAC PDE_UPTO_SLICE_SMOOTH THEN EXISTS_TAC `b' - a:real` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[pde_tsol]; ASM_REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[pde_tsol]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `smooth_map_on (:real^N)
@@ -1062,7 +1062,7 @@ let PDE_MT_UNTRANS_EQ = prove
     SUBGOAL_THEN `open((:real^N) DIFF Lp)` ASSUME_TAC THENL
      [REWRITE_TAC[GSYM closed] THEN ASM_SIMP_TAC[COMPACT_IMP_CLOSED]; ALL_TAC] THEN
     SUBGOAL_THEN `(psi:real^N->real) z = &0` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[VECTOR_MUL_LZERO; VECTOR_ADD_RID] THEN
     SUBGOAL_THEN
      `pde_lop0 ((A:real->real^N->real^N^N) t) ((B:real->real^N->num->real^K^K) t) (C t)
@@ -1339,7 +1339,7 @@ let PDE_MT_TRANS_EQ_CUBE = prove
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `(Lp:real^N->bool) SUBSET ball(vec 0,lam / &4)` THEN
     REWRITE_TAC[SUBSET; IN_BALL_0] THEN DISCH_THEN(MP_TAC o SPEC `z:real^N`) THEN
-    ASM_MESON_TAC[REAL_LT_ANTISYM];
+    ASM_SMT_TAC[REAL_LT_ANTISYM];
     ALL_TAC] THEN
   (* transplants at points of the box *)
   SUBGOAL_THEN
@@ -1448,7 +1448,7 @@ let PDE_MT_TRANS_EQ_CUBE = prove
     SUBGOAL_THEN
      `inv lam % z + inv(&2) % vec 1 IN
       interval(--(&1 / &4) % vec 1:real^N,(&1 + &1 / &4) % vec 1)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN
     MP_TAC(ISPECL [`lam:real`; `z:real^N`] PDE_MT_DILATE_INV) THEN
     ASM_SIMP_TAC[];
@@ -1470,7 +1470,7 @@ let PDE_MT_TRANS_EQ_CUBE = prove
                      `psi:real^N->real`; `Lp:real^N->bool`; `z0:real^N`] PDE_MT_CUT_SUPPORT) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; SIMP_TAC[]];
       ALL_TAC] THEN
-    SUBGOAL_THEN `(psi:real^N->real) z0 = &0` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(psi:real^N->real) z0 = &0` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
      `pde_lop0 (\z. lam pow 2 %% (aaT:real->real^N->real^N^N) s (inv lam % z + inv(&2) % vec 1))
         (\(z:real^N) (i:num). lam %%

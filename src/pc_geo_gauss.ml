@@ -148,7 +148,7 @@ let GEOG_SLICE_REP_SMOOTH = prove
                     (f:real->real->A) s t IN FST(c:(A->bool)#(A->real^N))}` THEN
   SUBGOAL_THEN `open (Oc:real^(1,1)finite_sum->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "Oc" THEN MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN
-    EXISTS_TAC `top:A topology` THEN ASM_MESON_TAC[MFDM_CHART];
+    EXISTS_TAC `top:A topology` THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `open {r | pastecart r (lift t) IN (Oc:real^(1,1)finite_sum->bool)} /\
@@ -267,7 +267,7 @@ let GEOG_SLICE_FIELD_DIFF = prove
      [MP_TAC(ISPECL [`top:A topology`; `f:real->real->A`; `S0:real->bool`;
                      `J:real->bool`; `s:real`; `r:real`] GEOG_SLICE_CONTINUOUS) THEN
       ASM_REWRITE_TAC[continuous_map; TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(f:real->real->A) s r`] CHART_AT) THEN
@@ -278,7 +278,7 @@ let GEOG_SLICE_FIELD_DIFF = prove
                       (f:real->real->A) s t IN FST(c:(A->bool)#(A->real^N))}` THEN
     SUBGOAL_THEN `open (Oc:real^(1,1)finite_sum->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "Oc" THEN MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN
-      EXISTS_TAC `top:A topology` THEN ASM_MESON_TAC[MFDM_CHART];
+      EXISTS_TAC `top:A topology` THEN ASM_SMT_TAC[MFDM_CHART];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`Oc:real^(1,1)finite_sum->bool`; `s:real`; `r:real`] GEOC_PAIR_NEAR) THEN
     ANTS_TAC THENL [EXPAND_TAC "Oc" THEN ASM_REWRITE_TAC[GEOC_IN_PAIR_SET]; ALL_TAC] THEN
@@ -319,7 +319,7 @@ let GEOG_SLICE_FIELD_DIFF = prove
      [MP_TAC(ISPECL [`top:A topology`; `f:real->real->A`; `S0:real->bool`;
                      `J:real->bool`; `r:real`; `t:real`] GEOG_SLICE_CONTINUOUS) THEN
       ASM_REWRITE_TAC[continuous_map; TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(f:real->real->A) r t`] CHART_AT) THEN
@@ -330,7 +330,7 @@ let GEOG_SLICE_FIELD_DIFF = prove
                       (f:real->real->A) s t IN FST(c:(A->bool)#(A->real^N))}` THEN
     SUBGOAL_THEN `open (Oc:real^(1,1)finite_sum->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "Oc" THEN MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN
-      EXISTS_TAC `top:A topology` THEN ASM_MESON_TAC[MFDM_CHART];
+      EXISTS_TAC `top:A topology` THEN ASM_SMT_TAC[MFDM_CHART];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`Oc:real^(1,1)finite_sum->bool`; `r:real`; `t:real`] GEOC_PAIR_NEAR) THEN
     ANTS_TAC THENL [EXPAND_TAC "Oc" THEN ASM_REWRITE_TAC[GEOC_IN_PAIR_SET]; ALL_TAC] THEN
@@ -452,7 +452,7 @@ let GEOG_EXP_FAMILY_CHARTS = prove
        `continuous_map (subtopology euclidean D2,top)
           (\z. (E:real^N->A) (drop(sndcart z) % ((v:real^N) + drop(fstcart z) % w)))` THEN
       EXPAND_TAC "D2" THEN REWRITE_TAC[];
-      ASM_MESON_TAC[MFDM_CHART]];
+      ASM_SMT_TAC[MFDM_CHART]];
     REWRITE_TAC[] THEN DISCH_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `E:real^N->A`; `D:real^N->bool`; `c:(A->bool)#(A->real^N)`]
@@ -575,7 +575,7 @@ let GEOG_DEXP_CURVE = prove
   REPEAT(DISCH_THEN STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(E:real^N->A) (u(r0:real)) IN topspace top` ASSUME_TAC THENL
    [UNDISCH_TAC `continuous_map (subtopology euclidean D,top) (E:real^N->A)` THEN
-    REWRITE_TAC[continuous_map; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[continuous_map; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(E:real^N->A) (u(r0:real))`] CHART_AT) THEN

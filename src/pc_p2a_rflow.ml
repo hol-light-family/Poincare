@@ -112,7 +112,7 @@ let P2A_RACC_POLAR = prove
   SUBGOAL_THEN `christoffel ((Gt:real->real^N->real^N^N)(tt - s pow 2)) y (vec 0) (vec 0) =
                 vec 0 /\
                 p2a_lricop ((Gt:real->real^N->real^N^N)(tt - s pow 2)) y (vec 0) = vec 0`
-  (fun th -> REWRITE_TAC[th]) THENL [ASM_MESON_TAC[BILINEAR_LZERO; LINEAR_0]; ALL_TAC] THEN
+  (fun th -> REWRITE_TAC[th]) THENL [ASM_SMT_TAC[BILINEAR_LZERO; LINEAR_0]; ALL_TAC] THEN
   ASM_SIMP_TAC[BILINEAR_LNEG; BILINEAR_RNEG; LINEAR_NEG] THEN
   REWRITE_TAC[VECTOR_NEG_NEG; VECTOR_NEG_0; VECTOR_MUL_RZERO; VECTOR_ADD_LID] THEN
   REWRITE_TAC[CART_EQ; VECTOR_ADD_COMPONENT; VECTOR_SUB_COMPONENT; VECTOR_MUL_COMPONENT;
@@ -592,7 +592,7 @@ let P2A_RFLOW_DERIV_BASE = prove
     ALL_TAC] THEN
   ABBREV_TAC `Phi' = frechet_derivative (Phi:real^(1,((N,N)finite_sum,(1,1)finite_sum)finite_sum)finite_sum->real^((N,N)finite_sum,(1,1)finite_sum)finite_sum) (at (pastecart (lift(&1)) x0))` THEN
   SUBGOAL_THEN `linear(Phi':real^(1,((N,N)finite_sum,(1,1)finite_sum)finite_sum)finite_sum->real^((N,N)finite_sum,(1,1)finite_sum)finite_sum)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\c:real^1. pastecart (lift(&1)) (x0:real^((N,N)finite_sum,(1,1)finite_sum)finite_sum) + drop c % (e:real^(1,((N,N)finite_sum,(1,1)finite_sum)finite_sum)finite_sum)) has_derivative
      (\h. drop h % e)) (at (vec 0))`
@@ -636,7 +636,7 @@ let P2A_RFLOW_DERIV_BASE = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `?d. &0 < d /\ ball(vec 0:real^1,d) SUBSET ode_vf_maxint X D (x1:real^((N,N)finite_sum,(1,1)finite_sum)finite_sum)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\c:real^1. fstcart(fstcart((Phi:real^(1,((N,N)finite_sum,(1,1)finite_sum)finite_sum)finite_sum->real^((N,N)finite_sum,(1,1)finite_sum)finite_sum) (pastecart (lift(&1)) x0 + drop c % e)))`;
                  `vec 0:real^1`; `fstcart(fstcart((Phi':real^(1,((N,N)finite_sum,(1,1)finite_sum)finite_sum)finite_sum->real^((N,N)finite_sum,(1,1)finite_sum)finite_sum) (e:real^(1,((N,N)finite_sum,(1,1)finite_sum)finite_sum)finite_sum)))`; `V:real^N`]
                 VECTOR_DERIVATIVE_UNIQUE_AT) THEN
@@ -817,7 +817,7 @@ let P2A_RFLOW_UNIFORM_SMALL = prove
   STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `sa:real`; `sb:real`; `Gt:real->real^N->real^N^N`; `tt:real`;
                  `y1:real^N`; `s1:real`] P2A_RBASE) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SUBSET; REAL_LTE_TRANS; REAL_LET_TRANS];
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET; REAL_LTE_TRANS; REAL_LET_TRANS];
                   STRIP_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
    [`pastecart (lift sig) (pastecart (pastecart (y1:real^N) (vec 0:real^N))
@@ -886,7 +886,7 @@ let P2A_RFLOW_UNIFORM_DERIV = prove
   SUBGOAL_THEN `!x:real^((N,N)finite_sum,(1,1)finite_sum)finite_sum.
                   x IN R ==> pastecart (lift(&1)) x IN dom` ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["R"; "dom"] THEN REWRITE_TAC[P2A_VF_DOMAIN_PASTE] THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x:real^((N,N)finite_sum,(1,1)finite_sum)finite_sum.
                   x IN R ==> linear (\u. (DF:real^((N,N)finite_sum,(1,1)finite_sum)finite_sum->real^N->real^N) x u - u)`
@@ -1301,7 +1301,7 @@ let P2A_RSHOOT = prove
     ASM_REWRITE_TAC[EXISTS_UNIQUE] THEN
     DISCH_THEN(X_CHOOSE_THEN `V0:real^N` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(@V. norm V <= R /\ (Y1:real^N->real^N->real->real->real^N) y1 V s1 h = (y2:real^N)) = V0` SUBST1_TAC THENL
-     [MATCH_MP_TAC SELECT_UNIQUE THEN REWRITE_TAC[] THEN ASM_MESON_TAC[]; ASM_MESON_TAC[]];
+     [MATCH_MP_TAC SELECT_UNIQUE THEN REWRITE_TAC[] THEN ASM_SMT_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y1 V s1 h. y1 IN Kc /\ a <= s1 /\ s1 <= b /\ norm V <= R /\ abs h <= min R d4

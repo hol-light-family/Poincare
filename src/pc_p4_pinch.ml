@@ -297,7 +297,7 @@ let P4_NOCAP_COMPONENT = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[rfs_event_ok] THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP APX_CUTCAP_ID) THEN
   SUBGOAL_THEN `(Y:A->bool) SUBSET topspace topY` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `topspace topY = topspace (ev_ztop ev) DIFF ev_disc (ev:(A)rfs_event)`
   ASSUME_TAC THENL
    [ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN SET_TAC[]; ALL_TAC] THEN
@@ -376,9 +376,9 @@ let P4_NOCAP_COMPONENT = prove
         REWRITE_TAC[ASSUME `subtopology topX (Y:A->bool) = subtopology topY Y`]] THEN
       SUBGOAL_THEN `compact_in topY (Y:A->bool)` MP_TAC THENL
        [MATCH_MP_TAC CLOSED_IN_COMPACT_SPACE THEN
-        ASM_MESON_TAC[CLOSED_IN_CONNECTED_COMPONENTS_OF];
+        ASM_SMT_TAC[CLOSED_IN_CONNECTED_COMPONENTS_OF];
         SIMP_TAC[COMPACT_IN_SUBSPACE]];
-      ASM_MESON_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]];
+      ASM_SMT_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]];
     ASM SET_TAC[]]);;
 
 let P4_PINCH_NOCAP = prove
@@ -410,7 +410,7 @@ let P4_PINCH_NOCAP = prove
    [REWRITE_TAC[COMPACT_IN_SUBSPACE] THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `compact_in topY (Y:A->bool)` MP_TAC THENL
      [MATCH_MP_TAC CLOSED_IN_COMPACT_SPACE THEN
-      ASM_MESON_TAC[CLOSED_IN_CONNECTED_COMPONENTS_OF];
+      ASM_SMT_TAC[CLOSED_IN_CONNECTED_COMPONENTS_OF];
       SIMP_TAC[COMPACT_IN_SUBSPACE]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`topX:A topology`; `atlasX:((A->bool)#(A->real^3))->bool`;
@@ -448,9 +448,9 @@ let P4_PINCH_NOCAP = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     EXISTS_TAC `Y:A->bool` THEN
     ASM_REWRITE_TAC[SUBSET_REFL; HOMEOMORPHIC_MAP_ID] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[APX_COMPONENT_OPEN]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]; ALL_TAC] THEN
-    ASM_MESON_TAC[APX_COMPONENT_OPEN]]);;
+    CONJ_TAC THENL [ASM_SMT_TAC[APX_COMPONENT_OPEN]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]; ALL_TAC] THEN
+    ASM_SMT_TAC[APX_COMPONENT_OPEN]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The topological decomposition.  For a component Y of the                  *)
@@ -723,12 +723,12 @@ let P4_EVENT_CAPS = prove
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC) ASSUME_TAC) THEN
     SUBGOAL_THEN `(z:A) IN IMAGE (ev_capp ev i) (ball(vec 0:real^3,&2))` MP_TAC THENL
      [REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `y:real^3` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       RULE_ASSUM_TAC(REWRITE_RULE[annulus; IN_ELIM_THM]) THEN
       REWRITE_TAC[IN_BALL_0] THEN ASM_REAL_ARITH_TAC;
       ASM SET_TAC[]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_MFD_CUT_CORES] THEN
-    REWRITE_TAC[IN_CBALL_0] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[IN_CBALL_0] THEN ASM_SMT_TAC[];
     MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]]);;
 
 (* A minus cap ball lies in a component of the new stage or misses it; the   *)
@@ -829,7 +829,7 @@ let P4_RETAINED_BASIC = prove
                  `ev:(A)rfs_event`] P4_EVENT_SUBSPACE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(LABEL_TAC "sub") THEN STRIP_TAC THEN
   SUBGOAL_THEN `(Y:A->bool) SUBSET topspace topY` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `Y INTER topspace topX =
     Y DIFF mfd_cut_cores (ev_index ev) (ev_capp ev) (ev_capm (ev:(A)rfs_event))`
@@ -983,10 +983,10 @@ let P4_RETAINED_BASIC = prove
         EXISTS_TAC `{IMAGE (ev_capm ev i) (cball(vec 0,&1)) | i |
                      i IN ev_index ev /\ ev_capm (ev:(A)rfs_event) i (vec 0) IN Y}` THEN
         ASM_REWRITE_TAC[] THEN REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `~(Y:A->bool = {})` MP_TAC THENL
-       [ASM_MESON_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]; ASM SET_TAC[]]]]);;
+       [ASM_SMT_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]; ASM SET_TAC[]]]]);;
 (* Y0 is connected: Y minus finitely many disjoint closed balls with         *)
 (* connected collars (APX_CONNECTED_REMOVE).                                 *)
 
@@ -1048,7 +1048,7 @@ let P4_RETAINED_CONNECTED = prove
     `\i. IMAGE (ev_capm (ev:(A)rfs_event) i) (cball(vec 0:real^3,&1))`] THEN
   REWRITE_TAC[IN_ELIM_THM] THEN REPEAT CONJ_TAC THENL
    [SUBGOAL_THEN `connected_in topY (Y:A->bool)` MP_TAC THENL
-     [ASM_MESON_TAC[CONNECTED_IN_CONNECTED_COMPONENTS_OF]; ALL_TAC] THEN
+     [ASM_SMT_TAC[CONNECTED_IN_CONNECTED_COMPONENTS_OF]; ALL_TAC] THEN
     USE_THEN "sub" (fun th -> REWRITE_TAC[th]) THEN SIMP_TAC[];
     MATCH_MP_TAC OPEN_IN_TRANS_FULL THEN
     EXISTS_TAC `topspace (ev_ztop ev) DIFF
@@ -1236,7 +1236,7 @@ let P4_RETAINED_CLOSURE = prove
   SUBGOAL_THEN `closed_in (ev_ztop ev) (Y:A->bool)` ASSUME_TAC THENL
    [USE_THEN "sub" (MP_TAC o SPEC `Y:A->bool` o CONJUNCT1 o CONJUNCT2) THEN
     DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN
-    ASM_MESON_TAC[CLOSED_IN_CONNECTED_COMPONENTS_OF];
+    ASM_SMT_TAC[CLOSED_IN_CONNECTED_COMPONENTS_OF];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(x:A) IN (subtopology topX
@@ -1679,7 +1679,7 @@ let P4_BRANCH_DISJOINT = prove
       CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
     REWRITE_TAC[mfd_cut_cap] THEN
     DISCH_THEN(MP_TAC o SPECL [`j:num`; `i:num`] o CONJUNCT1 o CONJUNCT2 o CONJUNCT2) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `sphere(vec 0:real^3,&1) SUBSET annulus (&1 / &2) (&2)` MP_TAC THENL
      [REWRITE_TAC[SUBSET; IN_SPHERE_0; annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -2217,7 +2217,7 @@ let P4_CAP_FACTS = prove
        UNDISCH_TAC `p3_std_nc g0 A0 ((xi:real^3->real^3) y) = y` THEN
        ASM_REWRITE_TAC[p3_std_nc; NORM_0; REAL_INV_0; VECTOR_MUL_LZERO;
                        VECTOR_MUL_RZERO] THEN
-       DISCH_THEN(SUBST_ALL_TAC o SYM) THEN ASM_MESON_TAC[];
+       DISCH_THEN(SUBST_ALL_TAC o SYM) THEN ASM_SMT_TAC[];
        ALL_TAC] THEN
      SUBGOAL_THEN
       `A0 + &4 - p3_std_dist g0 ((xi:real^3->real^3) y) = sqrt(&2) * log(norm(y:real^3))`
@@ -2337,7 +2337,7 @@ let P4_MFD_SMOOTH_LOCAL = prove
      `{z | z IN FST c INTER U /\ (f:A->B) z IN FST (c':(B->bool)#(B->real^M))} =
       {z | z IN FST (c:(A->bool)#(A->real^N)) INTER U /\ (g:A->B) z IN FST c'}`
     SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`c:(A->bool)#(A->real^N)`; `c':(B->bool)#(B->real^M)`] o
       GEN_REWRITE_RULE I [mfd_smooth_map]) THEN
@@ -2502,7 +2502,7 @@ let P4_PARAM_INV_CHART_HASDERIV = prove
   X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN
   FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
     try is_eq(rand(snd(dest_forall(concl th)))) with Failure _ -> false)) THEN
-  FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[DIST_SYM]);;
+  FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[DIST_SYM]);;
 
 (* The derivative bound through a collapse: if xi is 1-Lipschitz from the  *)
 (* pullback of gl by the neck e to the pullback of gY by Phi, then the map  *)
@@ -2664,7 +2664,7 @@ let P4_NECK_QF = prove
        [MATCH_MP_TAC SMOOTH_MANIFOLD_ATLAS_RESTRICT THEN ASM_REWRITE_TAC[];
         FIRST_ASSUM ACCEPT_TAC;
         REWRITE_TAC[IN_RESTRICT_ATLAS] THEN EXISTS_TAC `U:A->bool` THEN
-        REWRITE_TAC[] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[] THEN ASM_SMT_TAC[];
         FIRST_ASSUM ACCEPT_TAC;
         ASM_REWRITE_TAC[IN_INTER] THEN
         UNDISCH_TAC `(x:A) IN FST (cX:(A->bool)#(A->real^3))` THEN
@@ -2831,7 +2831,7 @@ let P4_HALF_NECK_PLUS = prove
     SUBGOAL_THEN `(y:real^3) = y'` MP_TAC THENL
      [MATCH_MP_TAC(ISPECL [`topX:A topology`; `atlasX:((A->bool)#(A->real^3))->bool`;
                            `s:real^3->bool`; `ev_neck (ev:(A)rfs_event) i`] MFD_PARAM_INJ) THEN
-      ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+      ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET] o check (fun th ->
         try fst(dest_const(fst(strip_comb(lhand(concl th))))) = "annulus"
         with Failure _ -> false)) THEN
@@ -2880,7 +2880,7 @@ let P4_PIDX_UNIQUE = prove
       CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
     REWRITE_TAC[mfd_cut_cap] THEN
     DISCH_THEN(MP_TAC o SPECL [`i:num`; `j:num`] o CONJUNCT1 o CONJUNCT2 o CONJUNCT2) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `sphere(vec 0:real^3,&1) SUBSET annulus (&1 / &2) (&2)` MP_TAC THENL
      [REWRITE_TAC[SUBSET; IN_SPHERE_0; annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -3967,7 +3967,7 @@ let P4_PARAM_COMPOSE_SMOOTH = prove
   ASSUME_TAC THENL
    [REWRITE_TAC[MFD_SMOOTH_MAP_OPEN_SET_ATLAS] THEN
     SUBGOAL_THEN `{x:real^3 | x IN s INTER s /\ (XI:real^3->real^3) x IN D} = s` SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_SMT_TAC[];
       FIRST_ASSUM ACCEPT_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN

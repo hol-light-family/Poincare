@@ -290,7 +290,7 @@ let P2BCL_LEAF_FACTS = prove
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `p2bkg_prim (atlas:((A->bool)#(A->real^3))->bool) G (X:A->real^3) V h` THEN
     REWRITE_TAC[p2bkg_prim] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[lvs_set] THEN ASM SET_TAC[];
@@ -500,11 +500,11 @@ let P2BCL_E_GRAM = prove
   ABBREV_TAC `D = mfd_differential (open_set_atlas (:real^2))
                     (atlasN:((A->bool)#(A->real^2))->bool) (Fc:real^2->A) w` THEN
   SUBGOAL_THEN `(x:A) IN N` ASSUME_TAC THENL
-   [EXPAND_TAC "x" THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "x" THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `V:A->bool`;
                  `hf:A->real`; `s0:real`; `x:A`] LVS_JAC_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+  CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
   MP_TAC(ISPECL [`euclidean:(real^2)topology`; `open_set_atlas (:real^2)`; `p2bss_gs`;
                  `subtopology top (N:A->bool)`; `atlasN:((A->bool)#(A->real^2))->bool`;
                  `\x:A. k %% (gN:A->real^2^2) x`; `(:real^2)`; `Fc:real^2->A`; `w:real^2`]
@@ -515,7 +515,7 @@ let P2BCL_E_GRAM = prove
     MAP_EVERY EXISTS_TAC [`euclidean:(real^2)topology`; `subtopology top (N:A->bool)`;
                           `(:real^2)`] THEN
     ASM_REWRITE_TAC[P2BSS_GS_FACTS; IN_UNIV] THEN
-    ASM_MESON_TAC[mfd_local_isometry];
+    ASM_SMT_TAC[mfd_local_isometry];
     ALL_TAC] THEN
   ASM_SIMP_TAC[GSYM MATRIX_WORKS] THEN
   REWRITE_TAC[P2BSS_CONG_DOT] THEN
@@ -760,7 +760,7 @@ let P2BCL_P_LISOM = prove
       REWRITE_TAC[p2bss_p; o_THM] THEN X_GEN_TAC `w:real^3` THEN
       EXPAND_TAC "Zn" THEN SIMP_TAC[IN_ELIM_THM]];
     ALL_TAC] THEN
-  SUBGOAL_THEN `(y:real^3) IN Ze1` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(y:real^3) IN Ze1` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`Ze1:real^3->bool`;
                         `(p2bss_psi (top,atlas) (g:A->real^3^3) (Y:A->real^3) FN o p2bss_theta c) o
                          p2bss_qinv`] THEN
@@ -1497,7 +1497,7 @@ let P2BCL_MODEL = prove
         check (fun th -> p2bcl_has_const "p2bkf_phi" th && is_forall(concl th) &&
                          can (find_term (fun t -> try fst(dest_var t) = "r'"
                                                   with Failure _ -> false)) (concl th))) THEN
-      ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; SIMP_TAC[]];
       ALL_TAC] THEN
     ASM_SIMP_TAC[REAL_EQ_MUL_LCANCEL; LOG_INJ; NORM_POS_LT];
     ALL_TAC] THEN

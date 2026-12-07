@@ -58,27 +58,27 @@ let SCHB1_SLAB_DISJOINT = prove
   SUBGOAL_THEN `!y. y IN sch_cap2 ==> ~((Theta:real^3->real^3) y IN E1)` ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^3) IN N /\ &1 / &2 <= y$3` STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[]]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]]; ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `!y. y IN sch_cap1 ==> ~((Theta:real^3->real^3) y IN E2)` ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^3) IN N /\ y$3 <= --(&1 / &2)` STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[]]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]]; ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `!y1 y2. y1 IN sch_cap1 /\ y2 IN sch_cap2
                         ==> ~((Theta:real^3->real^3) y1 = Theta y2)` ASSUME_TAC THENL
    [MAP_EVERY X_GEN_TAC [`y1:real^3`; `y2:real^3`] THEN STRIP_TAC THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y1:real^3) IN N /\ (y2:real^3) IN N` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
-    SUBGOAL_THEN `(y1:real^3) = y2` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+    SUBGOAL_THEN `(y1:real^3) = y2` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(y1:real^3)$3 <= --(&1 / &2) /\ &1 / &2 <= (y2:real^3)$3` MP_TAC THENL
-     [ASM_MESON_TAC[]; ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC];
+     [ASM_SMT_TAC[]; ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; IN_UNION; IN_IMAGE; NOT_IN_EMPTY] THEN
-  ASM_MESON_TAC[IN_DISJOINT]);;
+  ASM_SMT_TAC[IN_DISJOINT]);;
 
 let SCHB1_PHI_INTO = prove
  (`!(Phi:real^3->real^3) Phi' L.
@@ -135,13 +135,13 @@ let SCHB1_PHI_MORSE = prove
     MAP_EVERY X_GEN_TAC [`t:real^3`; `t':real^3`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `sch_crit (g1:real^3->real^3) t /\ sch_crit g1 t' /\
                   ((Phi:real^3->real^3) o g1) t = g1 t /\ (Phi o g1) t' = g1 t'`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `(((Phi:real^3->real^3) o (g1:real^3->real^3)) t)$3 = ((Phi o g1) t')$3` THEN
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     USE_THEN "INJ" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     X_GEN_TAC `t:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `sch_crit (g1:real^3->real^3) t /\ ((Phi:real^3->real^3) o g1) t = g1 t /\
-                  ~(g1 t IN L)` STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+                  ~(g1 t IN L)` STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     USE_THEN "HC" (fun th -> MP_TAC(MP (SPEC `t:real^3` th)
       (ASSUME `sch_crit (g1:real^3->real^3) t`))) THEN
@@ -153,7 +153,7 @@ let SCHB1_PHI_MORSE = prove
     REWRITE_TAC[EXTENSION; NOT_IN_EMPTY; sch_saddles; IN_ELIM_THM] THEN
     X_GEN_TAC `t:real^3` THEN STRIP_TAC THEN
     SUBGOAL_THEN `sch_crit (g1:real^3->real^3) t /\ ((Phi:real^3->real^3) o g1) t = g1 t /\
-                  ~(g1 t IN L)` STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+                  ~(g1 t IN L)` STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `sch_hchart (IMAGE ((Phi:real^3->real^3) o (g1:real^3->real^3)) (sphere(vec 0,&1)))
                    ((Phi o g1) t) (&1) (-- &1)` THEN
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -182,7 +182,7 @@ let SCHB1_LAM_CHOICE = prove
                  `a:real`] SCHY_AVOID_FINITE) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[FINITE_UNION] THEN CONJ_TAC THEN MATCH_MP_TAC FINITE_IMAGE THEN
-    ASM_MESON_TAC[sch_morse];
+    ASM_SMT_TAC[sch_morse];
     ALL_TAC] THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `lam:real` THEN
   REWRITE_TAC[IN_UNION; IN_IMAGE; IN_ELIM_THM] THEN

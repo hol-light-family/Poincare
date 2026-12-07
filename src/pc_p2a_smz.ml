@@ -39,7 +39,7 @@ let P2AZ_DR_CS = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `transp((G:real^N->real^N^N) y) = G y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `invertible((G:real^N->real^N^N) y)` ASSUME_TAC THENL
    [ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN `lgrad2 (G:real^N->real^N^N) f y = d dot (matrix_inv(G y) ** d)`
@@ -963,7 +963,7 @@ let P2AZ_LSINT_ZERO = prove
      p2a_Lgeod_from V tt x Z b gamma
      ==> p2a_lsint V tt gamma b (&0) = &2 * p2a_znorm2 V tt x Z`,
   REPEAT GEN_TAC THEN REWRITE_TAC[p2a_Lgeod_from] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_Lgeod]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_Lgeod]; ALL_TAC] THEN
   REWRITE_TAC[p2a_lsint; p2a_znorm2] THEN
   REWRITE_TAC[REAL_POW_ZERO; ARITH; REAL_SUB_RZERO; REAL_MUL_LZERO; REAL_MUL_RZERO;
               REAL_ADD_RID] THEN
@@ -1785,7 +1785,7 @@ let P2AZ_SPEED_BOUND = prove
                    `p2c_vfam (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                 (real->A->real^3^3)) W tt t'`; `z:A`] METRIC_LOCAL_AT) THEN
     ASM_REWRITE_TAC[SND; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `restrict_metric (rfs_vatlas V tt) W (rfs_vmetric V tt) (z:A) =
@@ -1869,7 +1869,7 @@ let P2AZ_KAPPA_BALL = prove
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                     (real->A->real^3^3)`; `tt:real`; `x:A`] P2AP_SLICE) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; STRIP_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; STRIP_TAC] THEN
   SUBGOAL_THEN
    `smooth_manifold_atlas (subtopology (rfs_vtop V tt) W)
       (restrict_atlas (rfs_vatlas (V:(real->A topology)#

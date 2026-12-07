@@ -95,7 +95,7 @@ let P2AU_FLOW_THM_8_1 = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `q:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(q:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     USE_THEN "FL2" (MP_TAC o SPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                                    `a:real`; `b:real`; `g:real->A->real^3^3`; `p:A`; `q:A`;
                                    `tau0:real`] o REWRITE_RULE[P2A_FLOW_MIN_EXISTS_STATEMENT]) THEN
@@ -140,7 +140,7 @@ let P2AU_FLOW_THM_8_1 = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `?v. mfd_has_volume (top,atlas) ((g:real->A->real^3^3) (b - tau0)) B v /\
                     V0 <= v` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "C1" (MP_TAC o SPECL
    [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`;
     `p:A`; `b:real`; `r:real`; `tau0:real`; `B:A->bool`]) THEN

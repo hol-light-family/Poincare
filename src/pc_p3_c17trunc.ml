@@ -198,7 +198,7 @@ let P3H_STEP_HYP_TRUNC = prove
     MATCH_MP_TAC REAL_LE_DIV THEN SIMP_TAC[REAL_POW_LE; REAL_POS];
     ALL_TAC] THEN
   SUBGOAL_THEN `rfs_history_ok (hs:(A)rfs_history)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_struct]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_struct]; ALL_TAC] THEN
   MP_TAC(SPECL [`hs:(A)rfs_history`; `ts:real`] P3H_TRUNC_OK) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(SPECL [`hs:(A)rfs_history`; `ts:real`] P3H_TRUNC_VIEW) THEN

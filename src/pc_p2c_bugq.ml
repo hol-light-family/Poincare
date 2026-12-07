@@ -537,7 +537,7 @@ let P2BU_SLICE_DBOUND = prove
     (X_CHOOSE_THEN `xl:B` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "sl0"))))))) THEN
   SUBGOAL_THEN `!n:num. n <= sub n` (LABEL_TAC "ge") THENL
    [MP_TAC(ISPEC `sub:num->num` MONOTONE_BIGGER) THEN REWRITE_TAC[GSYM p3_subseq] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* restriction to the component of xl *)
   MP_TAC(ISPECL [`\n. (V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) ((sub:num->num) n)`; `(x:num->A) o (sub:num->num)`;

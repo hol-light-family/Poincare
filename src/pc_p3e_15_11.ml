@@ -405,7 +405,7 @@ let P3E_NECK_POINT_OFF = prove
                P3E_HORN_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < dl` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3e_horndata]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3e_horndata]; ALL_TAC] THEN
   CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[mfd_cut_spheres; IN_UNIONS; IN_ELIM_THM; NOT_EXISTS_THM] THEN
   X_GEN_TAC `t:B->bool` THEN
@@ -419,14 +419,14 @@ let P3E_NECK_POINT_OFF = prove
     MP_TAC(ISPECL [`topX:B topology`; `atlasX:((B->bool)#(B->real^3))->bool`;
                    `rfs_neck_dom dl:real^3->bool`; `(e:num->real^3->B) i`; `x:real^3`;
                    `w:real^3`] MFD_PARAM_INJ) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[];
     MP_TAC(SPECL [`topX:B topology`; `atlasX:((B->bool)#(B->real^3))->bool`; `J:num->bool`;
                   `e:num->real^3->B`; `nw:num->bool->real^3->B`; `Om:B->bool`; `P:B->bool`;
                   `K:B->bool`; `H:num->real^3->B`; `R1:num->real`; `dl:real`; `i:num`;
                   `k:num`] P3E_HORN_NECKS_DISJ) THEN
     ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_IMAGE] THEN
-    DISCH_THEN(MP_TAC o SPEC `(e:num->real^3->B) i x`) THEN ASM_MESON_TAC[]]);;
+    DISCH_THEN(MP_TAC o SPEC `(e:num->real^3->B) i x`) THEN ASM_SMT_TAC[]]);;
 
 let P3E_NECK_HALVES = prove
  (`!(topX:B topology) atlasX J e nw Om P K H R1 dl i.
@@ -448,7 +448,7 @@ let P3E_NECK_HALVES = prove
                P3E_HORN_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < dl /\ dl < &1 / &4` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3e_horndata]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3e_horndata]; ALL_TAC] THEN
   MP_TAC(SPEC `dl:real` P3E_NECK_SHELLS) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC P3E_NECK_PIECE_CONN THEN
@@ -517,7 +517,7 @@ let P3E_PLUS_HALF_OFF_Y = prove
    [REWRITE_TAC[IN_P3E_WRET; DE_MORGAN_THM] THEN REPEAT DISJ2_TAC THEN
     CONJ_TAC THENL
      [REWRITE_TAC[GSYM DISJOINT] THEN ASM_REWRITE_TAC[];
-      REWRITE_TAC[NOT_EXISTS_THM] THEN X_GEN_TAC `k:num` THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[NOT_EXISTS_THM] THEN X_GEN_TAC `k:num` THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP P3E_WRET_COMPONENT_DISJ) THEN
   REWRITE_TAC[p3e_ysp] THEN
@@ -571,7 +571,7 @@ let P3E_SMDATA_FROM = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open_in (topX:B topology) Om /\ &0 < dl` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3e_horndata]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3e_horndata]; ALL_TAC] THEN
   REWRITE_TAC[p3e_smdata] THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[p3e_ysp] THEN ASM_REWRITE_TAC[];
     X_GEN_TAC `i:num` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
@@ -1203,7 +1203,7 @@ let P3E_RT_HORNDATA = prove
       can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_evolving_neck"))
           (concl th))) THEN
     SIMP_TAC[rfs_neck];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* MT Lemma 15.11 from its inputs, the hypotheses of the route statement.   *)
 

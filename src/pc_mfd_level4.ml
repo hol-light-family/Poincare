@@ -271,7 +271,7 @@ let LVS_ECOORD_FACTS = prove
       REWRITE_TAC[riemannian_metric] THEN DISCH_THEN MATCH_MP_TAC THEN
       ASM_REWRITE_TAC[];
       ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     MATCH_MP_TAC IMAGE_SUBSET THEN REWRITE_TAC[INTER_SUBSET];
     ALL_TAC] THEN
   REWRITE_TAC[IN_ELIM_THM] THEN REPEAT CONJ_TAC THEN
@@ -328,7 +328,7 @@ let LVS_GRAD2_TRANSFER = prove
   SUBGOAL_THEN `(k:real^3->real^3) ((e':A->real^3) x) = SND(c:(A->bool)#(A->real^3)) x`
   ASSUME_TAC THENL [EXPAND_TAC "k" THEN ASM_REWRITE_TAC[o_THM]; ALL_TAC] THEN
   SUBGOAL_THEN `open (sc:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!y. y IN sc ==> (\z. lift(((\y. (f:A->real)(chart_inv (c:(A->bool)#(A->real^3)) y)) o k) z)) y =
                     (\z:real^3. lift(u + z$3)) y`
@@ -387,7 +387,7 @@ let LVS_NORMAL_TRANSFER = prove
   SUBGOAL_THEN `(k:real^3->real^3) ((e':A->real^3) x) = SND(c:(A->bool)#(A->real^3)) x`
   ASSUME_TAC THENL [EXPAND_TAC "k" THEN ASM_REWRITE_TAC[o_THM]; ALL_TAC] THEN
   SUBGOAL_THEN `open (sc:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!y. y IN sc ==> (\z. lift(((\y. (f:A->real)(chart_inv (c:(A->bool)#(A->real^3)) y)) o k) z)) y =
                     (\z:real^3. lift(u + z$3)) y`
@@ -406,7 +406,7 @@ let LVS_NORMAL_TRANSFER = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `invertible((g:A->real^3^3) x)` ASSUME_TAC THENL
    [MATCH_MP_TAC LVS_POSDEF_INVERTIBLE THEN
-    ASM_MESON_TAC[RIEMANNIAN_METRIC_POS];
+    ASM_SMT_TAC[RIEMANNIAN_METRIC_POS];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `invertible(mpullback (k:real^3->real^3) Gc ((e':A->real^3) x))`
@@ -435,7 +435,7 @@ let LVS_NORMAL_TRANSFER = prove
      [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN
       MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
       EXISTS_TAC `O:real^3->bool` THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[diffeomorphism_on];
+      ASM_SMT_TAC[diffeomorphism_on];
       ALL_TAC] THEN
     FIRST_ASSUM(fun th -> REWRITE_TAC[GSYM(MATCH_MP LVS_DROP_LINEAR_DOT th)]) THEN
     MP_TAC(ISPECL [`O:real^3->bool`; `sc:real^3->bool`; `k:real^3->real^3`;
@@ -551,7 +551,7 @@ let LVS_II_TRANSFER = prove
   SUBST1_TAC THENL
    [MATCH_MP_TAC LVS_LHESS_LOCAL THEN EXISTS_TAC `sc:real^3->bool` THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+     [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `y:real^3` o check (fun th ->
       is_forall(concl th) &&
@@ -630,7 +630,7 @@ let LVS_GAUSS = prove
   ABBREV_TAC `k = SND(c:(A->bool)#(A->real^3)) o (e:real^3->A)` THEN
   ABBREV_TAC `Gc = metric_local (atlas:((A->bool)#(A->real^3))->bool) c (g:A->real^3^3)` THEN
   SUBGOAL_THEN `open (sc:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `(k:real^3->real^3)((e':A->real^3) x) = SND(c:(A->bool)#(A->real^3)) x`
   ASSUME_TAC THENL [EXPAND_TAC "k" THEN ASM_REWRITE_TAC[o_THM]; ALL_TAC] THEN
   (* the leaf representative near the chart point is the slice metric *)
@@ -1193,7 +1193,7 @@ let LVS_TRACE_SPLIT_FORM = prove
   SUBGOAL_THEN
    `transp((G:real^3->real^3^3)(lvs_iota z)) = G(lvs_iota z) /\
     (!v. ~(v = vec 0) ==> &0 < v dot (G(lvs_iota z) ** v))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   REWRITE_TAC[LVS_HSLICE_TRANSP] THEN
   SIMP_TAC[MATRIX_COMPOSE; LVS_IOTA_LINEAR; ASSUME `linear(D:real^3->real^3)`] THEN
   REWRITE_TAC[GSYM(MATCH_MP MATRIX_WORKS (ASSUME `linear(D:real^3->real^3)`))] THEN
@@ -1249,7 +1249,7 @@ let LVS_TRACE_SPLIT = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `g:A->real^3^3`; `W:A->bool`; `f:A->real`; `u:real`; `x:A`]
                 LVS_POINT_FORM) THEN
-  ASM_REWRITE_TAC[] THEN MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The orthonormal-frame form of the Gauss equation (MT's                    *)
@@ -1295,7 +1295,7 @@ let LVS_FRAME_FORM = prove
                transp(matrix(D:real^3->real^3)) ** (G0:real^3^3) ** matrix D` THEN
   DISCH_THEN(K ALL_TAC) THEN
   SUBGOAL_THEN `invertible((G:real^3->real^3^3)(lvs_iota z))` ASSUME_TAC THENL
-   [MATCH_MP_TAC LVS_POSDEF_INVERTIBLE THEN ASM_MESON_TAC[metric_field];
+   [MATCH_MP_TAC LVS_POSDEF_INVERTIBLE THEN ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   SUBGOAL_THEN `invertible(lvs_hslice (G:real^3->real^3^3) z)` ASSUME_TAC THENL
    [MATCH_MP_TAC LVS_POSDEF_INVERTIBLE THEN
@@ -1480,7 +1480,7 @@ let LVS_ADAPTED_DERIV_NZ = prove
   SUBGOAL_THEN
    `y0 IN {y | y IN s /\ (e:real^3->A) y IN FST(c:(A->bool)#(A->real^3))}`
   ASSUME_TAC THENL
-   [REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC
    `K = frechet_derivative (SND(c:(A->bool)#(A->real^3)) o (e:real^3->A)) (at y0)` THEN
   SUBGOAL_THEN
@@ -1506,7 +1506,7 @@ let LVS_ADAPTED_DERIV_NZ = prove
       MAP_EVERY EXISTS_TAC [`top:A topology`;
                             `atlas:((A->bool)#(A->real^3))->bool`] THEN
       ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-      ASM_MESON_TAC[MFDM_CHART];
+      ASM_SMT_TAC[MFDM_CHART];
       UNDISCH_TAC `mfd_smooth_on (atlas:((A->bool)#(A->real^3))->bool) W
                                  (\x. lift((f:A->real) x))` THEN
       REWRITE_TAC[mfd_smooth_on] THEN
@@ -1536,7 +1536,7 @@ let LVS_ADAPTED_DERIV_NZ = prove
      [REWRITE_TAC[IN_ELIM_THM; o_THM] THEN X_GEN_TAC `y:real^3` THEN STRIP_TAC THEN
       SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^3)) (SND c ((e:real^3->A) y)) =
                     e y` SUBST1_TAC THENL
-       [ASM_MESON_TAC[MFDM_CHART]; ASM_SIMP_TAC[]];
+       [ASM_SMT_TAC[MFDM_CHART]; ASM_SIMP_TAC[]];
       REWRITE_TAC[LIFT_ADD] THEN
       GEN_REWRITE_TAC (RATOR_CONV o RAND_CONV o ABS_CONV)
         [GSYM VECTOR_ADD_LID] THEN
@@ -1604,7 +1604,7 @@ let LVS_REGULAR_ALT = prove
     DISCH_THEN(X_CHOOSE_THEN `s:real^3->bool` (X_CHOOSE_THEN `e:real^3->A`
       (X_CHOOSE_THEN `e':A->real^3` STRIP_ASSUME_TAC))) THEN
     SUBGOAL_THEN `(x:A) IN IMAGE (e:real^3->A) s` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_INTER]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_INTER]; ALL_TAC] THEN
     MATCH_MP_TAC LVS_ADAPTED_DERIV_NZ THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                           `W:A->bool`; `u:real`;

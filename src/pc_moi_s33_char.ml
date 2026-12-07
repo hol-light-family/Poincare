@@ -74,7 +74,7 @@ let MOI_S3KC_CHAR_PULL = prove
                  UNION_SUBSET; PATH_COMPOSE_JOIN] THEN
     USE_THEN "add" MATCH_MP_TAC THEN
     REWRITE_TAC[PATHSTART_COMPOSE; PATHFINISH_COMPOSE] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MOI_S3KC_LOOP_COMPOSE]]);;
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MOI_S3KC_LOOP_COMPOSE]]);;
 
 (* Maps inverse to each other up to free homotopy of loops give equal       *)
 (* character counts.                                                        *)
@@ -136,7 +136,7 @@ let MOI_S3KC_CHAR_HEQ = prove
       SUBGOAL_THEN `path (q:real^1->real^N) /\ path_image q SUBSET (t:real^N->bool) /\ pathfinish q = pathstart q`
       STRIP_ASSUME_TAC THENL
        [UNDISCH_TAC `moi_s33_char t (psi:(real^1->real^N)->bool)` THEN
-        REWRITE_TAC[moi_s33_char] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[moi_s33_char] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN
       MP_TAC(ISPECL [`g:real^N->real^M`; `s:real^M->bool`; `t:real^N->bool`;
@@ -276,7 +276,7 @@ let MOI_S3KC_HOMOTOPIC_LOOPS_CONJUGATE_PATH = prove
   MATCH_MP_TAC HOMOTOPIC_PATHS_TRANS THEN EXISTS_TAC
    `(p:real^1->real^N) ++ linepath(pathfinish p,pathfinish p)` THEN
   CONJ_TAC THENL
-   [ASM_MESON_TAC[HOMOTOPIC_PATHS_RID; HOMOTOPIC_PATHS_SYM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[HOMOTOPIC_PATHS_RID; HOMOTOPIC_PATHS_SYM]; ALL_TAC] THEN
   MATCH_MP_TAC HOMOTOPIC_PATHS_TRANS THEN EXISTS_TAC
    `linepath(pathstart p,pathstart p) ++ (p:real^1->real^N) ++
     linepath(pathfinish p,pathfinish p)` THEN
@@ -290,7 +290,7 @@ let MOI_S3KC_HOMOTOPIC_LOOPS_CONJUGATE_PATH = prove
     MATCH_MP_TAC SUBSET_PATH_IMAGE_JOIN THEN
     ASM_REWRITE_TAC[PATH_IMAGE_LINEPATH; SEGMENT_REFL] THEN
     REWRITE_TAC[INSERT_SUBSET; EMPTY_SUBSET] THEN
-    ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; SUBSET];
+    ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; SUBSET];
     ALL_TAC] THEN
   REWRITE_TAC[homotopic_paths; HOMOTOPIC_WITH_EUCLIDEAN; PCROSS] THEN
   EXISTS_TAC
@@ -594,7 +594,7 @@ let MOI_S3KC_TR_W2A = prove
    [ASM_REWRITE_TAC[PATH_REVERSEPATH; PATH_IMAGE_REVERSEPATH; PATHSTART_REVERSEPATH;
                     PATHFINISH_REVERSEPATH];
     ALL_TAC] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 (* W2: loops of s freely homotopic in w have the same value. *)
 
@@ -643,7 +643,7 @@ let MOI_S3KC_TR_W2 = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   UNDISCH_TAC `moi_s33_char s (phi:(real^1->real^N)->bool)` THEN
-  REWRITE_TAC[moi_s33_char] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[moi_s33_char] THEN ASM_SMT_TAC[]);;
 
 (* The extension of phi takes on a loop p of w the value of phi on any     *)
 (* loop of s freely homotopic to p in w.                                   *)
@@ -670,7 +670,7 @@ let MOI_S3KC_TR_EXT_EQ = prove
    [DISCH_THEN(X_CHOOSE_THEN `q':real^1->real^N` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `homotopic_loops w (q':real^1->real^N) q` ASSUME_TAC THENL
      [ASM_MESON_TAC[HOMOTOPIC_LOOPS_SYM; HOMOTOPIC_LOOPS_TRANS]; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_TAC THEN EXISTS_TAC `q:real^1->real^N` THEN ASM_REWRITE_TAC[]]);;
 
 (* The restriction of a character of w is a character of s. *)
@@ -845,7 +845,7 @@ let CHAR_TRANSFER = prove
       SUBGOAL_THEN `path (p:real^1->real^N) /\ path_image p SUBSET (s:real^N->bool) /\ pathfinish p = pathstart p`
       STRIP_ASSUME_TAC THENL
        [UNDISCH_TAC `moi_s33_char s (phi:(real^1->real^N)->bool)` THEN
-        REWRITE_TAC[moi_s33_char] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[moi_s33_char] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `path_image (p:real^1->real^N) SUBSET (w:real^N->bool)` ASSUME_TAC THENL
        [ASM SET_TAC[]; ALL_TAC] THEN
@@ -863,7 +863,7 @@ let CHAR_TRANSFER = prove
       SUBGOAL_THEN `path (p:real^1->real^N) /\ path_image p SUBSET (w:real^N->bool) /\ pathfinish p = pathstart p`
       STRIP_ASSUME_TAC THENL
        [UNDISCH_TAC `moi_s33_char w (psi:(real^1->real^N)->bool)` THEN
-        REWRITE_TAC[moi_s33_char] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[moi_s33_char] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`s:real^N->bool`; `w:real^N->bool`; `a:real^N`] MOI_S3KC_TR_W1) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN

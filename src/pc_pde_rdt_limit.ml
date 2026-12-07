@@ -68,7 +68,7 @@ let RDT_CUTOFFS_EXIST = prove
       SET_TAC[];
       REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_IMAGE] THEN X_GEN_TAC `x:A` THEN STRIP_TAC THEN
       EXISTS_TAC `SND((cs:num->(A->bool)#(A->real^N)) i) x` THEN ASM_SIMP_TAC[] THEN
-      ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET];
+      ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET];
       REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_IMAGE] THEN X_GEN_TAC `x:A` THEN EQ_TAC THENL
        [STRIP_TAC THEN EXISTS_TAC `SND((cs:num->(A->bool)#(A->real^N)) i) x` THEN
         ASM_SIMP_TAC[];
@@ -87,7 +87,7 @@ let RDT_CUTOFFS_EXIST = prove
         {IMAGE (chart_inv ((cs:num->(A->bool)#(A->real^N)) i)) (interior((ks:num->real^N->bool) i)) |
          i < n0}`
       SUBST1_TAC THENL
-       [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[];
         UNDISCH_TAC `pde_cover (top,atlas) n0 (cs:num->(A->bool)#(A->real^N)) ks` THEN
         REWRITE_TAC[pde_cover] THEN MESON_TAC[]]];
     ALL_TAC] THEN
@@ -130,7 +130,7 @@ let RDT_CUTOFFS_EXIST = prove
       ASM_SIMP_TAC[];
       GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_LE_REFL; REAL_POS];
       EXISTS_TAC `(L:num->A->bool) i` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+       [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
       X_GEN_TAC `x:A` THEN DISCH_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF]];
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN
@@ -152,14 +152,14 @@ let RDT_CUTOFFS_EXIST = prove
         ASM SET_TAC[]];
       X_GEN_TAC `z:A` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(z:A) IN topspace top` (fun th -> REWRITE_TAC[th]) THENL
-       [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ASM_SIMP_TAC[]]];
+       [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ASM_SIMP_TAC[]]];
     MAP_EVERY X_GEN_TAC [`i:num`; `x:A`] THEN STRIP_TAC THEN
     USE_THEN "cut" (MP_TAC o SPEC `i:num`) THEN ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     SUBGOAL_THEN `(x:A) IN (L:num->A->bool) i` ASSUME_TAC THENL
      [UNDISCH_TAC `~((if (x:A) IN topspace top then (chi:num->A->real) i x else &0) = &0)` THEN
-      COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM_MESON_TAC[IN_DIFF];
+      COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM_SMT_TAC[IN_DIFF];
       ALL_TAC] THEN
-    ASM_MESON_TAC[SUBSET]]);;
+    ASM_SMT_TAC[SUBSET]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* A real lemma, and a smooth tensor with vanishing level-0 norm vanishes on *)
@@ -243,7 +243,7 @@ let RDT_MNORM2_ZERO = prove
    [UNDISCH_TAC `pde_cover (top,atlas) n0 (cs:num->(A->bool)#(A->real^N)) ks` THEN
     REWRITE_TAC[pde_cover] THEN DISCH_THEN(MP_TAC o SPEC `i:num` o CONJUNCT1) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET];
+    ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) i`] PDM_CHART_INV_C) THEN
@@ -557,7 +557,7 @@ let RDT_LIM_EXISTS = prove
     DISCH_THEN(X_CHOOSE_THEN `k0:num` (LABEL_TAC "k0")) THEN EXISTS_TAC `k0:num` THEN
     MAP_EVERY X_GEN_TAC [`m:num`; `p:num`; `t:real`; `y:real^N`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(y:real^N) IN (ks:num->real^N->bool) i` ASSUME_TAC THENL
-     [ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
     REWRITE_TAC[GSYM RDT_STREP_ALT] THEN REWRITE_TAC[ETA_AX] THEN
     MATCH_MP_TAC(REAL_ARITH `x <= d / &2 /\ &0 < d ==> x < d`) THEN ASM_REWRITE_TAC[] THEN
     DISJ_CASES_TAC(ARITH_RULE `p <= m \/ m <= p:num`) THENL
@@ -791,7 +791,7 @@ let RDT_LIM_RIEM_CBOUND = prove
    [REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `(cs:num->(A->bool)#(A->real^N)) i IN atlas /\
                   (y:real^N) IN IMAGE (SND(cs i)) (FST(cs i))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN
      `!k. norm((vectorize:real^N^N->real^(N,N)finite_prod)
                  (metric_local atlas ((cs:num->(A->bool)#(A->real^N)) i)
@@ -816,7 +816,7 @@ let RDT_LIM_RIEM_CBOUND = prove
                       ((vv:num->A->real^N^N) k) y` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC PDM_METRIC_LOCAL_LIM THEN
     USE_THEN "pt" MATCH_MP_TAC THEN
-    ASM_MESON_TAC[PDM_CHART_INV_C; PDM_CHART_OPEN_C; SUBSET];
+    ASM_SMT_TAC[PDM_CHART_INV_C; PDM_CHART_OPEN_C; SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric atlas (v:A->real^N^N)` ASSUME_TAC THENL
    [MATCH_MP_TAC RDT_RIEM_FROM_LOCAL THEN
@@ -834,7 +834,7 @@ let RDT_LIM_RIEM_CBOUND = prove
       SUBGOAL_THEN
        `(cs:num->(A->bool)#(A->real^N)) i IN atlas /\
         (y:real^N) IN (ks:num->real^N->bool) i /\ y IN IMAGE (SND(cs i)) (FST(cs i))`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `(cs:num->(A->bool)#(A->real^N)) i`] PDM_CHART_INV_C) THEN
       ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1255,7 +1255,7 @@ let RDT_LIM_FLOW = prove
    `(!k. pde_rdt_ball (top,atlas) n0 cs ks psi s K a tau (g0:A->real^N^N)
            ((g:num->real->A->real^N^N) k)) /\
     (!k. pde_rdt_step (top,atlas) a (a + tau) g0 (g k) (g (SUC k)))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `n0:num`;
                  `cs:num->(A->bool)#(A->real^N)`; `ks:num->real^N->bool`; `psi:num->A->real`;
                  `s:num`; `K:real`; `tau:real`; `g0:A->real^N^N`; `a:real`;

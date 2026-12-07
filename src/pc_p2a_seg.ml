@@ -134,7 +134,7 @@ let P2A_CHART_CURVE_PC1 = prove
     REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `q:A` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `q:A` THEN ASM_REWRITE_TAC[IN_INTER] THEN
     SUBGOAL_THEN `chart_inv (U INTER W,phi:A->real^N) ((Zs:real^1->real^N) x) = q`
-    (fun th -> ASM_MESON_TAC[th; IN_INTER]) THEN
+    (fun th -> ASM_SMT_TAC[th; IN_INTER]) THEN
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`p2a_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                 (real->A->real^N^N)) b''`;
@@ -173,7 +173,7 @@ let P2A_CHART_CURVE_PC1 = prove
     MATCH_MP_TAC P2A_FRECHET_COMPOSE_CONT THEN EXISTS_TAC `O:real^N->bool` THEN
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-    REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* Segments (curve pieces on [b1,b2] satisfying the conditions of p2a_adm    *)
@@ -321,7 +321,7 @@ let P2A_SEG_GLUE_PC1 = prove
   ASM_CASES_TAC `s0 < b'` THENL
    [SUBGOAL_THEN `(gamma':real->A) s0 IN FST(c:(A->bool)#(A->real^N))`
     ASSUME_TAC THENL
-     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_MESON_TAC[th]) THEN
+     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_SMT_TAC[th]) THEN
       USE_THEN "E1" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     USE_THEN "G'" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN
@@ -348,7 +348,7 @@ let P2A_SEG_GLUE_PC1 = prove
     SUBGOAL_THEN `(gamma':real->A) b' IN FST(c:(A->bool)#(A->real^N)) /\
                   (gamma:real->A) b' IN FST c` STRIP_ASSUME_TAC THENL
      [SUBGOAL_THEN `(gg:real->A) b' = gamma' b' /\ (gg:real->A) b' = gamma b'`
-        (fun th -> ASM_MESON_TAC[th]) THEN
+        (fun th -> ASM_SMT_TAC[th]) THEN
       CONJ_TAC THENL [USE_THEN "E1" MATCH_MP_TAC; USE_THEN "E2" MATCH_MP_TAC] THEN
       REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -376,7 +376,7 @@ let P2A_SEG_GLUE_PC1 = prove
   SUBGOAL_THEN `b' < s0` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) s0 IN FST(c:(A->bool)#(A->real^N))`
   ASSUME_TAC THENL
-   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_MESON_TAC[th]) THEN
+   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_SMT_TAC[th]) THEN
     USE_THEN "E2" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   USE_THEN "G" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN
@@ -530,7 +530,7 @@ let P2A_REPLACE = prove
             real_integral (real_interval[b1,b2]) (p2a_L_integrand V tt sig b2)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < b1 /\ b1 < b2` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_lseg]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_lseg]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `x:A`; `sig:real->A`; `gamma:real->A`;
                  `\tau. if tau <= b1 then (gamma:real->A) tau else sig tau`;
@@ -571,7 +571,7 @@ let P2A_REPLACE = prove
    [MATCH_MP_TAC REAL_INTEGRABLE_SUBINTERVAL THEN
     MAP_EVERY EXISTS_TAC [`&0`; `b:real`] THEN
     REWRITE_TAC[SUBSET_REAL_INTERVAL] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[p2a_adm]; ASM_REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[p2a_adm]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`p2a_L_integrand (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                     (real->A->real^N^N)) tt (gamma:real->A) b`;
@@ -908,7 +908,7 @@ let P2A_CHART_SEG_LINT = prove
                    `s1:real`; `s2:real`; `s:real`] P2A_VDERIV_AGREE) THEN
     REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[];
       MATCH_MP_TAC P2A_VDERIV_AGREE_CONT THEN
       MAP_EVERY EXISTS_TAC [`sol:real^1->real^N`; `s1:real`; `s2:real`] THEN
       ASM_SIMP_TAC[];
@@ -1035,7 +1035,7 @@ let P2A_CHART_CURVE_SEG = prove
                  `s1 pow 2`; `s2 pow 2`] P2A_CHART_CURVE_PC1) THEN
   REWRITE_TAC[LIFT_DROP] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
     X_GEN_TAC `tau:real` THEN STRIP_TAC THEN
     FIRST_ASSUM(MP_TAC o SPEC `tau:real` o check (fun th -> is_forall(concl th) &&
       can (find_term ((=) `sig:real->A`)) (concl th) &&
@@ -1073,7 +1073,7 @@ let P2A_CHART_CURVE_SEG = prove
     DISCH_THEN(X_CHOOSE_THEN `r0:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "R0"))) THEN
     SUBGOAL_THEN `(sol:real^1->real^N) continuous (at (lift(sqrt tau0)))` MP_TAC THENL
      [MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     REWRITE_TAC[continuous_at] THEN DISCH_THEN(MP_TAC o SPEC `r0:real`) THEN
     ASM_REWRITE_TAC[] THEN
@@ -1110,7 +1110,7 @@ let P2A_CHART_CURVE_SEG = prove
       can (find_term (fun t -> is_const t && fst(dest_const t) = "continuous")) (concl th))) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
     (* integrability *)
-    REWRITE_TAC[real_integrable_on] THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[real_integrable_on] THEN ASM_SMT_TAC[]]);;
 
 (* A minimizer is no longer on [s1^2,s2^2] than a chart piece with the same *)
 (* end points.                                                               *)

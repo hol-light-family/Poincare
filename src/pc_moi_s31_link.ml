@@ -175,7 +175,7 @@ let MOI_S3LK_COMPL_UNIONS = prove
   ANTS_TAC THENL [REWRITE_TAC[IN_DIFF; IN_UNIV; IN_UNIONS; IN_ELIM_THM] THEN MESON_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e1:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(x:real^N) IN interior (UNIONS t)` MP_TAC THENL
-   [ASM_MESON_TAC[SUBSET; IN_UNIONS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET; IN_UNIONS]; ALL_TAC] THEN
   REWRITE_TAC[IN_INTERIOR] THEN DISCH_THEN(X_CHOOSE_THEN `e2:real` STRIP_ASSUME_TAC) THEN
   UNDISCH_TAC `~((x:real^N) IN interior (UNIONS l))` THEN REWRITE_TAC[IN_INTERIOR] THEN
   EXISTS_TAC `min e1 e2:real` THEN ASM_REWRITE_TAC[REAL_LT_MIN] THEN
@@ -263,7 +263,7 @@ let MOI_S3LK_NBHD = prove
     `l0:(real^3->bool)->bool` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `lf_simplicial_complex (t0:(real^3->bool)->bool) /\ FINITE t0`
   STRIP_ASSUME_TAC THENL
-   [ASM_SIMP_TAC[MOI_FMB_SC_LF] THEN ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[MOI_FMB_SC_LF] THEN ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   MP_TAC(ISPECL [`t0:(real^3->bool)->bool`; `l0:(real^3->bool)->bool`;
                  `(q:real^3->bool) INTER (v INTER interior q)`] DERIVED_NBHD_SMALL) THEN
   ANTS_TAC THENL
@@ -281,8 +281,8 @@ let MOI_S3LK_NBHD = prove
      [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `t:(real^3->bool)->bool` THEN
       CONJ_TAC THENL
        [EXPAND_TAC "t" THEN MATCH_MP_TAC MOI_S3LK_ITER_FINITE THEN ASM_REWRITE_TAC[];
-        ASM_MESON_TAC[simplicial_subcomplex]];
-      ASM_MESON_TAC[simplicial_subcomplex]];
+        ASM_SMT_TAC[simplicial_subcomplex]];
+      ASM_SMT_TAC[simplicial_subcomplex]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!w:real^3. {w} IN l ==> pl_sphere 2 (UNIONS (simplicial_link t w))`
   ASSUME_TAC THENL

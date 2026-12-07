@@ -214,7 +214,7 @@ let P2BX_BOX_METRIC_CONV = prove
                    `c:(B->bool)#(B->real^3)`] MFDM_CHART) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `fstcart(z:real^(3,1)finite_sum) IN IMAGE (SND(c:(B->bool)#(B->real^3))) (FST c)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
     REWRITE_TAC[IN_IMAGE; IN_INTER] THEN
     EXISTS_TAC `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum))` THEN
     ASM_SIMP_TAC[] THEN
@@ -691,7 +691,7 @@ let P2BX_G1_SCAL = prove
   SUBGOAL_THEN `SND(chart_at (atlas':((B->bool)#(B->real^3))->bool) (y:B)) y IN s` ASSUME_TAC THENL
    [EXPAND_TAC "s" THEN MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_INTER]; ALL_TAC] THEN
   SUBGOAL_THEN `open(s:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `(s:real^3->bool) SUBSET
                 IMAGE (SND(chart_at (atlas':((B->bool)#(B->real^3))->bool) (y:B))) (FST(chart_at atlas' y))`
   ASSUME_TAC THENL [EXPAND_TAC "s" THEN SET_TAC[]; ALL_TAC] THEN

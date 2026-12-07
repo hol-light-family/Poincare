@@ -55,7 +55,7 @@ let RFA_171_QFORM_UP = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "ric")))))) THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^N))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   ASM_CASES_TAC `sg:real = b` THENL
    [ASM_REWRITE_TAC[REAL_SUB_REFL; REAL_MUL_RZERO; REAL_EXP_0;
                     REAL_MUL_LID; REAL_LE_REFL];
@@ -323,7 +323,7 @@ let RFA_171_METRIC_UP = prove
    `smooth_manifold_atlas (subtopology (rfs_vtop V b) W)
       (restrict_atlas (rfs_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                     (real->A->real^3^3)) b) W)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(y:A) IN topspace(subtopology (rfs_vtop (V:(real->A topology)#
                         (real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) b) W)`

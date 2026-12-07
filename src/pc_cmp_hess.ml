@@ -201,7 +201,7 @@ let CMPH_LLAP_NORM = prove
                 transp(mderiv G y y) = mderiv G y y`
   (fun th -> REWRITE_TAC[th]) THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[metric_field]; MATCH_MP_TAC CMPH_MDERIV_TRANSP THEN
+     [ASM_SMT_TAC[metric_field]; MATCH_MP_TAC CMPH_MDERIV_TRANSP THEN
       EXISTS_TAC `U:real^N->bool` THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `y:real^N`]
@@ -387,7 +387,7 @@ let CMPH_RAY_TRACE = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(G:real^N->real^N^N) w = transp (Tm:real^N^N) ** Tm` ASSUME_TAC THENL
    [MATCH_MP_TAC CMPH_SYM_QUAD_EQ THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[metric_field];
+     [ASM_SMT_TAC[metric_field];
       REWRITE_TAC[MATRIX_TRANSP_MUL; TRANSP_TRANSP];
       X_GEN_TAC `a:real^N` THEN
       USE_THEN "ray" (MP_TAC o SPECL [`t:real`; `a:real^N`]) THEN
@@ -1373,14 +1373,14 @@ let CMPH_EXP_CHART_NBHD = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!z:A. z IN FST (c:(A->bool)#(A->real^N)) ==> chart_inv c (SND c z) = z`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`t:real^N->bool`; `u:real^N->bool`; `Fi:real^N->real^N`] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ASM_REWRITE_TAC[];
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `FST(c:(A->bool)#(A->real^N))`; `SND(c:(A->bool)#(A->real^N))`;
@@ -1397,7 +1397,7 @@ let CMPH_EXP_CHART_NBHD = prove
   SUBGOAL_THEN
    `mfd_exp (top,atlas) (g:A->real^N^N) q
       ((E:real^N^N) ** (Fi:real^N->real^N)(SND (c:(A->bool)#(A->real^N)) y)) IN FST c`
-  ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `SND (c:(A->bool)#(A->real^N))
       (mfd_exp (top,atlas) (g:A->real^N^N) q

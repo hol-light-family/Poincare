@@ -172,7 +172,7 @@ let MFDL_LIFT_CHART = prove
       MATCH_MP_TAC HOMEOMORPHIC_MAP_SUBTOPOLOGIES THEN
       ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; TOPSPACE_EUCLIDEAN; INTER_UNIV] THEN
       SUBGOAL_THEN `FST (c:(B->bool)#(B->real^N)) SUBSET topspace top` MP_TAC THENL
-       [ASM_MESON_TAC[OPEN_IN_SUBSET]; SET_TAC[]]]]);;
+       [ASM_SMT_TAC[OPEN_IN_SUBSET]; SET_TAC[]]]]);;
 
 (* The lifted atlas is a smooth atlas. *)
 
@@ -475,7 +475,7 @@ let MFDL_RIEMANNIAN = prove
     MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (SND (c:(B->bool)#(B->real^N))) (FST c)` THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; MATCH_MP_TAC IMAGE_SUBSET THEN SET_TAC[]];
+     [ASM_SMT_TAC[riemannian_metric]; MATCH_MP_TAC IMAGE_SUBSET THEN SET_TAC[]];
     X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN
     MATCH_MP_TAC MFDL_METRIC_LOCAL_ON THEN ASM_REWRITE_TAC[]]);;
 
@@ -751,14 +751,14 @@ let MFDL_C1_LIFT = prove
   CONJ_TAC THENL
    [REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
     AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[GRGD_DROP_IN_REAL_INTERVAL];
+    ASM_SMT_TAC[GRGD_DROP_IN_REAL_INTERVAL];
     MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_SUBSET THEN
     EXISTS_TAC `{s | s IN interval[lift a,lift b] /\
                      (gamma:real->B) (drop s) IN FST (c:(B->bool)#(B->real^N))}` THEN
     ASM_SIMP_TAC[] THEN REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_INTER] THEN
     REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(f:A->B) (h (drop (x:real^1))) = gamma (drop x)` (SUBST1_TAC o SYM) THENL
-     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[GRGD_DROP_IN_REAL_INTERVAL];
+     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[GRGD_DROP_IN_REAL_INTERVAL];
       ASM_REWRITE_TAC[]]]);;
 
 (* Speeds and lengths. *)
@@ -781,7 +781,7 @@ let MFDL_SPEED = prove
   DISCH_THEN(X_CHOOSE_THEN `S:A->bool` (X_CHOOSE_THEN `c:(B->bool)#(B->real^N)`
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `smooth_manifold_atlas topc (mfd_lift_atlas topc top (f:A->B) (atlas:((B->bool)#(B->real^N))->bool))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFDL_ATLAS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFDL_ATLAS]; ALL_TAC] THEN
   SUBGOAL_THEN `(S INTER {w | (f:A->B) w IN FST (c:(B->bool)#(B->real^N))},SND c o f) IN
                 mfd_lift_atlas topc top f atlas` ASSUME_TAC THENL
    [REWRITE_TAC[IN_MFD_LIFT_ATLAS] THEN
@@ -898,7 +898,7 @@ let MFDL_BALL_IMAGE = prove
   MP_TAC(ISPECL [`topc:A topology`; `top:B topology`; `f:A->B`; `gamma:real->B`; `w:A`]
                 COVERING_MAP_LIFT_PATH_STRONG) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[path_in] THEN ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[path_in] THEN ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   REWRITE_TAC[path_in] THEN
   DISCH_THEN(X_CHOOSE_THEN `h:real->A` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `mfd_c1_curve (topc,mfd_lift_atlas topc top (f:A->B) (atlas:((B->bool)#(B->real^N))->bool)) h (&0) (&1)`
@@ -951,7 +951,7 @@ let MFDL_COMPLETE = prove
                 riemannian_metric (mfd_lift_atlas topc top f atlas)
                   (mfd_pullback_metric (mfd_lift_atlas topc top f atlas) atlas f
                                        (g:B->real^N^N))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[MFDL_ATLAS; MFDL_RIEMANNIAN]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[MFDL_ATLAS; MFDL_RIEMANNIAN]; ALL_TAC] THEN
   SUBGOAL_THEN `continuous_map (topc,top) (f:A->B)` ASSUME_TAC THENL
    [ASM_MESON_TAC[MFDL_LH_CONTINUOUS]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:A->B) w IN topspace top` ASSUME_TAC THENL
@@ -967,7 +967,7 @@ let MFDL_COMPLETE = prove
     UNDISCH_TAC `mfd_complete (top,atlas:((B->bool)#(B->real^N))->bool) (g:B->real^N^N)` THEN
     REWRITE_TAC[mfd_complete] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[SUBSET; mfd_cball; IN_ELIM_THM] THEN X_GEN_TAC `z:A` THEN STRIP_TAC THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     MP_TAC(ISPECL [`topc:A topology`; `top:B topology`; `atlas:((B->bool)#(B->real^N))->bool`;
                    `f:A->B`; `g:B->real^N^N`; `w:A`; `z:A`] MFDL_DIST) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
@@ -1030,7 +1030,7 @@ let MFDL_VOLUME_CHART = prove
                 riemannian_metric (mfd_lift_atlas topc top f atlas)
                   (mfd_pullback_metric (mfd_lift_atlas topc top f atlas) atlas f
                                        (g:B->real^N^N))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[MFDL_ATLAS; MFDL_RIEMANNIAN]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[MFDL_ATLAS; MFDL_RIEMANNIAN]; ALL_TAC] THEN
   SUBGOAL_THEN `(S INTER {w | (f:A->B) w IN FST (c:(B->bool)#(B->real^N))},SND c o f) IN
                 mfd_lift_atlas topc top f atlas` ASSUME_TAC THENL
    [REWRITE_TAC[IN_MFD_LIFT_ATLAS] THEN
@@ -1195,7 +1195,7 @@ let MFDL_VOLUME_GE = prove
     (MP_TAC o SPEC `IMAGE FST (mfd_lift_atlas topc top (f:A->B) (atlas:((B->bool)#(B->real^N))->bool))`)) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[FORALL_IN_IMAGE] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN X_GEN_TAC `z:A` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`topc:A topology`; `mfd_lift_atlas topc top (f:A->B) (atlas:((B->bool)#(B->real^N))->bool)`; `z:A`]
                   CHART_AT) THEN
@@ -1365,7 +1365,7 @@ let MFDL_ORIENTABLE = prove
                        S INTER {w | (f:A->B) w IN FST (c:(B->bool)#(B->real^N))},SND c o f` THEN
           REWRITE_TAC[PAIR_EQ] THEN DISCH_THEN(CONJUNCTS_THEN SUBST1_TAC) THEN
           REWRITE_TAC[PAIR_EQ] THEN SET_TAC[]];
-        REWRITE_TAC[SUBSET; IN_MFD_LIFT_ATLAS; IN_UNION] THEN MESON_TAC[]];
+        REWRITE_TAC[SUBSET; IN_MFD_LIFT_ATLAS; IN_UNION] THEN SMT_TAC[]];
       MP_TAC(ISPECL [`subtopology topc (W:A->bool)`; `subtopology top (IMAGE (f:A->B) W)`;
                      `A1:((B->bool)#(B->real^N))->bool`; `f:A->B`] MFDL_ATLAS) THEN
       ASM_REWRITE_TAC[smooth_manifold_atlas] THEN

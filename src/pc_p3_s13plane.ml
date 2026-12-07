@@ -234,7 +234,7 @@ let P3S_GRADSQ_COMPOSE = prove
          Fr1 pow 2 * p3s_cdf phi y (p3s_cgrad G phi y)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `(\z. lift((phi:real^N->real) z)) differentiable at y` ASSUME_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
     ASM_REWRITE_TAC[];
@@ -1167,7 +1167,7 @@ let P3S_CHESS_F_G = prove
          p3s_cdf p3s_sy y (christoffel G y a b - christoffel (cylinder_flow (&0)) y a b)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^3->bool`; `(:real)`; `G:real^3->real^3^3`; `p3s_sy`;
                  `Fr:real->real`; `Fr1:real->real`; `Fr2:real`; `y:real^3`; `a:real^3`;
                  `b:real^3`] P3S_CHESS_COMPOSE) THEN

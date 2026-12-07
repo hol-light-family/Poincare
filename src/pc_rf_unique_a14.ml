@@ -490,7 +490,7 @@ let RFU_Q_CB = prove
   ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `transp((G1:real^N->real^N^N) y) = G1 y /\ transp((G2:real^N->real^N^N) y) = G2 y /\
                 invertible((G2:real^N->real^N^N) y)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFU_METRIC_PROPS; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFU_METRIC_PROPS; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   MATCH_MP_TAC RFU_CB_OF_BTUP THEN X_GEN_TAC `u:num->real^N` THEN DISCH_TAC THEN
   SUBGOAL_THEN `?k. 1 <= k /\ k <= dimindex(:N) /\ (u:num->real^N) 3 = basis k`
   STRIP_ASSUME_TAC THENL
@@ -520,7 +520,7 @@ let RFU_Q_CB = prove
   MATCH_MP_TAC RFU_SUM_ABS_BOUND_NUMSEG THEN X_GEN_TAC `p:num` THEN STRIP_TAC THEN
   ASM_SIMP_TAC[column; LAMBDA_BETA] THEN
   REWRITE_TAC[REAL_ABS_MUL] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
-  REWRITE_TAC[REAL_ABS_POS] THEN CONJ_TAC THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[REAL_ABS_POS] THEN CONJ_TAC THEN ASM_SMT_TAC[]);;
 
 let RFU_DENS_CB = prove
  (`!U (G1:real^N->real^N^N) G2 y L c.
@@ -568,7 +568,7 @@ let RFU_AA_SMALL = prove
                 RFU_DENS_FIELDS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `invertible((G1:real^N->real^N^N) y)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   ABBREV_TAC `e = pde_kot_density (G1:real^N->real^N^N) G2 y` THEN
   SUBGOAL_THEN
    `!k. 1 <= k /\ k <= dimindex(:N)
@@ -944,10 +944,10 @@ let RFU_LOCAL_DENS_BOUND = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     MP_TAC(ISPECL [`U:real^N->bool`; `(F1:real->real^N->real^N^N) s`; `z:real^N`; `L:real`]
                   RFU_EQUIV_ENTRIES) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
     MP_TAC(ISPECL [`U:real^N->bool`; `(F2:real->real^N->real^N^N) s`; `z:real^N`; `L:real`]
                   RFU_EQUIV_ENTRIES) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   USE_THEN "EN" (MP_TAC o SPEC `t:real`) THEN

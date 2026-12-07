@@ -1719,7 +1719,7 @@ let MOI_S86_CONSEC = prove
   DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) (X_CHOOSE_THEN `a:A` STRIP_ASSUME_TAC)) THEN
   RULE_ASSUM_TAC BETA_RULE THEN
   SUBGOAL_THEN `integer((nn:A->real) a) /\ integer((nn:A->real) b)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `z IN inside(moi_s86_sc ((nn:A->real) b) ((K:A->real^2->bool) b)) /\
                 ~(z IN inside(moi_s86_sc ((nn:A->real) a - &1) ((K:A->real^2->bool) a)))`
   STRIP_ASSUME_TAC THENL
@@ -1800,7 +1800,7 @@ let MOI_S86_CONSEC = prove
       check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `moi_s86_mu`)) (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "SUBSET")) (concl th))) THEN
-    ASM_SIMP_TAC[INTEGER_CLOSED; REAL_LE_REFL; REAL_LT_REFL] THEN ASM_MESON_TAC[];
+    ASM_SIMP_TAC[INTEGER_CLOSED; REAL_LE_REFL; REAL_LT_REFL] THEN ASM_SMT_TAC[];
     MP_TAC(ISPEC `moi_s86_sc ((nn:A->real) a - &1) ((K:A->real^2->bool) a)`
       INSIDE_UNION_OUTSIDE) THEN
     SUBGOAL_THEN `~(z IN moi_s86_sc ((nn:A->real) a - &1) ((K:A->real^2->bool) a))` MP_TAC THENL
@@ -1808,7 +1808,7 @@ let MOI_S86_CONSEC = prove
     UNDISCH_TAC `~(z IN inside(moi_s86_sc ((nn:A->real) a - &1) ((K:A->real^2->bool) a)))` THEN
     SET_TAC[];
     MAP_EVERY X_GEN_TAC [`i:A`; `n:real`] THEN STRIP_TAC THEN STRIP_TAC THEN
-    SUBGOAL_THEN `integer((nn:A->real) i)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `integer((nn:A->real) i)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
      `moi_s86_mu (moi_s86_sc ((nn:A->real) a - &1) ((K:A->real^2->bool) a)) <
       moi_s86_mu (moi_s86_sc n (K i)) /\
@@ -2245,20 +2245,20 @@ let MOI_S86_LOCAL_INJ_PLH = prove
       SUBGOAL_THEN `q IN IMAGE (f:real^M->real^N) k /\ (g:real^N->real^M) q IN interior b`
       STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(g:real^N->real^M) q IN b` ASSUME_TAC THENL
-       [ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
       UNDISCH_TAC `homeomorphism (b,IMAGE (f:real^M->real^N) b) (f,sg)` THEN
       REWRITE_TAC[homeomorphism] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(f:real^M->real^N) ((g:real^N->real^M) q) = q` (fun th ->
         GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM th]) THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
+      ASM_SMT_TAC[];
       MATCH_MP_TAC PL_MAP_ON_SUBSET THEN EXISTS_TAC `IMAGE (f:real^M->real^N) b` THEN
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [REWRITE_TAC[SUBSET; IN_INTER] THEN X_GEN_TAC `q:real^N` THEN STRIP_TAC THEN
         SUBGOAL_THEN `(g:real^N->real^M) q IN interior b` ASSUME_TAC THENL
          [ASM SET_TAC[]; ALL_TAC] THEN
         REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `(g:real^N->real^M) q` THEN
-        ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET];
+        ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET];
         MATCH_MP_TAC LOCALLY_POLYHEDRAL_INTER_OPEN THEN
         ASM_SIMP_TAC[LOCALLY_POLYHEDRAL_PL_POLYHEDRON]]];
     ALL_TAC] THEN
@@ -2488,7 +2488,7 @@ let MOI_S86_SETUP = prove
                 pathfinish (gp c0) = pathstart (gp c0) /\ path_image (gp c0) = c0 /\
                 integer((D:real^2)$1) /\ integer(D$2) /\ ~(D = vec 0) /\
                 c0 SUBSET pl_torus_model`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   (* D is primitive, so a lattice basis {D,E} exists *)
   MP_TAC(SPEC `D:real^2` MOI_S86_BASIS) THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN X_GEN_TAC `w:real^2` THEN STRIP_TAC THEN
@@ -2509,17 +2509,17 @@ let MOI_S86_SETUP = prove
     SUBGOAL_THEN `simple_path ((gp:(real^(2,2)finite_sum->bool)->real^1->real^(2,2)finite_sum) c) /\
                   pathfinish (gp c) = pathstart (gp c) /\ path_image (gp c) = c /\
                   ~(moi_s4u_disp (moi_s8c_bpsi o gp c) = vec 0) /\ c SUBSET pl_torus_model`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `moi_s4u_disp (moi_s8c_bpsi o
                     (gp:(real^(2,2)finite_sum->bool)->real^1->real^(2,2)finite_sum) c) = D \/
                   moi_s4u_disp (moi_s8c_bpsi o gp c) = --D`
     STRIP_ASSUME_TAC THENL
      [ASM_CASES_TAC `c:real^(2,2)finite_sum->bool = c0` THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       EXPAND_TAC "D" THEN MATCH_MP_TAC MOI_S86_COMMON_DISP THEN
       ASM_REWRITE_TAC[] THEN
       UNDISCH_TAC `pairwise DISJOINT (gg:(real^(2,2)finite_sum->bool)->bool)` THEN
-      REWRITE_TAC[pairwise] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      REWRITE_TAC[pairwise] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[];
       EXISTS_TAC `(gp:(real^(2,2)finite_sum->bool)->real^1->real^(2,2)finite_sum) c` THEN
       ASM_REWRITE_TAC[];
       EXISTS_TAC `reversepath((gp:(real^(2,2)finite_sum->bool)->real^1->real^(2,2)finite_sum) c)` THEN
@@ -2546,7 +2546,7 @@ let MOI_S86_SETUP = prove
     SUBGOAL_THEN `simple_path ((go:(real^(2,2)finite_sum->bool)->real^1->real^(2,2)finite_sum) c) /\
                   pathfinish (go c) = pathstart (go c) /\ path_image (go c) = c /\
                   moi_s4u_disp (moi_s8c_bpsi o go c) = D /\ c SUBSET pl_torus_model`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[SIMPLE_PATH_IMP_PATH; SUBSET_REFL] THEN MESON_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o REWRITE_RULE[RIGHT_IMP_EXISTS_THM; SKOLEM_THM]) THEN
@@ -2562,7 +2562,7 @@ let MOI_S86_SETUP = prove
                 path ((Gl:(real^(2,2)finite_sum->bool)->real^1->real^2) c) /\
                 pathfinish (Gl c) = pathstart (Gl c) + &8 % D /\
                 (!t. t IN interval[vec 0,vec 1] ==> moi_s8c_q (Gl c t) = go c t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. t IN interval[vec 0,vec 1]
                     ==> moi_s86_cov D E ((moi_s86_phi D E o
                           (Gl:(real^(2,2)finite_sum->bool)->real^1->real^2) c) t) =
@@ -2581,11 +2581,11 @@ let MOI_S86_SETUP = prove
       FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1` o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `moi_s86_cov`)) (concl th))) THEN
       ASM_REWRITE_TAC[o_THM];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     MAP_EVERY X_GEN_TAC [`s:real^1`; `t:real^1`] THEN STRIP_TAC THEN
     UNDISCH_TAC `simple_path ((go:(real^(2,2)finite_sum->bool)->real^1->real^(2,2)finite_sum) c)` THEN
     REWRITE_TAC[simple_path] THEN DISCH_THEN(MATCH_MP_TAC o CONJUNCT2) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]]);;
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The lifted members in the punctured plane: moi_s86_ctx collects the      *)
@@ -2763,7 +2763,7 @@ let MOI_S86_CTX_DISJ = prove
    `moi_s86_e ((L:(real^(2,2)finite_sum->bool)->real^1->real^2) c s + m % vector[&0; &1]) =
     moi_s86_e (L c' t + n % vector[&0; &1])`
   MP_TAC THENL
-   [ASM_SIMP_TAC[MOI_S86_E_SCALE_INT] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[MOI_S86_E_SCALE_INT] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[MOI_S86_E_EQ] THEN ASM_SIMP_TAC[MOI_S86_E_LIFT_SHIFT] THEN STRIP_TAC THEN
   SUBGOAL_THEN `moi_s86_cov D E ((L:(real^(2,2)finite_sum->bool)->real^1->real^2) c s) =
                 moi_s86_cov D E (L c' t)` ASSUME_TAC THENL
@@ -2887,7 +2887,7 @@ let MOI_S86_CTX_SPHERE = prove
     MOI_S86_SC_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `c SUBSET pl_torus_model /\ pl_sphere 1 (c:real^(2,2)finite_sum->bool)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`moi_s86_desc (moi_s86_cov D E)`; `(:real^2) DELETE vec 0`;
                  `moi_s86_sc n (path_image (moi_s86_e o (L:(real^(2,2)finite_sum->bool)->real^1->real^2) c))`]
     MOI_S86_LOCAL_INJ_PLH) THEN
@@ -2899,7 +2899,7 @@ let MOI_S86_CTX_SPHERE = prove
       DISCH_THEN(ACCEPT_TAC o CONJUNCT1);
       MATCH_MP_TAC MOI_S86_DESC_LOCAL_INJ THEN ASM_REWRITE_TAC[];
       FIRST_ASSUM ACCEPT_TAC;
-      REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_SMT_TAC[];
       FIRST_ASSUM ACCEPT_TAC;
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MOI_S4O_SPHERE_POLY THEN EXISTS_TAC `1` THEN
       ASM_REWRITE_TAC[]];
@@ -3077,7 +3077,7 @@ let MOI_S86_REGION_INJ = prove
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`z:real^2`; `z':real^2`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `~(z:real^2 = vec 0) /\ ~(z':real^2 = vec 0)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   FIRST_ASSUM(X_CHOOSE_TAC `y:real^2` o MATCH_MP MOI_S86_E_ONTO o
     check (fun th -> concl th = `~(z:real^2 = vec 0)`)) THEN
   FIRST_ASSUM(X_CHOOSE_TAC `y':real^2` o MATCH_MP MOI_S86_E_ONTO o
@@ -3166,7 +3166,7 @@ let MOI_S86_BETWEEN = prove
    [MAP_EVERY EXPAND_TAC ["Ka"; "Kb"; "Kc"] THEN CONJ_TAC THEN
     MATCH_MP_TAC MOI_S86_CTX_DISJ THEN
     MAP_EVERY EXISTS_TAC [`gg:(real^(2,2)finite_sum->bool)->bool`; `D:real^2`; `E:real^2`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(Kc:real^2->bool) SUBSET inside Kb` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`Kc:real^2->bool`; `Kb:real^2->bool`] MOI_S5C_JORDAN_NEST) THEN

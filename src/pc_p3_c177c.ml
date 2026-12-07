@@ -174,7 +174,7 @@ let P3H_ENECK_POINTWISE_X = prove
    [MAP_EVERY EXPAND_TAC ["G1"; "G2"] THEN CONJ_TAC THEN
     MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN REWRITE_TAC[ETA_AX] THEN
     (CONJ_TAC THENL [ALL_TAC; ASM_REWRITE_TAC[]]) THEN
-    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `lck_dist2 (rfs_kreg eps) (cylinder_flow s1) (G1:real^3->real^3^3) y <= d0`
   ASSUME_TAC THENL
@@ -285,7 +285,7 @@ let P3H_ENECK_CORE_X = prove
   SUBGOAL_THEN `?y0:real^3. y0 IN sphere(vec 0,&1) /\ (e:real^3->A) y0 = x`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_evolving_neck (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) eps x t a (e:real^3->A)` THEN
-    REWRITE_TAC[P2B9_EVOLVING_NECK_ALT; rfs_neck; IN_IMAGE] THEN MESON_TAC[];
+    REWRITE_TAC[P2B9_EVOLVING_NECK_ALT; rfs_neck; IN_IMAGE] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `abs(c - &1) <= m` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`(V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3))`; `eps:real`; `x:A`; `t:real`; `a:real`; `e:real^3->A`;
@@ -915,7 +915,7 @@ let P3H_NECK_VIEW_CLOSE_CYL = prove
    [MATCH_MP_TAC(CONJUNCT1 P3H_CYLVIEW) THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(W:real^3->bool) SUBSET (:real^3) DELETE vec 0` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN
-    ASM_MESON_TAC[SUBSET; P3H_NECK_DOM_NONZERO];
+    ASM_SMT_TAC[SUBSET; P3H_NECK_DOM_NONZERO];
     ALL_TAC] THEN
   CONJ_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o SPEC `s:real` o check (fun th -> is_forall(concl th) &&
@@ -1227,7 +1227,7 @@ let P3H_PREVIEW_TO_VIEW = prove
     EXPAND_TAC "W" THEN REWRITE_TAC[mfd_param; mfd_diffeo] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `W SUBSET topspace (hs_top (hs:(A)rfs_history) (k - 1))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   (* the identity diffeo from the old stage to the new one on W *)
   SUBGOAL_THEN `mfd_diffeo (hs_top (hs:(A)rfs_history) (k - 1)) (hs_atlas hs (k - 1)) W
                            (hs_top hs k) (hs_atlas hs k) W (\z. z) (\z. z)` ASSUME_TAC THENL
@@ -1347,7 +1347,7 @@ let P3H_PREVIEW_TO_VIEW = prove
   REPEAT CONJ_TAC THENL
    [(* the neck at T_k *)
     REWRITE_TAC[rfs_neck] THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o REWRITE_RULE[rfs_close_on] o check (fun th ->
       can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_close_on")) (concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "restrict_atlas")) (concl th))) THEN
@@ -1390,7 +1390,7 @@ let P3H_PREVIEW_TO_VIEW = prove
       ALL_TAC] THEN
     SUBGOAL_THEN `hs_time (hs:(A)rfs_history) k + s / Rp < hs_time hs k` ASSUME_TAC THENL
      [MATCH_MP_TAC(REAL_ARITH `x < &0 ==> t + x < t`) THEN
-      SUBGOAL_THEN `&0 < Rp` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBGOAL_THEN `&0 < Rp` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_SIMP_TAC[REAL_LT_LDIV_EQ; REAL_MUL_LZERO] THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     USE_THEN "before" (MP_TAC o C MP (ASSUME `hs_time (hs:(A)rfs_history) k + s / Rp < hs_time hs k`) o
@@ -1682,7 +1682,7 @@ let P3H_NECK_KEPT_IN_STAGE = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `ev_neck (hs_event (hs:(A)rfs_history) k) j (w:real^3) = Phi ((xi:real^3->real^3) w)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
   FIRST_ASSUM(SUBST1_TAC o check (fun th -> is_eq(concl th) &&
     can (find_term (fun t -> t = `w:real^3`)) (lhs(concl th)) &&

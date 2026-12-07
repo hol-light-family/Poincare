@@ -1771,7 +1771,7 @@ let SCH5V_PANCAKE_CHART = prove
                   ASSUME `ode_vf_flow (v:real^3->real^3) (:real^3) s q IN IMAGE (g:real^3->real^3) (annulus (&1 / &2) (&2))`] THEN
       REPEAT DISCH_TAC THEN
       SUBGOAL_THEN `(q:real^3) IN IMAGE (g:real^3->real^3) (sphere(vec 0,&1))` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `IMAGE (g:real^3->real^3) (sphere(vec 0,&1)) INTER K0 SUBSET C` THEN
       UNDISCH_TAC `(q:real^3) IN K0` THEN SET_TAC[];
       SUBGOAL_THEN `!u. u IN interval[vec 0,s] UNION interval[s,vec 0] ==> ?y. y IN C /\ dist(y,ode_vf_flow (v:real^3->real^3) (:real^3) u q) < &2 * d` (LABEL_TAC "CL") THENL
@@ -1798,7 +1798,7 @@ let SCH5V_PANCAKE_CHART = prove
       REWRITE_TAC[ASSUME `sch_neck (g:real^3->real^3) g'`;
                   ASSUME `(q:real^3) IN IMAGE (g:real^3->real^3) (annulus (&1 / &2) (&2))`;
                   ASSUME `ode_vf_flow (v:real^3->real^3) (:real^3) s q IN IMAGE (g:real^3->real^3) (annulus (&1 / &2) (&2))`] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[];
@@ -1916,7 +1916,7 @@ let SCH5V_PANCAKE_FIELD = prove
   REPEAT CONJ_TAC THENL
    [ASM_REAL_ARITH_TAC;
     X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN USE_THEN "OFFL" MATCH_MP_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`x:real^3`; `t:real^1`] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`\x:real^3. basis 3 + (chi:real^3->real) x % sch5v_hfield (g':real^3->real^3) x`;
                    `\z:real^3. lift(norm((g':real^3->real^3) z) pow 2)`;
@@ -1926,7 +1926,7 @@ let SCH5V_PANCAKE_FIELD = prove
     ASM_REWRITE_TAC[SCH5V_OPEN_NBHD; IN_ELIM_THM] THEN
     X_GEN_TAC `z:real^3` THEN DISCH_THEN(X_CHOOSE_THEN `y0:real^3` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(chi:real^3->real) z = &1 /\ z IN sch5v_oh (g:real^3->real^3) g'`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`; `z:real^3`]
       SCH5V_RHO_HAS_DERIVATIVE) THEN
     ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN DISCH_TAC THEN
@@ -1936,7 +1936,7 @@ let SCH5V_PANCAKE_FIELD = prove
     ASM_REWRITE_TAC[];
     X_GEN_TAC `x:real^3` THEN DISCH_THEN(X_CHOOSE_THEN `y0:real^3` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(x:real^3) IN sch5v_oh (g:real^3->real^3) g'` MP_TAC THENL
-     [ASM_MESON_TAC[]; ASM SET_TAC[]]]);;
+     [ASM_SMT_TAC[]; ASM SET_TAC[]]]);;
 
 (* The planar chart of the disc bounded by C, a compact set K0 containing    *)
 (* the disc and its thin collar at height a with S INTER K0 = C, and the    *)
@@ -2083,7 +2083,7 @@ let SCH5V_PANCAKE_SETUP = prove
       DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `z:real^2` STRIP_ASSUME_TAC) MP_TAC) THEN
       FIRST_X_ASSUM SUBST1_TAC THEN
       SUBGOAL_THEN `(z:real^2) IN ball(vec 0,&2)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       USE_THEN "CS" (fun th -> REWRITE_TAC[MATCH_MP th (ASSUME `(z:real^2) IN ball(vec 0,&2)`)]) THEN
       UNDISCH_TAC `(z:real^2) IN cball(vec 0,&1 / &2)` THEN
       REWRITE_TAC[IN_CBALL_0; IN_SPHERE_0] THEN REAL_ARITH_TAC];
@@ -2092,7 +2092,7 @@ let SCH5V_PANCAKE_SETUP = prove
   MAP_EVERY EXISTS_TAC [`c:real^2->real^2`; `c':real^2->real^2`;
                         `IMAGE (sch5v_at a) (K1:real^2->bool)`; `dax:real`] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
     MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
     REWRITE_TAC[SUBSET_UNIV; SCH5V_PR_AT_SMOOTH];
@@ -2164,7 +2164,7 @@ let SCH5V_PANCAKE = prove
   DISCH_THEN(X_CHOOSE_THEN `c:real^2->real^2` (X_CHOOSE_THEN `c':real^2->real^2`
     (X_CHOOSE_THEN `K0:real^3->bool` (X_CHOOSE_THEN `dax:real` STRIP_ASSUME_TAC)))) THEN
   SUBGOAL_THEN `sch_neck (g:real^3->real^3) g'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`; `C:real^3->bool`;
                  `K0:real^3->bool`; `dax / &2`] SCH5V_PANCAKE_FIELD) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN

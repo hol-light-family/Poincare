@@ -57,7 +57,7 @@ let P2BX_G1_CDATA = prove
   SUBGOAL_THEN `!n. k1 <= (ix:num->num) n /\ k2 <= ix n /\ n <= ix n` ASSUME_TAC THENL
    [X_GEN_TAC `n:num` THEN EXPAND_TAC "ix" THEN
     MP_TAC(ISPEC `sub:num->num` MONOTONE_BIGGER) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[p3_subseq]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[p3_subseq]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `(k1 + k2) + n:num`) THEN ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `!N. ?n0. !n. n0 <= n ==> N <= (ix:num->num) n` ASSUME_TAC THENL
@@ -119,7 +119,7 @@ let P2BX_G1_CDATA = prove
     STRIP_ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [SUBGOAL_THEN `fstcart(z:real^(3,1)finite_sum) IN IMAGE (SND(c:(B->bool)#(B->real^3))) (FST c)`
-      ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
+      ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
       REWRITE_TAC[IN_IMAGE; IN_INTER] THEN
       EXISTS_TAC `chart_inv (c:(B->bool)#(B->real^3)) (fstcart(z:real^(3,1)finite_sum))` THEN
       ASM_SIMP_TAC[] THEN

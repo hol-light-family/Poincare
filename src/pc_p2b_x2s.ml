@@ -511,7 +511,7 @@ let P2BX2_SCYL_BODY = prove
                    (A * inv(sqrt(mfd_scalar atlas (G(--(&1))) (pp k))))` THEN
     REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     SUBGOAL_THEN
      `A * inv(sqrt(mfd_scalar atlas ((G:real->B->real^3^3) (--(&1))) ((pp:num->B) k))) <=
       abs A * inv(sqrt(&3 * L / &4))`
@@ -537,7 +537,7 @@ let P2BX2_SCYL_BODY = prove
       ASSUME_TAC THENL
        [MATCH_MP_TAC MFD_DIST_TRIANGLE THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
          [MATCH_MP_TAC MFD_JOINABLE_CONNECTED THEN ASM_REWRITE_TAC[];
-          ASM_MESON_TAC[MFD_JOINABLE_SYM]];
+          ASM_SMT_TAC[MFD_JOINABLE_SYM]];
         ALL_TAC] THEN
       SUBGOAL_THEN
        `mfd_dist (top,atlas) ((G:real->B->real^3^3) (--(&1))) (y:B) ((pp:num->B) k) =
@@ -573,7 +573,7 @@ let P2BX2_SCYL_BODY = prove
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [UNDISCH_TAC `p2b_ancflow0 kappa (top,atlas) (G:real->B->real^3^3) (&0)` THEN
       SIMP_TAC[p2b_ancflow0];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `p2b_lorient (top':B topology) atlas'` ASSUME_TAC THENL
    [MATCH_MP_TAC P2BX2_LIMIT_LORIENT THEN

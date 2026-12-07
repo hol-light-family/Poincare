@@ -144,7 +144,7 @@ let RFA_HC2_PAR_RMD = prove
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   REWRITE_TAC[lrm_deriv_norm2; lnabla_iter; num_CONV `1`; num_CONV `2`] THEN
   REWRITE_TAC[lnabla_iter; ADD_CLAUSES] THEN CONV_TAC NUM_REDUCE_CONV THEN
-  ASM_MESON_TAC[REAL_LE_TRANS]);;
+  ASM_SMT_TAC[REAL_LE_TRANS]);;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -201,7 +201,7 @@ let RFA_HC2_NECK_RMD = prove
   ABBREV_TAC `G = \y. c %% rfs_pullback atlas (e:real^3->A) (g:A->real^3^3) y` THEN
   SUBGOAL_THEN `~(v:real^3 = vec 0)` ASSUME_TAC THENL
    [MP_TAC(SPEC `eps:real` APX_NECK_DOM_NONZERO) THEN
-    REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `lck_dist2 4 (cylinder_flow (&0)) G v <= inv C` ASSUME_TAC THENL
    [MP_TAC(SPEC `eps:real` P2C_KREG_FOUR) THEN
@@ -227,9 +227,9 @@ let RFA_HC2_NECK_RMD = prove
    [ASM_SIMP_TAC[APX_NECK_CYL_FIELD] THEN REPEAT STRIP_TAC THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN
     MP_TAC(SPEC `eps:real` APX_NECK_DOM_NONZERO) THEN
-    REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_SMT_TAC[];
     DISCH_THEN(MP_TAC o SPEC `l:num`) THEN ASM_REWRITE_TAC[]] THEN
-  SUBGOAL_THEN `&0 < c` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < c` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `lrm_deriv_norm2 l (G:real^3->real^3^3) v =
                 rfa_rmd2 l atlas (\z. c %% (g:A->real^3^3) z) ((e:real^3->A) v)`
   (fun th -> REWRITE_TAC[th]) THEN
@@ -302,7 +302,7 @@ let RFA_HC2_ROUND_RMD = prove
   REWRITE_TAC[rfs_mclose] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top /\ open_in top U` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET];
+     [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET];
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                      `U:A->bool`] APX_COMPONENT_OPEN) THEN
       ASM_REWRITE_TAC[]];
@@ -471,7 +471,7 @@ let RFA_HC2_CAPEND_RMD = prove
                  `C:real`; `l:num`; `(e:real^3->A) v`; `K:real`] RFA_HC2_RESCALE_RMD) THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[rfs_neck];
+   [ASM_SMT_TAC[rfs_neck];
     ASM_SIMP_TAC[REAL_LT_IMP_LE];
     ASM_REAL_ARITH_TAC;
     ASM_REAL_ARITH_TAC;
@@ -667,7 +667,7 @@ let RFA_HC2_CORE_EXIT = prove
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `K:A->bool`] RFA_HC2_LAST_TIME) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve]; ASM SET_TAC[]];
+     [ASM_SMT_TAC[mfd_c1_curve]; ASM SET_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `t2:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `?v. v IN sphere(vec 0:real^3,&1) /\ (gamma:real->A) t2 = e' v`
@@ -688,7 +688,7 @@ let RFA_HC2_CORE_EXIT = prove
   REWRITE_TAC[REAL_ABS_NUM; REAL_SUB_RZERO] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `gamma:real->A`; `&0`; `t2:real`] MFD_LENGTH_POS_LE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC);;
 
 let RFA_HC2_CAP_DEEP = prove
@@ -713,7 +713,7 @@ let RFA_HC2_CAP_DEEP = prove
     UNDISCH_TAC `(z':A) IN IMAGE (e':real^3->A) (sphere(vec 0,&1))` THEN ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:A->real^3^3) z'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `Rx = mfd_scalar atlas (g:A->real^3^3) x` THEN
   ABBREV_TAC `Rz = mfd_scalar atlas (g:A->real^3^3) z'` THEN
   SUBGOAL_THEN `Rz <= C * Rx` ASSUME_TAC THENL
@@ -845,7 +845,7 @@ let RFA_HC2_STATIC = prove
          [MATCH_MP_TAC REAL_POW_LE THEN ASM_REAL_ARITH_TAC; REAL_ARITH_TAC]]];
     (* C-component *)
     DISJ2_TAC THEN MATCH_MP_TAC RFA_HC2_CCOMP_DEEP THEN
-    ASM_MESON_TAC[rfs_c_component];
+    ASM_SMT_TAC[rfs_c_component];
     (* round component *)
     DISJ1_TAC THEN USE_THEN "up" MATCH_MP_TAC THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `Kd:real` THEN

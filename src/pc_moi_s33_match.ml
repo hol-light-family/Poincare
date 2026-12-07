@@ -466,7 +466,7 @@ let MOI_S3MT_PIECE_LABELS = prove
        [MATCH_MP_TAC MOI_CEL_PLH_RESTRICT THEN
         MAP_EVERY EXISTS_TAC [`A:real^3->bool`; `holed_disk_model k`] THEN
         ASM_SIMP_TAC[] THEN CONJ_TAC THENL
-         [ASM_MESON_TAC[PL_HOMEOMORPHISM_SYM];
+         [ASM_SMT_TAC[PL_HOMEOMORPHISM_SYM];
           MATCH_MP_TAC LOCALLY_POLYHEDRAL_PL_POLYHEDRON THEN
           MATCH_MP_TAC MOI_SCD_PL_SPHERE_POLYHEDRON THEN EXISTS_TAC `1` THEN ASM_SIMP_TAC[]];
         ALL_TAC] THEN
@@ -635,7 +635,7 @@ let MOI_S3MT_ADJ_COMPOSE = prove
     DISCH_THEN DISJ_CASES_TAC THEN DISCH_TAC THENL
      [FIRST_X_ASSUM SUBST_ALL_TAC THEN
       SUBGOAL_THEN `(x:real^2) IN moi_s3mt_coll k (sigma (i0:num)) /\ x IN holed_disk_model k`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       SUBGOAL_THEN `(D:real^2->real^2) x = x` SUBST1_TAC THENL
        [FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[IMP_IMP] o check (fun th -> is_forall(concl th) &&
           can (find_term ((=) `D:real^2->real^2`)) (concl th) &&
@@ -665,11 +665,11 @@ let MOI_S3MT_ADJ_COMPOSE = prove
      [FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[IMP_IMP] o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `D:real^2->real^2`)) (concl th) &&
         not (can (find_term ((=) `phi:num->real^2->real^2`)) (concl th)))) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `C:real^2->real^2`)) (concl th) &&
         not (can (find_term ((=) `phi:num->real^2->real^2`)) (concl th)))) THEN
-      ASM_MESON_TAC[]]]);;
+      ASM_SMT_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* O5: multi-circle extension.  A predicate P on PL maps of a piece A onto   *)
@@ -758,7 +758,7 @@ let MOI_S3MT_O5 = prove
   DISCH_THEN(LABEL_TAC "hext") THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:num`; `G:real^2->real^3`; `G':real^3->real^2`; `A:real^3->bool`;
                  `jj:num->real^3->bool`] MOI_S3MT_PIECE_LABELS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `sigma:num->num` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`k:num`; `G:real^2->real^3`; `G':real^3->real^2`; `A:real^3->bool`]
     MOI_S3MT_PIECE_REFL) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -768,7 +768,7 @@ let MOI_S3MT_O5 = prove
   STRIP_ASSUME_TAC THENL
    [MP_TAC(ISPECL [`(jj:num->real^3->bool) 0`; `(jj':num->real^3->bool) 0`]
       MOI_S8PL_SPHERE1_PLH) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[LE_0]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[LE_0]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `phi0:real^3->real^3` (X_CHOOSE_TAC `phi0':real^3->real^3`)) THEN
     USE_THEN "hext" (MP_TAC o SPECL
      [`k:num`; `A:real^3->bool`; `A':real^3->bool`; `G:real^2->real^3`;
@@ -1032,13 +1032,13 @@ let MOI_S3MT_O5 = prove
   REWRITE_TAC[] THEN ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `(i:num) <= k` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      SUBGOAL_THEN `(i:num) <= k` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      ASM_SMT_TAC[];
       MAP_EVERY X_GEN_TAC [`i:num`; `i':num`] THEN STRIP_TAC THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
         can (find_term is_neg) (concl th) &&
         can (find_term ((=) `sigma:num->num`)) (concl th))) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       MAP_EVERY X_GEN_TAC [`i:num`; `x:real^2`] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(i:num) <= k` ASSUME_TAC THENL
        [UNDISCH_TAC `(i:num) IN S` THEN
@@ -1067,7 +1067,7 @@ let MOI_S3MT_O5 = prove
   DISCH_THEN(MP_TAC o SPEC `S:num->bool`) THEN ANTS_TAC THENL
    [REWRITE_TAC[SUBSET_REFL] THEN MATCH_MP_TAC FINITE_SUBSET THEN
     EXISTS_TAC `{i:num | i <= k}` THEN REWRITE_TAC[FINITE_NUMSEG_LE] THEN
-    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `D:real^2->real^2` (X_CHOOSE_THEN `D':real^2->real^2`
     STRIP_ASSUME_TAC)) THEN
@@ -1459,7 +1459,7 @@ let MOI_S3MT_PASTE = prove
       ASM_REWRITE_TAC[];
       X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN CONV_TAC SYM_CONV THEN
       USE_THEN "HG" MATCH_MP_TAC THEN EXISTS_TAC `v:A` THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `closed (UNIONS (IMAGE (a:A->real^3->bool) S)) /\
                 closed (UNIONS (IMAGE (a':A->real^3->bool) S)) /\
@@ -2165,7 +2165,7 @@ let MOI_S3MT_MATCH_COND = prove
     IMAGE (\v:real^3. (c:real^3->real^3->bool) v INTER frontier (UNIONS x)) {v | {v} IN l} =
     {c v INTER frontier (UNIONS x) | v | {v} IN l}`
   (fun th -> REWRITE_TAC[th]) THENL
-   [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "P_COVN" (fun th -> REWRITE_TAC[th]) THEN
   USE_THEN "P_COVX" (fun th -> REWRITE_TAC[th]) THEN
   DISCH_THEN(X_CHOOSE_THEN `g:real^3->real^3` (X_CHOOSE_THEN `g':real^3->real^3`

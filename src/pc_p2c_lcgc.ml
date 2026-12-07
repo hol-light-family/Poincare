@@ -69,7 +69,7 @@ let P2GC_NET_COVER = prove
      [REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
       SUBGOAL_THEN `p2cg_ctr (yc:num->num->num->A) k b = yc j k (NUMSND b)` (SUBST1_TAC o SYM) THENL
        [ASM_REWRITE_TAC[p2cg_ctr]; ALL_TAC] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
       ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o SPECL [`j:num`; `k:num`; `NUMSND b`] o last o CONJUNCTS o
                 GEN_REWRITE_RULE I [p2gb_levels]) THEN
@@ -285,7 +285,7 @@ let P2GC_P_POS = prove
                          can (find_term ((=) `yc:num->num->num->A`)) (concl th))) THEN
       ANTS_TAC THENL [EXPAND_TAC "k" THEN ARITH_TAC; ALL_TAC] THEN
       DISCH_THEN(MP_TAC o SPEC `0` o CONJUNCT2) THEN
-      ASM_MESON_TAC[P2CU_BALL_SUBSET; SUBSET];
+      ASM_SMT_TAC[P2CU_BALL_SUBSET; SUBSET];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`(top:num->A topology) k`; `(atlas:num->((A->bool)#(A->real^3))->bool) k`;
                    `(h:num->A->real^3^3) k`; `(yc:num->num->num->A) j k 0`;
@@ -571,5 +571,5 @@ let P2GB_OF_BALLS = prove
   UNDISCH_TAC
    `(p:A) IN mfd_ball ((top:num->A topology) k,(atlas:num->((A->bool)#(A->real^3))->bool) k) ((h:num->A->real^3^3) k) ((x:num->A) k) (&(SUC j) + &1)` THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]);;
+  ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]);;
 

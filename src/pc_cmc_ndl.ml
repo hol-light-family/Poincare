@@ -166,7 +166,7 @@ let CMC_B29_ONE = prove
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `cmc_pen G (cmc_nk y rho (&3 * l)) (w:real^2->real^K)` THEN
-      CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[REAL_LE_TRANS]] THEN
+      CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[REAL_LE_TRANS]] THEN
       MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `w:real^2->real^K`;
                      `ball(c0:real^2,r0 / &8)`] CMC_GDIR_PEN) THEN
       ASM_REWRITE_TAC[OPEN_BALL] THEN DISCH_THEN SUBST1_TAC THEN
@@ -269,7 +269,7 @@ let CMC_PEN_UNIONS_GEN = prove
              (!y y'. y IN Y /\ y' IN Y /\ ~(y = y') ==> DISJOINT (B y) (B y'))
              ==> sum Y (\y. cmc_pen G (B y) (w:real^2->real^K)) =
                  cmc_pen G (UNIONS (IMAGE B Y)) w)`
-  (fun th -> ASM_MESON_TAC[th]) THEN
+  (fun th -> ASM_SMT_TAC[th]) THEN
   MATCH_MP_TAC FINITE_INDUCT_STRONG THEN CONJ_TAC THENL
    [REWRITE_TAC[SUM_CLAUSES; IMAGE_CLAUSES; UNIONS_0; cmc_pen; INTEGRAL_EMPTY; DROP_VEC];
     ALL_TAC] THEN
@@ -843,7 +843,7 @@ let CMC_PEN_DEFECT_BOUND = prove
       MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `lam * norm(v:real^K) pow 2` THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_MUL THEN
       ASM_SIMP_TAC[REAL_LT_IMP_LE; REAL_LE_POW_2];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `drop(integral E (\x. lift(&3 * Lam * (fa:real^2->real) x + &2 * fd x)))` THEN

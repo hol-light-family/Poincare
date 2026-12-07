@@ -105,14 +105,14 @@ let LRG_RICCI_FLOW_ON_CHART = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   CONJ_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`t:real`; `y:real^N`; `i:num`; `j:num`] THEN STRIP_TAC THEN
   ABBREV_TAC `x = chart_inv (c:(A->bool)#(A->real^N)) y` THEN
   SUBGOAL_THEN `(x:A) IN FST(c:(A->bool)#(A->real^N)) /\ SND c x = y` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `c' = chart_at (atlas:((A->bool)#(A->real^N))->bool) x` THEN
   SUBGOAL_THEN `(c':(A->bool)#(A->real^N)) IN atlas /\ x IN FST c'` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "c'" THEN MATCH_MP_TAC CHART_AT THEN
@@ -159,7 +159,7 @@ let LRG_RICCI_FLOW_ON_CHART = prove
                 metric_field (IMAGE (SND c') (FST c'))
                   (metric_local atlas c' ((g:real->A->real^N^N) t))`
     STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[riemannian_metric]]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[riemannian_metric]]; ALL_TAC] THEN
   FIRST_ASSUM(fun th -> ONCE_REWRITE_TAC[MATCH_MP LRG_LRICCI_DOT_FORM (CONJ th
     (ASSUME `(SND(c':(A->bool)#(A->real^N)) x) IN IMAGE (SND c') (FST c')`))]) THEN
   SUBGOAL_THEN
@@ -197,7 +197,7 @@ let LRG_LSMOOTH_BASIC = prove
          smooth_map_on (interval(lift ta,lift tb) PCROSS U)
            (\z. (vectorize:real^N^N->real^(N,N)finite_prod)
                 (G (drop(fstcart z)) (sndcart z)))`,
-  REWRITE_TAC[lrg_lsmooth; MESON[PASTECART_FST_SND; PASTECART_IN_PCROSS]
+  REWRITE_TAC[lrg_lsmooth; SMT[PASTECART_FST_SND; PASTECART_IN_PCROSS]
    `!(s:real^1->bool) (t:real^N->bool) z. z IN s PCROSS t <=> fstcart z IN s /\ sndcart z IN t`;
               IN_INTERVAL_1; LIFT_DROP;
               FSTCART_PASTECART; SNDCART_PASTECART] THEN
@@ -336,7 +336,7 @@ let LRG_LSMOOTH_AT = prove
  (`!U ta tb (G:real->real^N->real^N^N) z.
      lrg_lsmooth U ta tb G /\ z IN interval(lift ta,lift tb) PCROSS U
      ==> metric_field U (G (drop(fstcart z))) /\ sndcart z IN U`,
-  MESON_TAC[LRG_LSMOOTH_BASIC]);;
+  SMT_TAC[LRG_LSMOOTH_BASIC]);;
 
 let LRG_LSMOOTH_DCHRISTOFFEL = prove
  (`!U ta tb (G:real->real^N->real^N^N) u v w.
@@ -374,7 +374,7 @@ let LRG_LSMOOTH_CHRISTOFFEL_ARG = prove
   X_GEN_TAC `z:real^(1,N)finite_sum` THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) (drop(fstcart(z:real^(1,N)finite_sum)))`;
                  `sndcart(z:real^(1,N)finite_sum)`] LRG_CHRISTOFFEL_LINEAR) THEN
-  ASM_MESON_TAC[LRG_LSMOOTH_AT; ETA_AX]);;
+  ASM_SMT_TAC[LRG_LSMOOTH_AT; ETA_AX]);;
 
 let LRG_LSMOOTH_CHRISTOFFEL2 = prove
  (`!U ta tb (G:real->real^N->real^N^N) a b c.

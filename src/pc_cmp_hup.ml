@@ -708,7 +708,7 @@ let CMPE_BASE = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `q:A`; `(gam:real->A) delta`; `(gam:real->A) L`]
     MFD_DIST_TRIANGLE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_TAC THEN
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool) (q:A) ((gam:real->A) delta)`
   ASSUME_TAC THENL

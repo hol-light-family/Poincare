@@ -41,7 +41,7 @@ let RFA_EXT_LOCAL_CONTINUOUS = prove
                  `Gc:real->real^N->real^N^N`;
                  `FF:real^(1,N)finite_sum->real^(N,N)finite_prod`] RFA_SYMM_EXT) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `Fs:real^(1,N)finite_sum->real^(N,N)finite_prod`
     STRIP_ASSUME_TAC) THEN
   REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; IN_ELIM_THM] THEN
@@ -401,7 +401,7 @@ let RFA_MFD_SCALAR_CHART_SMOOTH = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -445,7 +445,7 @@ let RFA_MFD_SCALAR_EVOLUTION = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) atlas /\
                 riemannian_metric atlas ((g:real->A->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`]
          CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -571,7 +571,7 @@ let RFA_SCALAR_LOWER_CONST = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `topspace(top:A topology)`;
     `t1:real`; `b:real`; `g:real->A->real^N^N`;
@@ -713,9 +713,9 @@ let RFA_RLOWER_BODY = prove
                 smooth_manifold_atlas top atlas /\ a < b /\
                 (!t. a <= t /\ t < b ==> riemannian_metric atlas (g t))`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `a:real`; `b:real`; `g:real->A->real^N^N`; `t:real`]
@@ -730,7 +730,7 @@ let RFA_RLOWER_BODY = prove
                          ==> FF(pastecart (lift t) y) =
                              (vectorize:real^N^N->real^(N,N)finite_prod)
                              (metric_local atlas c ((g:real->A->real^N^N) t) y)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `b:real`; `g:real->A->real^N^N`; `a:real`]
          RFA_MFD_SCALAR_SLICE_CONTINUOUS) THEN
@@ -790,7 +790,7 @@ let RFA_RICCI_FLOW_FROM_EXT_AT = prove
     ALL_TAC] THEN
   MATCH_MP_TAC RFA_RICCI_FLOW_ON_EXT THEN
   MAP_EVERY EXISTS_TAC [`top:A topology`; `a:real`] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from]; ASM_REAL_ARITH_TAC]);;
+  CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from]; ASM_REAL_ARITH_TAC]);;
 
 let RFA_RICCATI_ODE = prove
  (`!n r0 s t.
@@ -825,8 +825,8 @@ let RFA_SCALAR_RICCATI_BOUND = prove
                 smooth_manifold_atlas top atlas /\
                 (!t. s <= t /\ t < b ==> riemannian_metric atlas (g t))`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `a:real`; `b:real`; `g:real->A->real^N^N`; `t:real`]
@@ -951,7 +951,7 @@ let RFA_SCALAR_LOWER = prove
                   (atlas:((A->bool)#(A->real^N))->bool) /\
                 (!u. s <= u /\ u < b ==> riemannian_metric atlas ((g:real->A->real^N^N) u))`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `a:real`; `b:real`; `g:real->A->real^N^N`; `u:real`]

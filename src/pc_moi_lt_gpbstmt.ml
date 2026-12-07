@@ -158,7 +158,7 @@ let MOI_LGB_TLINEAR_SIMPLICIAL = prove
  (`!(tt:(real^N->bool)->bool) (L:(real^2->bool)->bool) (g:real^2->real^N).
      simplicial_complex L /\ UNIONS L = std_triangle /\ simplicial_map_on L tt g
      ==> moi_lgb_tlinear tt L g`,
-  REWRITE_TAC[moi_lgb_tlinear; simplicial_map_on] THEN MESON_TAC[SUBSET_REFL]);;
+  REWRITE_TAC[moi_lgb_tlinear; simplicial_map_on] THEN SMT_TAC[SUBSET_REFL]);;
 
 (* (b) Every tlinear map is tgeneric over the empty set (the start).        *)
 
@@ -219,7 +219,7 @@ let MOI_LGB_TGENERIC_TEETH = prove
      [FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th ->
         concl th = `UNIONS (L:(real^2->bool)->bool) = std_triangle`)) THEN
       REWRITE_TAC[FINITE_UNIONS] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[simplicial_complex];
+       [ASM_SMT_TAC[simplicial_complex];
         X_GEN_TAC `r:real^2->bool` THEN DISCH_TAC THEN
         ASM_CASES_TAC `r:real^2->bool = {}` THEN ASM_REWRITE_TAC[FINITE_EMPTY] THEN
         FIRST_X_ASSUM(X_CHOOSE_TAC `a:real^2` o REWRITE_RULE[GSYM MEMBER_NOT_EMPTY]) THEN

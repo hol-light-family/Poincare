@@ -315,7 +315,7 @@ let P2CU_VOL_LOWER = prove
                (REWRITE_RULE[CMP_RELVOL_STATEMENT] (ISPECL [`(:A)`; `(:3)`] CMP_RELVOL))) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[REAL_LE_REFL; REAL_LT_IMP_LE] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[P2CU_BALL_SUBSET; SUBSET];
+     [ASM_SMT_TAC[P2CU_BALL_SUBSET; SUBSET];
       UNDISCH_TAC `compact_in ((top:num->A topology) k)
                      (top k closure_of mfd_ball ((top:num->A topology) k,(atlas:num->((A->bool)#(A->real^3))->bool) k) ((h:num->A->real^3^3) k) y R)` THEN
       SIMP_TAC[] THEN DISCH_TAC THEN
@@ -469,7 +469,7 @@ let P2CU_PACKING = prove
                        `(atlas:num->((A->bool)#(A->real^3))->bool) k`;
                        `(h:num->A->real^3^3) k`; `z:A`; `p:A`] MFD_DIST_SYM) THEN
         ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ASM_REAL_ARITH_TAC]];
+        ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ASM_REAL_ARITH_TAC]];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `v:real` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `v <= V` ASSUME_TAC THENL
@@ -544,7 +544,7 @@ let P2CU_NET = prove
       EXISTS_TAC `P:num` THEN X_GEN_TAC `n:num` THEN
       DISCH_THEN(X_CHOOSE_THEN `S:A->bool` STRIP_ASSUME_TAC) THEN
       USE_THEN "pk" (MP_TAC o SPEC `S:A->bool`) THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `m:num` (CONJUNCTS_THEN2
     (X_CHOOSE_THEN `S0:A->bool` STRIP_ASSUME_TAC) (LABEL_TAC "max"))) THEN
@@ -563,7 +563,7 @@ let P2CU_NET = prove
                      `(atlas:num->((A->bool)#(A->real^3))->bool) k`;
                      `(h:num->A->real^3^3) k`; `p:A`] MFD_DIST_REFL) THEN
       EXPAND_TAC "dk" THEN ANTS_TAC THENL
-       [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[P2CU_BALL_SUBSET; SUBSET];
+       [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[P2CU_BALL_SUBSET; SUBSET];
         DISCH_THEN SUBST1_TAC THEN ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     REMOVE_THEN "max" (MP_TAC o SPEC `m + 1`) THEN REWRITE_TAC[NOT_IMP] THEN
@@ -571,7 +571,7 @@ let P2CU_NET = prove
     EXISTS_TAC `(p:A) INSERT (S0:A->bool)` THEN
     ASM_SIMP_TAC[CARD_CLAUSES; IN_INSERT; INSERT_SUBSET; ADD1] THEN
     MAP_EVERY X_GEN_TAC [`y:A`; `z:A`] THEN STRIP_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       MP_TAC(ISPECL [`(top:num->A topology) k`;
                      `(atlas:num->((A->bool)#(A->real^3))->bool) k`;
                      `(h:num->A->real^3^3) k`; `y:A`; `z:A`] MFD_DIST_SYM) THEN
@@ -582,7 +582,7 @@ let P2CU_NET = prove
       FIRST_X_ASSUM(MP_TAC o SPEC `y:A` o check (is_forall o concl) o
                     check (fun th -> can (find_term ((=) `p:A`)) (concl th))) THEN
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   EXISTS_TAC `\s. if s = 0 then (x:num->A) k else if s <= m then (f:num->A) (s - 1)
                   else x k` THEN
@@ -676,7 +676,7 @@ let P2CU_NCH_FACTS = prove
    [X_GEN_TAC `w:real^N` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(E:real^N^N) ** w IN mfd_exp_dom (top,atlas) (g:A->real^N^N) y`
     ASSUME_TAC THENL
-     [ASM_MESON_TAC[mfd_inj_ball; SUBSET]; ASM_REWRITE_TAC[]] THEN
+     [ASM_SMT_TAC[mfd_inj_ball; SUBSET]; ASM_REWRITE_TAC[]] THEN
     FIRST_ASSUM(fun th -> GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM th]) THEN
     MATCH_MP_TAC MFD_EXP_DIST THEN EXISTS_TAC `r:real` THEN ASM_REWRITE_TAC[];
     MAP_EVERY X_GEN_TAC [`w1:real^N`; `w2:real^N`] THEN STRIP_TAC THEN
@@ -685,7 +685,7 @@ let P2CU_NCH_FACTS = prove
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                             `g:A->real^N^N`; `y:A`; `r:real`] THEN
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[MATRIX_VECTOR_MUL_LID; MATRIX_VECTOR_MUL_ASSOC; MATRIX_INV]]]);;
+      ASM_SMT_TAC[MATRIX_VECTOR_MUL_LID; MATRIX_VECTOR_MUL_ASSOC; MATRIX_INV]]]);;
 
 (* Lower bounds for distances from lower bounds for curve lengths. *)
 
@@ -731,7 +731,7 @@ let P2CU_EXPMETRIC_FACTS = prove
                 `y:A`; `E:real^N^N`; `K:real`; `r:real`]
                (REWRITE_RULE[CMP_EXP_PULLBACK_STATEMENT]
                  (ISPECL [`(:A)`; `(:N)`] CMP_EXP_PULLBACK))) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[mfd_inj_ball]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[mfd_inj_ball]; STRIP_TAC] THEN
   ASM_SIMP_TAC[RFB_OPEN_SET_RIEMANNIAN; OPEN_BALL; NORM_POW_2] THEN
   X_GEN_TAC `w:real^N` THEN REWRITE_TAC[IN_BALL_0] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -739,7 +739,7 @@ let P2CU_EXPMETRIC_FACTS = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `mfd_exp (top,atlas) (g:A->real^N^N) y ((E:real^N^N) ** w) IN topspace top`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `mfd_exp (top,atlas) (g:A->real^N^N) y ((E:real^N^N) ** w)`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -805,7 +805,7 @@ let P2CU_NCH_LIP_UPPER = prove
     MP_TAC(ISPECL [`ball(vec 0:real^N,r)`; `cmp_expmetric (top,atlas) (g:A->real^N^N) y E`;
                    `z:real^N`] RFB_OPEN_SET_METRIC_LOCAL) THEN
     ASM_REWRITE_TAC[OPEN_BALL] THEN DISCH_THEN SUBST1_TAC THEN
-    USE_THEN "bnd" MATCH_MP_TAC THEN ASM_MESON_TAC[IN_BALL_0];
+    USE_THEN "bnd" MATCH_MP_TAC THEN ASM_SMT_TAC[IN_BALL_0];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
@@ -903,7 +903,7 @@ let P2CU_NCH_CURVE_IN = prove
   SUBGOAL_THEN `(c:real->real^N) (&0) = w1 /\ c (&1) = w2` STRIP_ASSUME_TAC THENL
    [USE_THEN "lift" (MP_TAC o SPEC `&0`) THEN USE_THEN "lift" (MP_TAC o SPEC `&1`) THEN
     REWRITE_TAC[REAL_POS; REAL_LE_REFL; IN_BALL_0] THEN
-    REPEAT STRIP_TAC THEN USE_THEN "inj" MATCH_MP_TAC THEN ASM_MESON_TAC[];
+    REPEAT STRIP_TAC THEN USE_THEN "inj" MATCH_MP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`subtopology euclidean (ball(vec 0:real^N,r))`;
                  `open_set_atlas (ball(vec 0:real^N,r))`;
@@ -919,7 +919,7 @@ let P2CU_NCH_CURVE_IN = prove
                      `cmp_expmetric (top,atlas) (g:A->real^N^N) y E`;
                      `z:real^N`] RFB_OPEN_SET_METRIC_LOCAL) THEN
       ASM_REWRITE_TAC[OPEN_BALL] THEN DISCH_THEN SUBST1_TAC THEN
-      USE_THEN "bnd" MATCH_MP_TAC THEN ASM_MESON_TAC[IN_BALL_0];
+      USE_THEN "bnd" MATCH_MP_TAC THEN ASM_SMT_TAC[IN_BALL_0];
       REWRITE_TAC[IN_REAL_INTERVAL] THEN REPEAT STRIP_TAC THEN
       USE_THEN "lift" (MP_TAC o SPEC `t:real`) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; SIMP_TAC[]]];
@@ -1150,8 +1150,8 @@ let P2CU_CHARTS = prove
     USE_THEN "inj" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC;
     ALL_TAC] THEN
   REMOVE_THEN "gauge" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[P2CU_BALL_SUBSET; SUBSET];
-    ASM_MESON_TAC[mfd_inj_ball];
+   [ASM_SMT_TAC[P2CU_BALL_SUBSET; SUBSET];
+    ASM_SMT_TAC[mfd_inj_ball];
     MAP_EVERY X_GEN_TAC [`z:A`; `l:num`] THEN STRIP_TAC THEN
     SIMP_TAC[SQRT_POW_2; REAL_ABS_POS] THEN
     MATCH_MP_TAC(REAL_ARITH `x <= c ==> x <= abs c`) THEN

@@ -425,7 +425,7 @@ let MOI_STA_OPEN_STAR_EQ = prove
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MOI_CMB_SEGMENT_IN THEN
     ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SIMPLEX_IMP_CONVEX];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[IN_UNIONS]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[IN_UNIONS]; ALL_TAC] THEN
   X_GEN_TAC `t':real^N->bool` THEN STRIP_TAC THEN
   ASM_CASES_TAC `(v:real^N) IN t'` THEN ASM_REWRITE_TAC[] THEN
   UNDISCH_TAC `~((x:real^N) IN UNIONS (simplicial_link c v))` THEN
@@ -499,7 +499,7 @@ let MOI_STA_OPEN_STAR_COVER = prove
     ASM_MESON_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[moi_sta_open_star; IN_ELIM_THM] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[IN_UNIONS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_UNIONS]; ALL_TAC] THEN
   X_GEN_TAC `t':real^N->bool` THEN STRIP_TAC THEN
   SUBGOAL_THEN `(t' INTER f:real^N->bool) face_of f` ASSUME_TAC THENL
    [ASM_MESON_TAC[]; ALL_TAC] THEN
@@ -545,7 +545,7 @@ let MOI_STA_VERTEX_CHART = prove
     pl_map_on
       (UNIONS {segment[v,y] | y | y IN UNIONS (simplicial_link c (v:real^N))})
       p`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[pl_homeomorphism]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[pl_homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(!x. x IN UNIONS {segment[v,y] | y | y IN UNIONS (simplicial_link c v)}
          ==> (q:real^3->real^N) ((p:real^N->real^3) x) = x) /\

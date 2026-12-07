@@ -708,7 +708,7 @@ let ODE_VF_COMPLETE = prove
     MP_TAC(ISPECL [`X:real^N->real^N`; `U:real^N->bool`; `t:real^1`]
            ODE_VF_FLOW_DIFFEO) THEN
     ASM_REWRITE_TAC[];
-    REPEAT STRIP_TAC THEN ASM_MESON_TAC[];
+    REPEAT STRIP_TAC THEN ASM_SMT_TAC[];
     REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `(x:real^N) IN U` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     ASM_MESON_TAC[]]);;
@@ -789,7 +789,7 @@ let ODE_HAS_VECTOR_DERIVATIVE_CHAIN = prove
         ==> ((\s. psi(u s)) has_vector_derivative D u') (at t)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[has_vector_derivative] THEN STRIP_TAC THEN
   SUBGOAL_THEN `linear(D:real^M->real^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   MP_TAC(ISPECL [`u:real^1->real^M`; `psi:real^M->real^N`;
                  `\x:real^1. drop x % (u':real^M)`; `D:real^M->real^N`; `t:real^1`]
          DIFF_CHAIN_AT) THEN
@@ -1004,8 +1004,8 @@ let ODE_FLOW_NATURAL = prove
     ALL_TAC] THEN
   REWRITE_TAC[SUBSET] THEN STRIP_TAC THEN
   CONJ_TAC THENL
-   [REWRITE_TAC[EXTENSION] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-  X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN ASM_MESON_TAC[]);;
+   [REWRITE_TAC[EXTENSION] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+  X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN ASM_SMT_TAC[]);;
 
 let ODE_VF_FLOW_NATURAL = prove
  (`!(X:real^M->real^M) (Y:real^N->real^N) U V (psi:real^M->real^N) phi.
@@ -1017,7 +1017,7 @@ let ODE_VF_FLOW_NATURAL = prove
                     ==> ode_vf_flow Y V t (psi x) = psi(ode_vf_flow X U t x)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^M->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\z:real^(1,M)finite_sum. (X:real^M->real^M)(sndcart z)`;
                  `\z:real^(1,N)finite_sum. (Y:real^N->real^N)(sndcart z)`;
                  `(:real^1)`; `U:real^M->bool`; `V:real^N->bool`;

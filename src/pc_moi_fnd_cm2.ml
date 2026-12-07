@@ -28,7 +28,7 @@ let MOI_FC2_BSD_VERTEX = prove
           ?s. s IN c /\ ~(s = {}) /\ w = simplex_barycentre s)`,
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP MOI_BAR_SUBDIVISION_VERTICES) THEN
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN MESON_TAC[]);;
+  REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN SMT_TAC[]);;
 
 let MOI_FC2_BARY_IN_HULL = prove
  (`!(c:(real^N->bool)->bool) f s.
@@ -84,7 +84,7 @@ let MOI_FC2_LINK_CHAIN = prove
         ALL_TAC] THEN
       SUBGOAL_THEN `(g:(real^N->bool)->bool) = g'` SUBST1_TAC THENL
        [MATCH_MP_TAC MOI_FRN_CHAIN_HULL_INJ THEN EXISTS_TAC `c:(real^N->bool)->bool` THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         EXPAND_TAC "g'" THEN SET_TAC[]];
       ALL_TAC] THEN
     EXISTS_TAC `g:(real^N->bool)->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -657,7 +657,7 @@ let MOI_FC2_CONN_EDGE_CASE = prove
     MATCH_MP_TAC MOI_FC2_CHAIN3 THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[SET_RULE `~({a:real^N} = {})`] THEN
     ASM_REWRITE_TAC[SING_SUBSET] THEN
-    ASM_MESON_TAC[HULL_INC; IN_INSERT; SUBSET_TRANS; SING_SUBSET];
+    ASM_SMT_TAC[HULL_INC; IN_INSERT; SUBSET_TRANS; SING_SUBSET];
     ALL_TAC] THEN
   EXISTS_TAC `a:real^N` THEN
   ABBREV_TAC `P = connected_component
@@ -705,7 +705,7 @@ let MOI_FC2_CONN_EDGE_CASE = prove
   SUBGOAL_THEN `(u:real^N) IN P` ASSUME_TAC THENL
    [SUBGOAL_THEN `(u:real^N) extreme_point_of s` MP_TAC THENL
      [MATCH_MP_TAC MOI_FC2_VERTEX_EXTREME THEN EXISTS_TAC `c:(real^N->bool)->bool` THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       DISCH_THEN(fun th -> FIRST_X_ASSUM(MP_TAC o C MATCH_MP th o check (is_forall o concl))) THEN
       STRIP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -745,7 +745,7 @@ let MOI_FC2_CONN_TRI_CASE = prove
    [ASM_MESON_TAC[MOI_FC2_EXTREME_VERTEX]; ALL_TAC] THEN
   MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `s:real^N->bool`; `v0:real^N`]
                 MOI_FRN_TRI_VERTS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[extreme_point_of]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[extreme_point_of]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `x:real^N` (X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN
    `(!u:real^N. u extreme_point_of s <=> u = v0 \/ u = x \/ u = y)`
@@ -850,7 +850,7 @@ let MOI_FC2_CONN_TRI_CASE = prove
   SUBGOAL_THEN `(u:real^N) IN P` ASSUME_TAC THENL
    [SUBGOAL_THEN `(u:real^N) extreme_point_of s` MP_TAC THENL
      [MATCH_MP_TAC MOI_FC2_VERTEX_EXTREME THEN EXISTS_TAC `c:(real^N->bool)->bool` THEN
-      ASM_MESON_TAC[SUBSET];
+      ASM_SMT_TAC[SUBSET];
       ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   EXPAND_TAC "P" THEN MATCH_MP_TAC MOI_FC2_LINK_EDGE_SUBSET THEN

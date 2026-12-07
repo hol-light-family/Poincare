@@ -437,15 +437,15 @@ let CMPLH_EXP_CHART_NBHD = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!z:A. z IN FST (c:(A->bool)#(A->real^N)) ==> chart_inv c (SND c z) = z`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`t:real^N->bool`; `u:real^N->bool`; `Fi:real^N->real^N`] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ASM_REWRITE_TAC[];
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `FST(c:(A->bool)#(A->real^N))`; `SND(c:(A->bool)#(A->real^N))`;
@@ -462,7 +462,7 @@ let CMPLH_EXP_CHART_NBHD = prove
   SUBGOAL_THEN
    `mfd_exp (top,atlas) (g:A->real^N^N) q
       ((E:real^N^N) ** (Fi:real^N->real^N)(SND (c:(A->bool)#(A->real^N)) y)) IN FST c`
-  ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `SND (c:(A->bool)#(A->real^N))
       (mfd_exp (top,atlas) (g:A->real^N^N) q
@@ -485,7 +485,7 @@ let CMPLH_EXP_CHART_NBHD = prove
                  `g:A->real^N^N`; `q:A`;
                  `(E:real^N^N) ** (Fi:real^N->real^N)(SND (c:(A->bool)#(A->real^N)) y)`]
     CMPH_EXP_DIST_LE) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`g:A->real^N^N`; `q:A`; `E:real^N^N`;
                  `(Fi:real^N->real^N)(SND (c:(A->bool)#(A->real^N)) y)`] CMPP_TNORM_FRAME) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN SIMP_TAC[]);;
@@ -657,7 +657,7 @@ let CMPLH_PB_SETUP = prove
    `!w. w IN t ==> (E:real^N^N) ** w IN mfd_exp_dom (top,atlas) (g:A->real^N^N) b /\
                    mfd_exp (top,atlas) g b (E ** w) IN
                    FST(chart_at (atlas:((A->bool)#(A->real^N))->bool) (z:A))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!w. w IN t ==> ~(w:real^N = vec 0)` ASSUME_TAC THENL
    [UNDISCH_TAC `t SUBSET (:real^N) DELETE vec 0` THEN
     REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN SIMP_TAC[];
@@ -983,7 +983,7 @@ let CMPLH_BASE = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `q:A`; `(gam:real->A) delta`; `(gam:real->A) L`]
     MFD_DIST_TRIANGLE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_TAC THEN
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool) (q:A) ((gam:real->A) delta)`
   ASSUME_TAC THENL

@@ -433,7 +433,7 @@ let FLT_INJ_BALL = prove
     can (find_term ((=) `&2 * i0`)) (concl th) &&
     can (find_term (fun t -> try fst(dest_const t) = "mfd_differential"
                              with Failure _ -> false)) (concl th))) THEN
-  ANTS_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]]);;
+  ANTS_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]]);;
 
 
 (* ========================================================================= *)

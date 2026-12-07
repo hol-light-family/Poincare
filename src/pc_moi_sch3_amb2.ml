@@ -50,13 +50,13 @@ let MOI_SA2_EDGE_SYM = prove
  (`!l (u:A) w. moi_sa2_edge l u w <=> moi_sa2_edge l w u`,
   MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[moi_sa2_edge] THEN
   X_GEN_TAC `a:A` THEN MATCH_MP_TAC list_INDUCT THEN
-  REWRITE_TAC[moi_sa2_edge] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[moi_sa2_edge] THEN ASM_SMT_TAC[]);;
 
 let MOI_SA2_EDGE_IMP_MEM = prove
  (`!l (u:A) w. moi_sa2_edge l u w ==> MEM u l /\ MEM w l`,
   MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[moi_sa2_edge] THEN
   X_GEN_TAC `a:A` THEN MATCH_MP_TAC list_INDUCT THEN
-  REWRITE_TAC[moi_sa2_edge; MEM] THEN ASM_MESON_TAC[MEM]);;
+  REWRITE_TAC[moi_sa2_edge; MEM] THEN ASM_SMT_TAC[MEM]);;
 
 let MOI_SA2_EDGE_APPEND = prove
  (`!q r (u:A) w.
@@ -196,7 +196,7 @@ let MOI_SA2_ROTATE = prove
     X_GEN_TAC `l:(real^2)list` THEN
     REWRITE_TAC[APPEND_EQ_NIL; NOT_CONS_NIL] THEN
     ASM_CASES_TAC `l:(real^2)list = []` THENL
-     [ASM_MESON_TAC[LENGTH_EQ_NIL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LENGTH_EQ_NIL]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `~(TL l:(real^2)list = [])` ASSUME_TAC THENL
@@ -262,7 +262,7 @@ let MOI_SA2_ROTATE1 = prove
     X_GEN_TAC `l:(real^2)list` THEN
     REWRITE_TAC[APPEND_EQ_NIL; NOT_CONS_NIL] THEN
     ASM_CASES_TAC `l:(real^2)list = []` THENL
-     [ASM_MESON_TAC[LENGTH_EQ_NIL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LENGTH_EQ_NIL]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `~(TL l:(real^2)list = [])` ASSUME_TAC THENL
@@ -330,7 +330,7 @@ WF_INDUCT_TAC `LENGTH(p:(real^2)list)` THEN POP_ASSUM MP_TAC THEN
     MATCH_MP_TAC list_INDUCT THEN CONJ_TAC THENL
      [REWRITE_TAC[polygonal_path; PATHSTART_LINEPATH; PATHFINISH_LINEPATH;
                   MEM] THEN
-      MESON_TAC[];
+      SMT_TAC[];
       REWRITE_TAC[LENGTH; ARITH]] THEN
     MAP_EVERY X_GEN_TAC [`y:real^2`; `l:(real^2)list`] THEN
     REPLICATE_TAC 3 (DISCH_THEN(K ALL_TAC)) THEN DISCH_TAC THEN
@@ -618,7 +618,7 @@ let MOI_SA2_DECOMPOSE_HD = prove
     a IN path_image(polygonal_path r) /\
     b IN path_image(polygonal_path r)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE];
+   [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `polygonal_path(CONS (b:real^2) q) = linepath(b,a) ++ polygonal_path q /\
@@ -694,7 +694,7 @@ let MOI_SA2_DECOMPOSE_HD = prove
     SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `MEM (a:real^2) q /\ MEM (b:real^2) q` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_SA2_MEM_HD_LAST]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_SA2_MEM_HD_LAST]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!u w:real^2. moi_sa2_edge p u w <=> moi_sa2_edge q u w \/ moi_sa2_edge r u w`
   ASSUME_TAC THENL
@@ -783,7 +783,7 @@ let MOI_SA2_DECOMPOSE_HD = prove
     ASM SET_TAC[];
     ASM_SIMP_TAC[MOI_SA2_EDGE_CONS];
     ASM_SIMP_TAC[MOI_SA2_EDGE_CONS];
-    ASM_SIMP_TAC[MOI_SA2_EDGE_CONS] THEN MESON_TAC[]]);;
+    ASM_SIMP_TAC[MOI_SA2_EDGE_CONS] THEN SMT_TAC[]]);;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -1058,7 +1058,7 @@ let MOI_SA2_TRIANGLE_THIRD = prove
   MP_TAC(ISPECL [`x2:real^2`;`x0:real^2`] (CONJUNCT1 SEGMENT_SYM)) THEN
   REPEAT DISCH_TAC THEN
   SUBGOAL_THEN `~(x1:real^2 = x0) /\ ~(x2:real^2 = x1) /\ ~(x0:real^2 = x2)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[INSERT_AC]) THEN
   FIRST_X_ASSUM(REPEAT_TCL DISJ_CASES_THEN (CONJUNCTS_THEN SUBST_ALL_TAC)) THEN
   MAP_FIRST (fun t -> EXISTS_TAC t THEN ASM_REWRITE_TAC[] THEN
@@ -1177,10 +1177,10 @@ let MOI_SA2_EAR_SIDE = prove
   DISCH_THEN(X_CHOOSE_THEN `z:real^2` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `z:real^2` THEN ASM_REWRITE_TAC[moi_sa2_ear] THEN
   SUBGOAL_THEN `moi_sa2_edge p (a:real^2) z /\ moi_sa2_edge p z (b:real^2)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`a:real^2`; `b:real^2`] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS; SUBSET_REFL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET_TRANS; SUBSET_REFL]; ALL_TAC] THEN
   MATCH_MP_TAC SUBSET_ANTISYM THEN ASM_SIMP_TAC[] THEN
   MP_TAC(ISPEC `path_image(polygonal_path(p:(real^2)list))`
     INSIDE_NO_OVERLAP) THEN
@@ -1244,7 +1244,7 @@ let MOI_SA2_EAR_EXISTS = prove
   DISCH_THEN(X_CHOOSE_THEN `z:real^2` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `z:real^2` THEN ASM_REWRITE_TAC[] THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_SA2_EDGE_IMP_MEM) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Affine coordinates relative to a triangle u v w, and the                  *)
@@ -1590,7 +1590,7 @@ let MOI_SA2_QUAD_CONE = prove
   REWRITE_TAC[VECTOR_MUL_EQ_0] THEN DISJ1_TAC THEN
   MATCH_MP_TAC(REAL_ARITH `&0 <= t /\ ~(&0 < t) ==> t = &0`) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-  ASM_MESON_TAC[MOI_SA2_POS_NEG_MUL; REAL_NOT_LE]);;
+  ASM_SMT_TAC[MOI_SA2_POS_NEG_MUL; REAL_NOT_LE]);;
 let MOI_SA2_QUAD_CONE_W = prove
  (`!u v w x:real^2.
         ~collinear{u,v,w} /\
@@ -2250,7 +2250,7 @@ let MOI_SA2_FIX_OFF = prove
     SUBGOAL_THEN `(f:real^2->real^2) x = x` ASSUME_TAC THENL
      [ASM_MESON_TAC[]; ASM_MESON_TAC[]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN REPEAT STRIP_TAC THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let MOI_SA2_REGION_IMAGE = prove
  (`!(f:real^2->real^2) g p q.
@@ -2481,7 +2481,7 @@ let MOI_SA2_AMB2_POLY = prove
     STRIP_ASSUME_TAC)) THEN
   MP_TAC(ISPECL [`p:(real^2)list`; `z:real^2`] MOI_SA2_ROTATE1) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MOI_SA2_EDGE_IMP_MEM]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MOI_SA2_EDGE_IMP_MEM]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `q:(real^2)list` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPEC `q:(real^2)list` MOI_SA2_LIST3) THEN
   ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
@@ -2502,7 +2502,7 @@ let MOI_SA2_AMB2_POLY = prove
    `(a = x /\ b = y) \/ (a = y /\ (b:real^2) = x)`
   ASSUME_TAC THENL
    [SUBGOAL_THEN `(a = x \/ a = y) /\ (b = x \/ (b:real^2) = y)` MP_TAC THENL
-     [ASM_MESON_TAC[MOI_SA2_EDGE_SYM]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MOI_SA2_EDGE_SYM]; ALL_TAC] THEN
     SUBGOAL_THEN `~(a:real^2 = b)` MP_TAC THENL
      [DISCH_THEN SUBST_ALL_TAC THEN
       UNDISCH_TAC `~collinear{b:real^2,z,b}` THEN
@@ -2556,7 +2556,7 @@ let MOI_SA2_AMB2_POLY = prove
    [MATCH_MP_TAC PL_HOMEOMORPHISM_COMPOSE THEN
     EXISTS_TAC `(:real^2)` THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   UNDISCH_TAC
    `path_image(polygonal_path(CONS x (CONS z (CONS y l)))) =
     path_image(polygonal_path(p:(real^2)list))` THEN
@@ -2869,5 +2869,5 @@ let AMB2_VERTEX = prove
   ASM_REWRITE_TAC[o_THM; IMAGE_o] THEN CONJ_TAC THENL
    [MATCH_MP_TAC PL_HOMEOMORPHISM_COMPOSE THEN
     EXISTS_TAC `(:real^2)` THEN ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 

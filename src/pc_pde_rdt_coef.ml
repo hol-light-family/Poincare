@@ -255,7 +255,7 @@ let RDT_DEC4_GDV = prove
   MAP_EVERY X_GEN_TAC [`c:num`; `m:num`; `a:num`; `b:num`] THEN COND_CASES_TAC THENL
    [ASM_SIMP_TAC[MATRIFY_VECTORIZE; LAMBDA_BETA; partial_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ASM_CASES_TAC `1 <= a /\ a <= dimindex(:N) /\ 1 <= b /\ b <= dimindex(:N)` THENL
    [SUBGOAL_THEN `basis c:real^N = vec 0` SUBST1_TAC THENL
      [REWRITE_TAC[BASIS_EQ_0; IN_NUMSEG] THEN ASM_ARITH_TAC; ALL_TAC] THEN
@@ -1147,7 +1147,7 @@ let RDT_COEF_CJET = prove
                 (!z. z IN U ==> ~(det((H:real^N->real^N^N) z) = &0)) /\
                 (!z. z IN U ==> ~(det((G:real^N->real^N^N) z) = &0))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN `pde_jetn (m + 1) (rdt_gv (H:real^N->real^N^N)) y <= Cg /\
                 pde_jetn (m + 1) (rdt_gdv H) y <= Cd`
   STRIP_ASSUME_TAC THENL
@@ -1371,7 +1371,7 @@ let RDT_REM_JETN = prove
                 (!z. z IN U ==> ~(det((H:real^N->real^N^N) z) = &0)) /\
                 (!z. z IN U ==> ~(det((G:real^N->real^N^N) z) = &0))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN `pde_jetn (m + 1) (rdt_gv (H:real^N->real^N^N)) y <= Cg /\
                 pde_jetn (m + 1) (rdt_gdv H) y <= Cd`
   STRIP_ASSUME_TAC THENL

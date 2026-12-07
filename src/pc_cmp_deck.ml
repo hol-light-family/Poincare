@@ -142,7 +142,7 @@ let CMPK_DECK_METRIC = prove
   SUBGOAL_THEN
    `cmp_psi (top,atlas) (g:A->real^N^N) x (E:real^N^N) ((sigma:real^N->real^N) a) =
     cmp_psi (top,atlas) g x E a`
-  ASSUME_TAC THENL [ASM_MESON_TAC[cmp_deck]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[cmp_deck]; ALL_TAC] THEN
   MATCH_MP_TAC CMPP_MATRIX_EQ_DOT THEN MAP_EVERY X_GEN_TAC [`u:real^N`; `v:real^N`] THEN
   REWRITE_TAC[cmp_expmetric; GSYM MATRIX_VECTOR_MUL_ASSOC; CMPP_DOT_TRANSP] THEN
   ASM_SIMP_TAC[MATRIX_WORKS] THEN
@@ -213,7 +213,7 @@ let CMPK_DECK_RIGID = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `W SUBSET ball(vec 0:real^N,rho) /\ (a:real^N) IN ball(vec 0,rho) /\
                 (s1:real^N->real^N) a IN ball(vec 0,rho)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[cmp_deck; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cmp_deck; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`subtopology euclidean (ball(vec 0:real^N,rho))`; `open_set_atlas (ball(vec 0:real^N,rho))`;
     `cmp_expmetric (top,atlas) (g:A->real^N^N) x (E:real^N^N)`;
@@ -227,7 +227,7 @@ let CMPK_DECK_RIGID = prove
     ASM_REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY_EUCLIDEAN];
     ALL_TAC] THEN
   SUBGOAL_THEN `(s2:real^N->real^N) a IN ball(vec 0,rho)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_SIMP_TAC[CMPK_PM_DIFF2; OPEN_BALL] THEN
   REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `h:real^N` THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -320,7 +320,7 @@ let CMPK_TAU = prove
     MAP_EVERY EXISTS_TAC [`K:real`; `rho:real`] THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `cball(vec 0:real^N,R) SUBSET ball(vec 0,rho)` ASSUME_TAC THENL
-   [REWRITE_TAC[SUBSET; IN_CBALL_0; IN_BALL_0] THEN ASM_MESON_TAC[REAL_LET_TRANS];
+   [REWRITE_TAC[SUBSET; IN_CBALL_0; IN_BALL_0] THEN ASM_SMT_TAC[REAL_LET_TRANS];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!w. norm w < R - norm(p:real^N)
@@ -342,7 +342,7 @@ let CMPK_TAU = prove
                    `R:real`; `p:real^N`; `(L:real^N^N) ** w`] CMPW_EXP_DOM) THEN
     USE_THEN "L" (fun th -> REWRITE_TAC[th]) THEN
     ANTS_TAC THENL
-     [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[IN_BALL_0]; ASM_REAL_ARITH_TAC];
+     [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[IN_BALL_0]; ASM_REAL_ARITH_TAC];
       SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -762,7 +762,7 @@ let CMPK_LOOP = prove
     ASM_SIMP_TAC[GSYM vector_norm];
     ALL_TAC] THEN
   SUBGOAL_THEN `cball(vec 0:real^N,R) SUBSET ball(vec 0,rho)` ASSUME_TAC THENL
-   [REWRITE_TAC[SUBSET; IN_CBALL_0; IN_BALL_0] THEN ASM_MESON_TAC[REAL_LET_TRANS];
+   [REWRITE_TAC[SUBSET; IN_CBALL_0; IN_BALL_0] THEN ASM_SMT_TAC[REAL_LET_TRANS];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`ball(vec 0:real^N,rho)`;
                  `cmp_expmetric (top,atlas) (g:A->real^N^N) x (E:real^N^N)`;
@@ -828,13 +828,13 @@ let CMPK_LOOP = prove
    [MATCH_MP_TAC EQ_TRANS THEN
     EXISTS_TAC `cmp_psi (top,atlas) (g:A->real^N^N) x (E:real^N^N) (vec 0)` THEN
     CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       REWRITE_TAC[cmp_psi; MATRIX_VECTOR_MUL_RZERO] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `x:A`] MFD_EXP_DOM) THEN
       ASM_SIMP_TAC[]];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+  CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
   DISCH_TAC THEN UNDISCH_TAC `~(w1:real^N = w2)` THEN REWRITE_TAC[] THEN
   MATCH_MP_TAC CMPK_LOOP_NONZERO THEN
   MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;

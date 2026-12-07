@@ -96,7 +96,7 @@ let P3E_CYL_PULLBACK_AFFINE = prove
   SUBGOAL_THEN `metric_field U (cylinder_flow (&0))` ASSUME_TAC THENL
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3) DELETE vec 0` THEN
     ASM_SIMP_TAC[RFB_CYL_METRIC_FIELD; REAL_ARITH `&0 < &1`] THEN
-    ASM_MESON_TAC[diffeomorphism_on];
+    ASM_SMT_TAC[diffeomorphism_on];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^3->bool`; `U':real^3->bool`; `h:real^3->real^3`;
                  `h':real^3->real^3`; `cylinder_flow (&0)`; `z:real^3`]
@@ -126,7 +126,7 @@ let P3E_CYL_SCALED_PULLBACK_AFFINE = prove
   SUBGOAL_THEN `metric_field U (cylinder_flow (&0))` ASSUME_TAC THENL
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3) DELETE vec 0` THEN
     ASM_SIMP_TAC[RFB_CYL_METRIC_FIELD; REAL_ARITH `&0 < &1`] THEN
-    ASM_MESON_TAC[diffeomorphism_on];
+    ASM_SMT_TAC[diffeomorphism_on];
     ALL_TAC] THEN
   SUBGOAL_THEN `metric_field U' (mpullback (h:real^3->real^3) (cylinder_flow (&0)))`
   ASSUME_TAC THENL [ASM_MESON_TAC[METRIC_FIELD_PULLBACK]; ALL_TAC] THEN
@@ -216,7 +216,7 @@ let P3E_LCK_CYL_SHIFT = prove
             lck_dist2 k (cylinder_flow b) G y`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(t:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `~(y:real^3 = vec 0)` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field t (cylinder_flow a) /\ metric_field t (cylinder_flow b)`
   STRIP_ASSUME_TAC THENL
@@ -390,9 +390,9 @@ let P3E_LCK_MNEAR = prove
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [EXISTS_TAC `N0:num` THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `V:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `V:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   X_GEN_TAC `l:num list` THEN DISCH_TAC THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`V:real^N->bool`; `cball(z0:real^N,r)`; `G0:real^N->real^N^N`;
@@ -805,7 +805,7 @@ let P3E_SHIFT_METRIC_FIELD = prove
      ==> metric_field U (\z. G z + cylinder_flow a z - cylinder_flow b z)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field U (cylinder_flow a) /\ metric_field U (cylinder_flow b)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
@@ -821,7 +821,7 @@ let P3E_SHIFT_METRIC_FIELD = prove
     MATCH_MP_TAC SMOOTH_MAP_ON_SUB_OPEN THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN CONJ_TAC THENL
-   [REWRITE_TAC[TRANSP_MATRIX_ADD; TRANSP_MATRIX_SUB] THEN ASM_MESON_TAC[metric_field];
+   [REWRITE_TAC[TRANSP_MATRIX_ADD; TRANSP_MATRIX_SUB] THEN ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   X_GEN_TAC `v:real^3` THEN DISCH_TAC THEN
   REWRITE_TAC[MATRIX_VECTOR_MUL_ADD_RDISTRIB; MATRIX_VECTOR_MUL_SUB_RDISTRIB;
@@ -833,7 +833,7 @@ let P3E_SHIFT_METRIC_FIELD = prove
   MP_TAC(ISPECL [`a:real`; `b:real`; `y:real^3`; `v:real^3`] P3E_CYL_COMPARE2) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   SUBGOAL_THEN `&0 < v dot (cylinder_flow a y ** v)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `y:real^3`) THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   ABBREV_TAC `lam = max (&1) ((&1 - b) / (&1 - a))` THEN
   ABBREV_TAC `sl = sqrt(lck_dist2 0 (cylinder_flow b) (G:real^3->real^3^3) y)` THEN

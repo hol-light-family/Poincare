@@ -483,7 +483,7 @@ let RFA_DS_DERIV_LOWER = prove
       REWRITE_TAC[mfd_tnorm];
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `(gam:real->A) u`] GEOD_TNORM_BASIC) THEN
-      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ABBREV_TAC `R1 = \u. mfd_ricci atlas (g:A->real^N^N) ((gam:real->A) u)
                         (mfd_vel atlas gam u) (mfd_vel atlas gam u)` THEN

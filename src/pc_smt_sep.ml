@@ -201,7 +201,7 @@ let SMT_NECK_WINDING_MAP = prove
    `!x y. x IN annulus (&1 / &2) (&2) /\ y IN annulus (&1 / &2) (&2) /\
           (e:real^3->A) x = e y ==> x = y`
   (LABEL_TAC "einj") THENL
-   [ASM_MESON_TAC[MFD_PARAM_INJ]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_PARAM_INJ]; ALL_TAC] THEN
   SUBGOAL_THEN
    `open_in top (IMAGE (e:real^3->A) (annulus (&1 / &2) (&1))) /\
     open_in top (IMAGE (e:real^3->A) (annulus (&1) (&2))) /\
@@ -572,7 +572,7 @@ let SMT_SC_SPHERE_SEP = prove
    `!x y. x IN annulus (&1 / &2) (&2) /\ y IN annulus (&1 / &2) (&2) /\
           (e:real^3->A) x = e y ==> x = y`
   (LABEL_TAC "einj") THENL
-   [ASM_MESON_TAC[MFD_PARAM_INJ]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_PARAM_INJ]; ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (e:real^3->A) (annulus (&1 / &2) (&2)) SUBSET topspace top`
   ASSUME_TAC THENL [ASM_SIMP_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -584,7 +584,7 @@ let SMT_SC_SPHERE_SEP = prove
       UNDISCH_TAC `(x:real^3) IN annulus (&1 / &2) (&2)` THEN SET_TAC[];
       REWRITE_TAC[IN_IMAGE; IN_SPHERE_0] THEN
       DISCH_THEN(X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC) THEN
-      SUBGOAL_THEN `x:real^3 = y` (fun th -> ASM_MESON_TAC[th]) THEN
+      SUBGOAL_THEN `x:real^3 = y` (fun th -> ASM_SMT_TAC[th]) THEN
       USE_THEN "einj" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[annulus; IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN

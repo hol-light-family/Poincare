@@ -219,7 +219,7 @@ let APX_PARAM_LOCAL_REP = prove
     `IMAGE (psi:A->real^N) (V INTER IMAGE (e:real^N->A) s)`;
     `(e2:A->real^N) o chart_inv (V:A->bool,psi:A->real^N)`] THEN
   ASM_REWRITE_TAC[IN_ELIM_THM] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on];
+   [ASM_SMT_TAC[diffeomorphism_on];
     SET_TAC[];
     MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (psi:A->real^N) V` THEN CONJ_TAC THENL
@@ -227,7 +227,7 @@ let APX_PARAM_LOCAL_REP = prove
       REWRITE_TAC[riemannian_metric] THEN
       DISCH_THEN(MP_TAC o SPEC `(V:A->bool,psi:A->real^N)`) THEN
       ASM_REWRITE_TAC[FST; SND];
-      CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; SET_TAC[]]];
+      CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; SET_TAC[]]];
     X_GEN_TAC `z:real^N` THEN STRIP_TAC THEN
     MATCH_MP_TAC APX_RFS_PULLBACK_CHART THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `s:real^N->bool`] THEN

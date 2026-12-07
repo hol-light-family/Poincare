@@ -49,16 +49,16 @@ let CANON_NBHD_OPEN = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                    `rfs_neck_dom eps`; `e:real^3->A`] GRGD_PARAM_FACTS) THEN
     ASM_SIMP_TAC[] THEN MESON_TAC[];
-    ASM_MESON_TAC[rfs_cap];
+    ASM_SMT_TAC[rfs_cap];
     SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                   U IN connected_components_of top` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_c_component]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_c_component]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`]
                    APX_COMPONENT_OPEN) THEN ASM_REWRITE_TAC[];
     SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                   U IN connected_components_of top` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_round_component]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_round_component]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`]
                    APX_COMPONENT_OPEN) THEN ASM_REWRITE_TAC[]]);;
@@ -127,7 +127,7 @@ let CANON_CAP_IN_BALL = prove
           (concl th) && is_forall(concl th))) THEN
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_IMP]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_IMP]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o check (fun th ->
     can (find_term (fun t -> try fst(dest_const t) = "mfd_dist_in" with _ -> false))
         (concl th) && not (is_forall (concl th)))) THEN
@@ -197,7 +197,7 @@ let CANON_CCOMP_IN_BALL = prove
                  `x:A`; `z:A`] P2B9S_JOINABLE_IN_COMPONENT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   (* distances on U x U are bounded *)
   SUBGOAL_THEN `?B. !p q. p IN U /\ q IN U ==> mfd_dist (top,atlas) (g:A->real^3^3) p q <= B`
   STRIP_ASSUME_TAC THENL
@@ -212,7 +212,7 @@ let CANON_CCOMP_IN_BALL = prove
   SUBGOAL_THEN `mfd_dist (top,atlas) (g:A->real^3^3) x z <=
                 sup {mfd_dist (top,atlas) g x y | x IN U /\ y IN U}` ASSUME_TAC THENL
    [MATCH_MP_TAC ELEMENT_LE_SUP THEN CONJ_TAC THENL
-     [EXISTS_TAC `B:real` THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
+     [EXISTS_TAC `B:real` THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[];
       REWRITE_TAC[IN_ELIM_THM] THEN MAP_EVERY EXISTS_TAC [`x:A`; `z:A`] THEN
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -520,7 +520,7 @@ let CANON_ROUND_G1_DIAM = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `mfd_joinable (subtopology top U,
                   restrict_atlas (atlas:((A->bool)#(A->real^3))->bool) U) (x:A) z`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (subtopology top U)
                   (restrict_atlas (atlas:((A->bool)#(A->real^3))->bool) U) /\
@@ -596,7 +596,7 @@ let CANON_ROUND_IN_BALL = prove
    [CONJ_TAC THENL
      [MATCH_MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`]
                     APX_COMPONENT_OPEN) THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]];
+      ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `U:A->bool`;
@@ -747,7 +747,7 @@ let CANON_NBHD_IN_BALL = prove
     FIRST_ASSUM(ASSUME_TAC o MATCH_MP P2B_CAP_CORE_SUBSET) THEN
     SUBGOAL_THEN `(x:A) IN U` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `&0 < mfd_scalar atlas (g:A->real^3^3) x` ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_cap]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_cap]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `z:A` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
@@ -785,7 +785,7 @@ let CANON_NBHD_IN_BALL = prove
       ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-        ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]];
+        ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `z:A` THEN DISCH_TAC THEN

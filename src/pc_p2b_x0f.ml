@@ -32,7 +32,7 @@ let P2BX0F_SCALAR_LEFT_CONT = prove
                  ==> abs(mfd_scalar atlas (g t) x - mfd_scalar atlas (g b) x) < e`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `c = chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A)` THEN STRIP_TAC THEN
@@ -72,7 +72,7 @@ let P2BX0F_SCALAR_MONO_END = prove
      ==> mfd_scalar atlas (g s1) x <= mfd_scalar atlas (g s2) x`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a (&0) (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   ASM_CASES_TAC `s2 < &0` THENL
    [MATCH_MP_TAC P2BX0_SCALAR_MONO THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `a:real`; `&0`] THEN ASM_REWRITE_TAC[] THEN
@@ -365,7 +365,7 @@ let P2BX0F_XLIM_BASIC = prove
      [FIRST_X_ASSUM(MP_TAC o SPEC `--(&1)` o check (fun th ->
         can (term_match [] `!a. a < &0 ==> rfs_flow_upto (top,atlas) a (&0) (g:real->B->real^3^3)`)
             (concl th))) THEN
-      REWRITE_TAC[REAL_ARITH `--(&1) < &0`] THEN MESON_TAC[rfs_flow_upto; ricci_flow_on];
+      REWRITE_TAC[REAL_ARITH `--(&1) < &0`] THEN SMT_TAC[rfs_flow_upto; ricci_flow_on];
       X_GEN_TAC `s:real` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `s - &1` o check (fun th ->
         can (term_match [] `!a. a < &0 ==> rfs_flow_upto (top,atlas) a (&0) (g:real->B->real^3^3)`)
@@ -378,7 +378,7 @@ let P2BX0F_XLIM_BASIC = prove
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `hausdorff_space (top':B topology) /\ smooth_manifold_atlas top' (atlas':((B->bool)#(B->real^3))->bool) /\
                 (xl:B) IN topspace top' /\ (!k. (phi:num->B->B) k xl = q k)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [REPEAT GEN_TAC THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `{s:real | s <= &0}`;
@@ -785,7 +785,7 @@ let P2BX0F_ANC_BASIC = prove
    [FIRST_X_ASSUM(MP_TAC o SPEC `--(&1)` o check (fun th ->
       can (term_match [] `!a. a < &0 ==> rfs_flow_upto (top,atlas) a (&0) (g:real->B->real^3^3)`)
           (concl th))) THEN
-    REWRITE_TAC[REAL_ARITH `--(&1) < &0`] THEN MESON_TAC[rfs_flow_upto; ricci_flow_on];
+    REWRITE_TAC[REAL_ARITH `--(&1) < &0`] THEN SMT_TAC[rfs_flow_upto; ricci_flow_on];
     X_GEN_TAC `s:real` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `s - &1` o check (fun th ->
       can (term_match [] `!a. a < &0 ==> rfs_flow_upto (top,atlas) a (&0) (g:real->B->real^3^3)`)

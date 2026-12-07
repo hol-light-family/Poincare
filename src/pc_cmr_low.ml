@@ -93,7 +93,7 @@ let CMR_BIGCAP_C0 = prove
   SUBGOAL_THEN `basis 3 IN sphere(vec 0:real^3,&1)` ASSUME_TAC THENL
    [SIMP_TAC[IN_SPHERE_0; NORM_BASIS; DIMINDEX_3; ARITH]; ALL_TAC] THEN
   SUBGOAL_THEN `(u:real^3->real^K)(basis 3) IN S` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_smap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_smap]; ALL_TAC] THEN
   ABBREV_TAC `f = \x. (u:real^3->real^K)(cm_capmap (mat 1) x)` THEN
   (* the data on the big disc and its minimizer *)
   SUBGOAL_THEN `cm_cmap S (ball(vec 0:real^2,R)) (f:real^2->real^K) /\
@@ -615,7 +615,7 @@ let CMR_PROJ_SEN_LE = prove
    [REWRITE_TAC[wan_shell; CMT_ANNULUS_OPEN_BOUNDED]; ALL_TAC] THEN
   ABBREV_TAC `R = wan_rext (w:real^3->real^K)` THEN
   SUBGOAL_THEN `wan_w12 wan_shell (R:real^3->real^K)` ASSUME_TAC THENL
-   [EXPAND_TAC "R" THEN ASM_MESON_TAC[wan_s2_w12]; ALL_TAC] THEN
+   [EXPAND_TAC "R" THEN ASM_SMT_TAC[wan_s2_w12]; ALL_TAC] THEN
   (* the values of R on the shell *)
   SUBGOAL_THEN
    `!x:real^3. x IN wan_shell
@@ -1287,7 +1287,7 @@ let CMR_CTR_DIRCONT = prove
   SUBGOAL_THEN `open wan_shell /\ bounded wan_shell` STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[wan_shell; CMT_ANNULUS_OPEN_BOUNDED]; ALL_TAC] THEN
   SUBGOAL_THEN `compact(S:real^K->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= B` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `norm(vectorize(jacobian (P:real^K->real^K) (at (vec 0))))` THEN
@@ -1802,7 +1802,7 @@ let CMR_LOW = prove
     MP_TAC(ISPEC `mat 1:real^3^3` CMR_CAPMAP_FACTS) THEN
     REWRITE_TAC[ORTHOGONAL_MATRIX_ID; MATRIX_VECTOR_MUL_LID] THEN
     DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
-    COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* closeness on the slices with sf > 0 *)
   SUBGOAL_THEN

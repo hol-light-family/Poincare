@@ -1077,7 +1077,7 @@ let WANL_POISSON_INTEGRAL_ERROR = prove
       `\s. Cx(wanl_poisson_kernel z (drop s)) * (bf:real->complex) t`;
       `interval[vec 0,lift(&2 * pi)]`] INTEGRAL_SUB) THEN
     ANTS_TAC THENL
-     [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[integrable_on];
+     [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[integrable_on];
       DISCH_THEN(SUBST1_TAC o BETA_RULE)] THEN
     FIRST_ASSUM(SUBST1_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN
     REWRITE_TAC[CX_INV; CX_MUL] THEN
@@ -1467,7 +1467,7 @@ let WANL_POISSON_INTEGRAL_RE_HOLOMORPHIC = prove
     ALL_TAC] THEN
   X_GEN_TAC `w:complex` THEN DISCH_TAC THEN
   SUBGOAL_THEN `norm(w:complex) < &1` ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPLEX_IN_BALL_0]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COMPLEX_IN_BALL_0]; ALL_TAC] THEN
   REWRITE_TAC[wanl_poisson_integral; RE_MUL_CX; CX_MUL] THEN AP_TERM_TAC THEN
   MATCH_MP_TAC INTEGRAL_UNIQUE THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `w:complex` o check (is_forall o concl)) THEN

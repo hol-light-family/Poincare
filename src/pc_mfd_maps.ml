@@ -178,7 +178,7 @@ let MFDM_CHART = prove
             (!y. y IN IMAGE (SND c) (FST c)
                  ==> chart_inv c y IN FST c /\ SND c (chart_inv c y) = y)`,
   REWRITE_TAC[FORALL_PAIR_THM; FST; SND] THEN
-  MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART; CHART_INV]);;
+  SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART; CHART_INV]);;
 
 let MFDM_CHART_IMAGE_OPEN = prove
  (`!top atlas (c:(A->bool)#(A->real^N)) W.
@@ -218,9 +218,9 @@ let MFDM_CHART_DOMAIN_OPEN = prove
       FST(c:(A->bool)#(A->real^N)) INTER {x | x IN W /\ f x IN FST c'}`
     SUBST1_TAC THENL [SET_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC OPEN_IN_INTER THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     MATCH_MP_TAC MFDM_OPEN_IN_PREIMAGE THEN EXISTS_TAC `top':B topology` THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     DISCH_TAC THEN MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
     MAP_EVERY EXISTS_TAC
      [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN

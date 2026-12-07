@@ -164,7 +164,7 @@ let P2BK_TWO_POINTS = prove
     UNDISCH_TAC `&0 < c` THEN REAL_ARITH_TAC;
     DISCH_THEN(X_CHOOSE_TAC `e:real^3->B`)] THEN
   SUBGOAL_THEN `rfs_neck (top,atlas) (g:B->real^3^3) eps y0 e` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bk_sepneck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bk_sepneck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `H:real^3->B`; `eps:real`; `z:num->B`; `es:num->real^3->B`; `r0:real`;
                  `y0:B`; `e:real^3->B`] P2BK_SAME_LEVEL_PAIR) THEN
@@ -284,7 +284,7 @@ let P2BK_LEVEL_PAIR_DIST = prove
                    `c:real`; `r1:real`; `w:B`] P2BK_NEAR_SEPNECK) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `ew:real^3->B`) THEN
     SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) x /\ &0 < mfd_scalar atlas g w`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2bk_sepneck; rfs_neck]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2bk_sepneck; rfs_neck]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                    `H:real^3->B`; `eps:real`; `z:num->B`; `es:num->real^3->B`; `r0:real`;
                    `x:B`; `ex:real^3->B`; `w:B`; `ew:real^3->B`] P2BK_LEVEL_SCALE) THEN
@@ -433,7 +433,7 @@ let P2BK_UPPER_1031 = prove
       FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [p2bk_isray] o
         check (fun th -> concl th = `p2bk_isray (top,atlas) (g:B->real^3^3) z c xa ua`)) THEN
       UNDISCH_TAC `&0 < c` THEN REAL_ARITH_TAC;
-      MESON_TAC[p2bk_sepneck; rfs_neck]];
+      SMT_TAC[p2bk_sepneck; rfs_neck]];
     ALL_TAC] THEN
   ABBREV_TAC `sr = sqrt(mfd_scalar atlas (g:B->real^3^3) x)` THEN
   SUBGOAL_THEN `&0 < sr` ASSUME_TAC THENL
@@ -589,9 +589,9 @@ let P2BK_END_CONE = prove
                      `cc:real`; `max r0 r1`; `x:B`] P2BK_NEAR_SEPNECK) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `e:real^3->B`) THEN
       SUBGOAL_THEN `rfs_neck (top,atlas) (g:B->real^3^3) (&2 * eps) x e` ASSUME_TAC THENL
-       [ASM_MESON_TAC[p2bk_sepneck]; ALL_TAC] THEN
+       [ASM_SMT_TAC[p2bk_sepneck]; ALL_TAC] THEN
       MATCH_MP_TAC P2BK_LOWER_1031 THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+       [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
       MATCH_MP_TAC P2BK_DEND_NECK_LOWER THEN
       MAP_EVERY EXISTS_TAC [`H:real^3->B`; `es:num->real^3->B`; `r0:real`; `e:real^3->B`] THEN
       ASM_REWRITE_TAC[];

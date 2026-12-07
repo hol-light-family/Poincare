@@ -79,7 +79,7 @@ let MOI_S3TA_SOLID_TORUS_COMPLEMENT = prove
                       cball(vec 0:real^2,&1) PCROSS sphere(vec 0:real^2,&1) /\
                       (b:real^(2,2)finite_sum) IN
                       cball(vec 0:real^2,&1) PCROSS sphere(vec 0:real^2,&1)`
-        STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]]];
+        STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`s:real^3->bool`; `path_image (c:real^1->real^3)`]
                   HOMOTOPY_EQUIVALENT_SEPARATION) THEN
@@ -567,7 +567,7 @@ let MOI_S3TA_INTERIOR_LOOPS = prove
                  `(g:real^3->real^(2,2)finite_sum) o (p:real^1->real^3)`]
                 MOI_S3TA_CONVEX_CIRCLE_LOOPS) THEN
   ANTS_TAC THENL
-   [REWRITE_TAC[CONVEX_BALL] THEN ASM_MESON_TAC[MOI_S38_HOMEO_LOOP]; ALL_TAC] THEN
+   [REWRITE_TAC[CONVEX_BALL] THEN ASM_SMT_TAC[MOI_S38_HOMEO_LOOP]; ALL_TAC] THEN
   REWRITE_TAC[PATHSTART_COMPOSE] THEN DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[]);;
 
 (* The PL torus model and the tori PL homeomorphic to it. *)
@@ -894,7 +894,7 @@ let MOI_S3TA_KERNEL_LOOP = prove
   (LABEL_TAC "join") THENL
    [GEN_TAC THEN STRIP_TAC THEN
     ASM_SIMP_TAC[PATH_JOIN; PATHSTART_JOIN; PATHFINISH_JOIN; PATH_IMAGE_JOIN; UNION_SUBSET] THEN
-    ASM_MESON_TAC[SUBSET_TRANS];
+    ASM_SMT_TAC[SUBSET_TRANS];
     ALL_TAC] THEN
   FIRST_X_ASSUM(DISJ_CASES_THEN SUBST_ALL_TAC o check (fun th ->
     can (find_term ((=) `e1:real^1->real^(2,2)finite_sum`)) (concl th) &&
@@ -911,13 +911,13 @@ let MOI_S3TA_KERNEL_LOOP = prove
     EXISTS_TAC `moi_s38_looppow (e1:real^1->real^(2,2)finite_sum) n ++
                 reversepath(moi_s38_looppow (e2:real^1->real^(2,2)finite_sum) m)`] THEN
   USE_THEN "join" (MP_TAC o SPEC `moi_s38_looppow (e2:real^1->real^(2,2)finite_sum) m`) THEN
-  (ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SUBSET_TRANS]; STRIP_TAC]) THEN
+  (ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET_TRANS]; STRIP_TAC]) THEN
   USE_THEN "join" (MP_TAC o
     SPEC `reversepath(moi_s38_looppow (e2:real^1->real^(2,2)finite_sum) m)`) THEN
   (ANTS_TAC THENL
     [ASM_REWRITE_TAC[PATH_REVERSEPATH; PATHSTART_REVERSEPATH; PATHFINISH_REVERSEPATH;
                      PATH_IMAGE_REVERSEPATH] THEN
-     ASM_MESON_TAC[SUBSET_TRANS];
+     ASM_SMT_TAC[SUBSET_TRANS];
      STRIP_TAC]) THEN
   ASM_REWRITE_TAC[COMPLEX_MUL_RZERO; COMPLEX_MUL_RID; COMPLEX_ADD_LID; COMPLEX_SUB_LZERO;
                   COMPLEX_NEG_EQ_0; CX_INJ; REAL_OF_NUM_EQ] THEN
@@ -988,7 +988,7 @@ let TORUS_LOOP = prove
                    `(ft:real^(2,2)finite_sum->real^3) o (c:real^1->real^(2,2)finite_sum)`]
                   MOI_S3TA_INTERIOR_LOOPS) THEN
     ANTS_TAC THENL
-     [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SUBSET_TRANS]; DISCH_THEN SUBST1_TAC] THEN
+     [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET_TRANS]; DISCH_THEN SUBST1_TAC] THEN
     UNDISCH_TAC `winding_number((sndcart o (g2:real^3->real^(2,2)finite_sum) o
                                  (ft:real^(2,2)finite_sum->real^3)) o
                                 (c:real^1->real^(2,2)finite_sum),vec 0) = Cx(&0)` THEN

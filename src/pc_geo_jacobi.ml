@@ -123,7 +123,7 @@ let GEOJ_FIELD_DIFF_IMP_CHART = prove
                  `t:real`] GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_INTER] THEN REPEAT CONJ_TAC THEN
-    TRY(MATCH_MP_TAC OPEN_IN_INTER) THEN ASM_MESON_TAC[MFDM_CHART];
+    TRY(MATCH_MP_TAC OPEN_IN_INTER) THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   MATCH_MP_TAC DIFFERENTIABLE_TRANSFORM_AT THEN
@@ -166,12 +166,12 @@ let GEOJ_FIELD_DIFF_IMP_CHART = prove
     `lift t`] GEOL_FRECHET_ALONG) THEN
   REWRITE_TAC[LIFT_DROP] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[IN_INTER];
+     [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[IN_INTER];
       MATCH_MP_TAC GEOC_C1_HAS_VD_AT THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                             `J:real->bool`] THEN ASM_SIMP_TAC[];
       REWRITE_TAC[GSYM VECTOR_DERIVATIVE_WORKS] THEN ASM_SIMP_TAC[]];
-    REWRITE_TAC[has_vector_derivative] THEN MESON_TAC[]]);;
+    REWRITE_TAC[has_vector_derivative] THEN SMT_TAC[]]);;
 
 (* Continuity of trilinear expressions along curves. *)
 
@@ -250,7 +250,7 @@ let GEOJ_RIEMANN_DOT_CHART = prove
    [MATCH_MP_TAC CMPG_C1_IN_TOPSPACE THEN
     MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^N))->bool`; `J:real->bool`] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_geodesic]; ASM_MESON_TAC[CMPG_GEODESIC_C1]];
+     [ASM_SMT_TAC[mfd_geodesic]; ASM_MESON_TAC[CMPG_GEODESIC_C1]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(gamma:real->A) s`] CHART_AT) THEN

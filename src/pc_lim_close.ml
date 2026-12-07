@@ -246,7 +246,7 @@ let LIM_CURVES_STAY = prove
       SIMP_TAC[mfd_c1_curve];
       ASM SET_TAC[]];
     ALL_TAC] THEN
-  SUBGOAL_THEN `(C:A->bool) SUBSET U` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(C:A->bool) SUBSET U` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `p = (psi':B->A) (gamma(t1:real))` THEN
   SUBGOAL_THEN `(p:A) IN C /\ (psi:A->B) p = gamma(t1:real)` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "p" THEN ASM SET_TAC[]; ALL_TAC] THEN
@@ -304,7 +304,7 @@ let LIM_CURVES_STAY = prove
       ASM_SIMP_TAC[REAL_MUL_ASSOC; REAL_MUL_RINV; REAL_LT_IMP_NZ; REAL_MUL_LID] THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[];
       ASM SET_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     STRIP_TAC] THEN
   SUBGOAL_THEN `mfd_dist (top,atlas) (g:A->real^N^N) y0 p < R - R0` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LET_TRANS THEN
@@ -338,7 +338,7 @@ let LIM_CURVES_STAY = prove
     SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool) y0 p` ASSUME_TAC THENL
      [MATCH_MP_TAC MFD_JOINABLE_IN_IMP THEN EXISTS_TAC `C:A->bool` THEN ASM_REWRITE_TAC[];
       ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                    `y1:A`; `y0:A`; `p:A`] MFD_DIST_TRIANGLE) THEN
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
@@ -725,7 +725,7 @@ let LIM_BALL_OUT = prove
   REWRITE_TAC[mfd_ball; SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `w:A` THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `sqrt((&1 + dd) / (Q:num->real) k) * r = r' * inv(sqrt(Q k))` (fun th ->
-    ASM_MESON_TAC[th]) THEN
+    ASM_SMT_TAC[th]) THEN
   REWRITE_TAC[SQRT_DIV] THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `&0 < sqrt((Q:num->real) k)` MP_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT]; ALL_TAC] THEN

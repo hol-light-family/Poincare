@@ -89,7 +89,7 @@ let PDM_TENSOR_SMOOTH_COVER = prove
    [REWRITE_TAC[pde_tensor_smooth] THEN DISCH_TAC THEN X_GEN_TAC `i:num` THEN
     DISCH_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
     EXISTS_TAC `IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i))` THEN
-    ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET_TRANS];
+    ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET_TRANS];
     ALL_TAC] THEN
   DISCH_TAC THEN REWRITE_TAC[pde_tensor_smooth] THEN
   X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
@@ -128,7 +128,7 @@ let PDM_TENSOR_SMOOTH_COVER = prove
   SUBGOAL_THEN `(W:A->bool) SUBSET FST((cs:num->(A->bool)#(A->real^N)) i)` ASSUME_TAC THENL
    [EXPAND_TAC "W" THEN SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `y IN IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) z IN W` ASSUME_TAC THENL
    [EXPAND_TAC "W" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
@@ -371,12 +371,12 @@ let PDM_CUTOFF_PARTITION = prove
                       !i. i < n0 ==> (chi:num->A->real) i x <= S x`
   ASSUME_TAC THENL
    [X_GEN_TAC `x:A` THEN EXPAND_TAC "S" THEN REWRITE_TAC[] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_POS_LE THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
+     [MATCH_MP_TAC SUM_POS_LE THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[];
       X_GEN_TAC `i:num` THEN DISCH_TAC THEN
       MP_TAC(ISPECL [`{i:num}`; `{i:num | i < n0}`; `\j. (chi:num->A->real) j x`]
                     SUM_SUBSET_SIMPLE) THEN
       REWRITE_TAC[SUM_SING; FINITE_NUMSEG_LT] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_REWRITE_TAC[SUBSET; IN_SING; IN_ELIM_THM; IN_DIFF] THEN ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[SUBSET; IN_SING; IN_ELIM_THM; IN_DIFF] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x:A. x IN topspace top ==> &1 <= (S:A->real) x` ASSUME_TAC THENL
    [X_GEN_TAC `x:A` THEN DISCH_TAC THEN
@@ -1317,7 +1317,7 @@ let PDM_CHART_FIELD_SMOOTH = prove
                  `c:(A->bool)#(A->real^N)`; `c':(A->bool)#(A->real^N)`;
                  `W:real^N->real^N^N`; `SND(c':(A->bool)#(A->real^N)) x`]
                 PDM_CHART_FIELD_LOCAL) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[IN_IMAGE; IN_INTER] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[IN_IMAGE; IN_INTER] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[mpullback] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c':(A->bool)#(A->real^N)`; `c:(A->bool)#(A->real^N)`; `x:A`]
@@ -1843,11 +1843,11 @@ let PDM_PULLBACK_PIECE_BOUND = prove
       MATCH_MP_TAC PDM_CHART_TRANS_INJ THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                             `a:(A->bool)#(A->real^N)`; `b:(A->bool)#(A->real^N)`] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN EXPAND_TAC "tau" THEN
       MATCH_MP_TAC PDM_CHART_TRANS_DET THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `n:num`) THEN
   DISCH_THEN(X_CHOOSE_THEN `C:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "cv"))) THEN
@@ -1878,7 +1878,7 @@ let PDM_PULLBACK_PIECE_BOUND = prove
       (fun th -> REWRITE_TAC[th; VECTOR_MUL_LZERO; VECTOR_MUL_RZERO; VSUM_0]) THEN
     MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
     SUBGOAL_THEN `chart_inv (a:(A->bool)#(A->real^N)) z IN Kr` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `~((z:real^N) IN Kc)` THEN EXPAND_TAC "Kc" THEN
     REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `chart_inv (a:(A->bool)#(A->real^N)) z` THEN
     ASM_SIMP_TAC[];
@@ -2054,9 +2054,9 @@ let PDM_CHART_FIELD_NORM = prove
       compact((ks:num->real^N->bool) j) /\ ks j SUBSET IMAGE (SND(cs j)) (FST(cs j)) /\
       mfd_smooth atlas (\x. lift((psi:num->A->real) j x))`
     STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[pde_cover]; ALL_TAC] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[pde_cover]; ALL_TAC] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[pde_cover]; ASM_MESON_TAC[pde_cutoffs]];
+     [CONJ_TAC THENL [ASM_SMT_TAC[pde_cover]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[pde_cover]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[pde_cover]; ASM_SMT_TAC[pde_cutoffs]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(cs:num->(A->bool)#(A->real^N)) j`] PDM_CHART_INV_C) THEN
@@ -2076,13 +2076,13 @@ let PDM_CHART_FIELD_NORM = prove
       X_GEN_TAC `x:A` THEN REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(x:A) IN IMAGE (chart_inv ((cs:num->(A->bool)#(A->real^N)) j))
                                    ((ks:num->real^N->bool) j)` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC) THEN
       SUBGOAL_THEN `y IN IMAGE (SND((cs:num->(A->bool)#(A->real^N)) j)) (FST(cs j))`
       ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_SIMP_TAC[] THEN
       SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-       [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       ASM SET_TAC[]];
     ALL_TAC] THEN
   REWRITE_TAC[SKOLEM_THM] THEN
@@ -2110,7 +2110,7 @@ let PDM_CHART_FIELD_NORM = prove
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(cs:num->(A->bool)#(A->real^N)) j IN atlas`
-  ASSUME_TAC THENL [ASM_MESON_TAC[pde_cover]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[pde_cover]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) j`] PDM_CHART_OPEN_C) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -2164,7 +2164,7 @@ let PDM_CHART_FIELD_NORM = prove
                    `FST((cs:num->(A->bool)#(A->real^N)) j)`;
                    `SND((cs:num->(A->bool)#(A->real^N)) j)`;
                    `(ks:num->real^N->bool) j`] MFDC_CHART_COMPACT) THEN
-    ASM_REWRITE_TAC[PAIR] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[pde_cover];
+    ASM_REWRITE_TAC[PAIR] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[pde_cover];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC
@@ -2223,7 +2223,7 @@ let PDM_PULLBACK_PIECE_SMOOTH = prove
     MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
     UNDISCH_TAC `~((z:real^N) IN IMAGE (SND(a:(A->bool)#(A->real^N))) Kr)` THEN
     REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `chart_inv (a:(A->bool)#(A->real^N)) z` THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ASM_REWRITE_TAC[]] THEN
   SUBGOAL_THEN `compact(IMAGE (SND(a:(A->bool)#(A->real^N))) Kr)` ASSUME_TAC THENL
    [MATCH_MP_TAC PDM_CHART_IMAGE_COMPACT THEN
@@ -2441,7 +2441,7 @@ let PDM_SQNORM_INTEGRAL_VSUM_LE = prove
       X_GEN_TAC `j:B` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
       SUBGOAL_THEN `~((y:real^N) IN (k:B->real^N->bool) j)` ASSUME_TAC THENL
        [UNDISCH_TAC `~((y:real^N) IN UNIONS (IMAGE (k:B->real^N->bool) J))` THEN
-        REWRITE_TAC[IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[];
         ASM_SIMP_TAC[]];
       REWRITE_TAC[LIFT_CMUL] THEN MATCH_MP_TAC INTEGRABLE_CMUL THEN ASM_REWRITE_TAC[];
       X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN REWRITE_TAC[LIFT_DROP] THEN
@@ -2516,7 +2516,7 @@ let PDM_MNORM_LOCALIZE = prove
       ALL_TAC] THEN
     SUBGOAL_THEN `(cs:num->(A->bool)#(A->real^N)) j IN atlas /\
                   (ks:num->real^N->bool) j SUBSET IMAGE (SND(cs j)) (FST(cs j))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[pde_cover]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[pde_cover]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(cs:num->(A->bool)#(A->real^N)) j`] PDM_CHART_INV_C) THEN
     ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_IMAGE] THEN STRIP_TAC THEN
@@ -2527,7 +2527,7 @@ let PDM_MNORM_LOCALIZE = prove
   (LABEL_TAC "inL") THENL
    [REPEAT GEN_TAC THEN STRIP_TAC THEN
     USE_THEN "phi" (fun th -> MP_TAC(MP (SPEC `j:num` th) (ASSUME `(j:num) < n0`))) THEN
-    STRIP_TAC THEN ASM_MESON_TAC[];
+    STRIP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!j. j < n0 ==> (cs:num->(A->bool)#(A->real^N)) j IN atlas /\
@@ -2542,8 +2542,8 @@ let PDM_MNORM_LOCALIZE = prove
     USE_THEN "phi" (fun th -> MP_TAC(MP (SPEC `j:num` th) (ASSUME `(j:num) < n0`))) THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[pde_cover]; ASM_MESON_TAC[pde_cover]; ASM_MESON_TAC[pde_cover];
-      ASM_MESON_TAC[pde_cutoffs];
+     [ASM_SMT_TAC[pde_cover]; ASM_SMT_TAC[pde_cover]; ASM_SMT_TAC[pde_cover];
+      ASM_SMT_TAC[pde_cutoffs];
       REWRITE_TAC[SUBSET] THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
       USE_THEN "inV" (MP_TAC o SPECL [`j:num`; `x:A`]) THEN
       ANTS_TAC THENL [ASM SET_TAC[]; SIMP_TAC[]]];
@@ -2586,7 +2586,7 @@ let PDM_MNORM_LOCALIZE = prove
       X_GEN_TAC `x:A` THEN REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM; IN_INTER] THEN
       STRIP_TAC THEN CONJ_TAC THENL
        [SUBGOAL_THEN `(x:A) IN IMAGE (chart_inv (c:(A->bool)#(A->real^N))) K` MP_TAC THENL
-         [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]];
+         [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]];
         USE_THEN "inL" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]];
     ALL_TAC] THEN
   REWRITE_TAC[SKOLEM_THM] THEN

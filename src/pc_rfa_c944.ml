@@ -254,7 +254,7 @@ let RFA_C944_VIEW_SEC = prove
   ABBREV_TAC `VG = rfs_vmetric ((V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                     (real->A->real^3^3)) k) (t k + s / Q k)` THEN
   SUBGOAL_THEN `(z:B) IN W(k:num) /\ z IN topspace top` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]];
+   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(phi:num->B->A) k z IN topspace (VT:A topology)` ASSUME_TAC THENL
    [UNDISCH_TAC `mfd_diffeo (top:B topology) (atlas:((B->bool)#(B->real^3))->bool)
@@ -271,7 +271,7 @@ let RFA_C944_VIEW_SEC = prove
       can (find_term (fun t -> is_const t && fst(dest_const t) = "riemannian_metric"))
           (concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_vtop")) (concl th))) THEN
-    ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric atlas ((g:real->B->real^3^3) s)` ASSUME_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -282,7 +282,7 @@ let RFA_C944_VIEW_SEC = prove
                       (FST(chart_at atlas z))` THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `z:B`] CHART_AT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SIMP_TAC[FUN_IN_IMAGE] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+     [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM mfd_sectional] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -372,7 +372,7 @@ let RFA_C944_ALMOST_ROUND = prove
   USE_THEN "lim" (STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2c_flow_limit_with]) THEN
   SUBGOAL_THEN `~(topspace (top':B topology) = {}) /\ compact_in top' (topspace top')`
   STRIP_ASSUME_TAC THENL
-   [ASM_REWRITE_TAC[GSYM compact_space; GSYM MEMBER_NOT_EMPTY] THEN ASM_MESON_TAC[];
+   [ASM_REWRITE_TAC[GSYM compact_space; GSYM MEMBER_NOT_EMPTY] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* the views are smooth Riemannian *)
   SUBGOAL_THEN
@@ -406,7 +406,7 @@ let RFA_C944_ALMOST_ROUND = prove
     REWRITE_TAC[REAL_LE_REFL; RFA_C944_KVIEW; real_div; REAL_MUL_LZERO; REAL_ADD_RID] THEN
     SUBGOAL_THEN `(W:num->B->bool) k = topspace top'` SUBST1_TAC THENL
      [MATCH_MP_TAC SUBSET_ANTISYM THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET];
+      ASM_SMT_TAC[OPEN_IN_SUBSET];
       ALL_TAC] THEN
     SUBGOAL_THEN `--((tau:num->real) k) <= &0` (fun th -> REWRITE_TAC[th]) THENL
      [MATCH_MP_TAC(REAL_ARITH `&0 < x ==> --x <= &0`) THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN

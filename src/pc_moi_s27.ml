@@ -628,13 +628,13 @@ let MOI_S27_SPHERE_TO_PLANE = prove
     MATCH_MP_TAC LOCALLY_POLYHEDRAL_PL_POLYHEDRON THEN
     SUBGOAL_THEN `j = IMAGE (F1:real^N->real^N) (relative_frontier k)`
     SUBST1_TAC THENL
-     [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+     [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
     MATCH_MP_TAC PL_POLYHEDRON_PL_IMAGE THEN CONJ_TAC THENL
      [MP_TAC(ISPECL [`k:real^N->bool`; `&2:int`] MOI_CON_SIMPLEX_RF_FACTS) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN INT_ARITH_TAC;
         DISCH_THEN(ACCEPT_TAC o CONJUNCT1)];
-      ASM_MESON_TAC[pl_homeomorphism]];
+      ASM_SMT_TAC[pl_homeomorphism]];
     ALL_TAC] THEN
   EXISTS_TAC `k0:real^2->bool` THEN
   EXISTS_TAC `(g:real^N->real^2) o (F1:real^N->real^N) o (h:real^2->real^N)` THEN
@@ -682,11 +682,11 @@ let MOI_S27_CELL_FROM_PLANE = prove
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC LOCALLY_POLYHEDRAL_PL_POLYHEDRON THEN
     SUBGOAL_THEN `d = IMAGE (f1:real^2->real^2) k1` SUBST1_TAC THENL
-     [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+     [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
     MATCH_MP_TAC PL_POLYHEDRON_PL_IMAGE THEN CONJ_TAC THENL
      [MATCH_MP_TAC POLYTOPE_IMP_PL_POLYHEDRON THEN
-      ASM_MESON_TAC[SIMPLEX_IMP_POLYTOPE];
-      ASM_MESON_TAC[pl_homeomorphism]];
+      ASM_SMT_TAC[SIMPLEX_IMP_POLYTOPE];
+      ASM_SMT_TAC[pl_homeomorphism]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `IMAGE ((f:real^2->real^N) o (f1:real^2->real^2) o (h':real^N->real^2))
@@ -694,12 +694,12 @@ let MOI_S27_CELL_FROM_PLANE = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN `relative_frontier k1 SUBSET (k1:real^2->bool)` ASSUME_TAC THENL
      [MATCH_MP_TAC RELATIVE_FRONTIER_SUBSET THEN
-      ASM_MESON_TAC[SIMPLEX_IMP_CLOSED];
+      ASM_SMT_TAC[SIMPLEX_IMP_CLOSED];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `!x. x IN (k1:real^2->bool) ==> (h':real^N->real^2) (h x) = x`
     ASSUME_TAC THENL
-     [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+     [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
     REWRITE_TAC[IMAGE_o] THEN
     UNDISCH_TAC
      `IMAGE (h:real^2->real^N) (relative_frontier k1) = relative_frontier kk` THEN
@@ -751,7 +751,7 @@ let MOISE_273 = prove
     MAP_EVERY EXISTS_TAC
      [`interval[--vector[&2;&2]:real^2,vector[&2;&2]] DIFF
        interval(--vector[&1;&1]:real^2,vector[&1;&1])`; `g:real^N->real^2`] THEN
-    ASM_MESON_TAC[pl_homeomorphism];
+    ASM_SMT_TAC[pl_homeomorphism];
     DISJ1_TAC THEN
     MP_TAC(ISPEC `IMAGE (g:real^N->real^2) j` MOI_S27_PLANE_CELL) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN

@@ -165,7 +165,7 @@ let P2BX46_DR_GRAD = prove
          &2 * lricci G y (matrix_inv(G y) ** (lambda a. rfa_d1 pf y (basis a))) w`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `y:real^N`] LRG_METRIC_INV_FACTOR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `S:real^N^N` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `y:real^N`] LRG_METRIC_INVERTIBLE) THEN
@@ -228,7 +228,7 @@ let P2BX46_DLGRAD2_SHRINK = prove
          &2 * lricci G y (matrix_inv(G y) ** (lambda a. rfa_d1 pf y (basis a))) w`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `pf:real^N->real`; `y:real^N`;
                  `w:real^N`] P2BX46_DLGRAD2) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN SUBST1_TAC] THEN
@@ -342,7 +342,7 @@ let P2BX46_LOCAL_HAMILTON_DERIV = prove
      ==> ((\w. lift(lscalar G w + lgrad2 G pf w - pf w)) has_derivative (\v. vec 0)) (at z)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(\w. lift(lscalar (G:real^N->real^N^N) w)) differentiable at z /\
     (\w. lift(lgrad2 G pf w)) differentiable at z /\
@@ -488,7 +488,7 @@ let P2BX46_MFD_HAMILTON_GEN = prove
       SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) w IN FST c /\
                     chart_inv c w IN topspace top /\ SND c (chart_inv c w) = w`
       STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[MCF_CHART_FACTS]; ALL_TAC] THEN
+       [ASM_SMT_TAC[MCF_CHART_FACTS]; ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `c:(A->bool)#(A->real^N)`;
                      `chart_inv (c:(A->bool)#(A->real^N)) w`] RFA_SH_QR_CHART) THEN
@@ -499,7 +499,7 @@ let P2BX46_MFD_HAMILTON_GEN = prove
                      `c:(A->bool)#(A->real^N)`; `g:A->real^N^N`; `f:A->real`;
                      `chart_inv (c:(A->bool)#(A->real^N)) w`] P2BX46_LGRAD2_CHART) THEN
       ANTS_TAC THENL
-       [ASM_REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[CHART_AT];
+       [ASM_REWRITE_TAC[IN_INTER] THEN ASM_SMT_TAC[CHART_AT];
         DISCH_THEN SUBST1_TAC] THEN
       MAP_EVERY EXPAND_TAC ["Gc"; "fc"] THEN ASM_REWRITE_TAC[];
       ALL_TAC] THEN
@@ -513,7 +513,7 @@ let P2BX46_MFD_HAMILTON_GEN = prove
       REWRITE_TAC[LIFT_EQ] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
       UNDISCH_TAC `ball(z:real^N,d) SUBSET IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
       REWRITE_TAC[SUBSET; IN_BALL] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_MESON_TAC[DIST_SYM];
+      ASM_SMT_TAC[DIST_SYM];
       ALL_TAC] THEN
     MATCH_MP_TAC P2BX46_LOCAL_HAMILTON_DERIV THEN
     EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
@@ -529,7 +529,7 @@ let P2BX46_MFD_HAMILTON_GEN = prove
   FIRST_X_ASSUM(X_CHOOSE_TAC `x0:A` o REWRITE_RULE[GSYM MEMBER_NOT_EMPTY]) THEN
   EXISTS_TAC `(h:A->real) x0` THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(h:A->real) x = h x0` MP_TAC THENL
-   [ASM_MESON_TAC[]; EXPAND_TAC "h" THEN REWRITE_TAC[]]);;
+   [ASM_SMT_TAC[]; EXPAND_TAC "h" THEN REWRITE_TAC[]]);;
 
 
 (* ========================================================================= *)
@@ -576,7 +576,7 @@ let P2BX46_GEO_F2 = prove
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `J:real->bool`; `U:A->bool`; `t:real`]
                 GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "near"))) THEN
   SUBGOAL_THEN
    `!s. abs(s - t) < d
@@ -727,7 +727,7 @@ let P2BX46_GEO_F1 = prove
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `J:real->bool`; `U:A->bool`; `t:real`]
                 GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "near"))) THEN
   SUBGOAL_THEN
    `!s. abs(s - t) < d
@@ -1013,7 +1013,7 @@ let P2BX46_F_GEO_LOWER = prove
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_tnorm (g:A->real^N^N) p v = d` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!s. s IN J
         ==> mfd_vel atlas (gam:real->A) s dot ((g:A->real^N^N)(gam s) ** mfd_vel atlas gam s) =
@@ -1035,7 +1035,7 @@ let P2BX46_F_GEO_LOWER = prove
    [ASM_REWRITE_TAC[IN_UNIV; REAL_LT_01] THEN CONJ_TAC THENL
      [ASM_REAL_ARITH_TAC;
       REWRITE_TAC[IN_UNION; mfd_ball; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]];
+      ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]];
     ASM_REWRITE_TAC[] THEN STRIP_TAC] THEN
   MP_TAC(ISPECL [`\t. (f:A->real)((gam:real->A) t)`;
                  `real_derivative (\s. (f:A->real)((gam:real->A) s))`;
@@ -1081,7 +1081,7 @@ let P2BX46_F_GEO_LOWER = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `f:A->real`; `chart_at (atlas:((A->bool)#(A->real^N))->bool) (p:A)`]
     RFA_SH_CHART_DATA) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[CHART_AT]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[CHART_AT]; STRIP_TAC] THEN
   MP_TAC(ISPECL [`IMAGE (SND(chart_at (atlas:((A->bool)#(A->real^N))->bool) (p:A)))
                          (FST(chart_at atlas p))`;
                  `metric_local atlas (chart_at (atlas:((A->bool)#(A->real^N))->bool) (p:A))
@@ -1157,7 +1157,7 @@ let P2BX46_HAMILTON_BOUNDS = prove
   FIRST_X_ASSUM(MP_TAC o SPEC `x:A`) THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `f:A->real`; `x:A`] P2BX46_GRAD2_POS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[p2b_shrinker]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[p2b_shrinker]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC);;
 
 (* MT (9.24) globally: f >= d(p,x)^2/4 - C1 d(p,x) - C0. *)
@@ -1283,6 +1283,6 @@ let P2BX46_F_PROPER = prove
    [ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `\x:A. lift((f:A->real) x)`] MFD_SMOOTH_ON_TOPSPACE) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     REWRITE_TAC[CONTINUOUS_MAP_EQ_DROP; o_DEF; LIFT_DROP; ETA_AX]]);;
 

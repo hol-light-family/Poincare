@@ -1609,7 +1609,7 @@ let CMCY_PD_GDOT = prove
                        G(p + c % v z) ** partial_derivative i b z))`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP CMCY_HASD_GDOT) THEN CONJ_TAC THENL
-   [REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[];
     FIRST_X_ASSUM(fun th -> REWRITE_TAC[MATCH_MP PARTIAL_DERIVATIVE_HAS_DERIVATIVE_UNIQUE th]) THEN
     REWRITE_TAC[mderiv; partial_derivative]]);;
 
@@ -1680,7 +1680,7 @@ let CMCY_HOPF_PT = prove
   SUBGOAL_THEN `partial_derivative 2 (partial_derivative 1 (v:real^2->real^K)) z =
                 partial_derivative 1 (partial_derivative 2 v) z` SUBST1_TAC THENL
    [MATCH_MP_TAC PARTIAL_DERIVATIVE_SYM THEN EXISTS_TAC `O:real^2->bool` THEN
-    ASM_REWRITE_TAC[DIMINDEX_2; ARITH] THEN ASM_MESON_TAC[smooth_map_on];
+    ASM_REWRITE_TAC[DIMINDEX_2; ARITH] THEN ASM_SMT_TAC[smooth_map_on];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`G:real^K->real^K^K`; `p + c % (v:real^2->real^K) z`] LRG_MDERIV_LINEAR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(fun th -> REWRITE_TAC[CONJUNCT2 th]) THEN
@@ -1821,7 +1821,7 @@ let CMCY_HOPF_CONST = prove
     REWRITE_TAC[VECTOR_SUB_REFL] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`\q. partial_derivative 2 (mm:real^2->real^1) (vector[t; drop q])`;
                    `--(&2)`; `interval[vec 0:real^1,lift(&2 * pi)]`] INTEGRAL_CMUL) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[integrable_on]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[integrable_on]; ALL_TAC] THEN
     REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
     FIRST_ASSUM(SUBST1_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN
     REWRITE_TAC[VECTOR_MUL_RZERO; DROP_VEC];

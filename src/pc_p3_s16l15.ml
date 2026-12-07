@@ -1617,7 +1617,7 @@ let P3N_CAP_EXIT = prove
       can (find_term (fun t -> t = `tauq:real`)) (concl th))) THEN
     ANTS_TAC THENL [UNDISCH_TAC `t2:real = tauq` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
                     ASM_REWRITE_TAC[];
-                    ASM_MESON_TAC[]];
+                    ASM_SMT_TAC[]];
     ALL_TAC] THEN
   EXISTS_TAC `t2:real` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `s:real` THEN STRIP_TAC THEN ASM_CASES_TAC `s:real = t2` THENL
@@ -1800,11 +1800,11 @@ let P3N_1615_CANON = prove
   MATCH_MP_TAC REAL_LE_INV2 THEN CONJ_TAC THENL
    [MATCH_MP_TAC REAL_POW_LT THEN
     UNDISCH_TAC `rs' (SUC i) = (r':real)` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-    ASM_MESON_TAC[p3_seq_ok];
+    ASM_SMT_TAC[p3_seq_ok];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_POW_LE2 THEN CONJ_TAC THENL
    [UNDISCH_TAC `rs' (SUC i) = (r':real)` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-    ASM_MESON_TAC[p3_seq_ok; REAL_LT_IMP_LE];
+    ASM_SMT_TAC[p3_seq_ok; REAL_LT_IMP_LE];
     ALL_TAC] THEN
   UNDISCH_TAC `rs' (SUC i) = (r':real)` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
   REWRITE_TAC[p3_stepf] THEN

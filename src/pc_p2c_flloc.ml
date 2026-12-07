@@ -308,7 +308,7 @@ let P2CV_ONE_BASIC = prove
   UNDISCH_TAC `p2cv_one (V:p2cvv3) (top:B topology,atlas) Wb (f:B->A) t0 q` THEN
   REWRITE_TAC[p2cv_one] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in (rfs_vtop (V:p2cvv3) t0) (IMAGE (f:B->A) Wb)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(SPEC `V:p2cvv3` P2CV_RV_SVS) THEN
   ASM_REWRITE_TAC[p2a_svs; P2A_VIEW_PROJ_3] THEN
@@ -416,7 +416,7 @@ let P2CV_SLICE0 = prove
   REWRITE_TAC[mfd_diffeo] THEN
   DISCH_THEN(MP_TAC o MATCH_MP OPEN_IN_SUBSET o CONJUNCT1 o CONJUNCT2) THEN
   SUBGOAL_THEN `(phi:num->B->A) n xl IN IMAGE (phi n) ((W:num->B->bool) n)` MP_TAC THENL
-   [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[]; SET_TAC[]]);;
+   [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[]; SET_TAC[]]);;
 
 (* Each member of the sequence is a single-flow setting. *)
 
@@ -427,7 +427,7 @@ let P2CV_HYP_ONE = prove
   REPEAT GEN_TAC THEN
   DISCH_THEN(CONJUNCTS_THEN2 (STRIP_ASSUME_TAC o MATCH_MP P2CV_HYP_BASIC) ASSUME_TAC) THEN
   SUBGOAL_THEN `(W:num->B->bool) m SUBSET W n` ASSUME_TAC THENL
-   [MATCH_MP_TAC P2CV_W_MONO THEN EXISTS_TAC `top:B topology` THEN ASM_MESON_TAC[];
+   [MATCH_MP_TAC P2CV_W_MONO THEN EXISTS_TAC `top:B topology` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[p2cv_one] THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN EXISTS_TAC `xl:B` THEN ASM_REWRITE_TAC[];
@@ -471,7 +471,7 @@ let P2CV_TIME0 = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_TAC `psi:A->B`)) THEN
   SUBGOAL_THEN `(y:B) IN topspace (top:B topology)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `y:B`]
                 CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -523,7 +523,7 @@ let P2CV_CHART_PARAM = prove
       ASM_REWRITE_TAC[PAIR];
       MATCH_MP_TAC P2CA_CHART_IMAGE_OPEN_C THEN
       MAP_EVERY EXISTS_TAC [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`] THEN
-      ASM_MESON_TAC[mfd_diffeo];
+      ASM_SMT_TAC[mfd_diffeo];
       SET_TAC[]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTER] THEN ASM_SIMP_TAC[]]);;
 
@@ -682,7 +682,7 @@ let P2CV_VFAM_GEN = prove
          rfs_pullback (rfs_vatlas V s) (chart_inv (U,psi)) (rfs_vmetric V s) z`,
   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[p2c_vfam; ETA_AX] THEN
   SUBGOAL_THEN `open_in (rfs_vtop (V:p2cvv3) b) W` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   MP_TAC(ISPECL [`rfs_vtop (V:p2cvv3) b`; `rfs_vatlas (V:p2cvv3) b`; `U:A->bool`;
                  `psi:A->real^3`; `W:A->bool`;
                  `mfd_pullback_metric (rfs_vatlas (V:p2cvv3) b) (rfs_vatlas V s) (\y:A. y)
@@ -761,7 +761,7 @@ let P2CV_LOCAL_REP = prove
     MATCH_MP_TAC P2CV_SLICE_DIFFEO2 THEN
     MAP_EVERY EXISTS_TAC [`(t0:real) + a' / q`; `(t0:real) + b / q`] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN
-    TRY(ASM_REAL_ARITH_TAC THEN NO_TAC) THEN ASM_MESON_TAC[mfd_diffeo];
+    TRY(ASM_REAL_ARITH_TAC THEN NO_TAC) THEN ASM_SMT_TAC[mfd_diffeo];
     ALL_TAC] THEN
   SUBGOAL_THEN `?xb:B. xb IN FST(c:(B->bool)#(B->real^3)) /\ xb IN (Wb:B->bool) /\
                        SND c xb = z0`
@@ -778,7 +778,7 @@ let P2CV_LOCAL_REP = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_TAC `psib:A->B`)) THEN
   ABBREV_TAC `R = IMAGE (f:B->A) (Wb:B->bool)` THEN
   SUBGOAL_THEN `open_in (rfs_vtop (V:p2cvv3) (t0 + b / q)) R` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:B->A) xb IN R` ASSUME_TAC THENL
    [EXPAND_TAC "R" THEN MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:B->A) xb IN
@@ -1221,7 +1221,7 @@ let P2CV_BOT_EXT = prove
   DISCH_THEN(X_CHOOSE_TAC `psi0:A->B`) THEN
   ABBREV_TAC `R = IMAGE (f:B->A) (Wb:B->bool)` THEN
   SUBGOAL_THEN `open_in (rfs_vtop (V:p2cvv3) (t0 + &0 / q)) R` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN
    `ricci_flow_from (subtopology (rfs_vtop (V:p2cvv3) (t0 + b / q)) R,
                      restrict_atlas (rfs_vatlas V (t0 + b / q)) R)
@@ -1558,7 +1558,7 @@ let P2CV_QF_COMPARE = prove
     DISCH_THEN(MP_TAC o SPEC `(h:real^3->real^3) y` o last o CONJUNCTS) THEN
     ASM_REWRITE_TAC[] THEN EXPAND_TAC "L" THEN REWRITE_TAC[] THEN STRIP_TAC THEN
     ASM_CASES_TAC `w:real^3 = vec 0` THENL
-     [ASM_REWRITE_TAC[DOT_LZERO; REAL_LE_REFL]; ASM_MESON_TAC[REAL_LT_IMP_LE]];
+     [ASM_REWRITE_TAC[DOT_LZERO; REAL_LE_REFL]; ASM_SMT_TAC[REAL_LT_IMP_LE]];
     ALL_TAC] THEN
   USE_THEN "qf" (fun th -> ASM_SIMP_TAC[th]) THEN
   USE_THEN "cmp" (MP_TAC o C MP (CONJ (ASSUME `a' < s1`) (ASSUME `s1 <= b`)) o
@@ -1843,7 +1843,7 @@ let P2CV_P_FIELD_AT = prove
                      `(t0:real) + a' / q`; `(t0:real) + b / q`;
                      `(t0:real) + s / q`] P2CV_PERSISTS_AT) THEN
       ASM_SIMP_TAC[];
-      SUBGOAL_THEN `s = &0` SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBGOAL_THEN `s = &0` SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[P2CV_DIV_LZERO; REAL_ADD_RID]];
     ALL_TAC] THEN
   MP_TAC(ISPECL (p2cv_ov @ [`s:real`; `psi:A->B`;
@@ -2005,7 +2005,7 @@ let P2CV_QF_TIME0 = prove
   USE_THEN "N1" (MP_TAC o SPECL [`n:num`; `y:B`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC; DISCH_TAC] THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `y:B`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL (p2cv_hv @ [`n:num`]) P2CV_SLICE0) THEN

@@ -109,7 +109,7 @@ let CMPFV_DINI_RIGHT = prove
        [USE_THEN "infge" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     SUBGOAL_THEN `s <= t /\ a <= t /\ t <= b /\ (f:real->real) a + e * (t - a) + e < f t`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `t:real` o check (fun th ->
       can (find_term (fun u -> u = `abs(x' - s) < d`)) (concl th))) THEN
     ANTS_TAC THENL
@@ -168,7 +168,7 @@ let CMPFV_DINI_RIGHT = prove
   USE_THEN "infge" MATCH_MP_TAC THEN
   X_GEN_TAC `t:real` THEN DISCH_TAC THEN
   SUBGOAL_THEN `s <= t /\ a <= t /\ t <= b /\ (f:real->real) a + e * (t - a) + e < f t`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[GSYM REAL_NOT_LT] THEN DISCH_TAC THEN
   ASM_CASES_TAC `t:real = s` THENL
    [UNDISCH_TAC `(f:real->real) a + e * (t - a) + e < f t` THEN
@@ -444,7 +444,7 @@ let CMPFV_PB_SETUP = prove
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `X:real^N` THEN
@@ -544,7 +544,7 @@ let CMPFV_BARRIER = prove
                  `g:A->real^N^N`] MFD_HOPF_RINOW) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(LABEL_TAC "max" o CONJUNCT2) THEN
   SUBGOAL_THEN `(gamma:real->A) u IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
   ABBREV_TAC `z = (gamma:real->A) u` THEN
   ABBREV_TAC `L = mfd_tnorm (g:A->real^N^N) z v` THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -623,7 +623,7 @@ let CMPFV_BARRIER = prove
      `mfd_joinable (top,atlas) bp (y:A) /\
       mfd_dist (top,atlas) (g:A->real^N^N) bp y <=
       norm((Fi:real^N->real^N)(SND(chart_at (atlas:((A->bool)#(A->real^N))->bool) (z:A)) y))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `mfd_dist (top,atlas) (g:A->real^N^N) p bp + mfd_dist (top,atlas) g bp y` THEN
     CONJ_TAC THENL
@@ -750,7 +750,7 @@ let CMPFV_F_CONT = prove
     SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
     MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN EXISTS_TAC `top:A topology` THEN
     CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve];
+     [ASM_SMT_TAC[mfd_c1_curve];
       MATCH_MP_TAC MFD_DIST_CONTINUOUS_RIGHT THEN ASM_REWRITE_TAC[]];
     MATCH_MP_TAC REAL_CONTINUOUS_ON_LMUL THEN
     REWRITE_TAC[REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
@@ -967,7 +967,7 @@ let CMPFV_ZEROS_CLOSED = prove
   CONJ_TAC THENL
    [ALL_TAC; REWRITE_TAC[GSYM REAL_CLOSED_IN; REAL_CLOSED_REAL_INTERVAL]] THEN
   MATCH_MP_TAC CLOSED_IN_CONTINUOUS_MAP_PREIMAGE THEN EXISTS_TAC `top:A topology` THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   MP_TAC(ISPEC `top:A topology` HAUSDORFF_IMP_T1_SPACE) THEN
   ASM_REWRITE_TAC[T1_SPACE_CLOSED_IN_SING] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_REWRITE_TAC[]);;
@@ -1011,10 +1011,10 @@ let CMPFV_ZERO_BEFORE = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN EXISTS_TAC `r1:real` THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `u1 = inf(Z:real->bool)` THEN STRIP_TAC THEN
   SUBGOAL_THEN `r1 <= u1 /\ u1 <= r0 /\ (gamma:real->A) u1 = p` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `r1 < u1` ASSUME_TAC THENL
    [REWRITE_TAC[REAL_LT_LE] THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[];
+    DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `p:A`; `gamma:real->A`; `a:real`; `b:real`;
@@ -1116,7 +1116,7 @@ let CMPFV_FIRST_VARIATION_GEN = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN EXISTS_TAC `t:real` THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `u2 = sup(Z:real->bool)` THEN STRIP_TAC THEN
   SUBGOAL_THEN `s <= u2 /\ u2 <= t /\ (gamma:real->A) u2 = p` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!r. s <= r /\ r <= u2 ==> (gamma:real->A) r = p` ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC CMPFV_ZERO_BEFORE THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;

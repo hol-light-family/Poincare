@@ -213,12 +213,12 @@ let MOI_CEL_CELL_EXTENSION = prove
     IMAGE (h:real^N->real^M) bs = bt`
   STRIP_ASSUME_TAC THENL
    [RULE_ASSUM_TAC(REWRITE_RULE[pl_homeomorphism; homeomorphism]) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `relative_frontier ks SUBSET (ks:real^N->bool) /\
                 relative_frontier kt SUBSET (kt:real^M->bool)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[RELATIVE_FRONTIER_SUBSET; SIMPLEX_IMP_CLOSED]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RELATIVE_FRONTIER_SUBSET; SIMPLEX_IMP_CLOSED]; ALL_TAC] THEN
   EXISTS_TAC `(ft:real^M->real^M) o (ff:real^N->real^M) o (gs:real^N->real^N)`
   THEN
   EXISTS_TAC `((fs:real^N->real^N) o (gg:real^M->real^N)) o (gt:real^M->real^M)`
@@ -236,7 +236,7 @@ let MOI_CEL_CELL_EXTENSION = prove
   REWRITE_TAC[FORALL_IN_IMAGE; o_THM] THEN
   X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(gs:real^N->real^N) (fs y) = y` SUBST1_TAC THENL
-   [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(ff:real^N->real^M) y = gt ((h:real^N->real^M) (fs (y:real^N)))`
   SUBST1_TAC THENL [ASM_SIMP_TAC[o_THM]; ALL_TAC] THEN
   SUBGOAL_THEN `(h:real^N->real^M) (fs (y:real^N)) IN bt` MP_TAC THENL
@@ -247,7 +247,7 @@ let MOI_CEL_CELL_EXTENSION = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[IN_IMAGE] THEN
   DISCH_THEN(X_CHOOSE_THEN `z:real^M` STRIP_ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[] THEN AP_TERM_TAC THEN ASM_MESON_TAC[SUBSET]);;
+  ASM_REWRITE_TAC[] THEN AP_TERM_TAC THEN ASM_SMT_TAC[SUBSET]);;
 
 (* ========================================================================= *)
 (* The combinatorics of labelled cells (faces, injectivity of maps that are  *)
@@ -351,28 +351,28 @@ let MOI_CEL_INJECTIVE_UNIONS = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
      [SUBGOAL_THEN `IMAGE (f:real^N->real^M) (a (l:L)) = b l`
-        (SUBST1_TAC o SYM) THENL [ASM_MESON_TAC[]; ALL_TAC];
+        (SUBST1_TAC o SYM) THENL [ASM_SMT_TAC[]; ALL_TAC];
       ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `IMAGE (f:real^N->real^M) (a (m:L)) = b m`
-        (SUBST1_TAC o SYM) THENL [ASM_MESON_TAC[]; ALL_TAC]] THEN
+        (SUBST1_TAC o SYM) THENL [ASM_SMT_TAC[]; ALL_TAC]] THEN
     MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?n:L. (face:L->L->bool) l n /\ face m n /\
           (f:real^N->real^M) x IN (b:L->real^M->bool) n`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `(P:L->bool) n` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(P:L->bool) n` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `?z:real^N. z IN a (n:L) /\ (f:real^N->real^M) z = f x`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(f:real^N->real^M) x IN (b:L->real^M->bool) n` THEN
     SUBGOAL_THEN `IMAGE (f:real^N->real^M) (a (n:L)) = b n`
-      (SUBST1_TAC o SYM) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      (SUBST1_TAC o SYM) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[IN_IMAGE] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(z:real^N) IN a (l:L) /\ z IN a (m:L)` STRIP_ASSUME_TAC THENL
    [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `x:real^N = z /\ y = z` (fun th -> REWRITE_TAC[th]) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 4. The boundary of a cell: a map with the induction hypothesis below the *)
@@ -398,7 +398,7 @@ let MOI_CEL_BOUNDARY_PLH = prove
                               (f,g)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `!m:L. (face:L->L->bool) l m /\ ~(m = l) ==> (d:L->num) m < d l`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!m:L. closed ((a:L->real^N->bool) m)` ASSUME_TAC THENL
    [X_GEN_TAC `m:L` THEN
     FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_CEL_CELL_COMPACT o SPEC `m:L`)
@@ -412,7 +412,7 @@ let MOI_CEL_BOUNDARY_PLH = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_CEL_PL_MAP_ON_UNIONS_LF_INDEXED THEN
     REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
       UNDISCH_TAC
        `(x:real^N) IN UNIONS {(a:L->real^N->bool) m | m |
@@ -424,7 +424,7 @@ let MOI_CEL_BOUNDARY_PLH = prove
       (UNIONS {(a:L->real^N->bool) m | m | (face:L->L->bool) l m /\ ~(m = l)}) =
     UNIONS {(b:L->real^3->bool) m | m | face l m /\ ~(m = l)}`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC MOI_CEL_IMAGE_UNIONS THEN REWRITE_TAC[] THEN ASM_MESON_TAC[];
+   [MATCH_MP_TAC MOI_CEL_IMAGE_UNIONS THEN REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!x y. x IN UNIONS {(a:L->real^N->bool) m | m |
@@ -436,13 +436,13 @@ let MOI_CEL_BOUNDARY_PLH = prove
    [MATCH_MP_TAC MOI_CEL_INJ_SUBSET THEN
     EXISTS_TAC `UNIONS {(a:L->real^N->bool) m | (d:L->num) m < d l}` THEN
     CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET; UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[SUBSET; UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`a:L->real^N->bool`; `b:L->real^3->bool`; `face:L->L->bool`;
                    `f:real^N->real^3`; `\m:L. (d:L->num) m < d l`]
       MOI_CEL_INJECTIVE_UNIONS) THEN
     REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[LT_TRANS];
+    ASM_SMT_TAC[LT_TRANS];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`UNIONS {(a:L->real^N->bool) m | m | (face:L->L->bool) l m /\ ~(m = l)}`;
@@ -501,9 +501,9 @@ let MOI_CEL_EXTEND_ONE = prove
   THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [homeomorphism]) THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 6. Gluing the extensions over the cells of dimension k.                  *)
@@ -537,15 +537,15 @@ let MOI_CEL_GLUE_STEP = prove
     SUBGOAL_THEN
      `?n:L. (face:L->L->bool) l n /\ face m n /\
             (x:real^N) IN (a:L->real^N->bool) n`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `~(n:L = l)` ASSUME_TAC THENL
      [DISCH_THEN SUBST_ALL_TAC THEN
       SUBGOAL_THEN `(l:L) = m \/ (d:L->num) l < d m` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       STRIP_TAC THENL
        [FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_ARITH_TAC; ASM_ARITH_TAC];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!l l' x. (d:L->num) l = k /\ d l' = k /\
@@ -557,15 +557,15 @@ let MOI_CEL_GLUE_STEP = prove
     SUBGOAL_THEN
      `?n:L. (face:L->L->bool) l n /\ face l' n /\
             (x:real^N) IN (a:L->real^N->bool) n`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `~(n:L = l) /\ ~(n = l')` STRIP_ASSUME_TAC THENL
      [CONJ_TAC THEN DISCH_THEN SUBST_ALL_TAC THENL
        [SUBGOAL_THEN `(d:L->num) l < d l'` MP_TAC THENL
-         [ASM_MESON_TAC[]; ASM_ARITH_TAC];
+         [ASM_SMT_TAC[]; ASM_ARITH_TAC];
         SUBGOAL_THEN `(d:L->num) l' < d l` MP_TAC THENL
-         [ASM_MESON_TAC[]; ASM_ARITH_TAC]];
+         [ASM_SMT_TAC[]; ASM_ARITH_TAC]];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?lab:real^N->L.
@@ -584,13 +584,13 @@ let MOI_CEL_GLUE_STEP = prove
                  then (ff:L->real^N->real^3) (lab x) x
                  else (f:real^N->real^3) x` THEN
     REWRITE_TAC[] THEN CONJ_TAC THEN REPEAT STRIP_TAC THEN
-    COND_CASES_TAC THEN ASM_MESON_TAC[];
+    COND_CASES_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `g:real^N->real^3` THEN X_GEN_TAC `l:L` THEN
   REWRITE_TAC[LT] THEN STRIP_TAC THEN MATCH_MP_TAC MOI_CEL_TRANSFER THENL
    [EXISTS_TAC `(ff:L->real^N->real^3) l`;
     EXISTS_TAC `f:real^N->real^3`] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 7. The induction over the skeleta.                                        *)
@@ -683,7 +683,7 @@ let MOISE_CELL_ASSEMBLY = prove
         (!x y. x IN a l /\ y IN a l /\ f x = f y ==> x = y)`
   ASSUME_TAC THENL
    [X_GEN_TAC `l:L` THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[ARITH_RULE `n <= 3 ==> n < 4`];
+    ASM_SMT_TAC[ARITH_RULE `n <= 3 ==> n < 4`];
     ALL_TAC] THEN
   SUBGOAL_THEN `!l:L. closed ((a:L->real^N->bool) l)` ASSUME_TAC THENL
    [X_GEN_TAC `l:L` THEN
@@ -807,29 +807,29 @@ let MOI_CEL_ON_INJECTIVE_UNIONS = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
      [SUBGOAL_THEN `IMAGE (f:real^N->real^M) (a (l:L)) = b l`
-        (SUBST1_TAC o SYM) THENL [ASM_MESON_TAC[]; ALL_TAC];
+        (SUBST1_TAC o SYM) THENL [ASM_SMT_TAC[]; ALL_TAC];
       ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `IMAGE (f:real^N->real^M) (a (m:L)) = b m`
-        (SUBST1_TAC o SYM) THENL [ASM_MESON_TAC[]; ALL_TAC]] THEN
+        (SUBST1_TAC o SYM) THENL [ASM_SMT_TAC[]; ALL_TAC]] THEN
     MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?n:L. (face:L->L->bool) l n /\ face m n /\
           (f:real^N->real^M) x IN (b:L->real^M->bool) n`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(n:L) IN lab /\ (P:L->bool) n` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `?z:real^N. z IN a (n:L) /\ (f:real^N->real^M) z = f x`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(f:real^N->real^M) x IN (b:L->real^M->bool) n` THEN
     SUBGOAL_THEN `IMAGE (f:real^N->real^M) (a (n:L)) = b n`
-      (SUBST1_TAC o SYM) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      (SUBST1_TAC o SYM) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[IN_IMAGE] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(z:real^N) IN a (l:L) /\ z IN a (m:L)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `x:real^N = z /\ y = z` (fun th -> REWRITE_TAC[th]) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 4. The boundary of a cell of lab is mapped PL homeomorphically by a map  *)
@@ -860,7 +860,7 @@ let MOI_CEL_ON_BOUNDARY_PLH = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `!m:L. (face:L->L->bool) l m /\ ~(m = l)
                       ==> m IN lab /\ (d:L->num) m < d l`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!m:L. m IN lab ==> closed ((a:L->real^N->bool) m)`
   ASSUME_TAC THENL
    [X_GEN_TAC `m:L` THEN DISCH_TAC THEN
@@ -868,13 +868,13 @@ let MOI_CEL_ON_BOUNDARY_PLH = prove
      `pl_cell_with_boundary ((d:L->num) m) ((a:L->real^N->bool) m)
         (UNIONS {a n | n | (face:L->L->bool) m n /\ ~(n = m)})`
     (fun th -> STRIP_ASSUME_TAC(MATCH_MP MOI_CEL_CELL_COMPACT th)) THENL
-     [ASM_MESON_TAC[]; ASM_SIMP_TAC[COMPACT_IMP_CLOSED]];
+     [ASM_SMT_TAC[]; ASM_SIMP_TAC[COMPACT_IMP_CLOSED]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `pl_cell_with_boundary ((d:L->num) l) ((a:L->real^N->bool) l)
       (UNIONS {a m | m | (face:L->L->bool) l m /\ ~(m = l)})`
   (fun th -> STRIP_ASSUME_TAC(MATCH_MP MOI_CEL_CELL_COMPACT th)) THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `pl_map_on (UNIONS {(a:L->real^N->bool) m | m |
                        (face:L->L->bool) l m /\ ~(m = l)})
@@ -882,7 +882,7 @@ let MOI_CEL_ON_BOUNDARY_PLH = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_CEL_ON_PL_MAP_ON_UNIONS_LF_INDEXED THEN
     REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       ALL_TAC] THEN
     X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:real^N) IN UNIONS {(a:L->real^N->bool) l | l IN lab}`
@@ -890,21 +890,21 @@ let MOI_CEL_ON_BOUNDARY_PLH = prove
      [UNDISCH_TAC
        `(x:real^N) IN UNIONS {(a:L->real^N->bool) m | m |
                               (face:L->L->bool) l m /\ ~(m = l)}` THEN
-      REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `w:real^N->bool` THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC FINITE_SUBSET THEN
     EXISTS_TAC `{m:L | m IN lab /\ ~((a:L->real^N->bool) m INTER w = {})}` THEN
     ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `IMAGE (f:real^N->real^3)
       (UNIONS {(a:L->real^N->bool) m | m | (face:L->L->bool) l m /\ ~(m = l)}) =
     UNIONS {(b:L->real^3->bool) m | m | face l m /\ ~(m = l)}`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC MOI_CEL_IMAGE_UNIONS THEN REWRITE_TAC[] THEN ASM_MESON_TAC[];
+   [MATCH_MP_TAC MOI_CEL_IMAGE_UNIONS THEN REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!x y. x IN UNIONS {(a:L->real^N->bool) m | m |
@@ -917,7 +917,7 @@ let MOI_CEL_ON_BOUNDARY_PLH = prove
     EXISTS_TAC
      `UNIONS {(a:L->real^N->bool) m | m IN lab /\ (d:L->num) m < d l}` THEN
     CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET; UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[SUBSET; UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`lab:L->bool`; `a:L->real^N->bool`; `b:L->real^3->bool`;
                    `face:L->L->bool`; `f:real^N->real^3`;
@@ -925,9 +925,9 @@ let MOI_CEL_ON_BOUNDARY_PLH = prove
       MOI_CEL_ON_INJECTIVE_UNIONS) THEN
     REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
     REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THENL
-     [ASM_MESON_TAC[];
-      ASM_MESON_TAC[LT_TRANS];
-      ASM_MESON_TAC[]];
+     [ASM_SMT_TAC[];
+      ASM_SMT_TAC[LT_TRANS];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`UNIONS {(a:L->real^N->bool) m | m | (face:L->L->bool) l m /\ ~(m = l)}`;
@@ -979,7 +979,7 @@ let MOI_CEL_ON_EXTEND_ONE = prove
       (UNIONS {a m | m | (face:L->L->bool) l m /\ ~(m = l)}) /\
     pl_cell_with_boundary (d l) ((b:L->real^3->bool) l)
       (UNIONS {b m | m | face l m /\ ~(m = l)})`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`(d:L->num) l`; `(a:L->real^N->bool) l`;
     `UNIONS {(a:L->real^N->bool) m | m | (face:L->L->bool) l m /\ ~(m = l)}`;
@@ -995,9 +995,9 @@ let MOI_CEL_ON_EXTEND_ONE = prove
   THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [homeomorphism]) THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 6. Gluing the extensions over the cells of lab of dimension k.           *)
@@ -1033,15 +1033,15 @@ let MOI_CEL_ON_GLUE_STEP = prove
     SUBGOAL_THEN
      `?n:L. (face:L->L->bool) l n /\ face m n /\
             (x:real^N) IN (a:L->real^N->bool) n`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `~(n:L = l)` ASSUME_TAC THENL
      [DISCH_THEN SUBST_ALL_TAC THEN
       SUBGOAL_THEN `(l:L) = m \/ (d:L->num) l < d m` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       STRIP_TAC THENL
        [FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_ARITH_TAC; ASM_ARITH_TAC];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!l l' x. l IN lab /\ l' IN lab /\ (d:L->num) l = k /\ d l' = k /\
@@ -1053,15 +1053,15 @@ let MOI_CEL_ON_GLUE_STEP = prove
     SUBGOAL_THEN
      `?n:L. (face:L->L->bool) l n /\ face l' n /\
             (x:real^N) IN (a:L->real^N->bool) n`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `~(n:L = l) /\ ~(n = l')` STRIP_ASSUME_TAC THENL
      [CONJ_TAC THEN DISCH_THEN SUBST_ALL_TAC THENL
        [SUBGOAL_THEN `(d:L->num) l < d l'` MP_TAC THENL
-         [ASM_MESON_TAC[]; ASM_ARITH_TAC];
+         [ASM_SMT_TAC[]; ASM_ARITH_TAC];
         SUBGOAL_THEN `(d:L->num) l' < d l` MP_TAC THENL
-         [ASM_MESON_TAC[]; ASM_ARITH_TAC]];
+         [ASM_SMT_TAC[]; ASM_ARITH_TAC]];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?lb:real^N->L.
@@ -1082,13 +1082,13 @@ let MOI_CEL_ON_GLUE_STEP = prove
                  then (ff:L->real^N->real^3) ((lb:real^N->L) x) x
                  else (f:real^N->real^3) x` THEN
     REWRITE_TAC[] THEN CONJ_TAC THEN REPEAT STRIP_TAC THEN
-    COND_CASES_TAC THEN ASM_MESON_TAC[];
+    COND_CASES_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `g:real^N->real^3` THEN X_GEN_TAC `l:L` THEN
   REWRITE_TAC[LT] THEN STRIP_TAC THEN MATCH_MP_TAC MOI_CEL_TRANSFER THENL
    [EXISTS_TAC `(ff:L->real^N->real^3) l`;
     EXISTS_TAC `f:real^N->real^3`] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 7. The induction over the skeleta of lab.                                *)
@@ -1181,7 +1181,7 @@ let MOISE_CELL_ASSEMBLY_ON = prove
     `face:L->L->bool`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `!l:L. l IN lab ==> (face:L->L->bool) l l` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`lab:L->bool`; `a:L->real^N->bool`; `b:L->real^3->bool`;
                  `d:L->num`; `face:L->L->bool`] MOI_CEL_ON_ALL_SKELETA) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `4`) THEN
@@ -1193,7 +1193,7 @@ let MOISE_CELL_ASSEMBLY_ON = prove
             (!x y. x IN a l /\ y IN a l /\ f x = f y ==> x = y)`
   ASSUME_TAC THENL
    [X_GEN_TAC `l:L` THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[ARITH_RULE `n <= 3 ==> n < 4`];
+    ASM_SMT_TAC[ARITH_RULE `n <= 3 ==> n < 4`];
     ALL_TAC] THEN
   SUBGOAL_THEN `!l:L. l IN lab ==> closed ((a:L->real^N->bool) l)`
   ASSUME_TAC THENL
@@ -1202,16 +1202,16 @@ let MOISE_CELL_ASSEMBLY_ON = prove
      `pl_cell_with_boundary ((d:L->num) l) ((a:L->real^N->bool) l)
         (UNIONS {a m | m | (face:L->L->bool) l m /\ ~(m = l)})`
     (fun th -> STRIP_ASSUME_TAC(MATCH_MP MOI_CEL_CELL_COMPACT th)) THENL
-     [ASM_MESON_TAC[]; ASM_SIMP_TAC[COMPACT_IMP_CLOSED]];
+     [ASM_SMT_TAC[]; ASM_SIMP_TAC[COMPACT_IMP_CLOSED]];
     ALL_TAC] THEN
   EXISTS_TAC `f:real^N->real^3` THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC MOI_CEL_ON_PL_MAP_ON_UNIONS_LF_INDEXED THEN
     REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[]; FIRST_ASSUM ACCEPT_TAC];
+     [ASM_SMT_TAC[]; FIRST_ASSUM ACCEPT_TAC];
     MP_TAC(ISPECL [`lab:L->bool`; `a:L->real^N->bool`; `b:L->real^3->bool`;
                    `face:L->L->bool`; `f:real^N->real^3`; `\l:L. T`]
       MOI_CEL_ON_INJECTIVE_UNIONS) THEN
     REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-    REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN ASM_MESON_TAC[];
-    ASM_MESON_TAC[]]);;
+    REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN ASM_SMT_TAC[];
+    ASM_SMT_TAC[]]);;
 

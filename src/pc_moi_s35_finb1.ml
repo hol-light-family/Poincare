@@ -441,12 +441,12 @@ let MOI_S5N_THETA_HOMEO = prove
                  `f2:real^3->real^3`; `g2:real^3->real^3`]
     MOI_PL2_PL_HOMEOMORPHISM_UNION) THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `IMAGE (h:real^3->real^3) j = j0` THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
     MATCH_MP_TAC(SET_RULE `(!x:real^3. x IN s ==> (u:real^3->real^3) x = v x)
                            ==> IMAGE u s = IMAGE v s`) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_TAC THEN
   MP_TAC(ISPECL [`s1 UNION s2:real^3->bool`; `e:real^3->bool`;
@@ -463,14 +463,14 @@ let MOI_S5N_THETA_HOMEO = prove
    [CONJ_TAC THENL
      [X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN BETA_TAC THEN
       SUBGOAL_THEN `(x:real^3) IN s1` (fun th -> REWRITE_TAC[th]) THENL
-       [ASM SET_TAC[]; ASM_MESON_TAC[]];
+       [ASM SET_TAC[]; ASM_SMT_TAC[]];
       UNDISCH_TAC `IMAGE (h:real^3->real^3) j = j0` THEN
       DISCH_THEN(SUBST1_TAC o SYM) THEN
       MATCH_MP_TAC(SET_RULE `(!x:real^3. x IN s ==> (u:real^3->real^3) x = v x)
                              ==> IMAGE u s = IMAGE v s`) THEN
       X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN BETA_TAC THEN
       SUBGOAL_THEN `(x:real^3) IN s1` (fun th -> REWRITE_TAC[th]) THENL
-       [ASM SET_TAC[]; ASM_MESON_TAC[]]];
+       [ASM SET_TAC[]; ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   REWRITE_TAC[UNION_ASSOC] THEN DISCH_TAC THEN
   REWRITE_TAC[homeomorphic] THEN
@@ -753,7 +753,7 @@ let MOI_S5N_SPLIT_BALL = prove
    [REPEAT CONJ_TAC THENL
      [DISCH_TAC THEN
       SUBGOAL_THEN `(t1:real^3->bool) = t2` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[SYM(ASSUME `s1 UNION e:real^3->bool = t1`); SYM(ASSUME `s2 UNION e:real^3->bool = t2`)] THEN
       SUBGOAL_THEN `~(s1 DIFF j:real^3->bool = {})` MP_TAC THENL
        [MP_TAC(ISPECL [`s1:real^3->bool`; `j:real^3->bool`] MOI_S5F_CELL_NOT_BOUNDARY) THEN
@@ -762,8 +762,8 @@ let MOI_S5N_SPLIT_BALL = prove
       MAP_EVERY UNDISCH_TAC
        [`(s1 DIFF j) INTER (s2 DIFF j):real^3->bool = {}`;
         `e INTER (s1 DIFF j):real^3->bool = {}`] THEN SET_TAC[];
-      ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `components((:real^3) DIFF th) = {inside t1, inside t2, outside s}`
   ASSUME_TAC THENL
@@ -781,7 +781,7 @@ let MOI_S5N_SPLIT_BALL = prove
       ASM_REWRITE_TAC[UNIONS_INSERT; UNIONS_0; UNION_EMPTY];
       MP_TAC(ISPEC `(:real^3) DIFF th` PAIRWISE_DISJOINT_COMPONENTS) THEN
       ASM_REWRITE_TAC[pairwise; IN_INSERT; NOT_IN_EMPTY; DISJOINT] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_ball 3 (t1 UNION inside t1:real^3->bool) /\
                 pl_ball 3 (t2 UNION inside t2:real^3->bool)` STRIP_ASSUME_TAC THENL

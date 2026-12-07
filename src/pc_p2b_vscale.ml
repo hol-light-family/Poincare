@@ -114,7 +114,7 @@ let P2BK_RICCI_FLOW_FROM_AFFINE = prove
     ALL_TAC] THEN
   X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `c:(A->bool)#(A->real^N)` o check (fun th ->
     is_forall(concl th) &&
     can (find_term (fun t -> try fst(dest_const t) = "smooth_map_on" with Failure _ -> false))
@@ -172,7 +172,7 @@ let P2BK_RFS_FLOW_UPTO_AFFINE = prove
     ALL_TAC] THEN
   X_GEN_TAC `c:(A->bool)#(A->real^3)` THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `c:(A->bool)#(A->real^3)` o check (fun th ->
     is_forall(concl th) &&
     can (find_term (fun t -> try fst(dest_const t) = "smooth_map_on" with Failure _ -> false))

@@ -290,17 +290,17 @@ let TORUS_SETUP = prove
   DISCH_THEN(X_CHOOSE_THEN `t:(real^3->bool)->bool` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `t:(real^3->bool)->bool` THEN
   SUBGOAL_THEN `FINITE (t:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^3. y IN frontier s ==> moi_s28_locally_r2 (frontier s) y`
   ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_S8TO_PL_TORUS_R2 THEN
     MAP_EVERY EXISTS_TAC [`f:real^(2,2)finite_sum->real^3`;
                           `g:real^3->real^(2,2)finite_sum`] THEN
-    ASM_MESON_TAC[pl_homeomorphism];
+    ASM_SMT_TAC[pl_homeomorphism];
     ALL_TAC] THEN
   SUBGOAL_THEN `combinatorial_manifold 2 (t:(real^3->bool)->bool)` ASSUME_TAC THENL
    [USE_THEN "loc" (MP_TAC o SPEC `t:(real^3->bool)->bool`) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) (CONJUNCTS_THEN2 ASSUME_TAC MATCH_MP_TAC)) THEN
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `!y:real^3. y IN frontier s ==> moi_s28_locally_r2 (frontier s) y` THEN

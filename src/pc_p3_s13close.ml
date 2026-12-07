@@ -300,7 +300,7 @@ let P3S_TN_BOUND = prove
   ABBREV_TAC `Ann = {y:real^3 | exp(--(inv dl) / sqrt(&2)) < norm y /\
                                 norm y < exp(&3 / sqrt(&2))}` THEN
   SUBGOAL_THEN `open(W:real^3->bool) /\ open(Ann:real^3->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:real^3) IN W` ASSUME_TAC THENL
    [EXPAND_TAC "W" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `Ann SUBSET rfs_neck_dom dl` ASSUME_TAC THENL
@@ -417,7 +417,7 @@ let P3S_CAP_METRIC_NEAR = prove
                   ((vectorize:real^3^3->real^(3,3)finite_prod) o (g0:real^3->real^3^3))`
   ASSUME_TAC THENL
    [GEN_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `(:real^3)` THEN
-    REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[metric_field];
+    REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   MP_TAC(ISPEC `S:real^3->bool` OPEN_CONTAINS_BALL) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `z0:real^3`) THEN ASM_REWRITE_TAC[] THEN
@@ -556,7 +556,7 @@ let P3S_BLEND_GEN = prove
   EXISTS_TAC `&2 * c` THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G0:real^N->real^N^N`; `Gt:real^N->real^N^N`]
          LRG_LMETRIC2_DIFF_FIELD) THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G0:real^N->real^N^N`] LRG_LMETRIC2_FIELD) THEN
@@ -823,10 +823,10 @@ let P3S_BLEND_POINT = prove
              (eps * ((&2 + &2 * abs MA) + &(dimindex(:N))))`,
   MP_TAC(REWRITE_RULE[SKOLEM_THM] P3S_BLEND_GEN) THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `c:num->real` THEN DISCH_TAC THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   REWRITE_TAC[lck_dist2; P3S_BLEND_TENSOR] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC
@@ -846,7 +846,7 @@ let P3S_BLEND_POINT = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN ACCEPT_TAC];
     ALL_TAC] THEN
   MATCH_MP_TAC P3S_BLEND_SUM_BOUND THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `i:num <= m /\ j - i <= m` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `i:num <= j` THEN UNDISCH_TAC `j:num <= m` THEN ARITH_TAC; ALL_TAC] THEN
@@ -1118,7 +1118,7 @@ let P3S_CLOSE_BODY = prove
   ABBREV_TAC `Ann = {y:real^3 | exp(a0 / sqrt(&2)) < norm y /\
                                 norm y < exp(&3 / sqrt(&2))}` THEN
   SUBGOAL_THEN `open(W:real^3->bool) /\ open(Ann:real^3->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `W SUBSET (:real^3) DELETE vec 0` ASSUME_TAC THENL
    [EXPAND_TAC "W" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_DELETE; IN_UNIV] THEN
     X_GEN_TAC `z:real^3` THEN STRIP_TAC THEN DISCH_THEN SUBST_ALL_TAC THEN
@@ -1139,7 +1139,7 @@ let P3S_CLOSE_BODY = prove
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `N:num` THEN
     MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `n:num` THEN MATCH_MP_TAC MONO_IMP THEN
     REWRITE_TAC[] THEN DISCH_TAC THEN
-    SUBGOAL_THEN `&0 < (dl:num->real) n` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `&0 < (dl:num->real) n` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `abs a0 + &1 < inv((dl:num->real) n)` MP_TAC THENL
      [SUBGOAL_THEN `abs a0 + &1 = inv(inv(abs a0 + &1))` SUBST1_TAC THENL
        [REWRITE_TAC[REAL_INV_INV]; ALL_TAC] THEN
@@ -1149,7 +1149,7 @@ let P3S_CLOSE_BODY = prove
   SUBGOAL_THEN `!n. N0 <= n ==> Ann SUBSET rfs_neck_dom ((dl:num->real) n)` ASSUME_TAC THENL
    [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
     SUBGOAL_THEN `&0 < (dl:num->real) n /\ dl n <= &1 / &4` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `&4 <= inv((dl:num->real) n)` ASSUME_TAC THENL
      [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `inv(&1 / &4)` THEN CONJ_TAC THENL
        [CONV_TAC REAL_RAT_REDUCE_CONV THEN REAL_ARITH_TAC;
@@ -1236,7 +1236,7 @@ let P3S_CLOSE_BODY = prove
       SUBGOAL_THEN `N0 <= n:num /\ N1 <= n` STRIP_ASSUME_TAC THENL
        [UNDISCH_TAC `N0 + N1 <= n:num` THEN ARITH_TAC; ALL_TAC] THEN
       SUBGOAL_THEN `&0 < (dl:num->real) n /\ dl n <= &1 / &4` STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(dl:num->real) n < e /\ dl n < inv(&m + &1)` STRIP_ASSUME_TAC THENL
        [REMOVE_THEN "N1" (MP_TAC o SPEC `n:num`) THEN ASM_REWRITE_TAC[REAL_LT_MIN] THEN
         UNDISCH_TAC `&0 < (dl:num->real) n` THEN REAL_ARITH_TAC;
@@ -1270,7 +1270,7 @@ let P3S_CLOSE_BODY = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
   CONV_TAC SYM_CONV THEN MATCH_MP_TAC P3S_GS_BLEND_FORM THEN
-  SUBGOAL_THEN `&0 < (dl:num->real) n` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < (dl:num->real) n` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_SIMP_TAC[REAL_LE_MUL; REAL_LT_IMP_LE]);;
 
 (* ========================================================================= *)
@@ -1504,7 +1504,7 @@ let P3S_MD = prove
     MATCH_MP_TAC P3S_MD_EXISTS THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   CONJ_TAC THENL
-   [REWRITE_TAC[p3_modulus] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[p3_modulus] THEN ASM_SMT_TAC[];
     REPEAT STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `dd:real`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(MATCH_MP_TAC o CONJUNCT2 o CONJUNCT2) THEN ASM_REWRITE_TAC[]]);;

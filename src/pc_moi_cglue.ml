@@ -122,15 +122,15 @@ let MOI_CGL_LOOP3 = prove
    [`c:(real^3->bool)->bool`; `b:real^3->bool`; `p:real^1->real^3`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (c:(real^3->bool)->bool)` ASSUME_TAC
-  THENL [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+  THENL [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   MP_TAC(ISPECL [`moi_cgl_e`; `c:(real^3->bool)->bool`]
     MOI_FM3_LINEAR_IMAGE_COMPLEX_LF) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[MOI_CGL_LINEAR_E; MOI_CGL_E_INJ]; STRIP_TAC] THEN
   SUBGOAL_THEN `complex_boundary (c:(real^3->bool)->bool) = frontier (UNIONS c)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[COMPLEX_BOUNDARY_FRONTIER_3]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[COMPLEX_BOUNDARY_FRONTIER_3]; ALL_TAC] THEN
   SUBGOAL_THEN `orientable_complex (c:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ORIENTABLE_COMPLEX_3]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ORIENTABLE_COMPLEX_3]; ALL_TAC] THEN
   SUBGOAL_THEN
    `UNIONS (IMAGE (IMAGE moi_cgl_e) c) =
     IMAGE moi_cgl_e (UNIONS (c:(real^3->bool)->bool))`
@@ -145,7 +145,7 @@ let MOI_CGL_LOOP3 = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `path (moi_cgl_e o (p:real^1->real^3))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PATH_LINEAR_IMAGE_EQ; MOI_CGL_LINEAR_E; MOI_CGL_E_INJ];
+   [ASM_SMT_TAC[PATH_LINEAR_IMAGE_EQ; MOI_CGL_LINEAR_E; MOI_CGL_E_INJ];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `path_image (moi_cgl_e o (p:real^1->real^3)) SUBSET IMAGE moi_cgl_e b`
@@ -200,7 +200,7 @@ let MOI_CGL_LOOP3 = prove
     `f7:real^7->real^7`; `g7:real^7->real^7`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `!x. x IN d7 ==> moi_cgl_e (moi_cgl_p x) = x` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_CGL_EP; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_CGL_EP; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `?k3:real^3->bool. &2 simplex k3` STRIP_ASSUME_TAC THENL
    [MATCH_MP_TAC CHOOSE_SIMPLEX THEN REWRITE_TAC[DIMINDEX_3] THEN
     INT_ARITH_TAC;
@@ -223,10 +223,10 @@ let MOI_CGL_LOOP3 = prove
     MATCH_MP_TAC PL_MAP_ON_AFFINE THEN REWRITE_TAC[MOI_CGL_LINEAR_P] THEN
     MATCH_MP_TAC LOCALLY_POLYHEDRAL_PL_POLYHEDRON THEN
     SUBGOAL_THEN `d7 = IMAGE (f7:real^7->real^7) k7` SUBST1_TAC THENL
-     [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+     [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
     MATCH_MP_TAC PL_POLYHEDRON_PL_IMAGE THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[POLYTOPE_IMP_PL_POLYHEDRON; SIMPLEX_IMP_POLYTOPE];
-      ASM_MESON_TAC[pl_homeomorphism]];
+     [ASM_SMT_TAC[POLYTOPE_IMP_PL_POLYHEDRON; SIMPLEX_IMP_POLYTOPE];
+      ASM_SMT_TAC[pl_homeomorphism]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `pl_homeomorphism (k3,IMAGE moi_cgl_p d7)
@@ -249,7 +249,7 @@ let MOI_CGL_LOOP3 = prove
     IMAGE moi_cgl_p (IMAGE f7 (relative_frontier k7))`
   SUBST1_TAC THENL
    [REWRITE_TAC[IMAGE_o] THEN AP_TERM_TAC THEN AP_TERM_TAC THEN
-    ASM_MESON_TAC[pl_homeomorphism; homeomorphism];
+    ASM_SMT_TAC[pl_homeomorphism; homeomorphism];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [SUBGOAL_THEN
@@ -262,7 +262,7 @@ let MOI_CGL_LOOP3 = prove
          lhand(concl th) = `d7 INTER IMAGE moi_cgl_e (frontier (UNIONS (c:(real^3->bool)->bool)))`
       then REWRITE_TAC[GSYM th] else failwith "not H4") THEN
     REWRITE_TAC[EXTENSION; IN_INTER; IN_IMAGE] THEN
-    ASM_MESON_TAC[MOI_CGL_PE];
+    ASM_SMT_TAC[MOI_CGL_PE];
     SUBGOAL_THEN
      `IMAGE moi_cgl_p (IMAGE (f7:real^7->real^7) (relative_frontier k7)) SUBSET
       IMAGE moi_cgl_p (IMAGE moi_cgl_e (b:real^3->bool))`
@@ -376,7 +376,7 @@ let MOI_CGL_352 = prove
    [ASM_REWRITE_TAC[simplicial_subcomplex; SUBSET_REFL;
                    combinatorial_manifold_with_boundary] THEN
     CONV_TAC(ONCE_DEPTH_CONV NUM_REDUCE_CONV) THEN ASM_SIMP_TAC[] THEN
-    ASM_MESON_TAC[lf_simplicial_complex];
+    ASM_SMT_TAC[lf_simplicial_complex];
     ALL_TAC] THEN
   REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
   MAP_EVERY X_GEN_TAC
@@ -384,7 +384,7 @@ let MOI_CGL_352 = prove
   STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
   REMOVE_THEN "A351" MATCH_MP_TAC THEN
   SUBGOAL_THEN `UNIONS t' = UNIONS (c:(real^N->bool)->bool)` SUBST1_TAC THENL
-   [ASM_MESON_TAC[subdivides]; ASM_REWRITE_TAC[]]);;
+   [ASM_SMT_TAC[subdivides]; ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* MOI_CORE_GLUE_341_NBHD: triangulate a neighbourhood of the cell           *)
@@ -440,12 +440,12 @@ let MOI_CGL_341_NBHD = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `FINITE (t:(real^3->bool)->bool) /\ lf_simplicial_complex t`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(h:real^3->real^3) continuous_on UNIONS t /\
     (!x y. x IN UNIONS t /\ y IN UNIONS t /\ h x = h y ==> x = y)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET]; ALL_TAC] THEN
   REMOVE_THEN "EXT" (MP_TAC o SPECL
    [`t:(real^3->bool)->bool`; `k:(real^3->bool)->bool`;
     `h:real^3->real^3`; `\x:real^3. (e:real)`]) THEN
@@ -457,14 +457,14 @@ let MOI_CGL_341_NBHD = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `UNIONS t' = UNIONS (t:(real^3->bool)->bool) /\
                 UNIONS k' = UNIONS (k:(real^3->bool)->bool)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[subdivides]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[subdivides]; ALL_TAC] THEN
   SUBGOAL_THEN `lf_simplicial_complex (k':(real^3->bool)->bool)` ASSUME_TAC
-  THENL [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+  THENL [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   SUBGOAL_THEN `graph_approximable t' (skeleton 1 k') (h:real^3->real^3)`
   ASSUME_TAC THENL
    [REMOVE_THEN "A331" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[SUBDIVISION_FINITE];
+     [ASM_SMT_TAC[SUBDIVISION_FINITE];
       MATCH_MP_TAC SKELETON_1_CONNECTED THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC MOI_CGL_EDGE_EXISTS THEN ASM_REWRITE_TAC[];
       X_GEN_TAC `v:real^3` THEN DISCH_TAC THEN
@@ -482,8 +482,8 @@ let MOI_CGL_341_NBHD = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `f:real^3->real^3` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`c:real^3->bool`; `f:real^3->real^3`] PL_INJECTIVE_INVERSE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_TAC `g:real^3->real^3`) THEN
   MAP_EVERY EXISTS_TAC [`f:real^3->real^3`; `g:real^3->real^3`] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 

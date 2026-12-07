@@ -504,7 +504,7 @@ let STDS_BLOWUP_SEQ = prove
     ALL_TAC] THEN
   ASM_SIMP_TAC[STDS_GV_BALL] THEN REWRITE_TAC[GSYM OPEN_IN_EUCLIDEAN] THEN
   MATCH_MP_TAC MFD_BALL_OPEN THEN REWRITE_TAC[P2C_EUCLID_FACTS; STDS_RIEM_UNIV_EQ] THEN
-  MATCH_MP_TAC STDS_RT_METRIC_FIELD THEN ASM_MESON_TAC[]);;
+  MATCH_MP_TAC STDS_RT_METRIC_FIELD THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* MT Thm 12.28 for the maximal standard flow.  For                         *)
@@ -619,7 +619,7 @@ let STDS_THM_12_28 = prove
       ASM_SIMP_TAC[STDS_GV_BALL; STDS_GV_PARTS] THEN
       MATCH_MP_TAC RFU_BALL_CLOSURE_COMPACT THEN
       REWRITE_TAC[TOPSPACE_EUCLIDEAN; IN_UNIV; P2C_EUCLID_FACTS] THEN
-      ASM_MESON_TAC[STDS_GS_RIEM; STDS_GS_BASICS];
+      ASM_SMT_TAC[STDS_GS_RIEM; STDS_GS_BASICS];
       ALL_TAC] THEN
     USE_THEN "T118" (MP_TAC o SPECL [`C:real`; `eps:real`; `kappa:real`; `r0:real`; `&1`;
                                     `\n:num. stds_gv g0`; `x:num->real^3`; `t:num->real`]) THEN

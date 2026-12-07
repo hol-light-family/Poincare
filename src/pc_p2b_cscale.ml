@@ -122,8 +122,8 @@ let P2BCS_DIST_IN_CMUL = prove
   REPEAT CONJ_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT];
     REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-    ASM_MESON_TAC[mfd_joinable_in];
-    ASM_MESON_TAC[GRGD_LENGTHS_IN_POS_LE];
+    ASM_SMT_TAC[mfd_joinable_in];
+    ASM_SMT_TAC[GRGD_LENGTHS_IN_POS_LE];
     X_GEN_TAC `L:real` THEN REWRITE_TAC[GRGD_IN_LENGTHS_IN] THEN
     SUBGOAL_THEN
      `!gamma:real->A. mfd_c1_curve (top,atlas) gamma (&0) (&1)
@@ -135,8 +135,8 @@ let P2BCS_DIST_IN_CMUL = prove
       ALL_TAC] THEN
     EQ_TAC THEN STRIP_TAC THENL
      [EXISTS_TAC `mfd_length atlas (g:A->real^N^N) (gamma:real->A) (&0) (&1)` THEN
-      ASM_MESON_TAC[];
-      ASM_MESON_TAC[]]]);;
+      ASM_SMT_TAC[];
+      ASM_SMT_TAC[]]]);;
 
 let P2BCS_SUP_IMAGE_CMUL = prove
  (`!(f:A->real) s c.
@@ -274,7 +274,7 @@ let P2BCS_C7_CMUL = prove
      `IMAGE (mfd_scalar atlas (\w. c %% (g:A->real^3^3) w)) S =
       IMAGE (\z. inv c * mfd_scalar atlas g z) S`
     (fun th -> REMOVE_THEN "sup" (MP_TAC o REWRITE_RULE[th])) THENL
-     [REWRITE_TAC[EXTENSION; IN_IMAGE] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[EXTENSION; IN_IMAGE] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`mfd_scalar atlas (g:A->real^3^3)`; `S:A->bool`; `inv c`]
                   P2BCS_SUP_IMAGE_CMUL) THEN
@@ -345,7 +345,7 @@ let P2BCS_CAP_CMUL_IMP = prove
   DISCH_THEN(fun th -> MAP_EVERY ASSUME_TAC (CONJUNCTS th)) THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!w. w IN U
         ==> mfd_scalar atlas (\w. c %% (g:A->real^3^3) w) w = mfd_scalar atlas g w / c /\
@@ -549,7 +549,7 @@ let P2BCS_COMPONENT_DIST = prove
     ASM_REWRITE_TAC[COMPACT_IN_SUBTOPOLOGY; SUBSET_REFL];
     ALL_TAC] THEN
   REWRITE_TAC[MBOUNDED_ALT] THEN STRIP_TAC THEN EXISTS_TAC `b:real` THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let P2BCS_SUP_SCALE = prove
  (`!s t c. &0 < c /\ ~(s = {}) /\ (?b. !x. x IN s ==> x <= b) /\
@@ -586,7 +586,7 @@ let P2BCS_CCOMP_CMUL_IMP = prove
   DISCH_THEN(fun th -> MAP_EVERY ASSUME_TAC (CONJUNCTS th)) THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `U:A->bool`] P2BCS_COMPONENT_DIST) THEN
   ASM_REWRITE_TAC[] THEN
@@ -627,7 +627,7 @@ let P2BCS_CCOMP_CMUL_IMP = prove
       MATCH_MP_TAC GRGD_INF_SCALE THEN ASM_SIMP_TAC[REAL_LT_INV_EQ] THEN
       REWRITE_TAC[IMAGE_EQ_EMPTY; FORALL_IN_IMAGE; IN_IMAGE] THEN
       CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[REAL_LT_IMP_LE]; MESON_TAC[]]];
+      CONJ_TAC THENL [ASM_SMT_TAC[REAL_LT_IMP_LE]; MESON_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `sup {mfd_dist (top,atlas) (\w. c %% (g:A->real^3^3) w) x y | x IN U /\ y IN U} =
@@ -638,7 +638,7 @@ let P2BCS_CCOMP_CMUL_IMP = prove
      [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN
       EXISTS_TAC `mfd_dist (top,atlas) (g:A->real^3^3) x0 x0` THEN
       MAP_EVERY EXISTS_TAC [`x0:A`; `x0:A`] THEN ASM_REWRITE_TAC[];
-      EXISTS_TAC `D:real` THEN ASM_MESON_TAC[];
+      EXISTS_TAC `D:real` THEN ASM_SMT_TAC[];
       X_GEN_TAC `q:real` THEN EQ_TAC THENL
        [DISCH_THEN(X_CHOOSE_THEN `x:A` (X_CHOOSE_THEN `y:A` STRIP_ASSUME_TAC)) THEN
         EXISTS_TAC `mfd_dist (top,atlas) (g:A->real^3^3) x y` THEN

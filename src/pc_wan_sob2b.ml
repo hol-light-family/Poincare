@@ -269,7 +269,7 @@ let WAN_MAZUR_CHOICE = prove
     DISCH_THEN(X_CHOOSE_THEN `x:real` (CONJUNCTS_THEN2
       (X_CHOOSE_THEN `N0:num` (X_CHOOSE_THEN `lam0:num->real` STRIP_ASSUME_TAC))
       ASSUME_TAC)) THEN
-    MAP_EVERY EXISTS_TAC [`N0:num`; `lam0:num->real`] THEN ASM_MESON_TAC[]]);;
+    MAP_EVERY EXISTS_TAC [`N0:num`; `lam0:num->real`] THEN ASM_SMT_TAC[]]);;
 
 let WAN_MAZUR_SEQ = prove
  (`!(s:real^M->bool) (S:num->bool) (g:num->num->real^M->real^K) d M.
@@ -658,7 +658,7 @@ let WAN_TCOMB_L2_CONV = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))) THEN
   SUBGOAL_THEN `!n. sum(n..N n) ((lam:num->num->real) n) = &1 /\ (!m. &0 <= lam n m)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[wan_tcc]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[wan_tcc]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!n x. vsum(n..N n) (\m. (lam:num->num->real) n m % (u:num->real^N->real^K) m x) - v x =
           vsum(n..N n) (\m. lam n m % (u m x - v x))`
@@ -1369,7 +1369,7 @@ let WAN_GDIR_TERM2_LIM = prove
   SUBGOAL_THEN `!n. (u:num->real^N->real^K) n measurable_on s` ASSUME_TAC THENL
    [ASM_MESON_TAC[WAN_W12_IMP_LSPACE; WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
   SUBGOAL_THEN `(v:real^N->real^K) measurable_on s` ASSUME_TAC THENL
-   [ASM_MESON_TAC[WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
   ABBREV_TAC `b = wan_wd s i (v:real^N->real^K)` THEN
   SUBGOAL_THEN
    `(\x. (G:real^K->real^K^K)((v:real^N->real^K) x) ** (b:real^N->real^K) x)
@@ -1533,9 +1533,9 @@ let WAN_GDIR_CORE = prove
    `!i. 1 <= i /\ i <= dimindex(:N) ==> wan_wd s i (v:real^N->real^K) IN lspace s (&2)`
   ASSUME_TAC THENL [ASM_SIMP_TAC[WAN_WD_WORKS]; ALL_TAC] THEN
   SUBGOAL_THEN `!n. (u:num->real^N->real^K) n measurable_on s` ASSUME_TAC THENL
-   [ASM_MESON_TAC[WAN_W12_IMP_LSPACE; WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[WAN_W12_IMP_LSPACE; WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
   SUBGOAL_THEN `(v:real^N->real^K) measurable_on s` ASSUME_TAC THENL
-   [ASM_MESON_TAC[WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[WAN_LSPACE_MEASURABLE]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!n i. 1 <= i /\ i <= dimindex(:N)
           ==> (\x. wan_wd s i ((u:num->real^N->real^K) n) x -
@@ -1968,7 +1968,7 @@ let WAN_CHAIN_LIP_W12_THM = prove
          `wan_wd s i (\x. wan_moll (inv(&n + &1)) (P:real^K->real^L)
                             ((u:real^N->real^K) x)) x =
           frechet_derivative (wan_moll (inv(&n + &1)) P) (at (u x)) (wan_wd s i u x)`
-        SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+        SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
         REWRITE_TAC[GSYM REAL_POW_MUL] THEN MATCH_MP_TAC REAL_POW_LE2 THEN
         ASM_REWRITE_TAC[NORM_POS_LE]];
       MP_TAC(ISPECL [`\x. lift(norm(wan_wd s i (u:real^N->real^K) x) pow 2)`; `L pow 2`;

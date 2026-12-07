@@ -397,7 +397,7 @@ let P2AW_SMOOTH_PARTITION = prove
         UNDISCH_TAC `(x:real^M) IN ball(cs(j:num),rs j / &2)` THEN
         REWRITE_TAC[IN_BALL; IN_CBALL] THEN REAL_ARITH_TAC;
         ALL_TAC] THEN
-      SUBGOAL_THEN `(psi:real^M->real) x <= &1` MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBGOAL_THEN `(psi:real^M->real) x <= &1` MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REAL_ARITH_TAC;
       SUBGOAL_THEN `(psi:real^M->real) x = &0` SUBST1_TAC THENL
        [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]; ALL_TAC] THEN
@@ -1194,22 +1194,22 @@ let P2AW_NBP_PIECE = prove
    [REPEAT CONJ_TAC THENL
      [REWRITE_TAC[OPEN_BALL];
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[SUBSET];
+      ASM_SMT_TAC[SUBSET];
       REPEAT STRIP_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
       EXISTS_TAC `s:real^(N,1)finite_sum->bool` THEN ASM_SIMP_TAC[];
       ASM_REWRITE_TAC[];
       UNDISCH_TAC `wan_loclip s (u:real^(N,1)finite_sum->real)` THEN
-      REWRITE_TAC[wan_loclip] THEN ASM_MESON_TAC[SUBSET_TRANS];
+      REWRITE_TAC[wan_loclip] THEN ASM_SMT_TAC[SUBSET_TRANS];
       REWRITE_TAC[wan_test] THEN ASM_REWRITE_TAC[] THEN
       EXISTS_TAC `kt:real^(N,1)finite_sum->bool` THEN ASM_REWRITE_TAC[];
       GEN_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
       X_GEN_TAC `kk:real^(N,1)finite_sum->bool` THEN STRIP_TAC THEN
-      FIRST_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET_TRANS];
+      FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET_TRANS];
       MATCH_MP_TAC MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
       EXISTS_TAC `s:real^(N,1)finite_sum->bool` THEN
       ASM_SIMP_TAC[LEBESGUE_MEASURABLE_OPEN; OPEN_BALL];
       X_GEN_TAC `kk:real^(N,1)finite_sum->bool` THEN STRIP_TAC THEN
-      FIRST_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET_TRANS];
+      FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET_TRANS];
       ALL_TAC] THEN
     EXISTS_TAC `N:real^(N,1)finite_sum->bool` THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `x:real^(N,1)finite_sum` THEN STRIP_TAC THEN
@@ -1226,7 +1226,7 @@ let P2AW_NBP_PIECE = prove
     EXISTS_TAC `psi:real^(N,1)finite_sum->real` THEN
     EXISTS_TAC `min r1 (rc - dist(c:real^(N,1)finite_sum,x))` THEN
     SUBGOAL_THEN `dist(c:real^(N,1)finite_sum,x) < rc` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_BALL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_BALL]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [ASM_REAL_ARITH_TAC;
       REWRITE_TAC[SUBSET; IN_BALL] THEN X_GEN_TAC `y:real^(N,1)finite_sum` THEN
@@ -1306,7 +1306,7 @@ let P2AW_NBP_MATRIX = prove
                       (\b. A x$a$b * wan_xder a u x * wan_xder b phi x)))))`,
   REPEAT GEN_TAC THEN DISCH_THEN(fun th -> ASSUME_TAC th THEN STRIP_ASSUME_TAC th) THEN
   SUBGOAL_THEN `!y. y IN s ==> symmetric_matrix((A:real^(N,1)finite_sum->real^N^N) y)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ASSUME `wan_test (s:real^(N,1)finite_sum->bool) phi`) THEN REWRITE_TAC[wan_test] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
     (X_CHOOSE_THEN `kp:real^(N,1)finite_sum->bool` STRIP_ASSUME_TAC)) THEN

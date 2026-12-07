@@ -256,7 +256,7 @@ let P2CI_NEAR_OF_PARTIALS = prove
     REWRITE_TAC[PDE_INDEX_LISTS_FINITE] THEN X_GEN_TAC `l:num list` THEN DISCH_TAC THEN
     BETA_TAC THEN
     SUBGOAL_THEN `(y:real^M) IN ball(z0,r) /\ y IN cball(z0,r / &2)` STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL]];
+     [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL]];
       ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`n:num`; `y:real^M`] o
                   C MP (ASSUME `(l:num list) IN pde_index_lists m (:M)`) o SPEC `l:num list` o
@@ -1013,7 +1013,7 @@ let P2CI_TNEAR_LNABLA = prove
     (CONJUNCTS_THEN2 (X_CHOOSE_THEN `r:real` (X_CHOOSE_THEN `N0:num` STRIP_ASSUME_TAC))
                      (LABEL_TAC "near")))) THEN
   SUBGOAL_THEN `?r1. &0 < r1 /\ ball(z0:real^N,r1) SUBSET U` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; OPEN_CONTAINS_BALL]; ALL_TAC] THEN
   ABBREV_TAC `s = min r r1` THEN
   SUBGOAL_THEN `&0 < s /\ ball(z0:real^N,s) SUBSET ball(z0,r) /\ ball(z0:real^N,s) SUBSET U`
   STRIP_ASSUME_TAC THENL
@@ -1037,7 +1037,7 @@ let P2CI_TNEAR_LNABLA = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN ASM_REWRITE_TAC[] THEN
     STRIP_TAC THEN CONJ_TAC THENL
      [UNDISCH_TAC `ltensor_field k (ball(z0:real^N,r)) (tfs (n:num))` THEN
-      REWRITE_TAC[ltensor_field] THEN ASM_MESON_TAC[SUBSET];
+      REWRITE_TAC[ltensor_field] THEN ASM_SMT_TAC[SUBSET];
       GEN_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
       EXISTS_TAC `ball(z0:real^N,r)` THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -1202,7 +1202,7 @@ let P2CI_LTNORM2_NEAR = prove
      ==> p2ci_near z0 (\n y. lift(ltnorm2 k G0 (tfs n) y)) (\y. vec 0)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[p2ci_tnear] THEN STRIP_TAC THEN
   SUBGOAL_THEN `?r1. &0 < r1 /\ ball(z0:real^N,r1) SUBSET U` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; OPEN_CONTAINS_BALL]; ALL_TAC] THEN
   REWRITE_TAC[ltnorm2; LIFT_SUM; o_DEF] THEN
   MATCH_MP_TAC P2CI_ZERO_VSUM THEN REWRITE_TAC[LRG_INDEX_TUPLES_FINITE] THEN
   X_GEN_TAC `i:num->num` THEN DISCH_TAC THEN

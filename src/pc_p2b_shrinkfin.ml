@@ -84,7 +84,7 @@ let P2BSK_CYL_FINAL_BODY = prove
                           `q:num->B`; `\k:num. &0`;
                           `\k:num. mfd_scalar atlas ((g:real->B->real^3^3) (&0)) ((q:num->B) k)`;
                           `xl:B`; `W:num->B->bool`; `phi:num->B->B`] THEN
-    ASM_REWRITE_TAC[GSYM p2b_kview] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[GSYM p2b_kview] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `p2b_lorient (top':B topology) atlas'` ASSUME_TAC THENL
    [MATCH_MP_TAC P2BSK_LIMIT_LORIENT_FINAL THEN
@@ -134,7 +134,7 @@ let P2BSK_COR_9_53_FINAL_CORE = prove
   SUBGOAL_THEN `~(topspace (top:B topology) = {})` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `apx_sphere_sep (top:B topology) atlas` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2b_ksep]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2b_ksep]; ALL_TAC] THEN
   SUBGOAL_THEN `p2b_ancflow0c kappa (top,atlas) (g:real->B->real^3^3)` ASSUME_TAC THENL
    [REWRITE_TAC[p2b_ancflow0c] THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -194,7 +194,7 @@ let P2BSK_COR_9_53_FINAL_CORE = prove
       MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                      `(g:real->B->real^3^3) (&0)`; `p:B`; `&1`] MFD_BALL_OPEN) THEN
       ASM_SIMP_TAC[OPEN_IN_SUBSET];
-      ASM_MESON_TAC[REAL_ABS_LE; REAL_LE_TRANS]];
+      ASM_SMT_TAC[REAL_ABS_LE; REAL_LE_TRANS]];
     ALL_TAC] THEN
   (* the points pp k *)
   SUBGOAL_THEN `?pp. (!k. pp k IN topspace top) /\

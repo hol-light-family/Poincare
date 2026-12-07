@@ -200,7 +200,7 @@ let KNCL_NECK_SIDE = prove
   SUBGOAL_THEN
    `(e:real^3->A) w IN
     IMAGE (mfd_geo (top,atlas) (g:A->real^3^3) z u) (real_interval[&45 * inv(sqrt R),L])`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!y. y IN IMAGE (mfd_geo (top,atlas) (g:A->real^3^3) z u)
                    (real_interval[&45 * inv(sqrt R),L])
@@ -529,7 +529,7 @@ let KNCL_SHIFT_SEP = prove
                      `y:real^3`] KNCL_NECK_INJ) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN MP_TAC(SPEC `eps':real` APX_UNIT_SPHERE_NECK_DOM) THEN
-        ASM_REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN ASM_MESON_TAC[];
+        ASM_REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN ASM_SMT_TAC[];
         DISCH_THEN(MP_TAC o AP_TERM `norm:real^3->real`) THEN
         ASM_SIMP_TAC[KNCL_SVAL_BASIS; REAL_ARITH `&0 < &4 / &3`] THEN REAL_ARITH_TAC]];
     ALL_TAC] THEN

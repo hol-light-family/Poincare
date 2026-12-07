@@ -360,7 +360,7 @@ let APXF_LEVEL_SEP = prove
       ASM_REWRITE_TAC[] THEN STRIP_TAC THENL
        [UNDISCH_TAC `(Neg:A->bool) SUBSET topspace top DIFF IMAGE (e:real^3->A) (sphere(vec 0,&1))` THEN
         UNDISCH_TAC `(p:A) IN Neg` THEN ASM_REWRITE_TAC[] THEN
-        REWRITE_TAC[SUBSET; IN_DIFF; IN_IMAGE; IN_SPHERE_0] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[SUBSET; IN_DIFF; IN_IMAGE; IN_SPHERE_0] THEN ASM_SMT_TAC[];
         SUBGOAL_THEN `(p:A) IN U0` ASSUME_TAC THENL
          [FIRST_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET] o check (fun th ->
             concl th = `IMAGE (e:real^3->A) (apx_slab (&0) (inv eps)) SUBSET U0`)) THEN
@@ -555,7 +555,7 @@ let APXF_FIRST_TIME = prove
       ASM_REWRITE_TAC[];
       MP_TAC(ISPEC
        `{s | s IN real_interval[a,b] /\ ~((gamma:real->A) s IN B)}` INF) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]]];
+      ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]]];
     ALL_TAC] THEN
   REWRITE_TAC[IN_ELIM_THM; IN_REAL_INTERVAL] THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `t1:real` THEN STRIP_TAC THEN
@@ -582,7 +582,7 @@ let APXF_NECK_LIFT = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ASSUME `rfs_neck (top,atlas) (g:A->real^3^3) eps x (e:real^3->A)`) THEN
   REWRITE_TAC[rfs_neck] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `a <= b` ASSUME_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+  SUBGOAL_THEN `a <= b` ASSUME_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `rfs_neck_dom eps`; `e:real^3->A`; `gamma:real->A`; `a:real`; `b:real`]
                 MFD_PARAM_C1_CURVE_LIFT) THEN
@@ -594,9 +594,9 @@ let APXF_NECK_LIFT = prove
   SUBGOAL_THEN
    `(c:real->real^3) a IN rfs_neck_dom eps /\ (gamma:real->A) a = e(c a) /\
     c b IN rfs_neck_dom eps /\ gamma b = e(c b)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[REAL_LE_REFL]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[REAL_LE_REFL]; ALL_TAC] THEN
   SUBGOAL_THEN `(c:real->real^3) a = y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   EXISTS_TAC `(c:real->real^3) b` THEN ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `g:A->real^3^3`; `eps:real`; `x:A`; `e:real^3->A`;
@@ -612,7 +612,7 @@ let APXF_NECK_LIFT = prove
     mfd_length atlas g ((e:real^3->A) o c) a b`
   SUBST1_TAC THENL
    [MATCH_MP_TAC MFD_LENGTH_EQ THEN REWRITE_TAC[IN_REAL_INTERVAL; o_THM] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `sqrt(&1 - eps) * inv(sqrt(mfd_scalar atlas (g:A->real^3^3) x)) *
@@ -959,7 +959,7 @@ let APXF_CROSS_LENGTH = prove
    [MATCH_MP_TAC MFD_PARAM_INJ THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                           `rfs_neck_dom eps`; `e:real^3->A`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `c:real->A`; `t1:real`; `b:real`] MFD_LENGTH_POS_LE) THEN

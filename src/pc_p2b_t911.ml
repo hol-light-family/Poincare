@@ -621,7 +621,7 @@ let P2B11_METRIC_FWD = prove
   SUBGOAL_THEN `s0 < s1:real` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 !t. a < t /\ t < b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!t. a < t /\ t < b
         ==> ((\t. exp(&4 * K * t) * ((v:real^3) dot ((g:real->A->real^3^3) t x ** v)))
@@ -798,7 +798,7 @@ let P2B11_FWD_HYPS = prove
     STRIP_ASSUME_TAC THENL
      [USE_THEN "W" (MP_TAC o SPEC `m:num`) THEN STRIP_TAC THEN
       SUBGOAL_THEN `(W:num->B->bool) m SUBSET topspace top'` ASSUME_TAC THENL
-       [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
       CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       MP_TAC(ISPECL [`top':B topology`; `(W:num->B->bool) m`] CLOSURE_OF_SUBSET) THEN
       ASM SET_TAC[];
@@ -888,7 +888,7 @@ let P2B11_FWD_HYPS = prove
       X_GEN_TAC `k:num` THEN USE_THEN "W" (MP_TAC o SPEC `k:num`) THEN STRIP_TAC THEN
       MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `top' closure_of (W:num->B->bool) k` THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CLOSURE_OF_SUBSET THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET];
+      ASM_SMT_TAC[OPEN_IN_SUBSET];
       SIMP_TAC[]];
     MAP_EVERY X_GEN_TAC [`s:real`; `y:B`] THEN STRIP_TAC THEN
     UNDISCH_TAC `(y:B) IN IMAGE ((phi:num->B->B) n) ((W:num->B->bool) m)` THEN
@@ -1378,7 +1378,7 @@ let P2B11_VIEW_DIST = prove
      [ASM_REWRITE_TAC[REAL_LT_01; SUBSET; IN_REAL_INTERVAL; IN_ELIM_THM] THEN
       REPEAT STRIP_TAC THEN ASM_REAL_ARITH_TAC;
       DISCH_THEN(X_CHOOSE_THEN `m:num` (MP_TAC o SPEC `m:num`)) THEN
-      REWRITE_TAC[LE_REFL] THEN MESON_TAC[]];
+      REWRITE_TAC[LE_REFL] THEN SMT_TAC[]];
     ALL_TAC] THEN
   (* closeness on the closure of W m *)
   MP_TAC(ISPECL [`\k:num. p2b_kview (top,atlas) (g:real->B->real^3^3)`; `q:num->B`;
@@ -1419,7 +1419,7 @@ let P2B11_VIEW_DIST = prove
     MESON_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `(W:num->B->bool) m SUBSET W k` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top':B topology`; `atlas':((B->bool)#(B->real^3))->bool`;
                  `(g':real->B->real^3^3) s`; `top:B topology`;
                  `atlas:((B->bool)#(B->real^3))->bool`; `(g:real->B->real^3^3)(--Tk + s * Tk)`;
@@ -1471,7 +1471,7 @@ let P2B11_VIEW_DIST = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `mfd_dist_in (top,atlas) ((g:real->B->real^3^3)(--Tk + s * Tk))
                 (IMAGE ((phi:num->B->B) k) ((W:num->B->bool) m)) (q k) (phi k (gamma(&1)))` THEN
@@ -1682,7 +1682,7 @@ let P2B11_FLIM_RBALL = prove
   REWRITE_TAC[IN_ELIM_THM] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN
     TRY(REPEAT GEN_TAC THEN FIRST_ASSUM(fun th -> MATCH_ACCEPT_TAC th) THEN NO_TAC) THEN
-    TRY(ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE] THEN NO_TAC) THEN
+    TRY(ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE] THEN NO_TAC) THEN
     TRY(FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN NO_TAC);
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o CONJUNCT1) THEN

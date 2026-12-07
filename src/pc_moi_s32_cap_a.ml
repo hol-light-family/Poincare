@@ -432,7 +432,7 @@ let MOI_S3C1_SHELL_TRI = prove
                ==> moi_s28_locally_r2 (UNIONS t) y \/ moi_s28_locally_half (UNIONS t) y`))) THEN
   DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) (CONJUNCTS_THEN2 ASSUME_TAC MATCH_MP_TAC)) THEN
   ASM_REWRITE_TAC[] THEN GEN_REWRITE_TAC I [EXTENSION] THEN
-  REWRITE_TAC[IN_ELIM_THM; NOT_IN_EMPTY] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[IN_ELIM_THM; NOT_IN_EMPTY] THEN ASM_SMT_TAC[]);;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -644,7 +644,7 @@ let CAP_SETUP = prove
   ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:real^3) IN moi_s3c1_cube p r2` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET]; ASM_SIMP_TAC[]];
+     [ASM_SMT_TAC[SUBSET]; ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   (* interior and frontier of c = IMAGE f Q *)
   MP_TAC(ISPECL [`f:real^3->real^3`; `g:real^3->real^3`; `moi_s3c1_cube (p:real^3) r`]
@@ -658,7 +658,7 @@ let CAP_SETUP = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (f:real^3->real^3) (frontier (moi_s3c1_cube p r)) SUBSET W`
   ASSUME_TAC THENL
-   [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+   [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   (* the crossings, first relative to e INTER W, then to (e DIFF j) DELETE p *)
   SUBGOAL_THEN
    `!x. x IN IMAGE (f:real^3->real^3) (frontier (moi_s3c1_cube p r)) INTER e

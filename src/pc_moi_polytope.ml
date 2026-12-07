@@ -137,7 +137,7 @@ let MOI_PLT_CELL_COMPLEX_CUT = prove
       ASM_SIMP_TAC[POLYTOPE_INTER_POLYHEDRON; POLYHEDRON_HALFSPACE_LE;
                    POLYHEDRON_HALFSPACE_GE];
       REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
-      ASM_MESON_TAC[INT_LE_TRANS; AFF_DIM_SUBSET; INTER_SUBSET];
+      ASM_SMT_TAC[INT_LE_TRANS; AFF_DIM_SUBSET; INTER_SUBSET];
       REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
       ASM_REWRITE_TAC[] THEN
       ONCE_REWRITE_TAC[SET_RULE
@@ -153,7 +153,7 @@ let MOI_PLT_CELL_COMPLEX_CUT = prove
                   IN_INSERT;
                   TAUT `p \/ q ==> r <=> (p ==> r) /\ (q ==> r)`] THEN
       REWRITE_TAC[FORALL_IN_GSPEC; IN_INTER; IN_ELIM_THM; PAIR_EQ] THEN
-      SIMP_TAC[] THEN ASM_MESON_TAC[]]);;
+      SIMP_TAC[] THEN ASM_SMT_TAC[]]);;
 
 (* The same, with the side condition stated cell by cell.                   *)
 
@@ -223,7 +223,7 @@ let MOI_PLT_POLYHEDRON_PAIRS = prove
                                        (B:(real^N->bool)->real) h)) f` THEN
   ASM_SIMP_TAC[FINITE_IMAGE] THEN
   REWRITE_TAC[EXTENSION; IN_INTERS; IN_ELIM_THM; IN_IMAGE; PAIR_EQ] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* Through a point x of a convex set d lying on one side of each of a       *)
 (* family of hyperplanes, with x in the polyhedron cut out by the family,   *)
@@ -353,17 +353,17 @@ let MOI_PLT_POLYTOPES_CELL_REFINEMENT = prove
       MOI_PLT_FACE_THROUGH_POINT) THEN
     ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
-       [ASM_MESON_TAC[POLYTOPE_IMP_CONVEX];
+       [ASM_SMT_TAC[POLYTOPE_IMP_CONVEX];
         ASM_REWRITE_TAC[];
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         MAP_EVERY X_GEN_TAC [`a':real^N`; `b':real`] THEN DISCH_TAC THEN
         FIRST_X_ASSUM MATCH_MP_TAC THEN
         ASM_REWRITE_TAC[IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[]];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `f:real^N->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `f:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `{f:real^N->bool | (?d. d IN n /\ f face_of d) /\
                                 (?k. k IN c /\ f SUBSET k)}` THEN
@@ -374,17 +374,17 @@ let MOI_PLT_POLYTOPES_CELL_REFINEMENT = prove
      [REWRITE_TAC[FINITE_UNIONS; FORALL_IN_IMAGE] THEN
       ASM_SIMP_TAC[FINITE_IMAGE; FINITE_POLYTOPE_FACES];
       REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN MESON_TAC[]];
-    REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[FACE_OF_POLYTOPE_POLYTOPE];
+    REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[FACE_OF_POLYTOPE_POLYTOPE];
     REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[FACE_OF_INTER_SUBFACE];
     MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THEN
-    REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[SUBSET];
+    REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_SMT_TAC[SUBSET];
     X_GEN_TAC `k:real^N->bool` THEN DISCH_TAC THEN
     EXISTS_TAC `{f:real^N->bool | (?d. d IN n /\ f face_of d) /\
                                   f SUBSET k}` THEN
     CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THEN
-    REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[SUBSET]]);;
+    REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_SMT_TAC[SUBSET]]);;
 
 (* Theorem: a common simplicial refinement of finitely many polytopes.       *)
 
@@ -439,7 +439,7 @@ let MOI_PLT_SIMPLEX_SUBSET_UNIONS = prove
                  `s:real^N->bool`] SUBSET_OF_FACE_OF) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[SUBSET_REFL] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[simplicial_complex; SUBSET];
+     [ASM_SMT_TAC[simplicial_complex; SUBSET];
       REWRITE_TAC[DISJOINT; GSYM MEMBER_NOT_EMPTY] THEN
       EXISTS_TAC `x:real^N` THEN
       MP_TAC(ISPEC `s:real^N->bool` RELATIVE_INTERIOR_SUBSET) THEN
@@ -458,7 +458,7 @@ let MOI_PLT_SIMPLEX_IN_COVER = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `?x:real^N. x IN relative_interior s` STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `convex(s:real^N->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
+     [ASM_SMT_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
     ASM_SIMP_TAC[MEMBER_NOT_EMPTY; RELATIVE_INTERIOR_EQ_EMPTY];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -473,7 +473,7 @@ let MOI_PLT_SIMPLEX_IN_COVER = prove
   EXISTS_TAC `k:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC MOI_PLT_SIMPLEX_SUBSET_UNIONS THEN
   MAP_EVERY EXISTS_TAC [`t:(real^N->bool)->bool`; `x:real^N`] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* Theorem: refining a simplicial complex compatibly with finitely many     *)
 (* polytopes inside its polyhedron.                                          *)
@@ -521,7 +521,7 @@ let SIMPLICIAL_COMPLEX_REFINE_POLYTOPES = prove
     SUBGOAL_THEN
      `{k:real^N->bool | k IN c /\ ?f. f SUBSET t /\ k = UNIONS f} = c`
     SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[IN_UNION];
+     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[IN_UNION];
       ALL_TAC] THEN
     UNDISCH_TAC `(s:real^N->bool) IN t` THEN
     UNDISCH_TAC `UNIONS t = UNIONS (c:(real^N->bool)->bool)` THEN
@@ -578,7 +578,7 @@ let MOI_PLT_PL_MAP_ON_COMPACT_PIECES = prove
       MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       ASM SET_TAC[];
       REWRITE_TAC[IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[]];
-    REWRITE_TAC[IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[SUBSET]]);;
+    REWRITE_TAC[IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[SUBSET]]);;
 
 (* Theorem: a subdivision of a simplicial complex on whose simplices a PL   *)
 (* map is affine.                                                            *)
@@ -614,7 +614,7 @@ let SIMPLICIAL_SUBDIVISION_PL_MAP = prove
     SUBGOAL_THEN
      `{k:real^M->bool | k IN d /\ ?f. f SUBSET t /\ k = UNIONS f} = d`
     SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     UNDISCH_TAC `(s:real^M->bool) IN t` THEN
     UNDISCH_TAC `UNIONS t = UNIONS (c:(real^M->bool)->bool)` THEN

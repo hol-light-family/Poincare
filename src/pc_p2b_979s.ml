@@ -362,7 +362,7 @@ let P2B9S_PB_SECTIONAL = prove
       FIRST_ASSUM(fun th -> REWRITE_TAC[MATCH_MP LINEAR_0 th]);
       ALL_TAC] THEN
     MATCH_MP_TAC COLLINEAR_LINEAR_IMAGE_EQ THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   POP_ASSUM(LABEL_TAC "col") THEN
   FIRST_ASSUM(SUBST1_TAC o SYM o check (fun th -> is_eq(concl th) &&
@@ -490,7 +490,7 @@ let P2B9S_POINT_STAB = prove
                 metric_field s (Lg:real^3->real^3^3) /\ metric_field s (Lp:real^3->real^3^3)`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `open (IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+     [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     SUBGOAL_THEN `open (s:real^3->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "s" THEN MATCH_MP_TAC OPEN_INTER THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
@@ -625,7 +625,7 @@ let P2B9S_PB_SPEED = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) t IN U` ASSUME_TAC THENL
    [ASM_MESON_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(psi:A->B)((gamma:real->A) t) IN topspace top'` ASSUME_TAC THENL
@@ -818,7 +818,7 @@ let P2B9S_DIST_IN_PB_LE = prove
   GEN_REWRITE_TAC RAND_CONV [mfd_dist_in] THEN MATCH_MP_TAC REAL_LE_INF THEN
   CONJ_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-    ASM_MESON_TAC[mfd_joinable_in];
+    ASM_SMT_TAC[mfd_joinable_in];
     X_GEN_TAC `L:real` THEN REWRITE_TAC[GRGD_IN_LENGTHS_IN] THEN
     DISCH_THEN(X_CHOOSE_THEN `gamma:real->A` STRIP_ASSUME_TAC) THEN
     ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
@@ -889,7 +889,7 @@ let P2B9S_DIST_IN_PB_GE = prove
                   mfd_length atlas' g' gamma' (&0) (&1)`
     ASSUME_TAC THENL
      [MATCH_MP_TAC MFD_LENGTH_EQ THEN REWRITE_TAC[IN_REAL_INTERVAL; o_THM] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `mfd_length atlas (g:A->real^N^N) ((psi':B->A) o (gamma':real->B)) (&0) (&1)` THEN
@@ -903,7 +903,7 @@ let P2B9S_DIST_IN_PB_GE = prove
     SUBGOAL_THEN `mfd_length atlas' (g':B->real^N^N) (gamma':real->B) (&0) (&1) =
                   mfd_length atlas (mfd_pullback_metric atlas atlas' (psi:A->B) g')
                              ((psi':B->A) o gamma') (&0) (&1)`
-    SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC P2B9S_LENGTH_COMPARE THEN
     ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN REPEAT CONJ_TAC THEN
     TRY(MATCH_MP_TAC GRGD_SPEED_INTEGRABLE THEN EXISTS_TAC `top:A topology` THEN
@@ -926,7 +926,7 @@ let P2B9S_DIST_IN_PB_GE = prove
   GEN_REWRITE_TAC RAND_CONV [mfd_dist_in] THEN MATCH_MP_TAC REAL_LE_INF THEN
   CONJ_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-    ASM_MESON_TAC[mfd_joinable_in];
+    ASM_SMT_TAC[mfd_joinable_in];
     X_GEN_TAC `L:real` THEN REWRITE_TAC[GRGD_IN_LENGTHS_IN] THEN
     DISCH_THEN(X_CHOOSE_THEN `gamma':real->B` STRIP_ASSUME_TAC) THEN
     ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
@@ -966,7 +966,7 @@ let P2B9S_PB_FIELDS = prove
     ALL_TAC] THEN
   EXISTS_TAC `(P:real^N->bool) INTER IMAGE (SND (chart_at (atlas:((A->bool)#(A->real^N))->bool) (y:A))) (FST (chart_at atlas y))` THEN
   SUBGOAL_THEN `open (IMAGE (SND (chart_at (atlas:((A->bool)#(A->real^N))->bool) (y:A))) (FST (chart_at atlas y)))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `open ((P:real^N->bool) INTER
                        IMAGE (SND (chart_at (atlas:((A->bool)#(A->real^N))->bool) (y:A)))
                              (FST (chart_at atlas y)))` ASSUME_TAC THENL
@@ -1019,7 +1019,7 @@ let P2B9S_PB_QF = prove
     ASM_REWRITE_TAC[MATRIX_VECTOR_MUL_RZERO; DOT_LZERO; REAL_LE_REFL] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `y:A`] RIEMANNIAN_METRIC_POS) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_LT_IMP_LE];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_LT_IMP_LE];
     ALL_TAC] THEN
   SUBGOAL_THEN `sqrt(lck_dist2 k (\w. R %% (Lg:real^N->real^N^N) w) (\w. R %% Lp w) p) <=
                 sqrt d` MP_TAC THENL
@@ -1049,13 +1049,13 @@ let P2B9S_COMPONENT_CURVE = prove
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC CONNECTED_IN_CONTINUOUS_MAP_IMAGE THEN
       EXISTS_TAC `subtopology euclideanreal (real_interval[a,b])` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
       REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY; SUBSET_REFL;
                   CONNECTED_IN_EUCLIDEANREAL_INTERVAL];
       REWRITE_TAC[DISJOINT; GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN
       EXISTS_TAC `(gamma:real->A) a` THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC FUN_IN_IMAGE THEN REWRITE_TAC[IN_REAL_INTERVAL; REAL_LE_REFL] THEN
-      ASM_MESON_TAC[mfd_c1_curve]];
+      ASM_SMT_TAC[mfd_c1_curve]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[]]);;
 
 let P2B9S_DIST_COMPONENT = prove
@@ -1625,7 +1625,7 @@ let P2B9S_PB_PB = prove
                  `SND (c':(B->bool)#(B->real^N)) z`] P2A_MPULLBACK_COMPOSE) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN SUBST1_TAC] THEN
   TRANS_TAC EQ_TRANS
    `mpullback (\w:real^N. w) (metric_local atlas' (c':(B->bool)#(B->real^N))
@@ -1757,7 +1757,7 @@ let P2B9S_LCK_NATURAL = prove
   SUBGOAL_THEN `open (IMAGE (K':real^N->real^N) t') /\ IMAGE K' t' SUBSET O /\
                 SND (c:(A->bool)#(A->real^N)) y IN IMAGE K' t'` STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[diffeomorphism_on];
+     [ASM_SMT_TAC[diffeomorphism_on];
       UNDISCH_TAC `t' SUBSET (O':real^N->bool)` THEN
       UNDISCH_TAC `IMAGE (K':real^N->real^N) O' = O` THEN SET_TAC[];
       REWRITE_TAC[IN_IMAGE] THEN
@@ -2061,7 +2061,7 @@ let P2B9S_ROUND_POINT = prove
                          (FST (chart_at atlas y))` THEN
   SUBGOAL_THEN `open (IMAGE (SND (chart_at (atlas:((A->bool)#(A->real^N))->bool) (y:A)))
                             (FST (chart_at atlas y)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `open (s1:real^N->bool) /\
                 SND (chart_at (atlas:((A->bool)#(A->real^N))->bool) (y:A)) y IN s1`
   STRIP_ASSUME_TAC THENL
@@ -2074,7 +2074,7 @@ let P2B9S_ROUND_POINT = prove
                        (mfd_pullback_metric atlas atlas' (psi:A->B) (g':B->real^N^N)))`
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
-    ASM_MESON_TAC[INTER_SUBSET];
+    ASM_SMT_TAC[INTER_SUBSET];
     ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[METRIC_LOCAL_CMUL; ETA_AX]) THEN
   REWRITE_TAC[METRIC_LOCAL_CMUL; ETA_AX] THEN
@@ -2182,13 +2182,13 @@ let P2B9S_OPEN_ROUND = prove
     ASM_SIMP_TAC[REAL_LE_DIV; REAL_LT_IMP_LE];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= d1` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `lck_dist2 k (metric_local atlas (chart_at atlas (x:A)) (g1:A->real^3^3))
                   (metric_local atlas (chart_at atlas x) (\x. q %% (g:A->real^3^3) x))
                   (SND(chart_at atlas x) x)` THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
     MATCH_MP_TAC APX_LCK_DIST2_POS THEN
     EXISTS_TAC `IMAGE (SND (chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A)))
                       (FST (chart_at atlas x))` THEN
@@ -3035,7 +3035,7 @@ let P2B9S_CCOMP_SOURCE = prove
     is_exists(concl th) &&
     can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_scalar_lap")) (concl th))) THEN
   SUBGOAL_THEN `~(U:A->bool = {}) /\ U SUBSET topspace top` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF; CONNECTED_COMPONENTS_OF_SUBSET];
+   [ASM_SMT_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF; CONNECTED_COMPONENTS_OF_SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `!y:A. y IN U ==> &0 < mfd_scalar atlas (g:A->real^3^3) y` ASSUME_TAC THENL
    [X_GEN_TAC `y:A` THEN DISCH_TAC THEN
@@ -3068,7 +3068,7 @@ let P2B9S_CCOMP_SOURCE = prove
         STRIP_TAC THEN ASM_SIMP_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= D` ASSUME_TAC THENL
-   [ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
   (* curvature derivative bounds *)
   SUBGOAL_THEN `?K0. !y. y IN U
                    ==> rfa_rmd2 0 atlas (\z. mfd_scalar atlas (g:A->real^3^3) x %% g z) y <= K0 /\

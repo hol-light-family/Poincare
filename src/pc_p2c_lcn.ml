@@ -1655,7 +1655,7 @@ let P2CD_CTX_DATA_TOP = prove
     SUBGOAL_THEN `sndcart(w:real^(1,N)finite_sum) IN V /\
                   sndcart w IN cball((c:num->real^N) i,(r:num->real) i)`
     STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL]];
+     [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL]];
       ALL_TAC] THEN
     USE_THEN "id" (MP_TAC o SPECL [`drop(fstcart(w:real^(1,N)finite_sum))`;
                                    `sndcart(w:real^(1,N)finite_sum)`]) THEN

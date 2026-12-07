@@ -56,7 +56,7 @@ let MOI_LGA_AFFINE_LOCAL_INJ = prove
     ASM_SIMP_TAC[LINEAR_ADD; LINEAR_CMUL] THEN CONV_TAC VECTOR_ARITH;
     ALL_TAC] THEN
   SUBGOAL_THEN `midpoint(x:real^M,x') IN s` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MIDPOINT_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MIDPOINT_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
   USE_THEN "loc" (MP_TAC o SPEC `midpoint(x:real^M,x')`) THEN
   ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `n:real^M->bool` STRIP_ASSUME_TAC) THEN
@@ -381,7 +381,7 @@ let MOI_LGA_PULLBACK_COMPLEX = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN USE_THEN "inj" MATCH_MP_TAC THEN
       EXISTS_TAC `s:real^M->bool` THEN ASM_REWRITE_TAC[];
-      MESON_TAC[]];
+      SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!s r. s IN k /\ r IN t /\ r SUBSET IMAGE (f:real^M->real^N) s
@@ -524,7 +524,7 @@ let GP_SIMPLICIAL = prove
      [ASM SET_TAC[];
       FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [simplicial_complex] o check (fun th ->
         concl th = `simplicial_complex (k1:(real^2->bool)->bool)`)) THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!s x y. s IN k1 /\ x IN s /\ y IN s /\ (f:real^2->real^N) x = f y ==> x = y`
@@ -541,7 +541,7 @@ let GP_SIMPLICIAL = prove
                    `std_triangle`] MOI_LGA_AFFINE_LOCAL_INJ) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[SIMPLEX_IMP_CONVEX];
+       [ASM_SMT_TAC[SIMPLEX_IMP_CONVEX];
         X_GEN_TAC `z:real^2` THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
         ASM SET_TAC[]];
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
@@ -588,12 +588,12 @@ let GP_SIMPLICIAL = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `IMAGE (f:real^2->real^N) s` o check (fun th ->
       is_forall(concl th) &&
       can (find_term ((=) `IMAGE (IMAGE (f:real^2->real^N)) k1`)) (concl th))) THEN
-    ANTS_TAC THENL [REWRITE_TAC[IN_IMAGE] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [REWRITE_TAC[IN_IMAGE] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     MESON_TAC[];
     STRIP_TAC] THEN
   MAP_EVERY EXISTS_TAC [`t:(real^N->bool)->bool`; `moi_lga_pullback k1 t (f:real^2->real^N)`] THEN
   ASM_REWRITE_TAC[] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [MOI_SIMPLICIAL_COMPLEX_LF] o
     check (fun th -> concl th = `simplicial_complex (t:(real^N->bool)->bool)`)) THEN
-  ASM_REWRITE_TAC[subdivides] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[subdivides] THEN ASM_SMT_TAC[]);;
 

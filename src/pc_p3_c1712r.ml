@@ -14,7 +14,7 @@ type_invention_error := true;;
 
 let P3H_EXTRA_PLUS_DISC = prove
  (`!dl (hs:(A+num#num#real^3)rfs_history). p3_extra dl hs ==> p3h_plus_disc dl hs`,
-  REWRITE_TAC[p3_extra; p3h_plus_disc] THEN MESON_TAC[]);;
+  REWRITE_TAC[p3_extra; p3h_plus_disc] THEN SMT_TAC[]);;
 
 let P3_LEMMA_17_12_ROUTE = prove
  (`!u:A->bool. P3_LEMMA_17_12_ROUTE_STATEMENT u`,

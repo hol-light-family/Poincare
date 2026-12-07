@@ -107,7 +107,7 @@ let HMR_SUBMEAN_STEP = prove
   ABBREV_TAC `w = \y:real^2. &1 * (h:real^2->real) y + dd * norm(y - x0) pow 2` THEN
   SUBGOAL_THEN `open(ball(x0:real^2,sigma0))` ASSUME_TAC THENL [REWRITE_TAC[OPEN_BALL]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (ball(x0:real^2,sigma0)) (\x. lift((h:real^2->real) x))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[SMOOTH_MAP_ON_SUBSET]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[SMOOTH_MAP_ON_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (ball(x0:real^2,sigma0)) (\y. lift(norm(y - x0) pow 2))`
   ASSUME_TAC THENL [MESON_TAC[SMOOTH_MAP_ON_SUBSET; SUBSET_UNIV; HMR_SQ_SMOOTH]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (ball(x0:real^2,sigma0)) (\y. lift((w:real^2->real) y))`
@@ -178,7 +178,7 @@ let HMR_SUBMEAN_STEP = prove
         REWRITE_TAC[CONTINUOUS_ON_CONST];
         X_GEN_TAC `y:real^2` THEN REWRITE_TAC[IN_BALL] THEN DISCH_TAC THEN
         MATCH_MP_TAC REAL_POW_LE2 THEN REWRITE_TAC[NORM_POS_LE] THEN
-        ONCE_REWRITE_TAC[NORM_SUB] THEN ASM_MESON_TAC[dist; REAL_LT_IMP_LE]];
+        ONCE_REWRITE_TAC[NORM_SUB] THEN ASM_SMT_TAC[dist; REAL_LT_IMP_LE]];
       SIMP_TAC[INTEGRAL_CONST_GEN; MEASURABLE_BALL; DROP_CMUL; LIFT_DROP] THEN
       ASM_SIMP_TAC[AREA_BALL; REAL_LT_IMP_LE] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -279,7 +279,7 @@ let HMR_SCHOEN = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `y:real^2` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^2) IN cball(a,rho) /\ (y:real^2) IN s` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `y:real^2` o check (fun th -> is_forall(concl th) &&
       can (find_term (fun t -> t = `rho:real`)) (concl th))) THEN
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -422,7 +422,7 @@ let HMR_GDIR_LOWER = prove
   EXISTS_TAC `lam:real` THEN ASM_REWRITE_TAC[] THEN
   MAP_EVERY X_GEN_TAC [`s:real^2->bool`; `u:real^2->real^K`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `continuously_differentiable 1 s (u:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[smooth_map_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[smooth_map_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!i. 1 <= i /\ i <= 2
         ==> (\x. lift(partial_derivative i (u:real^2->real^K) x dot partial_derivative i u x))
@@ -499,7 +499,7 @@ let HMR_EPS_E = prove
    [USE_THEN "GL" (MP_TAC o ISPECL [`ball(a:real^2,&3 * r / &4)`; `u:real^2->real^K`]) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[SMOOTH_MAP_ON_SUBSET];
+       [ASM_SMT_TAC[SMOOTH_MAP_ON_SUBSET];
         MATCH_MP_TAC WAN_W12_SUBSET THEN EXISTS_TAC `ball(a:real^2,r)` THEN
         ASM_REWRITE_TAC[OPEN_BALL]];
       SIMP_TAC[]];
@@ -511,7 +511,7 @@ let HMR_EPS_E = prove
                 pi / (&64 * (A + &1))` ASSUME_TAC THENL
    [SUBGOAL_THEN `lam * drop(integral (ball(a,r)) (\x. lift(hmr_e (u:real^2->real^K) x))) <=
                   lam * pi / (&64 * (A + &1))` MP_TAC THENL
-     [ASM_MESON_TAC[REAL_LE_TRANS]; ASM_SIMP_TAC[REAL_LE_LMUL_EQ]];
+     [ASM_SMT_TAC[REAL_LE_TRANS]; ASM_SIMP_TAC[REAL_LE_LMUL_EQ]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`A:real`; `ball(a:real^2,r)`; `hmr_e (u:real^2->real^K)`; `a:real^2`;
                  `&3 * r / &4`] HMR_SCHOEN) THEN
@@ -524,7 +524,7 @@ let HMR_EPS_E = prove
       ASM_REWRITE_TAC[OPEN_BALL];
       ALL_TAC] THEN
     MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC `A * pi / (&64 * (A + &1))` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_LE_TRANS];
+     [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_LE_TRANS];
       ALL_TAC] THEN
     SUBGOAL_THEN `A * pi / (&64 * (A + &1)) = (A / (A + &1)) * pi / &64` SUBST1_TAC THENL
      [UNDISCH_TAC `&0 <= A` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
@@ -562,7 +562,7 @@ let HMR_EPS_E = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `drop(integral (ball(a,r)) (\x. lift(hmr_e (u:real^2->real^K) x))) <= E / lam`
   ASSUME_TAC THENL
-   [ASM_SIMP_TAC[REAL_LE_RDIV_EQ] THEN ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN ASM_MESON_TAC[];
+   [ASM_SIMP_TAC[REAL_LE_RDIV_EQ] THEN ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `r pow 2 * hmr_e (u:real^2->real^K) x = &16 * ((r / &4) pow 2 * hmr_e u x)`
   SUBST1_TAC THENL [CONV_TAC REAL_FIELD; ALL_TAC] THEN
@@ -686,9 +686,9 @@ let HMR_WEAK_LAP_BALL = prove
     ASM_REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THENL
      [MATCH_MP_TAC CML_SM_MUL THEN REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THENL
        [MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
-        REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[wan_test];
+        REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[wan_test];
         REPEAT(MATCH_MP_TAC CML_D_SMOOTH THEN REWRITE_TAC[OPEN_BALL]) THEN
-        ASM_MESON_TAC[SMOOTH_MAP_ON_SUBSET]];
+        ASM_SMT_TAC[SMOOTH_MAP_ON_SUBSET]];
       REWRITE_TAC[IN_DIFF] THEN ASM_SIMP_TAC[REAL_MUL_LZERO]];
     ALL_TAC] THEN
   REWRITE_TAC[VECTOR_ARITH `--a + --b:real^N = --(a + b)`] THEN AP_TERM_TAC THEN
@@ -723,7 +723,7 @@ let HMR_LOGPOT_SMOOTH = prove
       MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN REWRITE_TAC[cml_lap] THEN
       MATCH_MP_TAC CML_SM_ADD THEN REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THEN
       REPEAT(MATCH_MP_TAC CML_D_SMOOTH THEN REWRITE_TAC[OPEN_BALL]) THEN
-      ASM_MESON_TAC[SMOOTH_MAP_ON_SUBSET];
+      ASM_SMT_TAC[SMOOTH_MAP_ON_SUBSET];
       MATCH_MP_TAC HMR_WEAK_LAP_BALL THEN EXISTS_TAC `s:real^2->bool` THEN
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -745,7 +745,7 @@ let HMR_LOGPOT_SMOOTH = prove
   SUBGOAL_THEN `cml_d i (w:real^2->real) c = cml_d i v c` SUBST1_TAC THENL
    [MATCH_MP_TAC CML_D_LOCAL THEN EXISTS_TAC `ball(c:real^2,rho / &2)` THEN
     REWRITE_TAC[OPEN_BALL; CENTRE_IN_BALL] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[LIFT_EQ]];
+    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_SMT_TAC[LIFT_EQ]];
     ALL_TAC] THEN
   USE_THEN "gb" (MP_TAC o SPEC `c:real^2`) THEN
   REWRITE_TAC[CENTRE_IN_BALL] THEN ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1175,7 +1175,7 @@ let HMR_FQ_SMOOTH = prove
    [REPEAT STRIP_TAC THEN REWRITE_TAC[hmr_fq; LIFT_DROP] THEN
     CONV_TAC SYM_CONV THEN
     MATCH_MP_TAC VSUM_EQ THEN X_GEN_TAC `i:num` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
-    MATCH_MP_TAC P2CT_BILINEAR_BASIS_EXPAND THEN ASM_MESON_TAC[SUBSET];
+    MATCH_MP_TAC P2CT_BILINEAR_BASIS_EXPAND THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (u:real^2->real^K) U SUBSET cm_tube S d` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM SET_TAC[]; ALL_TAC] THEN
@@ -1249,7 +1249,7 @@ let HMR_FQ_JET_SCALED = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`U:real^2->bool`; `u:real^2->real^K`; `r:real`; `z:real^2`; `l:num list`]
       HMR_ITP_SCALE) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* the derivative jets of the dilation *)
   SUBGOAL_THEN
@@ -1295,7 +1295,7 @@ let HMR_FQ_JET_SCALED = prove
     FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
     FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMR_BQ_FAMILY) THEN
     SUBGOAL_THEN `bilinear (hmr_bq S (G:real^K->real^K^K) ((u:real^2->real^K)(r % w + z)))`
-    ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     ASM_SIMP_TAC[BILINEAR_LMUL; BILINEAR_RMUL; VECTOR_MUL_ASSOC; REAL_POW_2];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (hmr_fq S G (u:real^2->real^K))` ASSUME_TAC THENL
@@ -1344,7 +1344,7 @@ let HMR_FQ_JET_SCALED = prove
   USE_THEN "fj" (MP_TAC o SPECL [`U':real^2->bool`; `\w. (u:real^2->real^K)(r % w + z)`;
                                  `vec 0:real^2`]) THEN
   ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 
 (* ========================================================================= *)
 (* Tools for the weighted maximum argument: monotonicity, continuity and     *)
@@ -1616,7 +1616,7 @@ let HMR_TOP_TERM = prove
   SUBGOAL_THEN `?j l'. l = CONS j (l':num list)` STRIP_ASSUME_TAC THENL
    [MP_TAC(ISPEC `l:num list` list_CASES) THEN STRIP_TAC THENL
      [UNDISCH_TAC `LENGTH(l:num list) = n + 1` THEN ASM_REWRITE_TAC[LENGTH] THEN ARITH_TAC;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   UNDISCH_TAC `LENGTH(l:num list) = n + 1` THEN
   UNDISCH_TAC `ALL (\j. 1 <= j /\ j <= 2) (l:num list)` THEN
@@ -1809,7 +1809,7 @@ let HMR_ABSORB = prove
   (fun th -> X_GEN_TAC `y:real^2` THEN DISCH_TAC THEN
              MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `Q:real` THEN
              REWRITE_TAC[th; GSYM REAL_MUL_ASSOC] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-             ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL]) THEN
+             ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL]) THEN
   SUBGOAL_THEN `norm(y0 - x0:real^2) <= R` ASSUME_TAC THENL
    [UNDISCH_TAC `(y0:real^2) IN cball(x0,R)` THEN REWRITE_TAC[IN_CBALL; dist] THEN
     MESON_TAC[NORM_SUB];
@@ -1875,7 +1875,7 @@ let HMR_ABSORB = prove
       CONJ_TAC THENL
        [MATCH_MP_TAC HMR_DJ_MONO THEN ASM_REAL_ARITH_TAC;
         FIRST_X_ASSUM MATCH_MP_TAC THEN
-        ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL]]];
+        ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL]]];
     DISCH_TAC] THEN
   (* splitting at y0 with weight dl *)
   MP_TAC(ISPECL [`n:num`; `dl:real`; `u:real^2->real^K`; `y0:real^2`;

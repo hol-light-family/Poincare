@@ -1833,7 +1833,7 @@ let LRG_PERT_SECTIONAL = prove
     REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < u dot ((G0:real^N->real^N^N) y ** u)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[LRG_METRIC_POS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LRG_METRIC_POS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:real^N->bool`; `G:real^N->real^N^N`; `y:real^N`; `u:real^N`;
                  `v:real^N`;
                  `(u dot ((G0:real^N->real^N^N) y ** v)) / (u dot (G0 y ** u))`]
@@ -2740,7 +2740,7 @@ let LRG_CYL_NABLA_SPLIT = prove
                 else &0)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(t:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field t (cylinder_flow (&0)) /\ metric_field t (cylinder_flow s)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
@@ -2810,7 +2810,7 @@ let LCK_DIST_CYLINDER_BASE = prove
   SUBGOAL_THEN `s < &1` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `~(y:real^3 = vec 0)` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `open(t:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field t (cylinder_flow (&0)) /\ metric_field t (cylinder_flow s)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN

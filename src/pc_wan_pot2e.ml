@@ -279,7 +279,7 @@ let WANL_PT_TEST_LLAP = prove
  (`!(s:real^2->bool) phi. wan_test s phi ==> wan_test s (llap (\y. mat 1) phi)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_map_on (:real^2) (\x. lift(phi x))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[wan_test]; ALL_TAC] THEN
+   [ASM_SMT_TAC[wan_test]; ALL_TAC] THEN
   ASM_SIMP_TAC[WANL_PT_LLAP2] THEN MATCH_MP_TAC WANL_PT_TEST_ADD THEN
   REWRITE_TAC[ETA_AX] THEN ASM_SIMP_TAC[WAN_TEST_DPART_OPEN]);;
 
@@ -299,7 +299,7 @@ let WANL_PT_DPART_LLAP = prove
                     wan_test (:real^2) (wan_dpart j (wan_dpart j phi))` ASSUME_TAC THENL
    [GEN_TAC THEN ASM_SIMP_TAC[WAN_TEST_DPART_OPEN]; ALL_TAC] THEN
   SUBGOAL_THEN `!g. wan_test (:real^2) g ==> smooth_map_on (:real^2) (\x. lift(g x))`
-  ASSUME_TAC THENL [MESON_TAC[wan_test]; ALL_TAC] THEN
+  ASSUME_TAC THENL [SMT_TAC[wan_test]; ALL_TAC] THEN
   ASM_SIMP_TAC[WANL_PT_LLAP2] THEN
   W(fun (asl,w) -> MP_TAC(ISPECL [`wan_dpart 1 (wan_dpart 1 (phi:real^2->real))`;
                                  `wan_dpart 2 (wan_dpart 2 (phi:real^2->real))`;
@@ -339,7 +339,7 @@ let WANL_PT_C2_VERY_WEAK = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `phi:real^2->real` THEN DISCH_TAC THEN
   ABBREV_TAC `W = \x:real^2. lift(w x)` THEN
   SUBGOAL_THEN `smooth_map_on (:real^2) (\x. lift(phi x))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[wan_test]; ALL_TAC] THEN
+   [ASM_SMT_TAC[wan_test]; ALL_TAC] THEN
   SUBGOAL_THEN
    `continuously_differentiable 1 s (W:real^2->real^1) /\
     !i. continuously_differentiable 1 s (partial_derivative i (W:real^2->real^1)) /\
@@ -716,7 +716,7 @@ let WANL_PT_SCHK_BASE = prove
   SUBGOAL_THEN `(\x. lift((f:real^2->real) x)) measurable_on ball(a,r)` ASSUME_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
     REWRITE_TAC[LEBESGUE_MEASURABLE_BALL] THEN
-    ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_0];
+    ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_0];
     ALL_TAC] THEN
   USE_THEN "sch" MATCH_MP_TAC THEN ASM_SIMP_TAC[]);;
 
@@ -969,7 +969,7 @@ let WANL_PT_SCHK_STEP = prove
                     CONTINUOUSLY_DIFFERENTIABLE_IMP_DIFFERENTIABLE_ON) THEN
       ASM_REWRITE_TAC[ARITH_RULE `SUC(k + 1) = k + 2`] THEN
       SIMP_TAC[DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT; OPEN_BALL] THEN
-      DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET];
+      DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET];
       ALL_TAC] THEN
     X_GEN_TAC `i:num` THEN STRIP_TAC THEN
     USE_THEN "V" (MP_TAC o SPEC `i:num`) THEN ANTS_TAC THENL
@@ -979,10 +979,10 @@ let WANL_PT_SCHK_STEP = prove
     ASM_SIMP_TAC[OPEN_BALL];
     MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
     EXISTS_TAC `{x | x IN ball(a:real^2,th1 * r) /\ ~((u:real^2->real) x = w x)}` THEN
-    ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[SUBSET];
+    ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC;
     X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[SUBSET]] THEN
+    ASM_SMT_TAC[SUBSET]] THEN
   MATCH_MP_TAC WANL_PT_CKAL_MONO THEN
   EXISTS_TAC `Bw + r * ((&1 / th1) pow (k + 3) * Bv)` THEN CONJ_TAC THENL
    [ALL_TAC;
@@ -998,7 +998,7 @@ let WANL_PT_SCHK_STEP = prove
         can (find_term (fun t -> t = `Bw:real`)) (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "wan_ckal")) (concl th))) THEN
     REWRITE_TAC[LENGTH; ALL; LE_0; real_pow; REAL_MUL_LID; iterated_partial] THEN
-    DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET];
+    DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET];
     X_GEN_TAC `i:num` THEN STRIP_TAC THEN
     USE_THEN "V" (MP_TAC o SPEC `i:num`) THEN ANTS_TAC THENL
      [ASM_REWRITE_TAC[]; STRIP_TAC] THEN

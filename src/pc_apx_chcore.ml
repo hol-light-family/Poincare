@@ -49,7 +49,7 @@ let APXC_PARAM_NESTED = prove
    [REWRITE_TAC[GSYM SKOLEM_THM] THEN GEN_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(s:num->real^N->bool) m`; `E:real^N->A`] MFD_PARAM_MAPS) THEN
-    ASM_REWRITE_TAC[] THEN MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x y. x IN S /\ y IN S /\ (E:real^N->A) x = E y ==> x = y` ASSUME_TAC THENL
    [MAP_EVERY X_GEN_TAC [`x:real^N`; `y:real^N`] THEN EXPAND_TAC "S" THEN
@@ -68,7 +68,7 @@ let APXC_PARAM_NESTED = prove
       REWRITE_TAC[ARITH_RULE `m1 <= MAX m1 m2 /\ m2 <= MAX m1 m2`] THEN
       ASM SET_TAC[];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!m p. p IN IMAGE (E:real^N->A) (s m)
                       ==> (ei:num->A->real^N) m p IN s m /\ E(ei m p) = p` ASSUME_TAC THENL
@@ -499,7 +499,7 @@ let APXC_STEP_GLUE = prove
   MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`; `v:real^3`] APX_RADIAL_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `~(v:real^3 = vec 0) /\ abs(apx_sval v) < inv eps` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
   SUBGOAL_THEN `~(radial_ext (g':real^3->real^3) v = vec 0)` ASSUME_TAC THENL
    [REWRITE_TAC[GSYM NORM_EQ_0] THEN ASM_REWRITE_TAC[] THEN ASM_REWRITE_TAC[NORM_EQ_0];
     ALL_TAC] THEN
@@ -618,7 +618,7 @@ let APXC_CHAIN_STEP = prove
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 mfd_param top atlas (rfs_neck_dom eps) ((e:int->real^3->A)(&m)) /\
                 mfd_param top atlas (rfs_neck_dom eps) (e(&(m + 1)))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `rfs_neck_dom eps`; `(e:int->real^3->A)(&m)`] GRGD_PARAM_FACTS) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `ein:A->real^3` STRIP_ASSUME_TAC) THEN
@@ -626,7 +626,7 @@ let APXC_CHAIN_STEP = prove
                  `rfs_neck_dom eps`; `(e:int->real^3->A)(&(m + 1))`] GRGD_PARAM_FACTS) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `ei':A->real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `mfd_param top atlas (apx_slab (--inv eps) (L + inv eps)) (E:real^3->A)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[apx_eng_tube]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[apx_eng_tube]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `apx_slab (--inv eps) (L + inv eps)`; `E:real^3->A`] GRGD_PARAM_FACTS) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `Ei:A->real^3` STRIP_ASSUME_TAC) THEN
@@ -1010,7 +1010,7 @@ let APXC_GLUED = prove
    [GEN_TAC THEN USE_THEN "sq" (MP_TAC o SPEC `m:num`) THEN SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!m y. apx_sval y < (LL:num->real) m + inv(&8 * eps) + &1
                       ==> (EE:num->real^3->A) (SUC m) y = EE m y` (LABEL_TAC "ag") THENL
-   [REPEAT GEN_TAC THEN USE_THEN "sq" (MP_TAC o SPEC `m:num`) THEN MESON_TAC[]; ALL_TAC] THEN
+   [REPEAT GEN_TAC THEN USE_THEN "sq" (MP_TAC o SPEC `m:num`) THEN SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!m. (LL:num->real) m + inv(&8 * eps) + &1 <= LL(SUC m) + inv(&8 * eps) + &1`
   (LABEL_TAC "mo") THENL
    [GEN_TAC THEN USE_THEN "gr" (MP_TAC o SPEC `m:num`) THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN

@@ -142,7 +142,7 @@ let APX_TRANSITION_DERIV = prove
                 mfd_param top atlas (rfs_neck_dom eps) (e':real^3->A) /\
                 &0 < mfd_scalar atlas (g:A->real^3^3) x /\
                 &0 < mfd_scalar atlas (g:A->real^3^3) x'`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `rfs_neck_dom eps`; `rfs_neck_dom eps`; `e:real^3->A`; `e':real^3->A`;
                  `ei:A->real^3`] APX_PARAM_TRANSITION) THEN
@@ -561,7 +561,7 @@ let APX_RAY_1D_DOWN = prove
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `p < t0` ASSUME_TAC THENL
-   [ASM_CASES_TAC `p:real = t0` THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
+   [ASM_CASES_TAC `p:real = t0` THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
   MP_TAC(SPEC `{t:real | t0 <= t /\ t < b /\ ~(t IN S)}` INF) THEN ANTS_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN CONJ_TAC THENL
      [EXISTS_TAC `(b' + b) / &2` THEN
@@ -610,7 +610,7 @@ let APX_RAY_1D_DOWN = prove
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `t0 < q` ASSUME_TAC THENL
-   [ASM_CASES_TAC `q:real = t0` THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
+   [ASM_CASES_TAC `q:real = t0` THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. p < t /\ t < q ==> t IN S` ASSUME_TAC THENL
    [X_GEN_TAC `t:real` THEN STRIP_TAC THEN ASM_CASES_TAC `t <= t0` THENL
      [USE_THEN "left" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
@@ -691,7 +691,7 @@ let APX_RAY_1D = prove
       SUBGOAL_THEN `a < t /\ t <= tau` STRIP_ASSUME_TAC THENL
        [CONJ_TAC THENL [ASM_MESON_TAC[]; USE_THEN "ub" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
         ALL_TAC] THEN
-      ASM_CASES_TAC `t:real = tau` THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+      ASM_CASES_TAC `t:real = tau` THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
       STRIP_TAC THEN
       SUBGOAL_THEN `?s:real. s IN S /\ t < s` STRIP_ASSUME_TAC THENL
        [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
@@ -960,7 +960,7 @@ let APX_RAY_EXIT = prove
   UNDISCH_TAC `~((e':real^3->A)(exp(s / sqrt(&2)) % om) IN IMAGE (e:real^3->A) K)` THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
   FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[APX_SVAL_NECK_DOM]);;
+  ASM_SMT_TAC[APX_SVAL_NECK_DOM]);;
 
 (* The overlap of two necks along a radial line of N' (one-sided chain       *)
 (* clauses: N' misses the negative quarter of N, N misses the positive       *)
@@ -1065,7 +1065,7 @@ let APX_RAY_OVERLAP = prove
             EXISTS_TAC `{v:real^3 | v IN rfs_neck_dom eps /\
                           (e':real^3->A) v IN IMAGE (e:real^3->A) (rfs_neck_dom eps)}` THEN
             ASM_REWRITE_TAC[IN_ELIM_THM];
-            ASM_MESON_TAC[APX_SVAL_NECK_DOM]];
+            ASM_SMT_TAC[APX_SVAL_NECK_DOM]];
           REWRITE_TAC[]];
         USE_THEN "align" (MP_TAC o SPEC `exp(t / sqrt(&2)) % (om:real^3)`) THEN
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1101,9 +1101,9 @@ let APX_RAY_OVERLAP = prove
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                      `e:real^3->A`; `e':real^3->A`; `ei:A->real^3`; `eps:real`;
                      `om:real^3`] APX_RAY_EXIT) THEN
-      ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
-    REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `tau:real` THEN REWRITE_TAC[] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC);;
@@ -1207,7 +1207,7 @@ let APX_SPHERE_VARIATION = prove
   ABBREV_TAC `c = \s. cos s % (r0 % u) + sin s % (r0 % (q:real^3))` THEN
   SUBGOAL_THEN `!s. (c:real->real^3) s IN U` (LABEL_TAC "cU") THENL
    [GEN_TAC THEN USE_THEN "sph" MATCH_MP_TAC THEN EXPAND_TAC "c" THEN
-    ASM_MESON_TAC[APX_CIRCLE_FACTS];
+    ASM_SMT_TAC[APX_CIRCLE_FACTS];
     ALL_TAC] THEN
   SUBGOAL_THEN `(c:real->real^3) (&0) = r0 % u /\ c th = r0 % w` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "c" THEN ASM_REWRITE_TAC[COS_0; SIN_0; VECTOR_MUL_LID; VECTOR_MUL_LZERO;
@@ -1676,7 +1676,7 @@ let APX_CHAIN_CLAUSE1_SIDES = prove
                    SUBSET IMAGE e (apx_slab (--inv(&2 * eps)) (inv eps)) INTER
                           IMAGE e' (apx_slab (--inv eps) (inv(&2 * eps)))` THEN
       REWRITE_TAC[SUBSET; IN_INTER] THEN DISCH_THEN(MP_TAC o SPEC `p:A`) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[FUN_IN_IMAGE]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[FUN_IN_IMAGE]; SIMP_TAC[]];
       ALL_TAC] THEN
     REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `z:real^3` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(z:real^3) IN rfs_neck_dom eps` ASSUME_TAC THENL
@@ -1702,7 +1702,7 @@ let APX_CHAIN_CLAUSE1_SIDES = prove
                    SUBSET IMAGE e (apx_slab (--inv(&2 * eps)) (inv eps)) INTER
                           IMAGE e' (apx_slab (--inv eps) (inv(&2 * eps)))` THEN
       REWRITE_TAC[SUBSET; IN_INTER] THEN DISCH_THEN(MP_TAC o SPEC `p:A`) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[FUN_IN_IMAGE]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[FUN_IN_IMAGE]; SIMP_TAC[]];
       ALL_TAC] THEN
     REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `z:real^3` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(z:real^3) IN rfs_neck_dom eps` ASSUME_TAC THENL
@@ -1788,7 +1788,7 @@ let APX_CHAIN_PAIR_STRUCT = prove
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 mfd_param top atlas (rfs_neck_dom eps) (e:real^3->A) /\
                 mfd_param top atlas (rfs_neck_dom eps) (e':real^3->A)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(!u v. u IN rfs_neck_dom eps /\ v IN rfs_neck_dom eps /\ (e:real^3->A) u = e v
            ==> u = v) /\
@@ -1800,7 +1800,7 @@ let APX_CHAIN_PAIR_STRUCT = prove
                      `rfs_neck_dom eps`; `e:real^3->A`] GRGD_PARAM_FACTS);
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                      `rfs_neck_dom eps`; `e':real^3->A`] GRGD_PARAM_FACTS)] THEN
-    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`e:real^3->A`; `e':real^3->A`; `eps:real`] APX_CHAIN_CLAUSE1_SIDES) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -1820,7 +1820,7 @@ let APX_CHAIN_PAIR_STRUCT = prove
       ALL_TAC] THEN
     CONJ_TAC THENL
      [MP_TAC(SPEC `eps:real` APX_QUARTERS_SUB_DOM) THEN ASM_REWRITE_TAC[SUBSET] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       UNDISCH_TAC `IMAGE (e':real^3->A) (apx_slab (--inv eps) (--inv (&2 * eps))) SUBSET
                    IMAGE (e:real^3->A) (rfs_neck_dom eps)` THEN
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN DISCH_THEN MATCH_MP_TAC THEN
@@ -1954,7 +1954,7 @@ let APX_PAIR_FORWARD = prove
         ALL_TAC] THEN
       UNDISCH_TAC `(e:real^3->A) z = (e':real^3->A) v` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
       ASM_SIMP_TAC[] THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
       UNDISCH_TAC `(z:real^3) IN V` THEN EXPAND_TAC "V" THEN
       REWRITE_TAC[APX_SLAB_SVAL] THEN STRIP_TAC THEN ASM_REAL_ARITH_TAC;
       UNDISCH_TAC `(K:real^3->bool) SUBSET rfs_neck_dom eps` THEN SET_TAC[]];
@@ -2129,7 +2129,7 @@ let APX_NO_TRIPLE = prove
                 (e':real^3->A) v IN IMAGE (ej:real^3->A) (rfs_neck_dom eps)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[]];
+    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* the N_j-overlap along the line *)
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `ej:real^3->A`;
@@ -2182,7 +2182,7 @@ let APX_NO_TRIPLE = prove
     REWRITE_TAC[SUBSET; IN_IMAGE] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_param top atlas (apx_slab (--inv eps) (L + inv eps)) (E:real^3->A)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[apx_eng_tube]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[apx_eng_tube]; ALL_TAC] THEN
   SUBGOAL_THEN `apx_sval yq < L + inv eps` ASSUME_TAC THENL
    [UNDISCH_TAC `(yq:real^3) IN apx_slab (--inv eps) (L + inv eps)` THEN
     SIMP_TAC[APX_SLAB_SVAL];
@@ -2250,7 +2250,7 @@ let APX_NO_TRIPLE = prove
     ALL_TAC] THEN
   REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `z:real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(ein:A->real^3)((e':real^3->A)(exp(t / sqrt(&2)) % om)) = z` ASSUME_TAC
-  THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "bn" (MP_TAC o SPEC `t:real`) THEN ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o CONJUNCT2 o CONJUNCT2) THEN
   REWRITE_TAC[ASSUME `(ein:A->real^3)((e':real^3->A)(exp(t / sqrt(&2)) % om)) = z`] THEN
@@ -2263,7 +2263,7 @@ let APX_NO_TRIPLE = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `y2:real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `&0 <= L /\ inv(&8 * eps) <= inv eps` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[apx_eng_tube]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[apx_eng_tube]; ALL_TAC] THEN
     REWRITE_TAC[REAL_INV_MUL] THEN UNDISCH_TAC `&0 < inv eps` THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `y1:real^3 = y2` ASSUME_TAC THENL
@@ -2279,7 +2279,7 @@ let APX_NO_TRIPLE = prove
      [MP_TAC(SPECL [`L - inv(&8 * eps)`; `L + inv eps`; `--inv eps`; `L + inv eps`]
                    APX_SLAB_SUBSET) THEN
       ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ASM SET_TAC[]];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   UNDISCH_TAC `(y1:real^3) IN apx_slab (--inv eps) (L + inv eps - mu)` THEN
   ASM_REWRITE_TAC[APX_SLAB_SVAL] THEN ASM_REAL_ARITH_TAC);;
@@ -2315,7 +2315,7 @@ let APX_MFD_SMOOTH_ON_LOCAL = prove
    [MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
     ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   CONJ_TAC THENL [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_INTER]; ALL_TAC] THEN
   UNDISCH_TAC `mfd_smooth_on (atlas:((A->bool)#(A->real^N))->bool) w (f:A->real^K)` THEN
@@ -2341,7 +2341,7 @@ let APX_MFD_SMOOTH_ON_PARAM = prove
    [MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
     ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   UNDISCH_TAC `mfd_smooth_map (atlas:((A->bool)#(A->real^N))->bool) (open_set_atlas s)
                  (IMAGE (e:real^N->A) s) (ei:A->real^N)` THEN
@@ -2354,7 +2354,7 @@ let APX_MFD_SMOOTH_ON_PARAM = prove
   CONJ_TAC THENL
    [REWRITE_TAC[FORALL_IN_IMAGE; IN_INTER; o_THM] THEN X_GEN_TAC `x:A` THEN STRIP_TAC THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) (SND c x) = x` SUBST1_TAC THENL
-     [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     AP_TERM_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN EXISTS_TAC `O:real^N->bool` THEN
@@ -2362,7 +2362,7 @@ let APX_MFD_SMOOTH_ON_PARAM = prove
    [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTER; o_THM] THEN X_GEN_TAC `x:A` THEN
     STRIP_TAC THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) (SND c x) = x` SUBST1_TAC THENL
-     [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     UNDISCH_TAC `(x:A) IN IMAGE (e:real^N->A) O` THEN REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(ei:A->real^N)((e:real^N->A) y) = y` SUBST1_TAC THENL
@@ -2378,7 +2378,7 @@ let APX_MFD_SMOOTH_ON_PARAM = prove
     UNDISCH_TAC `(x:A) IN IMAGE (e:real^N->A) O` THEN REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(y:real^N) IN s` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    ASM_SIMP_TAC[FUN_IN_IMAGE] THEN ASM_MESON_TAC[];
+    ASM_SIMP_TAC[FUN_IN_IMAGE] THEN ASM_SMT_TAC[];
     MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
     EXISTS_TAC `(\x:real^N. x) o (ei:A->real^N) o chart_inv (c:(A->bool)#(A->real^N))` THEN
     ASM_REWRITE_TAC[o_THM]]);;
@@ -2403,7 +2403,7 @@ let APX_MFD_REGULAR_AT_PARAM = prove
     REWRITE_TAC[continuous_map; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
     DISCH_THEN(MP_TAC o SPEC `FST(c:(A->bool)#(A->real^N)) INTER W` o CONJUNCT2) THEN
     ANTS_TAC THENL
-     [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     ASM_SIMP_TAC[OPEN_IN_OPEN_EQ];
     ALL_TAC] THEN
   SUBGOAL_THEN `(G:real^N->real^1) differentiable (at (SND(c:(A->bool)#(A->real^N)) (e(y:real^N))))`
@@ -2414,7 +2414,7 @@ let APX_MFD_REGULAR_AT_PARAM = prove
      [MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
       ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-      ASM_MESON_TAC[MFDM_CHART];
+      ASM_SMT_TAC[MFDM_CHART];
       ALL_TAC] THEN
     CONJ_TAC THENL
      [UNDISCH_TAC `mfd_smooth_on (atlas:((A->bool)#(A->real^N))->bool) W
@@ -2464,7 +2464,7 @@ let APX_MFD_REGULAR_AT_PARAM = prove
         ALL_TAC] THEN
       MAP_EVERY EXPAND_TAC ["G"; "phi"] THEN REWRITE_TAC[o_THM] THEN
       AP_TERM_TAC THEN AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN
-      ASM_MESON_TAC[MFDM_CHART; IN_INTER];
+      ASM_SMT_TAC[MFDM_CHART; IN_INTER];
       MATCH_MP_TAC DIFF_CHAIN_AT THEN REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
       CONJ_TAC THENL
        [ASM_REWRITE_TAC[];
@@ -2825,7 +2825,7 @@ let APX_SPLICE_SMOOTH = prove
     ALL_TAC] THEN
   (* q in T outside N': near q, N' only meets the part below the window *)
   SUBGOAL_THEN `(q:A) IN IMAGE (E:real^3->A) S` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(SPECL [`w1:real`; `inv(&2 * eps)`] APX_CSLAB) THEN
   ABBREV_TAC `Kc = cball(vec 0:real^3,exp(inv(&2 * eps) / sqrt(&2))) DIFF
                    ball(vec 0,exp(w1 / sqrt(&2)))` THEN
@@ -2897,7 +2897,7 @@ let APX_SPLICE_SMOOTH = prove
         UNDISCH_TAC `~((E:real^3->A) y IN IMAGE (e':real^3->A) Kc)` THEN
         REWRITE_TAC[ASSUME `(E:real^3->A) y = (e':real^3->A) z`] THEN
         MATCH_MP_TAC FUN_IN_IMAGE THEN USE_THEN "Kc" (fun th -> REWRITE_TAC[th]) THEN
-        CONJ_TAC THENL [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
         CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
         USE_THEN "pq" (MP_TAC o SPEC `(e':real^3->A) z`) THEN ANTS_TAC THENL
          [REWRITE_TAC[IN_INTER] THEN CONJ_TAC THENL
@@ -2926,7 +2926,7 @@ let APX_RAY_COMPOSE_DERIV = prove
              drop(H'(inv(sqrt(&2)) % exp(t / sqrt(&2)) % om))) (atreal t)`,
   REPEAT GEN_TAC THEN ABBREV_TAC `v = exp(t / sqrt(&2)) % (om:real^3)` THEN DISCH_TAC THEN
   SUBGOAL_THEN `linear(H':real^3->real^1)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN `((\r. exp(drop r / sqrt(&2)) % (om:real^3)) has_derivative
                  (\r. drop r % (inv(sqrt(&2)) % v))) (at (lift t))`
   ASSUME_TAC THENL
@@ -3091,7 +3091,7 @@ let APX_SPLICE_NEAR_T = prove
     SET_TAC[];
     UNDISCH_TAC `(x:A) IN IMAGE (E:real^3->A) S` THEN REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(X_CHOOSE_THEN `y0:real^3` STRIP_ASSUME_TAC) THEN
-    SUBGOAL_THEN `(Ei:A->real^3) x = y0` SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(Ei:A->real^3) x = y0` SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[IN_ELIM_THM; IN_DIFF] THEN CONJ_TAC THENL
      [UNDISCH_TAC `IMAGE (E:real^3->A) S SUBSET topspace top` THEN
       UNDISCH_TAC `(y0:real^3) IN S` THEN SET_TAC[];
@@ -3131,7 +3131,7 @@ let APX_SPLICE_NEAR_T = prove
     UNDISCH_TAC `~((E:real^3->A) y IN IMAGE (e':real^3->A) Kc)` THEN
     REWRITE_TAC[ASSUME `(E:real^3->A) y = (e':real^3->A) z`] THEN
     MATCH_MP_TAC FUN_IN_IMAGE THEN USE_THEN "Kc" (fun th -> REWRITE_TAC[th]) THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     USE_THEN "pq" (MP_TAC o SPEC `(e':real^3->A) z`) THEN ANTS_TAC THENL
      [REWRITE_TAC[IN_INTER] THEN CONJ_TAC THENL
@@ -3257,7 +3257,7 @@ let APX_SPLICE_WINDOW_NZ = prove
     USE_THEN "tr" (MP_TAC o SPEC `v0:real^3`) THEN ANTS_TAC THENL
      [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[APX_SLAB_SVAL] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
     MP_TAC(SPECL [`eps:real`; `(ein:A->real^3)((e':real^3->A) v0)`] APX_SVAL_NECK_DOM) THEN
     ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -3337,7 +3337,7 @@ let APX_SPLICE_WINDOW_NZ = prove
     SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `~(v0:real^3 = vec 0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
   MP_TAC(SPEC `v0:real^3` APX_POLAR) THEN ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `om = inv(norm v0) % (v0:real^3)` THEN
   ABBREV_TAC `t0 = apx_sval(v0:real^3)` THEN STRIP_TAC THEN
@@ -3451,7 +3451,7 @@ let APX_SPLICE_REGULAR = prove
   SUBGOAL_THEN `open_in top (IMAGE (E:real^3->A) S UNION IMAGE (e':real^3->A) (rfs_neck_dom eps))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC OPEN_IN_UNION THEN CONJ_TAC THEN MATCH_MP_TAC MFD_PARAM_IMAGE_OPEN THEN
-    EXISTS_TAC `atlas:((A->bool)#(A->real^3))->bool` THEN ASM_MESON_TAC[SUBSET_REFL; GRGD_PARAM_FACTS];
+    EXISTS_TAC `atlas:((A->bool)#(A->real^3))->bool` THEN ASM_SMT_TAC[SUBSET_REFL; GRGD_PARAM_FACTS];
     ALL_TAC] THEN
   REWRITE_TAC[mfd_regular_on] THEN
   MAP_EVERY X_GEN_TAC [`cc:(A->bool)#(A->real^3)`; `x:A`] THEN STRIP_TAC THEN
@@ -3480,7 +3480,7 @@ let APX_SPLICE_REGULAR = prove
                             `\w:real^3. lift(sqrt(&2) * (v0 dot w) / (v0 dot v0))`;
                             `apx_slab w2 (inv eps)`] THEN
       SUBGOAL_THEN `~(v0:real^3 = vec 0)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+       [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
       ASM_SIMP_TAC[APX_SVAL_DERIV_NZ] THEN REPEAT CONJ_TAC THENL
        [REWRITE_TAC[apx_slab; OPEN_ANNULUS];
         REWRITE_TAC[APX_SLAB_SVAL] THEN ASM_REWRITE_TAC[] THEN
@@ -3654,7 +3654,7 @@ let APX_MFD_SMOOTH_ON_CMUL = prove
   MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
   MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
   ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-  ASM_MESON_TAC[MFDM_CHART]);;
+  ASM_SMT_TAC[MFDM_CHART]);;
 
 let APX_MFD_REGULAR_CMUL = prove
  (`!top atlas W (f:A->real) k.
@@ -3674,7 +3674,7 @@ let APX_MFD_REGULAR_CMUL = prove
      [MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
       ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-      ASM_MESON_TAC[MFDM_CHART];
+      ASM_SMT_TAC[MFDM_CHART];
       ALL_TAC] THEN
     CONJ_TAC THENL
      [UNDISCH_TAC `mfd_smooth_on (atlas:((A->bool)#(A->real^N))->bool) W
@@ -3722,7 +3722,7 @@ let APX_MFD_SMOOTH_ON_COMPOSE_PARAM = prove
     REWRITE_TAC[continuous_map; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
     DISCH_THEN(MP_TAC o SPEC `FST(c:(A->bool)#(A->real^N)) INTER W` o CONJUNCT2) THEN
     ANTS_TAC THENL
-     [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     ASM_SIMP_TAC[OPEN_IN_OPEN_EQ];
     REWRITE_TAC[IN_ELIM_THM; IN_INTER] THEN ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `IMAGE (e:real^N->A) s SUBSET W` THEN UNDISCH_TAC `(y:real^N) IN s` THEN
@@ -3733,7 +3733,7 @@ let APX_MFD_SMOOTH_ON_COMPOSE_PARAM = prove
               (SND c o (e:real^N->A))` THEN
   CONJ_TAC THENL
    [REWRITE_TAC[IN_ELIM_THM; IN_INTER; o_THM] THEN X_GEN_TAC `z:real^N` THEN STRIP_TAC THEN
-    AP_TERM_TAC THEN ASM_MESON_TAC[MFDM_CHART];
+    AP_TERM_TAC THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
   EXISTS_TAC `IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c INTER W)` THEN
@@ -3742,12 +3742,12 @@ let APX_MFD_SMOOTH_ON_COMPOSE_PARAM = prove
     REWRITE_TAC[continuous_map; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
     DISCH_THEN(MP_TAC o SPEC `FST(c:(A->bool)#(A->real^N)) INTER W` o CONJUNCT2) THEN
     ANTS_TAC THENL
-     [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     ASM_SIMP_TAC[OPEN_IN_OPEN_EQ];
     MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
     ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; o_THM] THEN
     X_GEN_TAC `z:real^N` THEN STRIP_TAC THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
     ASM_REWRITE_TAC[];
@@ -4048,7 +4048,7 @@ let APX_STEP_HIGH = prove
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `apx_sval((ei':A->real^3) p) <= w1` MP_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `?v. v IN rfs_neck_dom eps /\ (p:A) = e' v` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(p:A) IN IMAGE e' (rfs_neck_dom eps)` THEN
     REWRITE_TAC[IN_IMAGE] THEN MESON_TAC[];
@@ -4065,10 +4065,10 @@ let APX_STEP_HIGH = prove
     can (find_term (fun t -> t = `Delta:real`)) (concl th))) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `z:real^3` THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(ein:A->real^3)((e':real^3->A) v) = z` SUBST1_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   UNDISCH_TAC `w2 + L + Delta + d0 <
                apx_splice eps (e':real^3->A) ei' Ei w1 w2 (L + Delta) (p:A)` THEN
@@ -4230,7 +4230,7 @@ let APX_STEP_DECOMP = prove
     REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN EXISTS_TAC `(ei':A->real^3) p` THEN
     ASM_REWRITE_TAC[] THEN
     (SUBGOAL_THEN `~((ei':A->real^3) p = vec 0)` ASSUME_TAC THENL
-      [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC]) THEN
+      [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC]) THEN
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   DISCH_THEN(DISJ_CASES_THEN (X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC o
@@ -4332,7 +4332,7 @@ let APX_STEP_LEVEL_HIGH = prove
     REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `v:real^3` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `v:real^3` THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
     SUBGOAL_THEN `(ei':A->real^3) p = v` ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
     UNDISCH_TAC `apx_splice eps (e':real^3->A) ei' Ei w1 w2 (L + Delta) (p:A) = t` THEN
     UNDISCH_TAC `apx_splice eps (e':real^3->A) ei' Ei w1 w2 (L + Delta) (p:A) =
                  apx_sval((ei':A->real^3) p) + L + Delta` THEN
@@ -5533,7 +5533,7 @@ let APX_STEP_GLUE = prove
   MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`; `v:real^3`] APX_RADIAL_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `~(v:real^3 = vec 0) /\ abs(apx_sval v) < inv eps` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
   SUBGOAL_THEN `~(radial_ext (g':real^3->real^3) v = vec 0)` ASSUME_TAC THENL
    [REWRITE_TAC[GSYM NORM_EQ_0] THEN ASM_REWRITE_TAC[] THEN ASM_REWRITE_TAC[NORM_EQ_0];
     ALL_TAC] THEN
@@ -5653,7 +5653,7 @@ let APX_PAIR_ALIGN = prove
       FIRST_X_ASSUM(MP_TAC o SPEC `k:real^3`) THEN REWRITE_TAC[REAL_MUL_ASSOC]];
     EXISTS_TAC `&1` THEN REWRITE_TAC[apx_eng_align] THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[]]]);;
+    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_SMT_TAC[]]]);;
 
 (* The exactness facts of a tube, in the form used by the step datum. *)
 
@@ -5896,7 +5896,7 @@ let APX_CMP_OLD_NECKS = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(e:int->real^3->A)(&i) z IN IMAGE E (apx_slab (--inv eps) (L + inv eps))`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `eps:real`;
                  `E:real^3->A`; `Ei:A->real^3`; `L:real`; `(e:int->real^3->A)(&k)`;
@@ -5971,7 +5971,7 @@ let APX_CMP_OLD_NECKS = prove
      [MATCH_MP_TAC MFD_PARAM_INJ THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                             `rfs_neck_dom eps`; `(e:int->real^3->A)(&k)`] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -5994,7 +5994,7 @@ let APX_CMP_OLD_NECKS = prove
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                             `rfs_neck_dom eps`; `(e:int->real^3->A)(&i)`] THEN
       ASM_SIMP_TAC[LE_REFL; LT_IMP_LE; ARITH_RULE `i + 1 = k ==> i <= k`] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `(c:num->real)(i + 1) = c k` ASSUME_TAC THENL
      [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -6018,7 +6018,7 @@ let APX_CMP_OLD_NECKS = prove
     ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `abs(apx_sval(z:real^3)) < inv eps` ASSUME_TAC THENL
-   [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
   UNDISCH_TAC `abs(apx_sval(y:real^3) - (apx_sval(z:real^3) + (c:num->real) i)) <= &2 * d0` THEN
   ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC);;
 
@@ -6047,7 +6047,7 @@ let APX_CMP_NEW_NECK = prove
     ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `abs(apx_sval(z:real^3)) < inv eps` ASSUME_TAC THENL
-   [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
   SUBGOAL_THEN `(ei':A->real^3)((e:int->real^3->A)(&(k + 1)) z) = z` ASSUME_TAC THENL
    [ASM_SIMP_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `p = (e:int->real^3->A)(&(k + 1)) z` THEN
@@ -6144,7 +6144,7 @@ let APX_CMP_STEP = prove
     EXISTS_TAC `y:real^3` THEN ASM_REWRITE_TAC[] THEN
     FIRST_X_ASSUM(SUBST_ALL_TAC o check (fun th -> concl th = `(p:A) = E' (y:real^3)`)) THEN
     SUBGOAL_THEN `apx_splice eps ((e:int->real^3->A)(&(k + 1))) ei' Ei w1 w2 (L + Delta)
-                    ((E':real^3->A) y) = apx_sval y` (fun th -> ASM_MESON_TAC[th]) THEN
+                    ((E':real^3->A) y) = apx_sval y` (fun th -> ASM_SMT_TAC[th]) THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[apx_eng_cmp] THEN
@@ -6418,7 +6418,7 @@ let APX_CHAIN_STEP = prove
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 mfd_param top atlas (rfs_neck_dom eps) ((e:int->real^3->A)(&m)) /\
                 mfd_param top atlas (rfs_neck_dom eps) (e(&(m + 1)))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `rfs_neck_dom eps`; `(e:int->real^3->A)(&m)`] GRGD_PARAM_FACTS) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `ein:A->real^3` STRIP_ASSUME_TAC) THEN
@@ -6426,7 +6426,7 @@ let APX_CHAIN_STEP = prove
                  `rfs_neck_dom eps`; `(e:int->real^3->A)(&(m + 1))`] GRGD_PARAM_FACTS) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `ei':A->real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `mfd_param top atlas (apx_slab (--inv eps) (L + inv eps)) (E:real^3->A)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[apx_eng_tube]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[apx_eng_tube]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `apx_slab (--inv eps) (L + inv eps)`; `E:real^3->A`] GRGD_PARAM_FACTS) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `Ei:A->real^3` STRIP_ASSUME_TAC) THEN
@@ -6761,7 +6761,7 @@ let APX_A13_CORE = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     DISCH_THEN(MATCH_MP_TAC o CONJUNCT1) THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN X_GEN_TAC `q:A` THEN DISCH_TAC THEN
   EXISTS_TAC `IMAGE ((e:int->real^3->A)(&k)) (rfs_neck_dom eps)` THEN
   ASM_REWRITE_TAC[] THEN EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]);;
@@ -6982,13 +6982,13 @@ let APX_SECTION_SPLIT = prove
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`\x:real^3. (r1:real)`; `u:real^3->real`] APX_RADIAL_REGION) THEN
     REWRITE_TAC[CONTINUOUS_ON_CONST] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       can (find_term (fun t -> is_const t && fst(dest_const t) = "connected")) (concl th))) THEN
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`u:real^3->real`; `\x:real^3. (r2:real)`] APX_RADIAL_REGION) THEN
     REWRITE_TAC[CONTINUOUS_ON_CONST] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_LT_TRANS];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_LT_TRANS];
     MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
      [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN
       SUBGOAL_THEN `~(z:real^3 = vec 0) /\ r1 < norm z /\ norm z < r2` STRIP_ASSUME_TAC THENL
@@ -7010,7 +7010,7 @@ let APX_SECTION_SPLIT = prove
           ASM_REAL_ARITH_TAC]];
       REWRITE_TAC[UNION_SUBSET] THEN REPEAT CONJ_TAC THENL
        [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN
-        MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[];
+        MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[];
         MATCH_MP_TAC IMAGE_SUBSET THEN ASM_REWRITE_TAC[];
         MATCH_MP_TAC IMAGE_SUBSET THEN ASM_REWRITE_TAC[]]];
     ALL_TAC; ALL_TAC] THEN
@@ -7036,7 +7036,7 @@ let APX_SECTION_SPLIT = prove
   SUBGOAL_THEN `(z:real^3) = u(x:real^3) % x` ASSUME_TAC THENL
    [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       is_forall (concl th) && length(fst(strip_forall(concl th))) = 2)) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `norm(z:real^3) = u(inv(norm z) % z)` MP_TAC THENL
    [FIRST_X_ASSUM(SUBST1_TAC o check (fun th -> concl th = `(z:real^3) = u(x:real^3) % x`)) THEN
@@ -7410,7 +7410,7 @@ let APX_ENDS_SEP_CORE = prove
     EXISTS_TAC `y:real^3` THEN ASM_REWRITE_TAC[] THEN
     FIRST_ASSUM(MP_TAC o SPEC `y:real^3` o check (fun th ->
       is_forall (concl th) && can (find_term (fun t -> t = `S0:A->bool`)) (concl th))) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `(y:real^3) IN apx_slab (--inv eps) (L + inv eps)` THEN
     REWRITE_TAC[APX_SLAB_SVAL] THEN MESON_TAC[];
     ALL_TAC] THEN
@@ -7462,8 +7462,8 @@ let APX_DIST_SHORT_CURVE = prove
                    gamma(&0) = (p:A) /\ gamma(&1) = q}`; `r:real`] INF_APPROACH) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN ASM_MESON_TAC[];
-      EXISTS_TAC `&0` THEN ASM_MESON_TAC[GRGD_LENGTHS_POS_LE]];
+     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN ASM_SMT_TAC[];
+      EXISTS_TAC `&0` THEN ASM_SMT_TAC[GRGD_LENGTHS_POS_LE]];
     REWRITE_TAC[GRGD_IN_LENGTHS] THEN MESON_TAC[]]);;
 
 (* A neck sphere through a deep point e z0 of a neck e lies in e, at s-levels *)
@@ -7496,7 +7496,7 @@ let APX_DEEP_SPHERE = prove
                 &0 < inv(sqrt(mfd_scalar atlas (g:A->real^3^3) x'))`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN
-    ASM_MESON_TAC[rfs_neck];
+    ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < inv eps` ASSUME_TAC THENL [ASM_SIMP_TAC[REAL_LT_INV]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPECL [`x':A`; `e':real^3->A`; `x0:real^3`; `w:real^3`] o
@@ -8020,7 +8020,7 @@ let APX_DEEP_SEP = prove
    [FIRST_ASSUM(MP_TAC o C MATCH_MP (ASSUME `basis 1:real^3 IN sphere(vec 0,&1)`) o
       check (fun th -> is_forall (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "log")) (concl th))) THEN
-    STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `--inv eps < m /\ m < M /\ M < L + inv eps` STRIP_ASSUME_TAC THENL
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -8223,7 +8223,7 @@ let APX_SEC_FACTS = prove
    [X_GEN_TAC `j:num` THEN DISCH_TAC THEN
     USE_THEN "nk" (MP_TAC o SPEC `j:num`) THEN ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[rfs_neck];
+     [ASM_SMT_TAC[rfs_neck];
       REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN X_GEN_TAC `q:A` THEN DISCH_TAC THEN
       EXISTS_TAC `IMAGE ((e:int->real^3->A)(&j)) (rfs_neck_dom eps)` THEN
       ASM_REWRITE_TAC[] THEN EXISTS_TAC `j:num` THEN ASM_REWRITE_TAC[];

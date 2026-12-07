@@ -484,7 +484,7 @@ let CMPSO_BSUP_CONVEX = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `p0:A`; `mfd_geo (top,atlas) (g:A->real^N^N) p u x`]
     CMPSO_BSUP_BASIC) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `e:real` o CONJUNCT2 o CONJUNCT2) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `gam:real->A` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -496,10 +496,10 @@ let CMPSO_BSUP_CONVEX = prove
                  `g:A->real^N^N`; `p0:A`; t] CMPSO_BSUP_BASIC))
    [`mfd_geo (top,atlas) (g:A->real^N^N) p u a`; `mfd_geo (top,atlas) (g:A->real^N^N) p u c`] THEN
   ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `gam:real->A` o CONJUNCT1) THEN ASM_REWRITE_TAC[] THEN
   DISCH_TAC THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `gam:real->A` o CONJUNCT1) THEN ASM_REWRITE_TAC[] THEN
   DISCH_TAC THEN
   ABBREV_TAC `Ba = cmp_busemann (top,atlas) (g:A->real^N^N) gam (mfd_geo (top,atlas) g p u a)` THEN
@@ -623,7 +623,7 @@ let CMPSO_BSUP_PROPER = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `p0:A`; `p0:A`; `(un:num->real^N) n`; `&0`;
                    `(ll:num->real) n`; `r:real`] CMPSO_BSUP_CONVEX) THEN
-    ANTS_TAC THENL [USE_THEN "un" (fun th -> ASM_REWRITE_TAC[th]) THEN ASM_MESON_TAC[];
+    ANTS_TAC THENL [USE_THEN "un" (fun th -> ASM_REWRITE_TAC[th]) THEN ASM_SMT_TAC[];
                     ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `p0:A`; `(un:num->real^N) n`] CMPB_GEO_FACTS) THEN
@@ -631,7 +631,7 @@ let CMPSO_BSUP_PROPER = prove
     DISCH_THEN(fun th -> REWRITE_TAC[CONJUNCT1 th]) THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `p0:A`] CMPSO_BSUP_AT_P0) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_THEN SUBST1_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_THEN SUBST1_TAC] THEN
     SUBGOAL_THEN `mfd_geo (top,atlas) (g:A->real^N^N) p0 ((un:num->real^N) n) ((ll:num->real) n) =
                   (xx:num->A) n` SUBST1_TAC THENL
      [EXPAND_TAC "ll" THEN USE_THEN "un" (fun th -> REWRITE_TAC[th]); ALL_TAC] THEN
@@ -694,7 +694,7 @@ let CMPSO_BSUP_PROPER = prove
                      `g:A->real^N^N`; `p0:A`; `(un:num->real^N) m`] CMPB_GEO_FACTS) THEN
       ANTS_TAC THENL [USE_THEN "un" (fun th -> ASM_REWRITE_TAC[th]); SIMP_TAC[]];
       ALL_TAC] THEN
-    ASM_SIMP_TAC[MFD_JOINABLE_CONNECTED] THEN ASM_MESON_TAC[];
+    ASM_SIMP_TAC[MFD_JOINABLE_CONNECTED] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_REAL_ARITH_TAC);;
 
@@ -1489,7 +1489,7 @@ let CMPSO_UNIQUE_MIN = prove
      [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `p0:A`; `p:A`; `u:real^N`; `&0`; `L:real`; `s:real`]
         CMPSO_BSUP_CONVEX) THEN
-      ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[REAL_SUB_REFL; REAL_MUL_RZERO; REAL_ADD_RID];
       FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -1508,7 +1508,7 @@ let CMPSO_UNIQUE_MIN = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `p0:A`; `mfd_geo (top,atlas) (g:A->real^N^N) p u (L / &2)`]
     CMPSO_BSUP_BASIC) THEN
-  ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `eps / &2` o CONJUNCT2 o CONJUNCT2) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `gam:real->A` STRIP_ASSUME_TAC) THEN
@@ -1563,7 +1563,7 @@ let CMPSO_UNIQUE_MIN = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `p0:A`; `mfd_geo (top,atlas) (g:A->real^N^N) p u s`]
       CMPSO_BSUP_BASIC) THEN
-    ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `gam:real->A` o CONJUNCT1) THEN ASM_REWRITE_TAC[] THEN
     USE_THEN "fm" (fun th -> MP_TAC(MATCH_MP th
       (CONJ (ASSUME `&0 <= s`) (ASSUME `s <= L`)))) THEN

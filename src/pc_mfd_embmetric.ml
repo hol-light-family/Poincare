@@ -250,7 +250,7 @@ let MFD_EMBED_GRAM = prove
       check (fun th -> can (find_term (fun t -> t = `(f:A->real^K) o (u:real^M->A)`))
                            (concl th))) THEN
     MATCH_MP_TAC MATRIX_COMPOSE THEN
-    ASM_MESON_TAC[has_derivative];
+    ASM_SMT_TAC[has_derivative];
     ALL_TAC] THEN
   REWRITE_TAC[MATRIX_TRANSP_MUL; GSYM MATRIX_MUL_ASSOC] THEN AP_TERM_TAC THEN
   REWRITE_TAC[MATRIX_MUL_ASSOC] THEN AP_THM_TAC THEN AP_TERM_TAC THEN
@@ -604,7 +604,7 @@ let GRGE_TUBE_LOCZ = prove
   ASM_SIMP_TAC[] THEN
   UNDISCH_TAC `ball((f:A->real^K) x,&2 * d) SUBSET B` THEN
   REWRITE_TAC[SUBSET; IN_BALL] THEN DISCH_THEN MATCH_MP_TAC THEN
-  ASM_MESON_TAC[DIST_SYM]);;
+  ASM_SMT_TAC[DIST_SYM]);;
 
 (* ------------------------------------------------------------------------- *)
 (* MFD_EMBED_AMBIENT_METRIC: the adapted ambient metric.                     *)
@@ -749,7 +749,7 @@ let MFD_EMBED_AMBIENT_METRIC = prove
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) ((Y:real^K->real^N) z) IN topspace
         top`
-    ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     EXPAND_TAC "r" THEN ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `f:A->real^K`; `chart_inv (c:(A->bool)#(A->real^N)) ((Y:real^K->real^N)
@@ -796,7 +796,7 @@ let MFD_EMBED_AMBIENT_METRIC = prove
       SUBST1_TAC THENL
        [EXPAND_TAC "r" THEN ASM_REWRITE_TAC[] THEN MATCH_MP_TAC GRGE_EMB_INV_LEFT THEN
         EXISTS_TAC `atlas:((A->bool)#(A->real^N))->bool` THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+        ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
         ALL_TAC] THEN
       CONV_TAC SYM_CONV THEN USE_THEN "CHEQ" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
@@ -897,7 +897,7 @@ let MFD_EMBED_AMBIENT_METRIC = prove
                       TRANSP_MAT; MATRIX_VECTOR_MUL_LID; DOT_POS_LT];
       ALL_TAC] THEN
     SUBGOAL_THEN `(z:real^K) IN L` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(r:real^K->A) z IN topspace top` ASSUME_TAC THENL
      [USE_THEN "RT" MATCH_MP_TAC THEN
       SUBGOAL_THEN `(z:real^K) IN Td` MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -927,7 +927,7 @@ let MFD_EMBED_AMBIENT_METRIC = prove
                    `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) y IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     USE_THEN "GFX" (fun th -> REWRITE_TAC[MATCH_MP th (ASSUME
       `chart_inv (c:(A->bool)#(A->real^N)) y IN topspace top`)]) THEN
     USE_THEN "CHEQ" (fun th -> REWRITE_TAC[MATCH_MP th (CONJ

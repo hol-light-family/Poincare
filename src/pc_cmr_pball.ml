@@ -126,7 +126,7 @@ let CMR_AVG_POINT = prove
     REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN X_GEN_TAC `x:real^1` THEN DISCH_TAC THEN
     ASM_CASES_TAC `(x:real^1) IN Z` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `x IN interval[lift a,lift b]` ASSUME_TAC THENL
-     [ASM_MESON_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN EXPAND_TAC "g" THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[GSYM DROP_EQ; LIFT_DROP; DROP_VEC] THEN
     SUBGOAL_THEN `a < drop x /\ drop x < b /\ ~(lift(drop x) IN S)` STRIP_ASSUME_TAC THENL
@@ -633,7 +633,7 @@ let CMR_PROJ_COMPETITOR = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `d1:real`; `B:real`;
                  `Pg:real^K->real^K`] HMD_PG_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
   UNDISCH_TAC `cm_cmap S (ball(c:real^2,rho)) (w0:real^2->real^K)` THEN
   ASM_SIMP_TAC[cm_cmap; CLOSURE_BALL] THEN STRIP_TAC THEN
   SUBGOAL_THEN `!x. x IN cball(c:real^2,rho)
@@ -658,7 +658,7 @@ let CMR_PROJ_COMPETITOR = prove
   ASM_REWRITE_TAC[OPEN_BALL; BOUNDED_BALL; NEGLIGIBLE_EMPTY; DIFF_EMPTY;
                   ISPECL [`(:2)`; `(:K)`; `(:K)`] WAN_CHAIN_W12] THEN
   CONJ_TAC THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-  ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]);;
+  ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]);;
 
 (* Gluing the competitor into the larger disc.                              *)
 
@@ -701,7 +701,7 @@ let CMR_GLUE_COMPETITOR = prove
    [ASM_REWRITE_TAC[cm_wmap] THEN EXISTS_TAC `{}:real^2->bool` THEN
     REWRITE_TAC[NEGLIGIBLE_EMPTY; DIFF_EMPTY] THEN X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
     COND_CASES_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET];
+    ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET];
     SUBGOAL_THEN
      `(\x. (if x IN ball(c:real^2,rho) then (z0:real^2->real^K) x else v1 x) - v1 x) =
       (\x. if x IN ball(c,rho) then z0 x - v1 x else vec 0)`
@@ -852,7 +852,7 @@ let CMR_PBALL_CORE = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `d1:real`; `B:real`;
                  `Pg:real^K->real^K`] HMD_PG_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
   SUBGOAL_THEN
    `wan_w12 (ball(c:real^2,R)) (v:real^2->real^K) /\ wan_w12 (ball(c,R)) (v1:real^2->real^K) /\
     v continuous_on cball(c,R) /\ v1 continuous_on cball(c,R) /\
@@ -988,7 +988,7 @@ let CMR_PBALL_CORE = prove
     MP_TAC(ISPECL [`G:real^K->real^K^K`; `e:real`; `lam:real`; `Lam:real`; `c:real^2`;
                    `R:real`; `rho:real`; `v:real^2->real^K`; `v1:real^2->real^K`;
                    `w0:real^2->real^K`] CMR_PB_ERRFACTS) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cm_cmap]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cm_cmap]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `&0 <= dh` ASSUME_TAC THENL
      [EXPAND_TAC "dh" THEN MATCH_MP_TAC WAN_DIR_POS THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1041,7 +1041,7 @@ let CMR_PBALL = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `d1:real`; `B:real`;
                  `Pg:real^K->real^K`] HMD_PW_COMPOSITE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `KK:real` STRIP_ASSUME_TAC) THEN
-  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
   ABBREV_TAC `C0 = KK * (sqrt(&2 * pi) * (Lg / lam) * sqrt(&2 * abs e / lam) +
                          &2 * sqrt(Lg / lam) + &4 * sqrt(&2))` THEN
   SUBGOAL_THEN `&0 <= C0` ASSUME_TAC THENL

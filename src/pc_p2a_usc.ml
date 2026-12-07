@@ -516,7 +516,7 @@ let P2A_JCURVE = prove
                      (inv(sqrt b - s1) * (drop v - s1)) % (p - phi(gamma(s1 pow 2))))
                 s1 (sqrt b)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `sqrt b pow 2 = b /\ &0 < sqrt b` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POW_2; SQRT_POS_LT; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `s1 pow 2 < b` ASSUME_TAC THENL
@@ -677,7 +677,7 @@ let P2A_END_DISP = prove
      Kp * (sqrt b - s1) <= c * eps / &4 /\ &0 < eps
      ==> norm(phi(gamma b) - phi(gamma(s1 pow 2))) pow 2 <= &4 * eps * (sqrt b - s1)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `sqrt b pow 2 = b` ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= Kp` ASSUME_TAC THENL
@@ -789,7 +789,7 @@ let P2A_LX_USC_GEN = prove
                  ==> ?gamma'. p2a_adm1 V tt x b gamma' /\ gamma' b = q /\
                               p2a_L_length V tt gamma' b <= p2a_L_length V tt gamma b + e`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt b /\ sqrt b pow 2 = b` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   (* the region chart at the end point *)
@@ -887,7 +887,7 @@ let P2A_LX_USC_GEN = prove
   SUBGOAL_THEN `p2a_L_integrand (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                    (real->A->real^N^N)) tt gamma b
                 real_integrable_on real_interval[&0,b]` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p2a_L_integrand (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                      (real->A->real^N^N)) tt gamma b`;
                  `&0`; `b:real`; `b:real`; `b:real`; `eta:real`]
@@ -1180,7 +1180,7 @@ let P2A_LX_USC_GEN = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `gamma':real->A` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `gamma':real->A` THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC]);;
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC]);;
 
 let P2A_LX_USC_FIX = prove
  (`!u:A->bool. P2A_LX_USC_FIX_STATEMENT u`,

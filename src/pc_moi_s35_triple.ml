@@ -73,7 +73,7 @@ let TUBE_TRIPLE = prove
    [EXPAND_TAC "h" THEN ASM_SIMP_TAC[MOI_FTA_CHAIN_INTER]; ALL_TAC] THEN
   SUBGOAL_THEN `!s:real^N->bool. s IN h ==> u IN s /\ v IN s /\ w IN s`
   ASSUME_TAC THENL
-   [EXPAND_TAC "h" THEN REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[];
+   [EXPAND_TAC "h" THEN REWRITE_TAC[IN_INTER] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `q = convex hull (IMAGE simplex_barycentre (h:(real^N->bool)->bool))` THEN
   SUBGOAL_THEN `(q:real^N->bool) IN barycentric_subdivision t` ASSUME_TAC THENL

@@ -94,7 +94,7 @@ let MOI_LM2_ARC_THREE = prove
    [REWRITE_TAC[GSYM DROP_EQ; DROP_VEC] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `!x y. x IN interval[vec 0,vec 1] /\ y IN interval[vec 0,vec 1] /\
                       (g:real^1->real^N) x = g y ==> x = y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[arc]; ALL_TAC] THEN
+   [ASM_SMT_TAC[arc]; ALL_TAC] THEN
   ASM_SIMP_TAC[ARC_SUBPATH_ARC; ENDS_IN_UNIT_INTERVAL; MOI_PL2_PL_SUBPATH;
                PATHSTART_SUBPATH; PATHFINISH_SUBPATH] THEN
   REWRITE_TAC[pathstart; pathfinish] THEN
@@ -212,7 +212,7 @@ let MOI_LM2_REGIONS_ORD = prove
                   (a2 (s:real^1):real^2) IN path_image bt /\ (a2 (t:real^1):real^2) IN path_image bv /\
                   (a2 s:real^2) IN path_image bu /\ (a2 t:real^2) IN path_image bu`
     STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
     REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THENL
      [UNDISCH_TAC `path_image p INTER path_image q = {}:real^2->bool` THEN
       MP_TAC(ISPEC `q:real^1->real^2` PATHSTART_IN_PATH_IMAGE) THEN SET_TAC[];
@@ -472,7 +472,7 @@ let MOI_LM2_REGIONS_SIDE = prove
   DISCH_THEN(X_CHOOSE_THEN `ra:real^1` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `~(drop ra = drop rb)` ASSUME_TAC THENL
    [REWRITE_TAC[DROP_EQ] THEN DISCH_THEN SUBST_ALL_TAC THEN
-    MP_TAC(ISPEC `q:real^1->real^2` ARC_DISTINCT_ENDS) THEN ASM_MESON_TAC[];
+    MP_TAC(ISPEC `q:real^1->real^2` ARC_DISTINCT_ENDS) THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `drop ra < drop rb \/ drop rb < drop ra` DISJ_CASES_TAC THENL
    [UNDISCH_TAC `~(drop ra = drop rb)` THEN REAL_ARITH_TAC;
@@ -1151,7 +1151,7 @@ let MOI_LM2_SQ_MEMBERS = prove
     ALL_TAC] THEN
   REWRITE_TAC[el 0 (CONJUNCTS MOI_LM2_SQ_SETS); el 2 (CONJUNCTS MOI_LM2_SQ_SETS);
               el 6 (CONJUNCTS MOI_LM2_SQ_SETS)] THEN
-  REWRITE_TAC[SUBSET; IN_UNION] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[SUBSET; IN_UNION] THEN ASM_SMT_TAC[]);;
 
 let MOI_LM2_IMAGE_PATH = prove
  (`!(f:real^M->real^N) (a:real^1->real^M) b.

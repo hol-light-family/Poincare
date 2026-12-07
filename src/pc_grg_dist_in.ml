@@ -40,7 +40,7 @@ let GRGD_IN_LENGTHS_IN = prove
                 gamma(&0) = x /\ gamma(&1) = y /\
                 (!t. &0 <= t /\ t <= &1 ==> gamma t IN S) /\
                 L = mfd_length atlas g gamma (&0) (&1)`,
-  REWRITE_TAC[IN_ELIM_THM] THEN MESON_TAC[]);;
+  REWRITE_TAC[IN_ELIM_THM] THEN SMT_TAC[]);;
 
 let GRGD_LENGTHS_IN_POS_LE = prove
  (`!top atlas (g:A->real^N^N) S x y L.
@@ -149,8 +149,8 @@ let MFD_DIST_IN_POS_LE = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[mfd_dist_in] THEN MATCH_MP_TAC REAL_LE_INF THEN
   CONJ_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-    ASM_MESON_TAC[mfd_joinable_in];
-    ASM_MESON_TAC[GRGD_LENGTHS_IN_POS_LE]]);;
+    ASM_SMT_TAC[mfd_joinable_in];
+    ASM_SMT_TAC[GRGD_LENGTHS_IN_POS_LE]]);;
 
 let MFD_DIST_IN_LE_LENGTH = prove
  (`!top atlas (g:A->real^N^N) S (gamma:real->A) a b.
@@ -166,7 +166,7 @@ let MFD_DIST_IN_LE_LENGTH = prove
    [REWRITE_TAC[GRGD_IN_LENGTHS_IN] THEN
     EXISTS_TAC `(gamma:real->A) o (\x. a + (b - a) * x)` THEN
     SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+     [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `gamma:real->A`; `a:real`; `b:real`] GRGD_AFFINE_CURVE) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -222,7 +222,7 @@ let MFD_DIST_LE_DIST_IN = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[mfd_dist; mfd_dist_in] THEN
   MATCH_MP_TAC REAL_LE_INF_SUBSET THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-    ASM_MESON_TAC[mfd_joinable_in];
+    ASM_SMT_TAC[mfd_joinable_in];
     REWRITE_TAC[SUBSET; GRGD_IN_LENGTHS_IN; GRGD_IN_LENGTHS] THEN MESON_TAC[];
     EXISTS_TAC `&0` THEN ASM_MESON_TAC[GRGD_LENGTHS_POS_LE]]);;
 
@@ -234,7 +234,7 @@ let MFD_DIST_IN_MONO = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[mfd_dist_in] THEN
   MATCH_MP_TAC REAL_LE_INF_SUBSET THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-    ASM_MESON_TAC[mfd_joinable_in];
+    ASM_SMT_TAC[mfd_joinable_in];
     REWRITE_TAC[SUBSET; GRGD_IN_LENGTHS_IN] THEN
     UNDISCH_TAC `(S:A->bool) SUBSET S'` THEN REWRITE_TAC[SUBSET] THEN MESON_TAC[];
     EXISTS_TAC `&0` THEN ASM_MESON_TAC[GRGD_LENGTHS_IN_POS_LE]]);;
@@ -325,13 +325,13 @@ let MFD_DIST_IN_TRIANGLE = prove
    [REPEAT STRIP_TAC THEN GEN_REWRITE_TAC (RAND_CONV) [mfd_dist_in] THEN
     MATCH_MP_TAC REAL_LE_INF THEN CONJ_TAC THENL
      [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-      ASM_MESON_TAC[mfd_joinable_in];
+      ASM_SMT_TAC[mfd_joinable_in];
       ASM_MESON_TAC[REAL_ARITH `d <= l1 + l2 ==> d - l2 <= l1`]];
     ALL_TAC] THEN
   ONCE_REWRITE_TAC[REAL_ARITH `d <= a + b <=> d - a <= b`] THEN
   GEN_REWRITE_TAC (RAND_CONV) [mfd_dist_in] THEN
   MATCH_MP_TAC REAL_LE_INF THEN CONJ_TAC THENL
    [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
-    ASM_MESON_TAC[mfd_joinable_in];
+    ASM_SMT_TAC[mfd_joinable_in];
     ASM_MESON_TAC[REAL_ARITH `d - l2 <= l1 ==> d - l1 <= l2`]]);;
 

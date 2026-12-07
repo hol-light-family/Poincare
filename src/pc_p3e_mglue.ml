@@ -384,7 +384,7 @@ let P3E_FORMAL_REP_AUX = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `chart_inv (U:B->bool,phi) ((phi:B->real^3) p) = p /\
                 chart_inv (UY:B->bool,phiY) ((phiY:B->real^3) p) = p`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[CHART_INV]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[CHART_INV]; ALL_TAC] THEN
   ASM_REWRITE_TAC[metric_local] THEN
   SUBGOAL_THEN
    `chart_jac (U,phi:B->real^3) (UX,phiX:B->real^3) (p:B) =
@@ -489,7 +489,7 @@ let P3E_GMET_FORMAL = prove
     `p3e_ysp (topX:B topology) J e nw D INTER topspace topX`;
     `UX:B->bool`; `phiX:B->real^3`] THEN
   REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
-  ASM_MESON_TAC[P3E_MG_XCHART_S]);;
+  ASM_SMT_TAC[P3E_MG_XCHART_S]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Formal transformation laws (generic chain-rule lemmas for                 *)
@@ -515,9 +515,9 @@ let P3E_FORMAL_TRANS_AUX = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `chart_inv (U:B->bool,phi) ((phi:B->real^3) p) = p /\
                 chart_inv (V:B->bool,psi) ((psi:B->real^3) p) = p`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[CHART_INV]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[CHART_INV]; ALL_TAC] THEN
   SUBGOAL_THEN `chart_trans (U:B->bool,phi:B->real^3) (V,psi) (phi p) = psi p`
-  ASSUME_TAC THENL [ASM_MESON_TAC[CHART_TRANS_AT]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[CHART_TRANS_AT]; ALL_TAC] THEN
   ASM_REWRITE_TAC[metric_local; mpullback] THEN
   REWRITE_TAC[GSYM(REWRITE_RULE[SND] (ISPECL
     [`(U:B->bool,phi:B->real^3)`; `(V:B->bool,psi:B->real^3)`; `p:B`] chart_jac))] THEN
@@ -566,9 +566,9 @@ let P3E_FORMAL_SAME_AUX = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `chart_inv (U:B->bool,phi) ((phi:B->real^3) q) = q /\
                 chart_inv (V:B->bool,psi) ((psi:B->real^3) q) = q`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[CHART_INV]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[CHART_INV]; ALL_TAC] THEN
   SUBGOAL_THEN `chart_trans (U:B->bool,phi:B->real^3) (V,psi) (phi q) = psi q`
-  ASSUME_TAC THENL [ASM_MESON_TAC[CHART_TRANS_AT]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[CHART_TRANS_AT]; ALL_TAC] THEN
   ASM_REWRITE_TAC[metric_local; mpullback] THEN
   REWRITE_TAC[GSYM(REWRITE_RULE[SND] (ISPECL
     [`(U:B->bool,phi:B->real^3)`; `(V:B->bool,psi:B->real^3)`; `q:B`] chart_jac))] THEN
@@ -670,7 +670,7 @@ let P3E_GMET_OLD_REP = prove
     `p3e_ysp (topX:B topology) J e nw D INTER topspace topX`;
     `UX:B->bool`; `phiX:B->real^3`] THEN
   REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
-  ASM_MESON_TAC[P3E_MG_XCHART_S]);;
+  ASM_SMT_TAC[P3E_MG_XCHART_S]);;
 
 let P3E_GMET_SAME = prove
  (`!(topX:B topology) atlasX J e nw D Om gl Gc.
@@ -713,7 +713,7 @@ let P3E_GMET_SAME = prove
   SUBST1_TAC THENL
    [REWRITE_TAC[mpullback] THEN
     SUBGOAL_THEN `chart_trans (U,phi) (V,psi) ((phi:B->real^3) q) = (psi:B->real^3) q`
-    SUBST1_TAC THENL [ASM_MESON_TAC[CHART_TRANS_AT]; ALL_TAC] THEN
+    SUBST1_TAC THENL [ASM_SMT_TAC[CHART_TRANS_AT]; ALL_TAC] THEN
     AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     MP_TAC(SPECL [`topX:B topology`; `atlasX:((B->bool)#(B->real^3))->bool`;
                   `J:num->bool`; `e:num->real^3->B`; `nw:num->bool->real^3->B`;
@@ -728,7 +728,7 @@ let P3E_GMET_SAME = prove
     `p3e_ysp (topX:B topology) J e nw D INTER topspace topX`;
     `UX:B->bool`; `phiX:B->real^3`] THEN
   REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
-  ASM_MESON_TAC[P3E_MG_XCHART_S]);;
+  ASM_SMT_TAC[P3E_MG_XCHART_S]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The cm i chart: its inverse is cm i on ball(0,2); the                     *)
@@ -1102,7 +1102,7 @@ let P3E_MG_CM_PARAM = prove
                  `J:num->bool`; `e:num->real^3->B`; `nw:num->bool->real^3->B`;
                  `i:num`] P3E_CAP_BALL_CHART) THEN
   ANTS_TAC THENL
-   [ASM_MESON_TAC[p3e_mgdata]; SIMP_TAC[mfd_ball_chart]]);;
+   [ASM_SMT_TAC[p3e_mgdata]; SIMP_TAC[mfd_ball_chart]]);;
 
 let P3E_GMET_PULLBACK_CM = prove
  (`!(topX:B topology) atlasX J e nw D Om gl Gc i z.

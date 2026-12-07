@@ -244,7 +244,7 @@ let P2AU_FRV_EQ_AE = prove
       drop(integral S (\Z. lift(p2a_rvi (V:(real->A topology)#(real->((A->bool)#
          (A->real^3))->bool)#(real->A->real^3^3)) b p tau0 Z)))`
     MP_TAC THENL
-     [SUBGOAL_THEN `&0 < zd` MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [SUBGOAL_THEN `&0 < zd` MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       DISCH_THEN(fun th -> ONCE_REWRITE_TAC[GSYM(MATCH_MP REAL_LE_LMUL_EQ th)]) THEN
       ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -268,7 +268,7 @@ let P2AU_FRV_EQ_AE = prove
       ALL_TAC] THEN
     MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
     REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[REAL_LT_IMP_NZ];
+    ASM_SMT_TAC[REAL_LT_IMP_NZ];
     ALL_TAC] THEN
   (* rvi(tau1) is the Gaussian almost everywhere on S *)
   X_GEN_TAC `tau1:real` THEN STRIP_TAC THEN

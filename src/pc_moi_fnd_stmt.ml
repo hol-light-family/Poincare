@@ -979,7 +979,7 @@ let MOI_FD_DOUBLE_COVER_GLUE = prove
     (LABEL_TAC "cov") (LABEL_TAC "dim"))) THEN
   DISCH_TAC THEN X_GEN_TAC `c:(real^N->bool)->bool` THEN STRIP_TAC THEN
   REMOVE_THEN "coc" (MP_TAC o SPEC `c:(real^N->bool)->bool`) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `z:(real^N->bool)->bool` STRIP_ASSUME_TAC) THEN
   REMOVE_THEN "cov" (MP_TAC o SPECL [`c:(real^N->bool)->bool`;
                                      `z:(real^N->bool)->bool`]) THEN
@@ -991,7 +991,7 @@ let MOI_FD_DOUBLE_COVER_GLUE = prove
   DISCH_THEN(X_CHOOSE_THEN `c':(real^N->bool)->bool`
    (X_CHOOSE_THEN `q:real^N->real^N` STRIP_ASSUME_TAC)) THEN
   MAP_EVERY EXISTS_TAC [`c':(real^N->bool)->bool`; `q:real^N->real^N`] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* Glue: the 26.8 input with MOISE_266_STATEMENT gives MOISE_268_STATEMENT   *)
 (* (pc_moi_core_stmt.ml).                                                    *)

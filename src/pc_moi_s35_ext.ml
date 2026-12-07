@@ -288,7 +288,7 @@ let MOI_S5E_SPHERE_ANNULUS = prove
    [MP_TAC(ISPECL [`x:real^2->bool`; `k:real^2->bool`] MOI_S5C_PLANE_CELL_FACTS) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`x:real^2->bool`; `k:real^2->bool`] MOI_S5C_PLANE_FILL) THEN
-    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`k:real^2->bool`; `relative_frontier q2:real^2->bool`] MOI_S5C_ANN2) THEN
   ANTS_TAC THENL
@@ -421,7 +421,7 @@ let MOI_S5E_SPHERE_MAP = prove
                 compact d0 /\ compact d1 /\ compact e0 /\ compact e1 /\
                 compact j0 /\ compact j1 /\ compact i0 /\ compact i1`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S5C_CELL_COMPACT; MOI_S5C_CELL_COMPACT2]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S5C_CELL_COMPACT; MOI_S5C_CELL_COMPACT2]; ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (g0:real^3->real^3) j0 = i0` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_S5E_PLH_CELL_BOUNDARY THEN
     MAP_EVERY EXISTS_TAC [`d0:real^3->bool`; `e0:real^3->bool`; `g0':real^3->real^3`] THEN
@@ -451,7 +451,7 @@ let MOI_S5E_SPHERE_MAP = prove
     SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `compact (au:real^3->bool) /\ compact (aw:real^3->bool)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[MOI_S5C_ANN_COMPACT]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[MOI_S5C_ANN_COMPACT]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [pl_annulus_with_ends] o check (fun th ->
     concl th = `pl_annulus_with_ends (au:real^3->bool) j1 j0`)) THEN
   DISCH_THEN(X_CHOOSE_THEN `fu:real^2->real^3` (X_CHOOSE_THEN `fu':real^3->real^2`
@@ -472,7 +472,7 @@ let MOI_S5E_SPHERE_MAP = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC LOCALLY_POLYHEDRAL_PL_POLYHEDRON THEN
     MATCH_MP_TAC MOI_SCD_PL_SPHERE_POLYHEDRON THEN EXISTS_TAC `1` THEN
-    MATCH_MP_TAC MOI_S5E_CELL_SPHERE1 THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC MOI_S5E_CELL_SPHERE1 THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_homeomorphism (q2:real^2->bool,i0)
                   ((g0:real^3->real^3) o (fu:real^2->real^3),

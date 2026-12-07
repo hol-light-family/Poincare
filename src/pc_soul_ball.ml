@@ -48,7 +48,7 @@ let SOULB_FLOWLINE_C1 = prove
   SUBGOAL_THEN `hausdorff_space (top:A topology) /\
                 smooth_manifold_atlas top (atlas:((A->bool)#(A->real^N))->bool) /\
                 is_interval (J:real^1->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfl_hyp]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfl_hyp]; ALL_TAC] THEN
   SUBGOAL_THEN `interval[lift a,lift b] SUBSET (J:real^1->bool)` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET] THEN X_GEN_TAC `r:real^1` THEN REWRITE_TAC[IN_INTERVAL_1] THEN
     STRIP_TAC THEN
@@ -152,7 +152,7 @@ let SOULB_FLOWLINE_C1 = prove
           ANTS_TAC THENL [ASM_REWRITE_TAC[]; SIMP_TAC[]];
           REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; PASTECART_IN_PCROSS] THEN
           X_GEN_TAC `r:real^1` THEN STRIP_TAC THEN CONJ_TAC THENL
-           [ASM SET_TAC[]; REWRITE_TAC[IN_IMAGE] THEN ASM_MESON_TAC[]]]]];
+           [ASM SET_TAC[]; REWRITE_TAC[IN_IMAGE] THEN ASM_SMT_TAC[]]]]];
     ALL_TAC] THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN REWRITE_TAC[mfd_velocity; LIFT_DROP] THEN
   SUBGOAL_THEN `mfl_flow top atlas (X:real->A->real^N) s (lift t) (x:A) IN topspace top`
@@ -266,7 +266,7 @@ let SOULB_CUTOFF_HYP = prove
   CONJ_TAC THENL
    [X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
     SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
     REWRITE_TAC[mfl_field] THEN MATCH_MP_TAC MFL_SMOOTH_SNDCART THEN
     EXISTS_TAC `IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)` THEN
     ASM_SIMP_TAC[OPEN_PCROSS; OPEN_UNIV] THEN CONJ_TAC THENL
@@ -666,10 +666,10 @@ let SOULB_BIG_BALL = prove
                              `g:B->real^3^3`; `p:B`; `A:B->bool`]) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THEN X_GEN_TAC `x:B` THEN DISCH_TAC THENL
-     [MATCH_MP_TAC MFD_JOINABLE_CONNECTED THEN ASM_MESON_TAC[];
+     [MATCH_MP_TAC MFD_JOINABLE_CONNECTED THEN ASM_SMT_TAC[];
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> can (term_match []
         `!x. x IN topspace top /\ ~(x = p) ==> p2b_dist_regular (top,atlas) (g:B->real^3^3) p x`)
-        (concl th))) THEN ASM_MESON_TAC[]];
+        (concl th))) THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `W:B->bool` (X_CHOOSE_THEN `Z:B->real^3` (X_CHOOSE_THEN `c:real`
     STRIP_ASSUME_TAC))) THEN
@@ -703,7 +703,7 @@ let SOULB_BIG_BALL = prove
     STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `(L:B->bool) SUBSET W /\ ~(p IN L) /\ (!x. &0 <= (chi:B->real) x) /\
                 (!x. x IN A ==> chi x = &1)` STRIP_ASSUME_TAC THENL
-   [REPEAT CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]; ASM_MESON_TAC[]; ASM SET_TAC[]];
+   [REPEAT CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]; ASM_SMT_TAC[]; ASM SET_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfl_hyp top atlas (\t:real x. (chi:B->real) x % (Z:B->real^3) x) (:real^1) L`
   ASSUME_TAC THENL
@@ -732,7 +732,7 @@ let SOULB_BIG_BALL = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `x:B` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
     ABBREV_TAC `y = mfl_flow top atlas (\t:real x. (chi:B->real) x % (Z:B->real^3) x)
                       (lift T0) (lift(&0)) (x:B)` THEN
     SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
@@ -809,7 +809,7 @@ let SOULB_BIG_BALL = prove
     USE_THEN "OFF" MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF];
     REWRITE_TAC[SUBSET; IN_IMAGE] THEN X_GEN_TAC `x:B` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `x:B` o check (fun th -> can (term_match []
       `!x:B. x IN K ==> mfl_flow top atlas (X:real->B->real^3) (s:real^1) (t:real^1) x IN
                          mfd_ball (top,atlas) (g:B->real^3^3) p (r:real)`) (concl th))) THEN

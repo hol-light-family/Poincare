@@ -446,7 +446,7 @@ let MOI_S6T_GOOD_POINT = prove
                     OPEN_IN_SUBTOPOLOGY_REFL; TOPSPACE_EUCLIDEAN; SUBSET_UNIV] THEN
     X_GEN_TAC `s:real^3->bool` THEN DISCH_TAC THEN
     SUBGOAL_THEN `aff_dim(s:real^3->bool) <= &1` MP_TAC THENL
-     [ASM_MESON_TAC[]; INT_ARITH_TAC];
+     [ASM_SMT_TAC[]; INT_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `?y:real^3. y IN frontier E /\ ~(y IN UNIONS f)` STRIP_ASSUME_TAC THENL
    [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
@@ -463,7 +463,7 @@ let MOI_S6T_GOOD_POINT = prove
         ALL_TAC] THEN
       STRIP_TAC THEN
       (SUBGOAL_THEN `(z0:real^3) IN UNIONS c2 \/ z0 IN UNIONS c3` MP_TAC THENL
-        [REWRITE_TAC[IN_UNIONS] THEN ASM_MESON_TAC[]; ALL_TAC]) THEN
+        [REWRITE_TAC[IN_UNIONS] THEN ASM_SMT_TAC[]; ALL_TAC]) THEN
       MAP_EVERY UNDISCH_TAC
        [`DISJOINT (UNIONS c1 DIFF b) (UNIONS (c2:(real^3->bool)->bool) DIFF b)`;
         `DISJOINT (UNIONS c1 DIFF b) (UNIONS (c3:(real^3->bool)->bool) DIFF b)`;
@@ -813,7 +813,7 @@ let MOI_S6T_MAIN = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [moi_s6t_ctx]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_S6T_CTX_PERM) THEN
   SUBGOAL_THEN `moi_s6t_ctx c2 c3 c1 b /\ moi_s6t_ctx c3 c1 c2 b` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S6T_CTX_PERM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S6T_CTX_PERM]; ALL_TAC] THEN
   MP_TAC(MATCH_MP MOI_S6T_PAIR (ASSUME (sdd_i3 MOI_S26_SURF_GLUE_BODY))) THEN
   DISCH_THEN(fun th ->
     MP_TAC(SPECL [`c2:(real^3->bool)->bool`; `c3:(real^3->bool)->bool`;
@@ -877,7 +877,7 @@ let MOI_S6T_MAIN = prove
    `UNIONS c3 DIFF b SUBSET outside (UNIONS c1 UNION UNIONS c2) /\
     UNIONS c2 DIFF b SUBSET outside (UNIONS c1 UNION UNIONS c3) /\
     UNIONS c1 DIFF b SUBSET outside (UNIONS c2 UNION UNIONS (c3:(real^3->bool)->bool))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC(TAUT `F ==> p`) THEN
   MP_TAC(SPECL [`c1:(real^3->bool)->bool`; `c2:(real^3->bool)->bool`;
                 `c3:(real^3->bool)->bool`; `b:real^3->bool`; `x:real^3`]

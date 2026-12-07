@@ -114,7 +114,7 @@ let WAN_FULL_SEGMENT = prove
                           (\i. norm(partial_derivative i (w:real^N->real^K) z) pow 2))`;
                    `interval[lift(&0),lift(&1)]`] CONTINUOUS_ON_COMPOSE) THEN
     REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[WAN_SQGRAD_CONT; CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+    ASM_SMT_TAC[WAN_SQGRAD_CONT; CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
     ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM)) THEN
   MATCH_MP_TAC INTEGRAL_DROP_LE THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -122,7 +122,7 @@ let WAN_FULL_SEGMENT = prove
     MATCH_MP_TAC WAN_CONT_COMPACT_LSPACE2 THEN ASM_REWRITE_TAC[COMPACT_INTERVAL];
     X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN REWRITE_TAC[LIFT_DROP; partial_derivative] THEN
     MATCH_MP_TAC WAN_LINEAR_SQ_BOUND THEN REWRITE_TAC[ETA_AX] THEN
-    MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN ASM_MESON_TAC[differentiable]]);;
+    MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN ASM_SMT_TAC[differentiable]]);;
 
 let WAN_SHIFT_FUBINI = prove
  (`!(g:real^N->real) c (y:real^N) B.
@@ -158,7 +158,7 @@ let WAN_SHIFT_FUBINI = prove
   MATCH_MP_TAC EQ_TRANS THEN
   EXISTS_TAC `integral (interval[lift(&0),lift(&1)])
                 (\t. integral B (\x. lift((g:real^N->real)(x + drop t % y))))` THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC EQ_TRANS THEN
   EXISTS_TAC `integral (interval[lift(&0),lift(&1)])
                 (\t:real^1. integral (:real^N) (\x. lift((g:real^N->real) x)))` THEN
@@ -170,7 +170,7 @@ let WAN_SHIFT_FUBINI = prove
     ANTS_TAC THENL
      [X_GEN_TAC `x:real^N` THEN REWRITE_TAC[] THEN DISCH_TAC THEN
       ASM_CASES_TAC `x + drop t % y IN (c:real^N->bool)` THENL
-       [ASM_MESON_TAC[]; ASM_SIMP_TAC[LIFT_NUM]];
+       [ASM_SMT_TAC[]; ASM_SIMP_TAC[LIFT_NUM]];
       DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT1)] THEN
     ONCE_REWRITE_TAC[VECTOR_ADD_SYM] THEN
     MP_TAC(ISPECL [`\z. lift((g:real^N->real) z)`; `(:real^N)`; `drop t % y:real^N`]
@@ -438,7 +438,7 @@ let WAN_MOLL_TEST_EST = prove
       CONJ_TAC THENL
        [MATCH_MP_TAC CONTINUOUS_ON_MUL THEN ASM_REWRITE_TAC[o_DEF] THEN
         MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `(:real^N)` THEN
-        REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
+        REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
         MATCH_MP_TAC CONTINUOUS_ON_LIFT_POW THEN
         MATCH_MP_TAC CONTINUOUS_ON_LIFT_NORM_COMPOSE THEN ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
@@ -478,13 +478,13 @@ let WAN_MOLL_TEST_EST = prove
    [X_GEN_TAC `x:real^N` THEN EXPAND_TAC "B" THEN REWRITE_TAC[IN_CBALL_0; REAL_NOT_LE] THEN
     REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `norm(x:real^N) <= R` MP_TAC THENL
-     [ASM_MESON_TAC[SUBSET; IN_CBALL_0]; ASM_REAL_ARITH_TAC];
+     [ASM_SMT_TAC[SUBSET; IN_CBALL_0]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x w. ~((x:real^N) IN B) /\ w IN W ==> ~(x + w IN c)` ASSUME_TAC THENL
    [REPEAT GEN_TAC THEN EXPAND_TAC "B" THEN EXPAND_TAC "W" THEN
     REWRITE_TAC[IN_CBALL_0; REAL_NOT_LE] THEN REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `norm(x + w:real^N) <= R` MP_TAC THENL
-     [ASM_MESON_TAC[SUBSET; IN_CBALL_0];
+     [ASM_SMT_TAC[SUBSET; IN_CBALL_0];
       MP_TAC(NORM_ARITH `!a b:real^N. norm a <= norm(a + b) + norm b`) THEN
       DISCH_THEN(MP_TAC o SPECL [`x:real^N`; `w:real^N`]) THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -497,7 +497,7 @@ let WAN_MOLL_TEST_EST = prove
     STRIP_TAC THEN UNDISCH_TAC `~((x:real^N) IN B)` THEN EXPAND_TAC "B" THEN
     ASM_REWRITE_TAC[IN_CBALL_0] THEN
     SUBGOAL_THEN `norm(a:real^N) <= R` MP_TAC THENL
-     [ASM_MESON_TAC[SUBSET; IN_CBALL_0]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET; IN_CBALL_0]; ALL_TAC] THEN
     MP_TAC(NORM_ARITH `!a b:real^N. norm(a + b) <= norm a + norm b`) THEN
     DISCH_THEN(MP_TAC o SPECL [`a:real^N`; `b:real^N`]) THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -510,7 +510,7 @@ let WAN_MOLL_TEST_EST = prove
   ANTS_TAC THENL
    [X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
     SUBGOAL_THEN `wan_moll e (psi:real^N->real^K) x = vec 0 /\ psi x = vec 0`
-    (fun th -> REWRITE_TAC[th]) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    (fun th -> REWRITE_TAC[th]) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[VECTOR_SUB_REFL; NORM_0; REAL_POW_ZERO; ARITH_EQ; LIFT_NUM];
     DISCH_THEN(SUBST1_TAC o CONJUNCT1)] THEN
   SUBGOAL_THEN
@@ -560,7 +560,7 @@ let WAN_MOLL_TEST_EST = prove
     ANTS_TAC THENL
      [X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
       SUBGOAL_THEN `(psi:real^N->real^K)(x + w) = vec 0 /\ psi x = vec 0`
-      (fun th -> REWRITE_TAC[th]) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      (fun th -> REWRITE_TAC[th]) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[VECTOR_SUB_REFL; NORM_0; REAL_POW_ZERO; ARITH_EQ; LIFT_NUM];
       DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT1)] THEN
     MP_TAC(ISPECL [`psi:real^N->real^K`; `c:real^N->bool`; `w:real^N`] WAN_TRANSL_EST) THEN
@@ -608,7 +608,7 @@ let WAN_MOLL_TEST_EST = prove
        `integral B (\x. integral W (\w. lift(norm((psi:real^N->real^K)(x + w) - psi x)
                                            pow 2))) =
         integral W (\w. integral B (\x. lift(norm(psi(x + w) - psi x) pow 2)))`
-      SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC INTEGRAL_DROP_LE THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [REWRITE_TAC[integrable_on] THEN
         EXISTS_TAC `measure(W:real^N->bool) % lift(e pow 2 * Gint)` THEN
@@ -724,7 +724,7 @@ let WAN_MOLL_L2_EST_GEN = prove
     EXISTS_TAC `(c:num->real^N->bool) n` THEN ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
     ALL_TAC] THEN
   SUBGOAL_THEN `wan_moll e (FF:real^N->real^K) IN lspace (:real^N) (&2)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[WAN_LNORM_MOLL_LE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[WAN_LNORM_MOLL_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `(\x. wan_moll e (FF:real^N->real^K) x - FF x) IN lspace (:real^N) (&2)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC LSPACE_SUB THEN ASM_REWRITE_TAC[REAL_POS; ETA_AX]; ALL_TAC] THEN
@@ -735,7 +735,7 @@ let WAN_MOLL_L2_EST_GEN = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `n:num` THEN
     SUBGOAL_THEN `wan_moll e ((psi:num->real^N->real^K) n) IN lspace (:real^N) (&2)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[WAN_LNORM_MOLL_LE]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[WAN_LNORM_MOLL_LE]; ALL_TAC] THEN
     SUBGOAL_THEN
      `(\x. wan_moll e (FF:real^N->real^K) x - wan_moll e ((psi:num->real^N->real^K) n) x)
       IN lspace (:real^N) (&2) /\
@@ -899,7 +899,7 @@ let WAN_MOLL_W120_EST = prove
       !n. smooth_map_on (:real^N) ((f:num->real^N->real^K) n) /\ compact (c n) /\
           c n SUBSET s /\ (!x. ~(x IN c n) ==> f n x = vec 0)`
   STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[GSYM SKOLEM_THM] THEN ASM_MESON_TAC[wan_vtest];
+   [REWRITE_TAC[GSYM SKOLEM_THM] THEN ASM_SMT_TAC[wan_vtest];
     ALL_TAC] THEN
   ABBREV_TAC `FF = \y. if y IN s then (u:real^N->real^K) y else vec 0` THEN
   SUBGOAL_THEN `!x. (if x IN s then (u:real^N->real^K) x else vec 0) = FF x`
@@ -908,7 +908,7 @@ let WAN_MOLL_W120_EST = prove
   FIRST_X_ASSUM MATCH_MP_TAC THEN
   MAP_EVERY EXISTS_TAC [`f:num->real^N->real^K`; `c:num->real^N->bool`] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [EXPAND_TAC "FF" THEN ASM_MESON_TAC[WAN_W120_ZERO_EXT];
+   [EXPAND_TAC "FF" THEN ASM_SMT_TAC[WAN_W120_ZERO_EXT];
     MATCH_MP_TAC REALLIM_TRANSFORM_EVENTUALLY THEN
     EXISTS_TAC `\n. lnorm s (&2) (\x. (f:num->real^N->real^K) n x - u x)` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC ALWAYS_EVENTUALLY THEN X_GEN_TAC `n:num` THEN
@@ -931,7 +931,7 @@ let WAN_MOLL_W120_EST = prove
       CONV_TAC SYM_CONV THEN MATCH_MP_TAC WAN_VTEST_SQGRAD_INTEGRAL THEN
       EXISTS_TAC `(c:num->real^N->bool) n` THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC WAN_DIR_CONT THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[WAN_VTEST_W12]]]);;
+      ASM_SMT_TAC[WAN_VTEST_W12]]]);;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -1207,7 +1207,7 @@ let WAN_L2_COMPACT_CRITERION = prove
   SUBGOAL_THEN `!n. &0 <= lnorm (:real^N) (&2) ((FF:num->real^N->real^K) n)` ASSUME_TAC
   THENL [ASM_SIMP_TAC[LNORM_POS_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= M0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPEC
    `\k (q:num->num). !d. &0 < d
         ==> ?N:num. !m n x. N <= m /\ N <= n /\ x IN C
@@ -1285,7 +1285,7 @@ let WAN_L2_COMPACT_CRITERION = prove
   ASSUME_TAC THENL
    [GEN_TAC THEN USE_THEN "EE" (STRIP_ASSUME_TAC o SPEC `i:num`) THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[WAN_LNORM_MOLL_LE];
+     [ASM_SMT_TAC[WAN_LNORM_MOLL_LE];
       MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN MATCH_MP_TAC WAN_MOLL_SMOOTH THEN
       ASM_SIMP_TAC[WAN_L2_LLOC];
       X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN MATCH_MP_TAC WAN_MOLL_SUPPORT_BALL THEN
@@ -1529,7 +1529,7 @@ let WAN_W120_WEAK_CLOSED = prove
      ==> wan_w120 s v`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `!n. wan_w12 s ((u:num->real^N->real^K) n)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[wan_w120]; ALL_TAC] THEN
+   [ASM_SMT_TAC[wan_w120]; ALL_TAC] THEN
   SUBGOAL_THEN `!n. (u:num->real^N->real^K) n IN lspace s (&2)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[WAN_W12_IMP_LSPACE]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1590,7 +1590,7 @@ let WAN_W120_WEAK_CLOSED = prove
                           (h:num->real^N->real^K) i x`] WAN_DIR_EQ) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[] THEN MATCH_MP_TAC WAN_W12_SUB THEN ASM_REWRITE_TAC[ETA_AX] THEN
-      ASM_MESON_TAC[wan_w120];
+      ASM_SMT_TAC[wan_w120];
       ALL_TAC] THEN
     DISCH_THEN SUBST1_TAC THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
     X_GEN_TAC `i:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN
@@ -1844,7 +1844,7 @@ let WAN_RELLICH0_SUPP = prove
   EXISTS_TAC `\n. (r1:num->num) ((q:num->num) n)` THEN
   EXISTS_TAC `v:real^N->real^K` THEN REWRITE_TAC[] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
     MATCH_MP_TAC WAN_W120_WEAK_CLOSED THEN
     MAP_EVERY EXISTS_TAC [`\n. (u:num->real^N->real^K) ((r1:num->num) n)`; `M:real`] THEN
     ASM_REWRITE_TAC[];
@@ -2566,12 +2566,12 @@ let WAN_RELLICH_LOC_DIAG = prove
            [X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN
             SUBGOAL_THEN `(x:real^N) IN s /\ (psi:num->real^N->real) j x = &1`
               (fun th -> REWRITE_TAC[th; VECTOR_MUL_LID]) THEN
-            CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[]];
+            CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]];
             SIMP_TAC[]];
           MATCH_MP_TAC WAN_LNORM2_SUBSET_LE THEN REWRITE_TAC[SUBSET_UNIV] THEN
           CONJ_TAC THENL
            [MATCH_MP_TAC LSPACE_SUB THEN ASM_REWRITE_TAC[REAL_POS; ETA_AX];
-            MATCH_MP_TAC LEBESGUE_MEASURABLE_COMPACT THEN ASM_MESON_TAC[]]];
+            MATCH_MP_TAC LEBESGUE_MEASURABLE_COMPACT THEN ASM_SMT_TAC[]]];
         EXISTS_TAC `S:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
         X_GEN_TAC `x:real^N` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
         MATCH_MP_TAC WAN_PT_CONV_CAUCHY THEN EXISTS_TAC `(G:real^N->real^K) x` THEN
@@ -2581,7 +2581,7 @@ let WAN_RELLICH_LOC_DIAG = prove
         SUBST1_TAC THENL
          [SUBGOAL_THEN `(x:real^N) IN s /\ (psi:num->real^N->real) j x = &1`
             (fun th -> REWRITE_TAC[th; VECTOR_MUL_LID]) THEN
-          CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[]];
+          CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]];
           FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF; IN_UNIV]]];
       MAP_EVERY X_GEN_TAC [`j:num`; `r:num->num`; `k1:num->num`; `k2:num->num`; `N:num`] THEN
       DISCH_THEN(CONJUNCTS_THEN2 (CONJUNCTS_THEN2 ASSUME_TAC
@@ -2661,7 +2661,7 @@ let WAN_RELLICH_LOC_THM = prove
   (LABEL_TAC "AE") THENL
    [X_GEN_TAC `x:real^N` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
     SUBGOAL_THEN `?j. x IN (f:num->real^N->bool) j` (X_CHOOSE_TAC `j:num`) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "V" (fun th -> REWRITE_TAC[th]) THEN
     MATCH_MP_TAC WAN_PT_CAUCHY_LIM THEN REWRITE_TAC[] THEN
     USE_THEN "SS" (MP_TAC o CONJUNCT2 o SPEC `j:num`) THEN
@@ -2683,7 +2683,7 @@ let WAN_RELLICH_LOC_THM = prove
       USE_THEN "CAU" (fun th -> REWRITE_TAC[th]);
       ASM_REWRITE_TAC[];
       X_GEN_TAC `x:real^N` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
-      USE_THEN "AE" MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF] THEN ASM_MESON_TAC[SUBSET]];
+      USE_THEN "AE" MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF] THEN ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!j. lnorm ((f:num->real^N->bool) j) (&2) (v:real^N->real^K) pow 2 <= M`
   ASSUME_TAC THENL

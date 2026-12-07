@@ -139,7 +139,7 @@ let P2BK_FLAT_CONTRA = prove
       UNDISCH_TAC `rfs_flow_upto (subtopology euclidean (ball(vec 0:real^3,r)),
                                   open_set_atlas (ball(vec 0:real^3,r))) a (&0)
                                  (g:real->real^3->real^3^3)`] THEN
-    MESON_TAC[rfs_flow_upto];
+    SMT_TAC[rfs_flow_upto];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (subtopology euclidean (ball(vec 0:real^3,rb)))
                                       (open_set_atlas (ball(vec 0:real^3,rb))) /\
@@ -531,14 +531,14 @@ let P2BK_TUBE_NECK_HYPS = prove
   CONJ_TAC THENL
    [MATCH_MP_TAC REAL_POW_LE_1 THEN
     SUBGOAL_THEN `inv(&4 * eps) <= c2` MP_TAC THENL
-     [ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
     ASM_SIMP_TAC[P2BK_INV_LE_EQ; REAL_ARITH `&0 < eps ==> &0 < &4 * eps`] THEN
     REAL_ARITH_TAC;
     ALL_TAC] THEN
   X_GEN_TAC `y:B` THEN ASM_SIMP_TAC[MFD_BALL_SCALE] THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(SPECL [`eps:real`; `c2:real`; `mfd_scalar atlas (g:B->real^3^3) x`;
                 `mfd_scalar atlas (g:B->real^3^3) y`; `dE(x:B):real`; `dE(y:B):real`;
                 `mfd_dist (top,atlas) (g:B->real^3^3) x y`] P2BK_RATIO_ARITH) THEN
@@ -686,7 +686,7 @@ let P2BK_BLOWUP = prove
   (LABEL_TAC "jl") THENL
    [UNDISCH_TAC `p2b_bad_tube eps (top,atlas) (g:B->real^3^3) V H` THEN
     REWRITE_TAC[p2b_bad_tube] THEN STRIP_TAC THEN REPEAT STRIP_TAC THENL
-     [ASM_MESON_TAC[]; USE_THEN "lip" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[]; USE_THEN "lip" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!t y u v. t <= &0 /\ y IN topspace(rfs_vtop V t) /\ ~collinear {vec 0,u,v}
@@ -837,7 +837,7 @@ let P2BK_BLOWUP = prove
    [USE_THEN "mfs" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `!k. mfd_param top atlas (ball(vec 0,r0)) ((phi:num->real^3->B) k) /\
                     phi k (vec 0) = (x:num->B) ((sub:num->num) k)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `p2bk_lcdata (top,atlas) (g:B->real^3^3) dE s1 (\k. (x:num->B) ((sub:num->num) k))
                 (\k. rfs_vscalar V (&0) (x (sub k))) (inv(&4 * eps)) c2

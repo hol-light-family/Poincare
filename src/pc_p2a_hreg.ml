@@ -209,7 +209,7 @@ let P2AH_PB_COMPOSE = prove
                  `phi1:A->real^N`; `W:A->bool`] MFDR_METRIC_LOCAL_RESTRICT_CHART) THEN
   ASM_SIMP_TAC[IN_INTER] THEN DISCH_THEN(K ALL_TAC) THEN
   SUBGOAL_THEN `(U2 INTER W:A->bool,phi2:A->real^N) IN restrict_atlas atlas2 W`
-  ASSUME_TAC THENL [REWRITE_TAC[IN_RESTRICT_ATLAS] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [REWRITE_TAC[IN_RESTRICT_ATLAS] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (subtopology top2 (W:A->bool))
                   (restrict_atlas (atlas2:((A->bool)#(A->real^N))->bool) W)`
   ASSUME_TAC THENL [ASM_SIMP_TAC[SMOOTH_MANIFOLD_ATLAS_RESTRICT]; ALL_TAC] THEN
@@ -940,7 +940,7 @@ let P2AH_RFF_ATLAS_CHANGE = prove
   REWRITE_TAC[P2AH_RFF_TFAM] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC)) THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas1:((A->bool)#(A->real^N))->bool) /\ a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC P3S_RFO_ATLAS_CHANGE THEN ASM_REWRITE_TAC[];
     BETA_TAC THEN MATCH_MP_TAC RIEMANNIAN_METRIC_PULLBACK THEN
@@ -963,9 +963,9 @@ let P2AH_RFF_TRANSPORT_W = prove
                   (mfd_pullback_metric atlasY atlasX (\x. x) (g t)))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas topX (atlasX:((A->bool)#(A->real^N))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `open_in topY (W:A->bool) /\ open_in topX W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `topspace(subtopology topY (W:A->bool)) = W` ASSUME_TAC THENL
    [REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN
     MP_TAC(ISPECL [`topY:A topology`; `W:A->bool`] OPEN_IN_SUBSET) THEN

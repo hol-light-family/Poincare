@@ -924,7 +924,7 @@ let STDS_NMAP_DIFFEO = prove
    [REPEAT STRIP_TAC THEN
     UNDISCH_TAC `IMAGE (\y:real^3. mu % ((Q:real^3^3) ** y)) (annulus r1 r2) =
                  annulus (mu * r1) (mu * r2)` THEN
-    REWRITE_TAC[EXTENSION; IN_IMAGE] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[EXTENSION; IN_IMAGE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!z:real^3. z IN V ==> p3_std_nc g0 A0 z IN annulus (mu * r1) (mu * r2)`
   ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -1224,7 +1224,7 @@ let STDS_ASYM_SLICE = prove
            (cylinder_flow (&0)) (basis 1) stds_aW (\n. stds_nmap g0 A0 (xs n))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < te /\ (G:real->real^3->real^3^3) (&0) = g0` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[STDS_PARTIAL_POS; p3_partial_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[STDS_PARTIAL_POS; p3_partial_std]; ALL_TAC] THEN
   SUBGOAL_THEN `!n. ~((xs:num->real^3) n = vec 0) /\
                     norm(p3_std_nc g0 A0 (xs n)) * exp(&n + &1) <= exp(&4 / sqrt(&2))`
   (LABEL_TAC "far") THENL
@@ -1370,13 +1370,13 @@ let STDS_COMPLETE_FROM_BOUND = prove
      ==> !s. &0 <= s /\ s < b ==> mfd_complete (top,atlas) (g s)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(INST_TYPE [`:A`,`:A`; `:3`,`:N`] RFU_RIC_FROM_RMNORM) THEN
   DISCH_THEN(X_CHOOSE_THEN `Cr:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "RIC"))) THEN
   SUBGOAL_THEN `!t. &0 <= t /\ t < b ==> riemannian_metric (atlas:((A->bool)#(A->real^3))->bool) ((g:real->A->real^3^3) t)`
   (LABEL_TAC "RM") THENL
    [X_GEN_TAC `t:real` THEN STRIP_TAC THEN ASM_CASES_TAC `t = &0` THENL
-     [ASM_MESON_TAC[ricci_flow_from];
+     [ASM_SMT_TAC[ricci_flow_from];
       UNDISCH_TAC `ricci_flow_from (top:A topology,atlas:((A->bool)#(A->real^3))->bool) (&0) b (g:real->A->real^3^3)` THEN
       REWRITE_TAC[ricci_flow_from; ricci_flow_on] THEN STRIP_TAC THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
@@ -1438,7 +1438,7 @@ let STDS_ASYM_LIMIT = prove
   SUBGOAL_THEN `&0 < te /\ (G:real->real^3->real^3^3) (&0) = g0 /\
                 ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) te G`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[STDS_PARTIAL_POS; p3_partial_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[STDS_PARTIAL_POS; p3_partial_std]; ALL_TAC] THEN
   SUBGOAL_THEN `?K. &0 <= K /\
                     !t x. &0 <= t /\ t <= T'
                           ==> mfd_rm_norm (open_set_atlas (:real^3)) (G t) x <= K`
@@ -1793,7 +1793,7 @@ let STDS_NMAP_TRANSFER = prove
       ASM_SIMP_TAC[GSYM APX_MPULLBACK_CHAIN] THEN MATCH_MP_TAC P2CG_MPULLBACK_PT THEN
       CONV_TAC SYM_CONV THEN MATCH_MP_TAC STDS_CYL_CQ_PULLBACK THEN
       ASM_SIMP_TAC[REAL_LT_INV_EQ; STDS_NC_MU_POS; ORTHOGONAL_MATRIX_TRANSP; STDS_ROT] THEN
-      SUBGOAL_THEN `~(x:real^3 = vec 0)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBGOAL_THEN `~(x:real^3 = vec 0)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_SIMP_TAC[STDS_ROT; STDS_NC_MU_POS; P3S_NC_NORM] THEN
       DISCH_THEN(MP_TAC o AP_TERM `norm:real^3->real`) THEN
       ASM_SIMP_TAC[NORM_0; REAL_EXP_NZ; P3S_NC_NORM];
@@ -1822,7 +1822,7 @@ let STDS_PARTIAL_RIEM = prove
      ==> riemannian_metric (open_set_atlas (:real^3)) (G t)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[p3_partial_std; ricci_flow_from; ricci_flow_on] THEN
   STRIP_TAC THEN ASM_CASES_TAC `t = &0` THENL
-   [ASM_MESON_TAC[]; FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC]);;
+   [ASM_SMT_TAC[]; FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC]);;
 
 let STDS_ASYM_P4 = prove
  (`!g0 A0 te (G:real->real^3->real^3^3) Tp eps.

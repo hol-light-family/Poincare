@@ -116,10 +116,10 @@ let MOI_S3S4_323_RESTR = prove
   ANTS_TAC THENL
    [CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
     X_GEN_TAC `v:real^3` THEN DISCH_TAC THEN CONJ_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_OPEN_IN_PREIMAGE THEN ASM_MESON_TAC[];
+     [MATCH_MP_TAC CONTINUOUS_OPEN_IN_PREIMAGE THEN ASM_SMT_TAC[];
       SUBGOAL_THEN `derived_dual_cell t l v SUBSET UNIONS (t:(real^3->bool)->bool) /\
                     IMAGE (h:real^3->real^3) (derived_dual_cell t l v) SUBSET nb v`
-      MP_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]]];
+      MP_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `av:(real^3->bool)->real^3`
     (X_CHOOSE_THEN `bv:(real^3->bool)->real^3`

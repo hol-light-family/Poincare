@@ -616,7 +616,7 @@ let RFA_PB_LRIC2 = prove
   MATCH_MP_TAC EQ_TRANS THEN
   EXISTS_TAC `lricci (mpullback (h:real^N->real^N) G') z (u 1) (u 2)` THEN CONJ_TAC THENL
    [MATCH_MP_TAC LRICCI_LOCAL THEN EXISTS_TAC `U':real^N->bool` THEN
-    ASM_MESON_TAC[diffeomorphism_on];
+    ASM_SMT_TAC[diffeomorphism_on];
     MATCH_MP_TAC LRICCI_PULLBACK THEN
     MAP_EVERY EXISTS_TAC [`U:real^N->bool`; `U':real^N->bool`; `h':real^N->real^N`] THEN
     ASM_REWRITE_TAC[]]);;
@@ -632,10 +632,10 @@ let RFA_PB_LNABLA = prove
   EXISTS_TAC `lnabla k (mpullback (h:real^N->real^N) G') (ltpullback h tf') z u` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC LRG_LNABLA_LOCAL THEN EXISTS_TAC `U':real^N->bool` THEN
-    ASM_MESON_TAC[diffeomorphism_on];
+    ASM_SMT_TAC[diffeomorphism_on];
     MATCH_MP_TAC LNABLA_PULLBACK THEN
     MAP_EVERY EXISTS_TAC [`U:real^N->bool`; `U':real^N->bool`; `h':real^N->real^N`] THEN
-    ASM_MESON_TAC[rfa_sf]]);;
+    ASM_SMT_TAC[rfa_sf]]);;
 
 (* The pulled-back frame. *)
 
@@ -1410,7 +1410,7 @@ let RFA_HPD_OPEN = prove
     `interval(lift a,lift b) PCROSS (U:real^3->bool)`; `z1:real^(1,3)finite_sum`]
    RFA_PD_OPEN_GEN) THEN
   ASM_SIMP_TAC[] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+   [CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
     REPEAT STRIP_TAC THEN SIMP_TAC[rfa_zm; LAMBDA_BETA; RFA_DIMINDEX_6] THEN
     ASM_SIMP_TAC[LAMBDA_BETA; RFA_DIMINDEX_6] THEN
     REWRITE_TAC[REAL_ARITH `x / &4 = inv(&4) * x`; LIFT_CMUL; LIFT_SUB] THEN

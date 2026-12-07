@@ -210,7 +210,7 @@ let CMPI_SLICE_VELOCITY = prove
                         ((f:real->real->A) (drop(fstcart z)) (drop(sndcart z)))`;
                  `r:real`] CMPC_LINE_T_SMOOTH) THEN
   ANTS_TAC THENL
-   [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN STRIP_TAC THEN
   SUBGOAL_THEN
    `(\x. SND(c:(A->bool)#(A->real^N)) ((f:real->real->A) r (drop x)))
@@ -241,7 +241,7 @@ let CMPI_PIECE_LENGTH = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC CMPC_LINE_T_C1 THEN
     MAP_EVERY EXISTS_TAC [`S0:real->bool`; `J:real->bool`] THEN
-    ASM_MESON_TAC[cmp_family];
+    ASM_SMT_TAC[cmp_family];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   ASM_CASES_TAC `a:real = b` THENL
@@ -263,7 +263,7 @@ let CMPI_PIECE_LENGTH = prove
     SUBGOAL_THEN `(f:real->real->A) r t IN topspace top` ASSUME_TAC THENL
      [MATCH_MP_TAC CMPC_PAIR_IN_TOPSPACE THEN
       MAP_EVERY EXISTS_TAC [`S0:real->bool`; `J:real->bool`] THEN
-      ASM_MESON_TAC[cmp_family; SUBSET];
+      ASM_SMT_TAC[cmp_family; SUBSET];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(f:real->real->A) r t`] GEOG_G_SYM_POS) THEN
@@ -385,7 +385,7 @@ let CMPI_ENERGY_LOWER = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[IN_REAL_INTERVAL; SUBSET] THEN
       CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      CONJ_TAC THENL [USE_THEN "mono" (fun th -> ASM_MESON_TAC[th]); ALL_TAC] THEN
+      CONJ_TAC THENL [USE_THEN "mono" (fun th -> ASM_SMT_TAC[th]); ALL_TAC] THEN
       X_GEN_TAC `t:real` THEN STRIP_TAC THEN ASM_REAL_ARITH_TAC;
       REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -680,7 +680,7 @@ let CMPI_SECVAR_NONNEG = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [USE_THEN "mono" (fun th -> MESON_TAC[th]);
-        USE_THEN "pv" (fun th -> MESON_TAC[th])];
+        USE_THEN "pv" (fun th -> SMT_TAC[th])];
       DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC CMPI_ENERGY_LOWER THEN
     MAP_EVERY EXISTS_TAC [`J:real->bool`; `dd:num->real`] THEN
@@ -758,7 +758,7 @@ let CMPI_CHRISTOFFEL_CURVE_SMOOTH = prove
         ==> smooth_map_on s (\x. christoffel G (y x) (u x) w)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open (U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
   EXISTS_TAC `\x. vsum(1..dimindex(:N))
                     (\k. drop(lift(((u:real^1->real^N) x)$k)) %
@@ -829,7 +829,7 @@ let CMPI_PARALLEL_SFIELD = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))
                  (metric_local atlas c (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   ABBREV_TAC `S = {lift t | t IN J /\ (gamma:real->A) t IN FST(c:(A->bool)#(A->real^N))}` THEN
   ABBREV_TAC `y = \s:real^1. SND(c:(A->bool)#(A->real^N)) ((gamma:real->A)(drop s))` THEN
   MATCH_MP_TAC CMPI_LINEAR_ODE_SMOOTH THEN
@@ -1147,7 +1147,7 @@ let CMPI_TENT_ONE = prove
   SUBGOAL_THEN `!j. 1 <= j /\ j <= dimindex(:N)
                     ==> mfd_parallel atlas (g:A->real^N^N) (gamma:real->A) J
                           ((Fr:num->real->real^N) j)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[cmp_pframe]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[cmp_pframe]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`; `d:real`; `3`;
                  `tp:num->real`;
@@ -1357,7 +1357,7 @@ let CMPI_GEO_POINT_BALL = prove
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP CMPI_C1_JOINABLE) THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM; REAL_LET_TRANS]);;
+  ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM; REAL_LET_TRANS]);;
 
 (* Ric(T,T) along gamma is continuous. *)
 

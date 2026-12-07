@@ -1464,7 +1464,7 @@ let P3S_CAP_GS_POS = prove
     UNDISCH_TAC `k * (h pow 2 * (&1 - dl)) = &1` THEN CONV_TAC REAL_RING;
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < lsectional (p3s_gs g0 A0 c q r0 dl h gN) x u v / k` MP_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_SIMP_TAC[REAL_LT_RDIV_EQ; REAL_MUL_LZERO]);;
 let P3S_CAP_GS = prove
  (`!g0 A0. p3_std_initial g0 A0

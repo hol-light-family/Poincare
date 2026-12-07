@@ -570,7 +570,7 @@ let CMPQ_NULL_ABSTRACT = prove
                                  ==> ~(a % z1 = b % z2)` THEN
         DISCH_THEN(MP_TAC o SPECL [`(c:num->real) j`; `(c:num->real) i`;
                                    `z2:real^N`; `z1:real^N`])] THEN
-      ASM_SIMP_TAC[] THEN ASM_MESON_TAC[];
+      ASM_SIMP_TAC[] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     DISCH_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `measure(UNIONS(IMAGE (\j. IMAGE (\z:real^N. (c:num->real) j % z) Z)
@@ -797,6 +797,6 @@ let CMPQ_BALL_VOLUME = prove
   SUBGOAL_THEN `a:real^N = b` SUBST_ALL_TAC THENL
    [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       is_forall(concl th) && length(fst(strip_forall(concl th))) = 2)) THEN
-    REPEAT CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]; ASM_MESON_TAC[]];
+    REPEAT CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]; ASM_SMT_TAC[]];
     ASM SET_TAC[]]);;
 

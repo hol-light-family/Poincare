@@ -1618,7 +1618,7 @@ let MOI_S3CB_SEPARATE = prove
       ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o CONJUNCT2) THEN
       MATCH_MP_TAC(SET_RULE `!a1 b1 c1:real^3->bool. b1 SUBSET a1 ==> c1 SUBSET b1 ==> c1 SUBSET a1`) THEN
       EXPAND_TAC "a0" THEN MATCH_MP_TAC IMAGE_SUBSET THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!u0:real^3->bool.
@@ -1795,7 +1795,7 @@ let MOI_S3CB_CHART_SIDE = prove
   SUBGOAL_THEN `(a:real^3->bool) SUBSET d1 /\ a SUBSET d2` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(d1:real^3->bool) INTER d2 = a` THEN SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(ja:real^3->bool) SUBSET a` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS]; ALL_TAC] THEN
   REMOVE_THEN "chart" (MP_TAC o SPECL [`d1:real^3->bool`; `jd1:real^3->bool`;
                                     `a:real^3->bool`; `ja:real^3->bool`;
                                     `v:real^3->bool`]) THEN
@@ -2074,7 +2074,7 @@ let CUTCAP = prove
   SUBGOAL_THEN `homeomorphism (moi_s35_cube,IMAGE psi moi_s35_cube)
                   ((psi:real^3->real^3),(phi:real^3->real^3)) /\
                 pl_map_on moi_s35_cube psi`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[pl_homeomorphism]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[pl_homeomorphism]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [homeomorphism]) THEN
   SUBGOAL_THEN
    `!x y. x IN moi_s35_cube /\ y IN moi_s35_cube /\
@@ -2095,7 +2095,7 @@ let CUTCAP = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `compact (d2:real^3->bool) /\ (ja:real^3->bool) SUBSET a`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`psi:real^3->real^3`; `phi:real^3->real^3`;
                  `IMAGE (psi:real^3->real^3) moi_s35_cube`; `ff:real^3->bool`]
     MOI_S3CB_CHART_SMALL) THEN

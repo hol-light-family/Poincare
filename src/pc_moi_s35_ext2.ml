@@ -486,7 +486,7 @@ let MOI_S5T_OUTSIDE = prove
     SUBGOAL_THEN `(x:real^3) IN frontier u` MP_TAC THENL
      [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `frontier w:real^3->bool`)) (concl th))) THEN
-      CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+      CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
       ASM SET_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`frontier w:real^3->bool`; `IMAGE (gg:real^3->real^3) hm`]
@@ -576,14 +576,14 @@ let MOI_S5T_HTRICK = prove
                  (if (b:real^3) IN u then f b else g b)` THEN
     ASM_CASES_TAC `(a:real^3) IN u` THEN ASM_CASES_TAC `(b:real^3) IN u` THEN
     ASM_REWRITE_TAC[] THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       DISCH_TAC THEN
       SUBGOAL_THEN `(f:real^3->real^3) a IN w /\ ~((g:real^3->real^3) b IN w)` MP_TAC THENL
-       [CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]]; ASM_MESON_TAC[]];
+       [CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]]; ASM_SMT_TAC[]];
       DISCH_TAC THEN
       SUBGOAL_THEN `(f:real^3->real^3) b IN w /\ ~((g:real^3->real^3) a IN w)` MP_TAC THENL
-       [CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]]; ASM_MESON_TAC[]];
-      ASM_MESON_TAC[]];
+       [CONJ_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]]; ASM_SMT_TAC[]];
+      ASM_SMT_TAC[]];
     ASM SET_TAC[];
     ASM SET_TAC[];
     MATCH_MP_TAC MOI_S5T_LIN_AT_LOCAL THEN
@@ -1073,7 +1073,7 @@ let MOI_S5T_SPECIAL_CHART = prove
     REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
     ABBREV_TAC `y = z - (z:real^2)$2 % b + b` THEN
     SUBGOAL_THEN `(y:real^2) IN (interval[--vector[&1;&1]:real^2,vector[&1;&1]])` ASSUME_TAC THENL
-     [ASM_MESON_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET]; ALL_TAC] THEN
     USE_THEN "pp" (STRIP_ASSUME_TAC o REWRITE_RULE[ASSUME `(y:real^2) IN (interval[--vector[&1;&1]:real^2,vector[&1;&1]])`] o
       CONJUNCT1 o SPECL [`y:real^2`; `vec 0:real^3`]) THEN
     ASM_REWRITE_TAC[IN_INTER; IN_DIFF] THEN

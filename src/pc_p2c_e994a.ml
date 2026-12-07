@@ -229,7 +229,7 @@ let P2KC_OTHER_POINT = prove
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   EXISTS_TAC `chart_inv (U:A->bool,phi:A->real^N) w` THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   DISCH_TAC THEN UNDISCH_TAC `~(w:real^N = phi(x:A))` THEN REWRITE_TAC[] THEN
   ASM_MESON_TAC[]);;
 
@@ -285,7 +285,7 @@ let P2KC_CCOMP_SLICE = prove
                    `g0:B->real^3^3`; `x0:B`; `y0:B`] MFD_DIST_EQ_0) THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                    `g0:B->real^3^3`; `x0:B`; `y0:B`] MFD_DIST_POS_LE) THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[REAL_ARITH `&0 <= d /\ ~(d = &0) ==> &0 < d`];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[REAL_ARITH `&0 <= d /\ ~(d = &0) ==> &0 < d`];
     ALL_TAC] THEN
   SUBGOAL_THEN `?Bd. !p. p IN topspace top
                          ==> mfd_dist (top,atlas) (g0:B->real^3^3) x0 p <= Bd`
@@ -357,9 +357,9 @@ let P2KC_CCOMP_SLICE = prove
   SUBGOAL_THEN `(!y. y IN topspace top ==> mfd_scalar atlas (g0:B->real^3^3) y <= Rmax) /\
                 &6 * k0 <= Rmin /\ Rmin <= Rmax /\ &0 < Rmin` STRIP_ASSUME_TAC THENL
    [MP_TAC(ISPEC `SR:real->bool` SUP) THEN ASM_REWRITE_TAC[] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
     MP_TAC(ISPEC `SR:real->bool` INF) THEN ASM_REWRITE_TAC[] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
     SUBGOAL_THEN `mfd_scalar atlas (g0:B->real^3^3) x0 IN SR` ASSUME_TAC THENL
      [EXPAND_TAC "SR" THEN MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
@@ -383,7 +383,7 @@ let P2KC_CCOMP_SLICE = prove
         ASM_REWRITE_TAC[];
         MAP_EVERY EXISTS_TAC [`x0:B`; `y0:B`] THEN ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
-    MP_TAC(ISPEC `DS:real->bool` SUP) THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    MP_TAC(ISPEC `DS:real->bool` SUP) THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     STRIP_TAC THEN CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt Rmin /\ &0 < sqrt Rmax` STRIP_ASSUME_TAC THENL

@@ -45,7 +45,7 @@ let MOI_S4F_POINT_IN_SUBSIMPLEX = prove
   SUBGOAL_THEN `(x:real^N) IN f` ASSUME_TAC THENL
    [ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `?u:real^N->bool. u IN c /\ f SUBSET u` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
   EXISTS_TAC `f:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `t INTER u:real^N->bool` THEN
   REWRITE_TAC[INTER_SUBSET] THEN
@@ -116,7 +116,7 @@ let MOI_S4F_INDUCED_SUBDIVISION = prove
   REPEAT CONJ_TAC THENL
    [SET_TAC[];
     REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THENL
-     [ASM_MESON_TAC[]; ASM_MESON_TAC[FACE_OF_IMP_SUBSET; SUBSET_TRANS]];
+     [ASM_SMT_TAC[]; ASM_MESON_TAC[FACE_OF_IMP_SUBSET; SUBSET_TRANS]];
     MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
      [REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN MESON_TAC[SUBSET];
       REWRITE_TAC[SUBSET] THEN X_GEN_TAC `x:real^N` THEN
@@ -219,7 +219,7 @@ let MOI_S4F_EXHAUST = prove
   SUBGOAL_THEN `!q:real^N->bool. q IN t ==> FINITE {s | s face_of q}`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC FINITE_POLYTOPE_FACES THEN
-    ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_POLYTOPE];
+    ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_POLYTOPE];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!r. simplicial_subcomplex ((tt:num->(real^N->bool)->bool) r) t /\
@@ -233,7 +233,7 @@ let MOI_S4F_EXHAUST = prove
      [REWRITE_TAC[simplicial_subcomplex; SUBSET] THEN
       USE_THEN "rec" (fun th -> REWRITE_TAC[th]) THEN
       CONJ_TAC THENL
-       [ASM_MESON_TAC[lf_simplicial_complex];
+       [ASM_SMT_TAC[lf_simplicial_complex];
         ASM_MESON_TAC[FACE_OF_TRANS]];
       ALL_TAC] THEN
     MATCH_MP_TAC FINITE_SUBSET THEN
@@ -254,10 +254,10 @@ let MOI_S4F_EXHAUST = prove
             MOI_FDN_LF_SIMPLEX) THEN
           ANTS_TAC THENL
            [ASM_REWRITE_TAC[] THEN
-            ASM_MESON_TAC[simplicial_subcomplex; SUBSET];
+            ASM_SMT_TAC[simplicial_subcomplex; SUBSET];
             SIMP_TAC[]];
           MATCH_MP_TAC SUBSET_UNIONS THEN
-          ASM_MESON_TAC[simplicial_subcomplex]];
+          ASM_SMT_TAC[simplicial_subcomplex]];
         CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
         REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]];
       REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE; IN_INSERT] THEN
@@ -271,14 +271,14 @@ let MOI_S4F_EXHAUST = prove
     USE_THEN "rec" (fun th -> REWRITE_TAC[th]) THEN
     X_GEN_TAC `s:real^N->bool` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(s:real^N->bool) IN t` ASSUME_TAC THENL
-     [ASM_MESON_TAC[simplicial_subcomplex; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[simplicial_subcomplex; SUBSET]; ALL_TAC] THEN
     ASM_CASES_TAC `s:real^N->bool = {}` THENL
      [EXISTS_TAC `(f:num->real^N->bool) r` THEN
       ASM_REWRITE_TAC[EMPTY_FACE_OF];
       EXISTS_TAC `s:real^N->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [DISJ1_TAC THEN ASM SET_TAC[];
         MATCH_MP_TAC FACE_OF_REFL THEN
-        ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]]];
+        ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]]];
     ALL_TAC] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `s:real^N->bool` THEN DISCH_TAC THEN
@@ -287,7 +287,7 @@ let MOI_S4F_EXHAUST = prove
     EXISTS_TAC `SUC r` THEN USE_THEN "rec" (fun th -> REWRITE_TAC[th]) THEN
     EXISTS_TAC `s:real^N->bool` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FACE_OF_REFL THEN
-    ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
+    ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`r:num`; `x:real^N`] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`t:(real^N->bool)->bool`;
@@ -296,7 +296,7 @@ let MOI_S4F_EXHAUST = prove
     MOI_FDN_LF_MEETS_INTERIOR) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SUBSET_UNIONS THEN
-    ASM_MESON_TAC[simplicial_subcomplex];
+    ASM_SMT_TAC[simplicial_subcomplex];
     ALL_TAC] THEN
   REWRITE_TAC[SUBSET] THEN DISCH_THEN(MP_TAC o SPEC `x:real^N`) THEN
   ASM_REWRITE_TAC[interior_of; IN_ELIM_THM; OPEN_IN_OPEN] THEN
@@ -316,7 +316,7 @@ let MOI_S4F_EXHAUST = prove
    [USE_THEN "rec" (fun th -> REWRITE_TAC[th]) THEN
     EXISTS_TAC `s:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC FACE_OF_REFL THEN
-    ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
+    ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
     ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -523,7 +523,7 @@ let MOI_S4F_INTERFACE = prove
   SUBGOAL_THEN `simplicial_complex (t0:(real^N->bool)->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_LFO_SUBCOMPLEX THEN
     EXISTS_TAC `t1:(real^N->bool)->bool` THEN
-    ASM_MESON_TAC[simplicial_subcomplex];
+    ASM_SMT_TAC[simplicial_subcomplex];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`t1:(real^N->bool)->bool`; `t0:(real^N->bool)->bool`;
                  `n1:num`] MOI_FDN_ITER_SUBCOMPLEX) THEN
@@ -1308,7 +1308,7 @@ let LF_FINE = prove
   BETA_TAC THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [REPEAT GEN_TAC THEN DISCH_TAC THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[MOI_LFO_SIMPLEX_COMPACT]; ASM_MESON_TAC[]];
+       [ASM_SMT_TAC[MOI_LFO_SIMPLEX_COMPACT]; ASM_SMT_TAC[]];
       MAP_EVERY X_GEN_TAC [`r:num`; `i:num`] THEN
       STRUCT_CASES_TAC(SPEC `r:num` num_CASES) THENL
        [DISCH_TAC THEN
@@ -1334,7 +1334,7 @@ let LF_FINE = prove
                  `UNIONS (IMAGE (nc:num->(real^N->bool)->bool) (:num))`]
     MOI_S4F_INDUCED_SUBDIVISION) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MOI_BAR_LF_SIMPLICIAL_COMPLEX];
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MOI_BAR_LF_SIMPLICIAL_COMPLEX];
     ALL_TAC] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[]);;
 

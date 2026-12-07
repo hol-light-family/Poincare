@@ -31,7 +31,7 @@ let P2BX_REAL_SUMS_SPARSE = prove
    [REPEAT GEN_TAC THEN REWRITE_TAC[LE_LT] THEN STRIP_TAC THEN ASM_SIMP_TAC[LT_IMP_LE];
     ALL_TAC] THEN
   SUBGOAL_THEN `!m n. (r:num->num) m = r n ==> m = n` ASSUME_TAC THENL
-   [ASM_MESON_TAC[LT_CASES; LT_REFL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LT_CASES; LT_REFL]; ALL_TAC] THEN
   SUBGOAL_THEN `!M. sum(0..M) (y:num->real) = sum {k | (r:num->num) k <= M} x`
   ASSUME_TAC THENL
    [X_GEN_TAC `M:num` THEN
@@ -234,7 +234,7 @@ let P2BX_MFD_HAS_INTEGRAL_UNIONS_POS = prove
      [FIRST_X_ASSUM SUBST_ALL_TAC THEN
       USE_THEN "P" (MP_TAC o SPEC `n':num`) THEN REWRITE_TAC[mfd_chart_partition] THEN
       DISCH_THEN(MP_TAC o CONJUNCT1 o CONJUNCT2 o CONJUNCT1) THEN
-      DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[];
       MATCH_MP_TAC(SET_RULE `!s t. DISJOINT s t /\ a SUBSET s /\ b SUBSET t ==> DISJOINT (a:A->bool) b`) THEN
       MAP_EVERY EXISTS_TAC [`(S:num->A->bool) n`; `(S:num->A->bool) n'`] THEN
       ASM_SIMP_TAC[]];

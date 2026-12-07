@@ -151,7 +151,7 @@ let SCHY_RAY_VDERIV = prove
   MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
   REWRITE_TAC[FUN_EQ_THM; o_THM] THEN GEN_TAC THEN
   SUBGOAL_THEN `linear(frechet_derivative (k:real^3->real^3) (at t))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   ASM_SIMP_TAC[LINEAR_CMUL]);;
 
 let SCHY_TN_RADIAL_DERIV = prove
@@ -244,7 +244,7 @@ let SCHY_CURVE_CHAIN = prove
   MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
   REWRITE_TAC[FUN_EQ_THM; o_THM] THEN GEN_TAC THEN
   SUBGOAL_THEN `linear(frechet_derivative (Fv:real^3->real^N) (at (c(s0:real^1))))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   ASM_SIMP_TAC[LINEAR_CMUL]);;
 
 let SCHY_CONST_ALONG_CURVE = prove
@@ -802,10 +802,10 @@ let SCHY_PANCAKE_FIELD_X = prove
   REPEAT CONJ_TAC THENL
    [ASM_REAL_ARITH_TAC;
     X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN USE_THEN "OFFL" MATCH_MP_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `x:real^3` THEN DISCH_THEN(X_CHOOSE_THEN `y0:real^3` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(chi:real^3->real) x = &1` (fun th -> REWRITE_TAC[th; VECTOR_MUL_LID]) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`x:real^3`; `t:real^1`] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`\x:real^3. basis 3 + (chi:real^3->real) x % sch5v_hfield (g':real^3->real^3) x`;
                    `\z:real^3. lift(norm((g':real^3->real^3) z) pow 2)`;
@@ -815,7 +815,7 @@ let SCHY_PANCAKE_FIELD_X = prove
     ASM_REWRITE_TAC[SCH5V_OPEN_NBHD; IN_ELIM_THM] THEN
     X_GEN_TAC `z:real^3` THEN DISCH_THEN(X_CHOOSE_THEN `y0:real^3` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(chi:real^3->real) z = &1 /\ z IN sch5v_oh (g:real^3->real^3) g'`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`; `z:real^3`]
       SCH5V_RHO_HAS_DERIVATIVE) THEN
     ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN DISCH_TAC THEN
@@ -825,7 +825,7 @@ let SCHY_PANCAKE_FIELD_X = prove
     ASM_REWRITE_TAC[];
     X_GEN_TAC `x:real^3` THEN DISCH_THEN(X_CHOOSE_THEN `y0:real^3` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(x:real^3) IN sch5v_oh (g:real^3->real^3) g'` MP_TAC THENL
-     [ASM_MESON_TAC[]; ASM SET_TAC[]]]);;
+     [ASM_SMT_TAC[]; ASM SET_TAC[]]]);;
 
 (* The planar chart of the disc bounded by C, a compact set K0 containing    *)
 (* the disc and its thin collar at height a with S INTER K0 = C, and the    *)
@@ -1480,7 +1480,7 @@ let SCHY_CHART_DERIV_SIGN = prove
     ALL_TAC] THEN
   ABBREV_TAC `L = frechet_derivative (c:real^2->real^2) (at (--basis 1))` THEN
   SUBGOAL_THEN `linear (L:real^2->real^2)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN `?d1. &0 < d1 /\ !w. dist(w,--basis 1) < d1
                                     ==> dist((c:real^2->real^2) w,vector[--(sqrt e); &0]) < sqrt e`
   STRIP_ASSUME_TAC THENL
@@ -2127,11 +2127,11 @@ let SCHY_CANCEL_CHART = prove
   SUBGOAL_THEN `!t. sch_crit (gt:real^3->real^3) t ==> ~((gt t)$3 = e)` ASSUME_TAC THENL
    [GEN_TAC THEN DISCH_TAC THEN
     SUBGOAL_THEN `sch_crit (g:real^3->real^3) t` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(gt:real^3->real^3) t = g t` SUBST1_TAC THENL
      [UNDISCH_TAC `sch_crit (g:real^3->real^3) t` THEN REWRITE_TAC[sch_crit] THEN
-      ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`gt:real^3->real^3`; `gt':real^3->real^3`; `e:real`; `C:real^3->bool`;
                  `Fn:real^2->real^2`; `Fn':real^2->real^2`] SCH5V_PANCAKE_SETUP) THEN

@@ -319,7 +319,7 @@ let P2BX0R_SHIFTED_POINTS = prove
     MAP_EVERY X_GEN_TAC [`R:real`; `y:B`] THEN
     REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     EXISTS_TAC `p2bkf_phi (top,atlas) (g:B->real^3^3) X (--r) y` THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                    `top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
@@ -793,7 +793,7 @@ let P2BX0R_PAIRS_FROM_SUP2 = prove
                        LABEL_TAC "appr" (last (CONJUNCTS th))) THEN
   SUBGOAL_THEN `(K1:A->bool) SUBSET topspace top /\ (K2:A->bool) SUBSET topspace top`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[compact_in]; ALL_TAC] THEN
+   [ASM_SMT_TAC[compact_in]; ALL_TAC] THEN
   ABBREV_TAC
    `Fp = \p:A#A. mfd_dist (top,atlas) (g:A->real^N^N) (FST p) (SND p) -
                  &2 * abs(mfd_dist (top,atlas) g xl (FST p) - A) -
@@ -1336,7 +1336,7 @@ let P2BX0R_LIMIT_PAIRS = prove
                 (!k. (phi:num->B->A) k xl = x k) /\
                 (!k. open_in top ((W:num->B->bool) k))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
   SUBGOAL_THEN `!k (y:B). y IN (W:num->B->bool) k ==> y IN topspace top` ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `!r. compact_in (top:B topology)
@@ -1371,7 +1371,7 @@ let P2BX0R_LIMIT_PAIRS = prove
       SET_TAC[];
       SET_TAC[];
       SET_TAC[];
-      REWRITE_TAC[UNION_SUBSET; SING_SUBSET] THEN ASM_MESON_TAC[compact_in]];
+      REWRITE_TAC[UNION_SUBSET; SING_SUBSET] THEN ASM_SMT_TAC[compact_in]];
     ALL_TAC] THEN
   ABBREV_TAC `S = {y:B | y IN topspace top /\
                          A - e0 <= mfd_dist (top,atlas) ((g:real->B->real^3^3) s) c1 y} INTER
@@ -1809,7 +1809,7 @@ let P2BX0R_ORBIT_PAIRS = prove
   X_GEN_TAC `r:real` THEN
   ABBREV_TAC `z = p2bkf_phi (top,atlas) (G:B->real^3^3) X r ((x:num->B) k)` THEN
   SUBGOAL_THEN `(z:B) IN topspace top /\ (a:B) IN topspace top` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [EXPAND_TAC "z" THEN ASM_REWRITE_TAC[]; ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]];
+   [CONJ_TAC THENL [EXPAND_TAC "z" THEN ASM_REWRITE_TAC[]; ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt((Q:num->real) k)` ASSUME_TAC THENL
    [MATCH_MP_TAC SQRT_POS_LT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1919,7 +1919,7 @@ let P2BX0R_SLICE_BOUND_BODY = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "unit1")) THEN
   SUBGOAL_THEN `?p:B. p IN topspace top` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `p2b_ancflow0 kappa (top,atlas) (g:real->B->real^3^3) b` THEN
-    REWRITE_TAC[p2b_ancflow0; GSYM MEMBER_NOT_EMPTY] THEN MESON_TAC[];
+    REWRITE_TAC[p2b_ancflow0; GSYM MEMBER_NOT_EMPTY] THEN SMT_TAC[];
     ALL_TAC] THEN
   (* the points and the pairs *)
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;

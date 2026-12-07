@@ -556,7 +556,7 @@ let SCH5C_COLLAR_SMOOTH = prove
     SCH5C_SMOOTH_TAC THEN ASM_REWRITE_TAC[] THEN
     REPEAT STRIP_TAC THEN
     USE_THEN "SIDE" (fun th -> FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP th)) THEN
-    ASM_MESON_TAC[NORM_EQ_0];
+    ASM_SMT_TAC[NORM_EQ_0];
     ALL_TAC] THEN
   EXISTS_TAC `{y:real^3 | y IN sch5c_cone /\ &0 < y$3 / norm y - &7 / &8}` THEN
   SUBGOAL_THEN `open {y:real^3 | y IN sch5c_cone /\ &0 < y$3 / norm y - &7 / &8}`
@@ -597,7 +597,7 @@ let SCH5C_COLLAR_SMOOTH = prove
     SCH5C_SMOOTH_TAC THEN ASM_REWRITE_TAC[] THEN
     REPEAT STRIP_TAC THEN
     USE_THEN "SIDE" (fun th -> FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP th)) THEN
-    ASM_MESON_TAC[NORM_EQ_0]]);;
+    ASM_SMT_TAC[NORM_EQ_0]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* A smooth left inverse of the collar on the unit sphere                    *)
@@ -734,7 +734,7 @@ let SCH5C_SINV_SMOOTH = prove
        [ASM_REAL_ARITH_TAC; CONV_TAC REAL_FIELD];
       SCH5C_SMOOTH_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
       USE_THEN "SIDE" (fun th -> FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP th)) THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   EXISTS_TAC `{z:real^3 | z IN V /\ &0 < &2 * (z$3 + &1) - &7 / &8}` THEN
   SUBGOAL_THEN `open {z:real^3 | z IN V /\ &0 < &2 * (z$3 + &1) - &7 / &8}` ASSUME_TAC THENL

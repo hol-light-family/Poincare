@@ -117,7 +117,7 @@ let P2BKF_PAR_ALONG_GEO = prove
      [UNDISCH_TAC `continuous_map (subtopology euclideanreal J,top) (gamma:real->A)` THEN
       REWRITE_TAC[CONTINUOUS_MAP; SUBSET; FORALL_IN_IMAGE; TOPSPACE_SUBTOPOLOGY;
                   TOPSPACE_EUCLIDEANREAL; INTER_UNIV] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `(gamma:real->A) t`]
                   CHART_AT) THEN
@@ -164,7 +164,7 @@ let P2BKF_PAR_ALONG_GEO = prove
   REWRITE_TAC[mfd_parallel; mfd_field_diff] THEN CONJ_TAC THENL
    [X_GEN_TAC `t:real` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `t:real`) THEN ASM_REWRITE_TAC[] THEN
-    MESON_TAC[differentiable; has_vector_derivative];
+    SMT_TAC[differentiable; has_vector_derivative];
     ALL_TAC] THEN
   X_GEN_TAC `t:real` THEN DISCH_TAC THEN
   REWRITE_TAC[mfd_covd] THEN
@@ -175,7 +175,7 @@ let P2BKF_PAR_ALONG_GEO = prove
    [UNDISCH_TAC `continuous_map (subtopology euclideanreal J,top) (gamma:real->A)` THEN
     REWRITE_TAC[CONTINUOUS_MAP; SUBSET; FORALL_IN_IMAGE; TOPSPACE_SUBTOPOLOGY;
                 TOPSPACE_EUCLIDEANREAL; INTER_UNIV] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `X:A->real^N`;
                  `(gamma:real->A) t`] P2BX0_VREP_AT) THEN
@@ -218,7 +218,7 @@ let P2BKF_ORBIT = prove
    [UNDISCH_TAC `mfd_geodesic (top,atlas) (g:A->real^N^N) (gamma:real->A) (:real)` THEN
     REWRITE_TAC[mfd_geodesic; CONTINUOUS_MAP; SUBSET; FORALL_IN_IMAGE;
                 TOPSPACE_SUBTOPOLOGY; TOPSPACE_EUCLIDEANREAL; INTER_UNIV; IN_UNIV] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
@@ -506,7 +506,7 @@ let P2BKF_RIEMANN_DOT_PAR = prove
   ABBREV_TAC `y = SND (c0:(A->bool)#(A->real^N)) x` THEN
   ABBREV_TAC `W = mfd_vrep atlas (X:A->real^N) c0` THEN
   SUBGOAL_THEN `transp((G:real^N->real^N^N) y) = G y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ASM_SIMP_TAC[P2BKF_SYM_DOT] THEN
   MP_TAC(ISPECL [`IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)`; `G:real^N->real^N^N`;
                  `y:real^N`; `a:real^N`; `b:real^N`; `c:real^N`; `(W:real^N->real^N) y`]
@@ -624,13 +624,13 @@ let P2BKF_HORIZ = prove
     ANTS_TAC THENL
      [REWRITE_TAC[IS_REALINTERVAL_UNIV; IN_UNIV] THEN X_GEN_TAC `t:real` THEN
       MATCH_MP_TAC HAS_REAL_DERIVATIVE_ATREAL_WITHIN THEN
-      SUBGOAL_THEN `&0 = (f2:real->real) t` SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBGOAL_THEN `&0 = (f2:real->real) t` SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[];
       MESON_TAC[IN_UNIV]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(f1:real->real) (&0) = &0` ASSUME_TAC THENL
    [EXPAND_TAC "f1" THEN ASM_REWRITE_TAC[DOT_LZERO]; ALL_TAC] THEN
-  SUBGOAL_THEN `(f1:real->real) (&1) = &0` MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(f1:real->real) (&1) = &0` MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   EXPAND_TAC "f1" THEN REWRITE_TAC[]);;
 
 (* KFL.A4 Smoothness of the orbit map z |-> Phi_(z$k)(E z) for a smooth   *)
@@ -1037,7 +1037,7 @@ let P2BKF_FMAP_D3 = prove
      [ASM_REWRITE_TAC[linear; VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT] THEN VECTOR_ARITH_TAC;
       ALL_TAC] THEN
     REWRITE_TAC[CONTINUOUS_MAP; SUBSET; FORALL_IN_IMAGE; TOPSPACE_EUCLIDEAN; IN_UNIV] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC P2BKF_DIFF_ALONG_CURVE THEN
   EXISTS_TAC `mfd_geo (top,atlas) (g:A->real^3^3) (p2bkf_fmap (top,atlas) g X x0 u1 u2 z)
@@ -1273,7 +1273,7 @@ let P2BKF_KILLING_CHART = prove
       MATCH_MP_TAC DIFF_CHAIN_AT THEN
       ASM_SIMP_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
       MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[metric_field];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[metric_field];
       ALL_TAC] THEN
     REWRITE_TAC[o_THM] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`(h:real^N->real^N) z`;
@@ -2143,7 +2143,7 @@ let P2BKF_ISOMETRY_METRIC_EQ = prove
      [UNDISCH_TAC `(y:real^N) IN IMAGE (SND(c:(A->bool)#(A->real^N)))
                       {x | x IN FST c /\ (f:A->B) x IN FST(c':(B->bool)#(B->real^N))}` THEN
       SET_TAC[];
-      ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+      ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
     ASM_SIMP_TAC[]]);;
 
 let P2BKF_PHI_ISOMETRY = prove

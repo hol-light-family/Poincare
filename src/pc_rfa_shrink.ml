@@ -46,7 +46,7 @@ let RFA_SHRINKER_CHART = prove
                  `U1:A->bool`; `phi:A->real^N`] SMOOTH_MANIFOLD_ATLAS_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (IMAGE (phi:A->real^N) U1)
                   (\y. lift((f:A->real)(chart_inv (U1,phi) y)))`
   ASSUME_TAC THENL
@@ -296,7 +296,7 @@ let RFA_SH_SOL_D2 = prove
               (\z w. drop(frechet_derivative (\x. lift(pf x)) (at z) (w 1))))))
            (\y u. --(lnabla 3 G (lnabla 2 G (lric2 G)) y u))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `rfa_eqon U
      (lnabla 2 G (lnabla 1 G (\z w. drop(frechet_derivative (\x. lift((pf:real^N->real) x)) (at z) (w 1)))))
@@ -1548,7 +1548,7 @@ let RFA_SH_EINSTEIN_PT = prove
      [ASM_REAL_ARITH_TAC; REWRITE_TAC[REAL_POW_EQ_0; ARITH_EQ] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `invertible((G:real^3->real^3^3) y)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   REPEAT GEN_TAC THEN
   MP_TAC(ISPECL [`(G:real^3->real^3^3) y`; `S:real^3^3`; `lricci (G:real^3->real^3^3) y`;
                  `\v w. (l1 + l2 + l3) / &3 * (v dot ((G:real^3->real^3^3) y ** w))`;
@@ -1607,7 +1607,7 @@ let RFA_SH_SCHUR_CHART = prove
      ==> !y. y IN U ==> frechet_derivative (\x. lift(lscalar G x)) (at y) = (\v. vec 0)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(U:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (\z. lift(lscalar (G:real^3->real^3^3) z))` ASSUME_TAC THENL
    [ASM_SIMP_TAC[LRG_LSCALAR_SMOOTH]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (\z. lift(lscalar (G:real^3->real^3^3) z / &3))` ASSUME_TAC THENL
@@ -1782,12 +1782,12 @@ let RFA_SH_SCAL_LOCCONST = prove
       ALL_TAC] THEN
     MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
     REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; EXTENSION; IN_ELIM_THM; IN_INTER] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     REWRITE_TAC[IN_ELIM_THM; CENTRE_IN_BALL] THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `x':A` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x':A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x':A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REWRITE_TAC[mfd_scalar] THEN
@@ -1958,7 +1958,7 @@ let RFA_SH_MAX_PINCH = prove
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                    `FST(c:(A->bool)#(A->real^3))`; `SND(c:(A->bool)#(A->real^3))`]
                   SMOOTH_MANIFOLD_ATLAS_CHART) THEN
-    ASM_REWRITE_TAC[PAIR] THEN STRIP_TAC THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_REWRITE_TAC[PAIR] THEN STRIP_TAC THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   USE_THEN "qr" (MP_TAC o SPEC `x0:A`) THEN ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN SUBST1_TAC) THEN

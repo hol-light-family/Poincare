@@ -204,7 +204,7 @@ let CMC_ASSEMBLY = prove
   (* Tightness after a subsequence s and a rotation R. *)
   REMOVE_THEN "TI" (MP_TAC o SPECL [`e0:real`; `E0:real`; `u:num->real^3->real^K`;
                                     `eta:num->real`]) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `s:num->num` (X_CHOOSE_THEN `R:real^3^3`
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
       (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "TG")))))) THEN
@@ -222,7 +222,7 @@ let CMC_ASSEMBLY = prove
                 cmc_ptr G Q (:real^2) (\y. u ((s:num->num) j) (R ** stereo2_n_inv y)))`
   (LABEL_TAC "CH") THENL
    [GEN_TAC THEN MATCH_MP_TAC CMC_ROTATED_FACTS THEN EXISTS_TAC `d:real` THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* The planar bubble theorem. *)
   REMOVE_THEN "PB" (MP_TAC o SPECL
@@ -234,17 +234,17 @@ let CMC_ASSEMBLY = prove
     CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     CONJ_TAC THENL [MATCH_MP_TAC HMD_REALLIM_SUBSEQ THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[CMC_STEREO_SPHERE]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[CMC_STEREO_SPHERE]; ALL_TAC] THEN
     CONJ_TAC THENL
      [X_GEN_TAC `j:num` THEN USE_THEN "CH" (STRIP_ASSUME_TAC o SPEC `j:num`) THEN
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [SUBGOAL_THEN `cm_sen G ((u:num->real^3->real^K) ((s:num->num) j)) <= E0` MP_TAC THENL
-         [ASM_MESON_TAC[]; ALL_TAC] THEN
+         [ASM_SMT_TAC[]; ALL_TAC] THEN
         UNDISCH_TAC
          `cm_sen G ((u:num->real^3->real^K) ((s:num->num) j)) =
           wan_gdir (:real^2) G (\y. u ((s:num->num) j) (R ** stereo2_n_inv y)) / &2` THEN
         REAL_ARITH_TAC;
-        MATCH_MP_TAC CMC_AH_CHART THEN ASM_MESON_TAC[]];
+        MATCH_MP_TAC CMC_AH_CHART THEN ASM_SMT_TAC[]];
       ALL_TAC] THEN
     CONJ_TAC THENL [ALL_TAC; ASM_REWRITE_TAC[]] THEN
     X_GEN_TAC `e:real` THEN DISCH_TAC THEN
@@ -256,7 +256,7 @@ let CMC_ASSEMBLY = prove
     SUBGOAL_THEN
      `cm_sen G ((u:num->real^3->real^K) ((s:num->num) j)) - inv(&((s:num->num) j) + &1) <
       cm_sarea G (u ((s:num->num) j))`
-    MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `inv(&((s:num->num) j) + &1) <= inv(&N)` MP_TAC THENL
      [MATCH_MP_TAC REAL_LE_INV2 THEN
       ASM_SIMP_TAC[REAL_OF_NUM_LT; REAL_OF_NUM_ADD; REAL_OF_NUM_LE; LE_1] THEN

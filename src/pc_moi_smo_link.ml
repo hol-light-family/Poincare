@@ -619,7 +619,7 @@ let MOI_SLK_TRANS_ABS = prove
       MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `U1:real^N->bool` THEN
       ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTER; o_THM] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* the neighbourhood t of phi1 l0 *)
   SUBGOAL_THEN
@@ -640,7 +640,7 @@ let MOI_SLK_TRANS_ABS = prove
        [REWRITE_TAC[IN_IMAGE; IN_INTER] THEN EXISTS_TAC `l0:real^N` THEN
         ASM_REWRITE_TAC[];
         SUBGOAL_THEN `(g1:real^2->real^N)((phi1:real^N->real^2) l0) = l0`
-        SUBST1_TAC THENL [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]]];
+        SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]]];
       REWRITE_TAC[IN_ELIM_THM; real_gt] THEN MESON_TAC[]];
     DISCH_THEN(X_CHOOSE_THEN `t:real^2->bool` (CONJUNCTS_THEN2 ASSUME_TAC
       (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "tprop"))))] THEN
@@ -664,7 +664,7 @@ let MOI_SLK_TRANS_ABS = prove
      [UNDISCH_TAC `p IN IMAGE (phi1:real^N->real^2) (W1 INTER W2)` THEN
       REWRITE_TAC[IN_IMAGE; IN_INTER] THEN
       DISCH_THEN(X_CHOOSE_THEN `l:real^N` STRIP_ASSUME_TAC) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     USE_THEN "w1" (fun th -> MP_TAC(MATCH_MP th
       (ASSUME `(g1:real^2->real^N) p IN W1`))) THEN
@@ -681,29 +681,29 @@ let MOI_SLK_TRANS_ABS = prove
      `moi_smo_gnom((K1:real^N->real^3)
          (v + inv(&2) % ((g1:real^2->real^N) p - v))) = p`
     SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
      `moi_smo_gnom((K2:real^N->real^3)
          (v + inv(&2) % ((g1:real^2->real^N) p - v))) =
       (phi2:real^N->real^2)(g1 p)`
     SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
   EXISTS_TAC `moi_smo_gnom o ((G:real^3->real^3) o
               (\p:real^2. mu % vector[p$1; p$2; &1]:real^3))` THEN
   ASM_REWRITE_TAC[o_THM] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
   EXISTS_TAC `{y:real^3 | y$3 > &0}` THEN
   ASM_REWRITE_TAC[OPEN_HALFSPACE_COMPONENT_GT] THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; o_THM; IN_ELIM_THM; real_gt] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
     EXISTS_TAC `IMAGE (K1:real^N->real^3) (U1 INTER U2)` THEN
     ASM_REWRITE_TAC[MOI_SLK_LIFT_SMOOTH] THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
     MATCH_MP_TAC MOI_SLK_GNOM_SMOOTH THEN
     REWRITE_TAC[OPEN_HALFSPACE_COMPONENT_GT; IN_ELIM_THM; real_gt] THEN
     REAL_ARITH_TAC]);;
@@ -770,7 +770,7 @@ let MOI_SLK_ROT_TRANS = prove
     EXISTS_TAC `IMAGE (kappa1:real^N->real^3) (U1 INTER U2)` THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_REWRITE_TAC[] THEN
-      MESON_TAC[IN_IMAGE];
+      SMT_TAC[IN_IMAGE];
       MATCH_MP_TAC MOI_SBA_AFFINE_SMOOTH THEN
       MAP_EVERY EXISTS_TAC [`R1':real^3->real^3`; `vec 0:real^3`] THEN
       ASM_SIMP_TAC[ORTHOGONAL_TRANSFORMATION_LINEAR; VECTOR_ADD_RID]];
@@ -839,7 +839,7 @@ let MOI_SLK_ROT_CHART = prove
     USE_THEN "hom" (MP_TAC o SPECL [`x:real^N`; `t:real`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION_LINEAR; LINEAR_CMUL]]);;
+    ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION_LINEAR; LINEAR_CMUL]]);;
 
 (* The general lemma.                                                        *)
 
@@ -964,7 +964,7 @@ let MOI_SLK_GNOM_ATLAS = prove
       MAP_EVERY EXISTS_TAC [`U:real^N->bool`; `v:real^N`] THEN
       REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
       REWRITE_TAC[VECTOR_ARITH `v + inv(&2) % (l - v):real^N = v <=> l = v`] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`(kappa:real^N->real^3)(v + inv(&2) % (l - v))`;
                    `norm((kappa:real^N->real^3)(v + inv(&2) % (l - v))) %
@@ -1182,7 +1182,7 @@ let MOI_SLK_STAR_TRANS = prove
       moi_smo_tet_atlas c UNION moi_smo_unfold_atlas c UNION
       moi_smo_edge_atlas c`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_SBA_STAR_ATLAS_IN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_SBA_STAR_ATLAS_IN]; ALL_TAC] THEN
   ASM_CASES_TAC
    `((U:real^N->bool),(kappa:real^N->real^3)) IN moi_smo_edge_atlas c` THENL
    [USE_THEN "et" (MP_TAC o SPECL [`U:real^N->bool`; `kappa:real^N->real^3`;
@@ -1203,7 +1203,7 @@ let MOI_SLK_STAR_TRANS = prove
   DISCH_THEN(MP_TAC o CONJUNCT2 o CONJUNCT2) THEN
   DISCH_THEN MATCH_MP_TAC THEN
   RULE_ASSUM_TAC(REWRITE_RULE[IN_UNION]) THEN
-  REWRITE_TAC[IN_UNION] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[IN_UNION] THEN ASM_SMT_TAC[]);;
 
 (* The star atlas covers the midpoints of v with the points of the link.    *)
 

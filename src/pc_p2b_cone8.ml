@@ -211,11 +211,11 @@ let P2BK_LCDATA_DIST = prove
     ALL_TAC] THEN
   USE_THEN "k0" (MP_TAC o SPECL [`k:num`; `w:real^3`; `w':real^3`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < (Q:num->real) k` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < (Q:num->real) k` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!y z:B. y IN topspace top /\ z IN topspace top
                         ==> mfd_joinable (top,atlas:((B->bool)#(B->real^3))->bool) y z`
     (LABEL_TAC "jn") THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(phi:num->real^3->B) k w IN topspace top /\ phi k w' IN topspace top`
     STRIP_ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -361,7 +361,7 @@ let P2BK_LCDATA_LIMIT = prove
       can (find_term (fun t -> try fst(dest_var t) = "dE" with Failure _ -> false)) (concl th))) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `&0 < sqrt((Q:num->real)(k1 + n))` ASSUME_TAC THENL
-     [MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[REAL_ABS_MUL] THEN
     ASM_SIMP_TAC[REAL_ARITH `&0 < x ==> abs x = x`] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -762,12 +762,12 @@ let P2BK_LCLIM_BASIC = prove
     (LABEL_TAC "ds") THENL
    [REPEAT GEN_TAC THEN STRIP_TAC THEN CONJ_TAC THENL
      [MATCH_MP_TAC MFD_DIST_POS_LE THEN ASM_REWRITE_TAC[] THEN
-      USE_THEN "eu" (fun th -> ASM_MESON_TAC[th]);
+      USE_THEN "eu" (fun th -> ASM_SMT_TAC[th]);
       MATCH_MP_TAC MFD_DIST_SYM THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC MFD_DIST_TRIANGLE THEN ASM_REWRITE_TAC[] THEN
-    USE_THEN "eu" (fun th -> ASM_MESON_TAC[th]);
+    USE_THEN "eu" (fun th -> ASM_SMT_TAC[th]);
     ALL_TAC] THEN
   CONJ_TAC THENL
    [MP_TAC(ISPECL
@@ -806,7 +806,7 @@ let P2BK_LCLIM_BASIC = prove
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; SIMP_TAC[]];
         ALL_TAC] THEN
       SUBGOAL_THEN `&0 < sqrt((Q:num->real)((sig:num->num) n))` ASSUME_TAC THENL
-       [MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+       [MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[GSYM REAL_SUB_LDISTRIB; REAL_ABS_MUL] THEN
       ASM_SIMP_TAC[REAL_ARITH `&0 < x ==> abs x = x`] THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -984,7 +984,7 @@ let P2BK_LCLIM_RAY = prove
     ABBREV_TAC `p = (phi:num->real^3->B) ((sig:num->num) n) w` THEN
     ABBREV_TAC `sq = sqrt((Q:num->real)((sig:num->num) n))` THEN
     SUBGOAL_THEN `&0 < sq` ASSUME_TAC THENL
-     [EXPAND_TAC "sq" THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [EXPAND_TAC "sq" THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(p:B) IN topspace top` ASSUME_TAC THENL
      [EXPAND_TAC "p" THEN MATCH_MP_TAC P2BK_LCDATA_IN THEN
       MAP_EVERY EXISTS_TAC [`atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
@@ -999,7 +999,7 @@ let P2BK_LCLIM_RAY = prove
                   dE(x(sig n)) < (s1 * m0) / ((rho:real^3->real) w + m0)`
       STRIP_ASSUME_TAC THENL
      [CONJ_TAC THENL
-       [EXPAND_TAC "sq" THEN ASM_MESON_TAC[];
+       [EXPAND_TAC "sq" THEN ASM_SMT_TAC[];
         USE_THEN "kx" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `(rho:real^3->real) w + m0 < sq * s1` ASSUME_TAC THENL
@@ -1214,11 +1214,11 @@ let P2BK_LCDATA_DE_SMALL = prove
     ALL_TAC] THEN
   ABBREV_TAC `sq = sqrt((Q:num->real)((sig:num->num) n))` THEN
   SUBGOAL_THEN `&0 < sq` ASSUME_TAC THENL
-   [EXPAND_TAC "sq" THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "sq" THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `m0 <= sq * (dE:B->real)((x:num->B) ((sig:num->num) n)) /\
                 dE(x(sig n)) < (s * m0) / Rb` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [EXPAND_TAC "sq" THEN ASM_MESON_TAC[];
+     [EXPAND_TAC "sq" THEN ASM_SMT_TAC[];
       USE_THEN "kx" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `Rb < sq * s` ASSUME_TAC THENL
@@ -1504,7 +1504,7 @@ let P2BK_LCLIM_ANGLE = prove
    [UNDISCH_TAC `Nu + Nc + Nd <= n:num` THEN ARITH_TAC; ALL_TAC] THEN
   ABBREV_TAC `sq = sqrt((Q:num->real)((sig:num->num) n))` THEN
   SUBGOAL_THEN `&0 < sq` ASSUME_TAC THENL
-   [EXPAND_TAC "sq" THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "sq" THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!v. v IN ball(vec 0:real^3,rf)
         ==> abs(sq * (dE:B->real)((phi:num->real^3->B) ((sig:num->num) n) v) - (rho:real^3->real) v)

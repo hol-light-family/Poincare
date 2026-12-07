@@ -429,7 +429,7 @@ let SCH_INSIDE_HOMEOMORPHISM = prove
     ASM_MESON_TAC[SCH_BOUNDED_HOMEO_IMAGE];
     DISCH_THEN(X_CHOOSE_THEN `x:real^N` (CONJUNCTS_THEN2 SUBST_ALL_TAC
       STRIP_ASSUME_TAC)) THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN ASM_MESON_TAC[SCH_BOUNDED_HOMEO_IMAGE]]);;
 
 let SCH_DIFFEO_RESTRICT_UNIV = prove
@@ -519,7 +519,7 @@ let SCH_TWO_SADDLES = prove
   SUBGOAL_THEN `FINITE(sch_saddles (g:real^3->real^3))` ASSUME_TAC THENL
    [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `{t | sch_crit (g:real^3->real^3) t}` THEN
     CONJ_TAC THENL
-     [ASM_MESON_TAC[sch_morse];
+     [ASM_SMT_TAC[sch_morse];
       REWRITE_TAC[sch_saddles; SUBSET; IN_ELIM_THM] THEN MESON_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `?u1 u2. u1 IN sch_saddles (g:real^3->real^3) /\
@@ -553,7 +553,7 @@ let SCH_REGULAR_BETWEEN = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `FINITE (IMAGE (\t. (g:real^3->real^3) t $3) {t | sch_crit g t})`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC FINITE_IMAGE THEN ASM_MESON_TAC[sch_morse]; ALL_TAC] THEN
+   [MATCH_MP_TAC FINITE_IMAGE THEN ASM_SMT_TAC[sch_morse]; ALL_TAC] THEN
   MP_TAC(ISPECL [`{x | h1 < x /\ x < h2}`;
                  `IMAGE (\t. (g:real^3->real^3) t $3) {t | sch_crit g t}`]
     INFINITE_DIFF_FINITE) THEN
@@ -583,9 +583,9 @@ let SCH_MORSE_BALL_FROM_PARTS = prove
     SUBGOAL_THEN `FINITE(sch_saddles (g:real^3->real^3))` MP_TAC THENL
      [MATCH_MP_TAC FINITE_SUBSET THEN
       EXISTS_TAC `{t | sch_crit (g:real^3->real^3) t}` THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[sch_morse];
+       [ASM_SMT_TAC[sch_morse];
         REWRITE_TAC[sch_saddles; SUBSET; IN_ELIM_THM] THEN MESON_TAC[]];
-      ASM_MESON_TAC[CARD_EQ_0]];
+      ASM_SMT_TAC[CARD_EQ_0]];
     ALL_TAC] THEN
   ASM_CASES_TAC `n = 1` THENL
    [USE_THEN "B1" MATCH_MP_TAC THEN EXISTS_TAC `g':real^3->real^3` THEN
@@ -608,7 +608,7 @@ let SCH_MORSE_BALL_FROM_PARTS = prove
   (fun th -> MATCH_MP_TAC th THEN
              EXISTS_TAC `CARD(components(sch_level (g:real^3->real^3) a))` THEN
              EXISTS_TAC `g':real^3->real^3` THEN ASM_REWRITE_TAC[] THEN
-             ASM_MESON_TAC[]) THEN
+             ASM_SMT_TAC[]) THEN
   MATCH_MP_TAC num_WF THEN X_GEN_TAC `m:num` THEN DISCH_THEN(LABEL_TAC "IHM") THEN
   MAP_EVERY X_GEN_TAC [`h:real^3->real^3`; `h':real^3->real^3`] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
@@ -636,7 +636,7 @@ let SCH_MORSE_BALL_FROM_PARTS = prove
       USE_THEN "IHM" (MP_TAC o SPEC `CARD(components(sch_level (g1:real^3->real^3) a))`) THEN
       ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
       DISCH_THEN MATCH_MP_TAC THEN EXISTS_TAC `g1':real^3->real^3` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       USE_THEN "IHN" (MP_TAC o SPEC `CARD(sch_saddles (g1:real^3->real^3))`) THEN
       ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
       DISCH_THEN MATCH_MP_TAC THEN EXISTS_TAC `g1':real^3->real^3` THEN
@@ -650,7 +650,7 @@ let SCH_MORSE_BALL_FROM_PARTS = prove
       USE_THEN "IHM" (MP_TAC o SPEC `CARD(components(sch_level (g2:real^3->real^3) a))`) THEN
       ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
       DISCH_THEN MATCH_MP_TAC THEN EXISTS_TAC `g2':real^3->real^3` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       USE_THEN "IHN" (MP_TAC o SPEC `CARD(sch_saddles (g2:real^3->real^3))`) THEN
       ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
       DISCH_THEN MATCH_MP_TAC THEN EXISTS_TAC `g2':real^3->real^3` THEN

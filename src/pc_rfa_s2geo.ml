@@ -45,7 +45,7 @@ let RFA_S2_GEO_F2 = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2b_shrinker]) THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^2))->bool`; `(gamma:real->A) t`]
                 CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -69,7 +69,7 @@ let RFA_S2_GEO_F2 = prove
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `J:real->bool`; `U:A->bool`; `t:real`]
                 GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "near"))) THEN
   SUBGOAL_THEN
    `!s. abs(s - t) < d
@@ -1003,7 +1003,7 @@ let RFA_S2_ANTIPODE = prove
                      `mfd_exp (top,atlas) (g:A->real^2^2) p
                         (A % (cos(drop t) % e1 + sin(drop t) % e2))`] CMPI_CHART_JAC_LINEAR) THEN
       ANTS_TAC THENL
-       [ASM_REWRITE_TAC[FST] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+       [ASM_REWRITE_TAC[FST] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
       DISCH_THEN(fun th -> REWRITE_TAC[MATCH_MP LINEAR_0 th]);
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `c0:real^2` (LABEL_TAC "cst")) THEN
@@ -1845,7 +1845,7 @@ let RFA_S2_NOT_STEEP = prove
                      `p:A`] GEOG_G_SYM_POS) THEN
       ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(e2:real^2) dot ((g:A->real^2^2) p ** e1) = &0` SUBST1_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
     REWRITE_TAC[COS_EQ_1] THEN DISCH_THEN(X_CHOOSE_THEN `n:real` STRIP_ASSUME_TAC) THEN

@@ -489,7 +489,7 @@ let P3N_EVENT_PERSIST = prove
       can (find_term (fun t -> try fst(dest_const t) = "DISJOINT" with Failure _ -> false))
           (concl th))) THEN
     ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC; STRIP_TAC] THEN
-    SUBGOAL_THEN `(y:A) IN D` (fun th -> ASM_MESON_TAC[th]) THEN
+    SUBGOAL_THEN `(y:A) IN D` (fun th -> ASM_SMT_TAC[th]) THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET] o check (fun th ->
       can (find_term (fun t -> try fst(dest_const t) = "ev_capp" with Failure _ -> false))
           (concl th) &&
@@ -775,7 +775,7 @@ let P3N_LIMIT_RM_BOUND_K = prove
   SUBGOAL_THEN `riemannian_metric atlas ((g:real->A->real^3^3) t)` ASSUME_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top /\ x IN Om` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `sqrt(rfa_rmd2 0 (atlas:((A->bool)#(A->real^3))->bool)
                              ((g:real->A->real^3^3) t) x)` THEN
@@ -880,14 +880,14 @@ let P3N_MFD_LEBESGUE = prove
   DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `q0:A` STRIP_ASSUME_TAC) ASSUME_TAC) THEN
   CONJ_TAC THENL
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LT_DIV THEN
-    REWRITE_TAC[REAL_ARITH `&0 < &2`] THEN ASM_MESON_TAC[SUBSET];
+    REWRITE_TAC[REAL_ARITH `&0 < &2`] THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`p:A`; `y:A`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `?q:A. q IN P0 /\
                       p IN mfd_ball (top,atlas:((A->bool)#(A->real^3))->bool) g q (r q / &2)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(K:A->bool) SUBSET UNIONS V` THEN ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(q:A) IN K` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN

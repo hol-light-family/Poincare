@@ -355,7 +355,7 @@ let PDE_LOP0_ATERM = prove
               A x$i$j % partial_derivative i (partial_derivative j (iterated_partial l w)) x)
          <= &2 pow (LENGTH l) * M * pde_jetn (LENGTH l + 1) w x`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_MESON_TAC[pde_fbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_SMT_TAC[pde_fbnd]; ALL_TAC] THEN
   ASM_CASES_TAC `l:num list = []` THENL
    [ASM_REWRITE_TAC[iterated_partial; VECTOR_SUB_REFL; NORM_0] THEN
     MATCH_MP_TAC REAL_LE_MUL THEN SIMP_TAC[REAL_POW_LE; REAL_POS] THEN
@@ -397,7 +397,7 @@ let PDE_LOP0_BTERM = prove
      ==> norm(iterated_partial l (\x. B x i ** partial_derivative i w x) x)
          <= &2 pow (LENGTH l) * M * pde_jetn (LENGTH l + 1) w x`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_MESON_TAC[pde_fbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_SMT_TAC[pde_fbnd]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\(m:real^(K,K)finite_prod) (v:real^K). (matrify m:real^K^K) ** v`;
                  `&1`; `M:real`] PDE_LEIBNIZ_BOUND) THEN
   REWRITE_TAC[LRG_BILINEAR_MATRIFY_MUL; REAL_MUL_LID; PDE_MATRIFY_MUL_NORM; REAL_POS] THEN
@@ -425,7 +425,7 @@ let PDE_LOP0_CTERM = prove
      ==> norm(iterated_partial l (\x. C x ** w x) x)
          <= &2 pow (LENGTH l) * M * pde_jetn (LENGTH l + 1) w x`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_MESON_TAC[pde_fbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_SMT_TAC[pde_fbnd]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\(m:real^(K,K)finite_prod) (v:real^K). (matrify m:real^K^K) ** v`;
                  `&1`; `M:real`] PDE_LEIBNIZ_BOUND) THEN
   REWRITE_TAC[LRG_BILINEAR_MATRIFY_MUL; REAL_MUL_LID; PDE_MATRIFY_MUL_NORM; REAL_POS] THEN
@@ -1069,7 +1069,7 @@ let PDE_PRINC_INT = prove
             pde_cint (\x. sum(1..dimindex(:N)) (\i. norm(partial_derivative i v x) pow 2)) +
             (&(dimindex(:N)) pow 3 * M pow 2 / delta) * pde_cint (\x. norm(v x) pow 2)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[pde_fcoeff] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_MESON_TAC[pde_fbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_SMT_TAC[pde_fbnd]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p:num`; `M:real`; `A:real^N->real^N^N`; `B:real^N->num->real^K^K`;
                  `C:real^N->real^K^K`] PDE_FBND_SMOOTH) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -1152,7 +1152,7 @@ let PDE_FT1_L = prove
             eta * pde_hs2 (m + 1) u`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [pde_fcoeff]) THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_MESON_TAC[pde_fbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_SMT_TAC[pde_fbnd]; ALL_TAC] THEN
   SUBGOAL_THEN `LENGTH(l:num list) <= m /\ ALL (\i. 1 <= i /\ i <= dimindex(:N)) l`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(l:num list) IN pde_index_lists m (:N)` THEN
@@ -1428,7 +1428,7 @@ let PDE_COUPLE_INT = prove
             pde_cint (\x. sum(1..dimindex(:N)) (\i. norm(partial_derivative i z x) pow 2)) +
             (&(dimindex(:N)) pow 3 * M pow 2 / eps) * pde_cint (\x. norm(v x) pow 2)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_MESON_TAC[pde_fbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_SMT_TAC[pde_fbnd]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p:num`; `M:real`; `A:real^N->real^N^N`; `B:real^N->num->real^K^K`;
                  `C:real^N->real^K^K`] PDE_FBND_SMOOTH) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -1495,7 +1495,7 @@ let PDE_FT2_L = prove
             pde_cint (\x. norm(iterated_partial l u x) pow 2) +
             eta * pde_hs2 (m + 1) w`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_MESON_TAC[pde_fbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL [ASM_SMT_TAC[pde_fbnd]; ALL_TAC] THEN
   SUBGOAL_THEN `LENGTH(l:num list) <= m /\ ALL (\i. 1 <= i /\ i <= dimindex(:N)) l`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(l:num list) IN pde_index_lists m (:N)` THEN
@@ -2081,7 +2081,7 @@ let PDE_TSOL_TIME_PARTIAL = prove
     SUBGOAL_THEN `&0 <= drop r /\ drop r < tmax` STRIP_ASSUME_TAC THENL
      [POP_ASSUM MP_TAC THEN MAP_EVERY UNDISCH_TAC [`&0 < t`; `t < tmax`] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
-    ASM_MESON_TAC[LIFT_DROP];
+    ASM_SMT_TAC[LIFT_DROP];
     MATCH_MP_TAC PDE_ST_TIME_DERIV THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `interval(lift(&0 - e),lift tmax) PCROSS (:real^N)` THEN
     ASM_SIMP_TAC[OPEN_PCROSS; OPEN_INTERVAL; OPEN_UNIV; PASTECART_IN_PCROSS; IN_INTERVAL_1;
@@ -2226,7 +2226,7 @@ let PDE_TCOEFF_FCOEFF = prove
         ASM_REWRITE_TAC[] THEN REWRITE_TAC[ETA_AX];
         MAP_EVERY UNDISCH_TAC [`&0 <= MA`; `&0 <= sum(1..dimindex(:N)) MB`] THEN
         REAL_ARITH_TAC]];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* Real-variable tools: integrals with a variable upper limit, and           *)
@@ -2478,7 +2478,7 @@ let PDE_ENERGY_FT13 = prove
                   (pde_lop0 (A:real^N->real^N^N) (B:real^N->num->real^K^K) C (u:real^N->real^K))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC PDE_LOP0_SMOOTH THEN MAP_EVERY EXISTS_TAC [`(s + 1) + 1`; `M:real`] THEN
-    ASM_MESON_TAC[pde_fcoeff];
+    ASM_SMT_TAC[pde_fcoeff];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC
@@ -2547,7 +2547,7 @@ let PDE_TORUS_ENERGY = prove
                  `bb:real->real^N->num->real^K^K`; `cc:real->real^N->real^K^K`;
                  `t1:real`; `(s + 1) + 1`] PDE_TCOEFF_FCOEFF) THEN
   ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN DISCH_THEN(X_CHOOSE_TAC `M:real`) THEN
-  SUBGOAL_THEN `&0 < lam` ASSUME_TAC THENL [ASM_MESON_TAC[pde_tcoeff]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < lam` ASSUME_TAC THENL [ASM_SMT_TAC[pde_tcoeff]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:num`; `M:real`; `lam:real`] PDE_ENERGY_FT13) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `K:real` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `exp(K * t1) * K` THEN
@@ -2809,7 +2809,7 @@ let PDE_TORUS_UNIQUE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN MAP_EVERY X_GEN_TAC [`t:real`; `y:real^N`] THEN
   STRIP_TAC THEN
   ASM_CASES_TAC `t = &0` THENL
-   [ASM_MESON_TAC[pde_tsol]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pde_tsol]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < t` ASSUME_TAC THENL
    [MAP_EVERY UNDISCH_TAC [`&0 <= t`; `~(t = &0)`] THEN REAL_ARITH_TAC; ALL_TAC] THEN
   MP_TAC(ISPECL [`tmax:real`; `aa:real->real^N->real^N^N`; `bb:real->real^N->num->real^K^K`;

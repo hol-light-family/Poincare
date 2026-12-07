@@ -103,12 +103,12 @@ let BOUNDS = prove
   SUBGOAL_THEN `lf_simplicial_complex (m:(real^3->bool)->bool) /\ simplicial_complex m`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `lf_simplicial_complex (m:(real^3->bool)->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[combinatorial_manifold]; ALL_TAC] THEN
+     [ASM_SMT_TAC[combinatorial_manifold]; ALL_TAC] THEN
     ASM_REWRITE_TAC[MOI_SIMPLICIAL_COMPLEX_LF];
     ALL_TAC] THEN
   SUBGOAL_THEN `compact (UNIONS m:real^3->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC COMPACT_UNIONS THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[MOI_FM3_LF_COMPACT];
+    ASM_SMT_TAC[MOI_FM3_LF_COMPACT];
     ALL_TAC] THEN
   (* 26.6: the inside is the bounded component *)
   USE_THEN "266" (MP_TAC o SPEC `m:(real^3->bool)->bool` o
@@ -135,11 +135,11 @@ let BOUNDS = prove
   DISCH_THEN(X_CHOOSE_THEN `w:(real^3->bool)->bool` (X_CHOOSE_THEN `s:(real^3->bool)->bool`
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `lf_simplicial_complex (w:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   SUBGOAL_THEN `FINITE (s:(real^3->bool)->bool) /\ simplicial_complex s` STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `FINITE (s:(real^3->bool)->bool)` ASSUME_TAC THENL
      [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `w:(real^3->bool)->bool` THEN
-      ASM_MESON_TAC[simplicial_subcomplex];
+      ASM_SMT_TAC[simplicial_subcomplex];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[MOI_SIMPLICIAL_COMPLEX_LF] THEN MATCH_MP_TAC MOI_FDN_LF_SUBCOMPLEX THEN
     EXISTS_TAC `w:(real^3->bool)->bool` THEN ASM_REWRITE_TAC[];
@@ -178,7 +178,7 @@ let BOUNDS = prove
   EXISTS_TAC `w1:(real^3->bool)->bool` THEN
   SUBGOAL_THEN `FINITE (w1:(real^3->bool)->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `w:(real^3->bool)->bool` THEN
-    ASM_MESON_TAC[simplicial_subcomplex];
+    ASM_SMT_TAC[simplicial_subcomplex];
     ALL_TAC] THEN
   SUBGOAL_THEN `UNIONS w1 = UNIONS m UNION inside (UNIONS m:real^3->bool)` ASSUME_TAC THENL
    [FIRST_X_ASSUM(SUBST1_TAC o check (fun th -> is_eq(concl th) &&
@@ -215,7 +215,7 @@ let BOUNDS = prove
     USE_THEN "eul" MATCH_MP_TAC THEN
     MAP_EVERY EXISTS_TAC [`\x:real^3. x`; `\x:real^3. x`] THEN
     ASM_REWRITE_TAC[MOI_SIMPLICIAL_COMPLEX_LF] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[combinatorial_manifold];
+     [ASM_SMT_TAC[combinatorial_manifold];
       X_GEN_TAC `t:real^3->bool` THEN DISCH_TAC THEN MATCH_MP_TAC MOI_FSA_CM_DIM THEN
       EXISTS_TAC `boundary_complex (w1:(real^3->bool)->bool)` THEN ASM_REWRITE_TAC[];
       X_GEN_TAC `t:real^3->bool` THEN DISCH_TAC THEN MATCH_MP_TAC MOI_FSA_CM_DIM THEN
@@ -223,5 +223,5 @@ let BOUNDS = prove
       MATCH_MP_TAC MOI_S3BD_PLH_ID THEN MATCH_MP_TAC MOI_S4L_PL_POLYHEDRON_UNIONS THEN
       ASM_REWRITE_TAC[] THEN X_GEN_TAC `t:real^3->bool` THEN DISCH_TAC THEN
       MATCH_MP_TAC POLYTOPE_IMP_PL_POLYHEDRON THEN
-      ASM_MESON_TAC[MOI_FM3_LF_POLYTOPE]]]);;
+      ASM_SMT_TAC[MOI_FM3_LF_POLYTOPE]]]);;
 

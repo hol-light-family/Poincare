@@ -91,15 +91,15 @@ let CMC_FV_FACTS = prove
   ASSUME_TAC THENL
    [GEN_TAC THEN DISCH_TAC THEN MATCH_MP_TAC CMC_ELD_SPIKE THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
-  STRIP_TAC THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_TAC THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `sum(1..2) (\i. drop(integral t
        (\x. lift(hmrm_eld S G ((u:real^2->real^K) x) (wan_wd t i u x)
                           ((phi:real^2->real^K) x) (partial_derivative i phi x))))) =
     cmc_fv S G t u phi`
-  (fun th -> ASM_MESON_TAC[th]) THEN
+  (fun th -> ASM_SMT_TAC[th]) THEN
   REWRITE_TAC[cmc_fv] THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
-  REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 
 let CMC_HARMONIC_FV = prove
  (`!S (G:real^K->real^K^K) d s (u:real^2->real^K).
@@ -205,7 +205,7 @@ let CMC_FV_VSUM = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `(:real^2)` THEN REWRITE_TAC[OPEN_UNIV; IN_UNIV] THEN
-    ASM_MESON_TAC[wan_vtest];
+    ASM_SMT_TAC[wan_vtest];
     ALL_TAC] THEN
   REWRITE_TAC[cmc_fv] THEN
   W(MP_TAC o PART_MATCH (lhs o rand) SUM_SWAP o rand o snd) THEN
@@ -356,7 +356,7 @@ let CMC_HARMONIC_LOCAL = prove
       REWRITE_TAC[OPEN_UNIV; IN_UNIV] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
       ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
       EXPAND_TAC "W" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[REAL_ARITH `&1 <= g ==> &1 / &2 < g`]];
+      ASM_SMT_TAC[REAL_ARITH `&1 <= g ==> &1 / &2 < g`]];
     ALL_TAC] THEN
   (* The pieces of the variation. *)
   ABBREV_TAC
@@ -920,7 +920,7 @@ let CMC_DIAG_INC = prove
    [MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN DISCH_TAC THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC LET_TRANS THEN
     EXISTS_TAC `(rr:num->num->num) n m` THEN
-    ASM_MESON_TAC[LT_IMP_LE];
+    ASM_SMT_TAC[LT_IMP_LE];
     ASM_REWRITE_TAC[]] THEN
   SUBGOAL_THEN
    `!m n i. n <= m ==> ?j. i <= j /\ (rr:num->num->num) m i = rr n j`
@@ -932,9 +932,9 @@ let CMC_DIAG_INC = prove
     REWRITE_TAC[I_O_ID; I_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
     REPEAT CONJ_TAC THENL
      [ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[];
-      ASM_MESON_TAC[I_O_ID];
-      ASM_MESON_TAC[]]] THEN
+      ASM_SMT_TAC[];
+      ASM_SMT_TAC[I_O_ID];
+      ASM_SMT_TAC[]]] THEN
   SUBGOAL_THEN
    `!p d i. ?j. i <= j /\ (rr:num->num->num) (p + d) i = rr p j`
    (fun th -> MESON_TAC[LE_EXISTS; th]) THEN
@@ -971,7 +971,7 @@ let CMC_PEN_UNIONS = prove
              (!y y'. y IN Y /\ y' IN Y /\ ~(y = y') ==> DISJOINT (B y) (B y'))
              ==> sum Y (\y. cmc_pen G (B y) (w:real^2->real^K)) =
                  cmc_pen G (UNIONS (IMAGE B Y)) w)`
-  (fun th -> ASM_MESON_TAC[th]) THEN
+  (fun th -> ASM_SMT_TAC[th]) THEN
   MATCH_MP_TAC FINITE_INDUCT_STRONG THEN CONJ_TAC THENL
    [REWRITE_TAC[SUM_CLAUSES; IMAGE_CLAUSES; UNIONS_0; cmc_pen; INTEGRAL_EMPTY; DROP_VEC];
     ALL_TAC] THEN
@@ -1093,7 +1093,7 @@ let CMC_CONC_CARD = prove
                                     (ball(c y',r y'))`
   ASSUME_TAC THENL
    [MAP_EVERY X_GEN_TAC [`y:real^2`; `y':real^2`] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `e <= norm(y - y':real^2)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `e <= norm(y - y':real^2)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "B" (MP_TAC o SPEC `y:real^2`) THEN USE_THEN "B" (MP_TAC o SPEC `y':real^2`) THEN
     REWRITE_TAC[SUBSET; IN_BALL] THEN
     DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) (CONJUNCTS_THEN2 (K ALL_TAC) (LABEL_TAC "B2"))) THEN
@@ -1101,7 +1101,7 @@ let CMC_CONC_CARD = prove
     REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_BALL] THEN
     X_GEN_TAC `x:real^2` THEN STRIP_TAC THEN
     SUBGOAL_THEN `dist(y:real^2,x) < e / &2 /\ dist(y':real^2,x) < e / &2` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `e <= norm(y - y':real^2)` THEN CONV_TAC NORM_ARITH;
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1118,7 +1118,7 @@ let CMC_CONC_CARD = prove
                                                   ((r:real^2->real) y)`;
                      `Y:real^2->bool`] REALLIM_SUM) THEN
       REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-      REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MATCH_MP_TAC ALWAYS_EVENTUALLY THEN X_GEN_TAC `j:num` THEN REWRITE_TAC[] THEN
     SUBGOAL_THEN
@@ -1154,7 +1154,7 @@ let CMC_CONC_CARD = prove
   UNDISCH_TAC `Y SUBSET {x | !c r. cmc_rq c r /\ x IN ball(c,r) ==>
                                   e0 / &2 <= (nu:real^2->real->real) c r}` THEN
   REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN DISCH_THEN(MP_TAC o SPEC `y:real^2`) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[]);;
 
 let CMC_CONC_FINITE = prove
  (`!S (G:real^K->real^K^K) d (w:num->real^2->real^K) E (k:num->num) nu e0.
@@ -1546,19 +1546,19 @@ let CMC_GLOBAL = prove
    [ASM_MESON_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`;
                  `w:num->real^2->real^K`; `E:real`] CMC_RBALL_LIMITS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `k1:num->num` (X_CHOOSE_THEN `nu:real^2->real->real`
     (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "LIM")))) THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`;
                  `w:num->real^2->real^K`; `E:real`; `k1:num->num`;
                  `nu:real^2->real->real`; `e0:real`] CMC_CONC_FINITE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN
   X_CHOOSE_THEN `cc:num->real^2` (X_CHOOSE_THEN `rr:num->real` STRIP_ASSUME_TAC)
     CMC_RQ_ENUM THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `eL:real`;
                  `C:num->real`; `e0:real`; `w:num->real^2->real^K`; `eta:num->real`;
                  `k1:num->num`; `cc:num->real^2`; `rr:num->real`] CMC_GLOBAL_DIAG) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `kk:num->num` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "DG"))) THEN
   SUBGOAL_THEN
    `?good:num->bool.
@@ -1582,7 +1582,7 @@ let CMC_GLOBAL = prove
   (X_CHOOSE_THEN `uu:num->real^2->real^K` (LABEL_TAC "UU")) THENL
    [REWRITE_TAC[GSYM SKOLEM_THM; RIGHT_EXISTS_IMP_THM] THEN X_GEN_TAC `i:num` THEN
     DISCH_TAC THEN USE_THEN "DG" MATCH_MP_TAC THEN
-    USE_THEN "GOOD" (fun th -> ASM_MESON_TAC[th]);
+    USE_THEN "GOOD" (fun th -> ASM_SMT_TAC[th]);
     ALL_TAC] THEN
   SUBGOAL_THEN `!i. good i ==> &0 < (rr:num->real) i` ASSUME_TAC THENL
    [USE_THEN "GOOD" (fun th -> MESON_TAC[th]); ALL_TAC] THEN
@@ -1614,7 +1614,7 @@ let CMC_GLOBAL = prove
       can (find_term is_exists) (concl th))) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `i:num` THEN ASM_REWRITE_TAC[] THEN USE_THEN "GOOD" (fun th -> REWRITE_TAC[th]) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cmc_rq];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cmc_rq];
     ASM_REWRITE_TAC[]] THEN
   (* Smoothness and continuity of the local limits. *)
   SUBGOAL_THEN
@@ -1628,7 +1628,7 @@ let CMC_GLOBAL = prove
     USE_THEN "UU" (MP_TAC o SPEC `i:num`) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; REWRITE_TAC[cm_harmonic]] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SUBSET_BALL THEN
-    ASM_MESON_TAC[REAL_ARITH `&0 < r ==> r / &64 <= r / &32`];
+    ASM_SMT_TAC[REAL_ARITH `&0 < r ==> r / &64 <= r / &32`];
     ALL_TAC] THEN
   (* Consistency of the local limits. *)
   SUBGOAL_THEN
@@ -1686,11 +1686,11 @@ let CMC_GLOBAL = prove
     DISCH_THEN(X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC) THEN
     MP_TAC(ISPEC `ball((cc:num->real^2) i,(rr:num->real) i / &64)` OPEN_CONTAINS_BALL) THEN
     REWRITE_TAC[OPEN_BALL] THEN DISCH_THEN(MP_TAC o SPEC `x:real^2`) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `\j. (k1:num->num) ((kk:num->num) j)` THEN
   EXISTS_TAC `U:real^2->bool` THEN EXISTS_TAC `b:real^2->real^K` THEN
-  ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (b:real^2->real^K) /\ (!x. x IN U ==> b x IN S)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
@@ -1729,7 +1729,7 @@ let CMC_GLOBAL = prove
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `i:num` (X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC)) THEN
     EXISTS_TAC `r:real` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+     [ASM_REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     MATCH_MP_TAC HMD_HARMONIC_CONG THEN EXISTS_TAC `(uu:num->real^2->real^K) i` THEN
     CONJ_TAC THENL
      [REPEAT STRIP_TAC THEN CONV_TAC SYM_CONV THEN USE_THEN "BU" MATCH_MP_TAC THEN
@@ -1759,7 +1759,7 @@ let CMC_GLOBAL = prove
         SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
         X_GEN_TAC `j:num` THEN
         SUBGOAL_THEN `?MS. !z:real^K. z IN S ==> norm z <= MS` STRIP_ASSUME_TAC THENL
-         [ASM_MESON_TAC[COMPACT_IMP_BOUNDED; bounded]; ALL_TAC] THEN
+         [ASM_SMT_TAC[COMPACT_IMP_BOUNDED; bounded]; ALL_TAC] THEN
         MP_TAC(ISPECL [`ball((cc:num->real^2) i,(rr:num->real) i / &64)`;
                        `(w:num->real^2->real^K) ((k1:num->num) ((kk:num->num) j))`;
                        `MS:real`] CMC_BOUNDED_LNORM) THEN
@@ -1768,7 +1768,7 @@ let CMC_GLOBAL = prove
          [MATCH_MP_TAC CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
           SIMP_TAC[LEBESGUE_MEASURABLE_OPEN; OPEN_BALL] THEN
           MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
-          REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[cmc_pmap];
+          REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[cmc_pmap];
           ASM_MESON_TAC[cmc_pmap]]];
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     (* convergence on compact sets *)
@@ -1777,7 +1777,7 @@ let CMC_GLOBAL = prove
     DISCH_THEN(MP_TAC o SPEC `IMAGE (\i. ball((cc:num->real^2) i,(rr:num->real) i / &64))
                                     {i:num | (good:num->bool) i}`) THEN
     ANTS_TAC THENL
-     [REWRITE_TAC[FORALL_IN_IMAGE; OPEN_BALL] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [REWRITE_TAC[FORALL_IN_IMAGE; OPEN_BALL] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `ff:(real^2->bool)->bool` STRIP_ASSUME_TAC) THEN
     MP_TAC(ISPECL [`\i. ball((cc:num->real^2) i,(rr:num->real) i / &64)`;
                    `{i:num | (good:num->bool) i}`; `ff:(real^2->bool)->bool`] FINITE_SUBSET_IMAGE) THEN

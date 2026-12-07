@@ -1875,7 +1875,7 @@ let SCH2_SIDES = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SCH2_IMAGE_SIDE_LEMMA THENL
    [EXISTS_TAC `inside(IMAGE (Fa:complex->complex) (sphere(Cx(&0),&1)))`;
     EXISTS_TAC `outside(IMAGE (Fa:complex->complex) (sphere(Cx(&0),&1)))`] THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[INTER_COMM]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[INTER_COMM]);;
 
 let SCH2_RADIAL_PROJ = prove
  (`!z:complex. ~(z = Cx(&0)) /\ norm z <= &1

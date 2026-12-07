@@ -803,7 +803,7 @@ let JP_TGOOD_INV = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(W:real^(1,N)finite_sum->real^(N,N)finite_prod) differentiable
                 (at (pastecart (lift t) y))` ASSUME_TAC THENL
-   [EXPAND_TAC "W" THEN ASM_MESON_TAC[differentiable]; ALL_TAC] THEN
+   [EXPAND_TAC "W" THEN ASM_SMT_TAC[differentiable]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\w. (L:real^(N,N)finite_prod->real^1)
                         ((W:real^(1,N)finite_sum->real^(N,N)finite_prod) w)`;
                  `t:real`; `y:real^N`] PDE_ST_TIME_REAL_DERIV) THEN
@@ -966,7 +966,7 @@ let JP_ST_REP = prove
   ASSUME_TAC THENL
    [EXPAND_TAC "S" THEN REWRITE_TAC[FORALL_IN_PCROSS; FORALL_LIFT; IN_INTERVAL_1; LIFT_DROP;
                                     FSTCART_PASTECART; SNDCART_PASTECART] THEN
-    REPEAT STRIP_TAC THEN ASM_MESON_TAC[LRG_METRIC_INVERTIBLE];
+    REPEAT STRIP_TAC THEN ASM_SMT_TAC[LRG_METRIC_INVERTIBLE];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^(1,N)finite_sum->bool`; `FF:real->real^N->real^N^N`]
                 JP_ST_SMOOTH) THEN
@@ -1158,7 +1158,7 @@ let PDE_MATRIX_INV_UNIFORM = prove
   ABBREV_TAC `C1 = {x + z:real^(N,N)finite_prod | x IN C0 /\ z IN cball(vec 0,r / &2)}` THEN
   MP_TAC(ISPECL [`f:real^(N,N)finite_prod->real^(N,N)finite_prod`;
                  `C1:real^(N,N)finite_prod->bool`] COMPACT_UNIFORMLY_CONTINUOUS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET]; ALL_TAC] THEN
   REWRITE_TAC[uniformly_continuous_on] THEN DISCH_THEN(MP_TAC o SPEC `e:real`) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `k:real` STRIP_ASSUME_TAC) THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `min k (r / &2)`) THEN
@@ -1175,14 +1175,14 @@ let PDE_MATRIX_INV_UNIFORM = prove
      [MAP_EVERY EXISTS_TAC [`(vectorize:real^N^N->real^(N,N)finite_prod)(G(y:real^N))`;
                             `vec 0:real^(N,N)finite_prod`] THEN
       REWRITE_TAC[VECTOR_ADD_RID; NORM_0] THEN CONJ_TAC THENL
-       [EXPAND_TAC "C0" THEN REWRITE_TAC[IN_IMAGE; o_THM] THEN ASM_MESON_TAC[];
+       [EXPAND_TAC "C0" THEN REWRITE_TAC[IN_IMAGE; o_THM] THEN ASM_SMT_TAC[];
         ASM_REAL_ARITH_TAC];
       MAP_EVERY EXISTS_TAC
        [`(vectorize:real^N^N->real^(N,N)finite_prod)(G(y:real^N))`;
         `(vectorize:real^N^N->real^(N,N)finite_prod)((A:real->real^N->real^N^N) t y) -
          vectorize(G(y:real^N))`] THEN
       REWRITE_TAC[VECTOR_ARITH `x + (y - x):real^N = y`] THEN CONJ_TAC THENL
-       [EXPAND_TAC "C0" THEN REWRITE_TAC[IN_IMAGE; o_THM] THEN ASM_MESON_TAC[];
+       [EXPAND_TAC "C0" THEN REWRITE_TAC[IN_IMAGE; o_THM] THEN ASM_SMT_TAC[];
         ASM_REAL_ARITH_TAC]];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
@@ -1381,7 +1381,7 @@ let JP_EVAL_UNIFORM_LIMIT = prove
     REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `U:real^N->bool` THEN
       ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
-      ASM_MESON_TAC[LRG_METRIC_INVERTIBLE; SUBSET];
+      ASM_SMT_TAC[LRG_METRIC_INVERTIBLE; SUBSET];
       FIRST_X_ASSUM(MP_TAC o SPEC `[]:num list`) THEN
       REWRITE_TAC[ALL; iterated_partial; o_THM]];
     MESON_TAC[JP_CONV_ADD];
@@ -1657,8 +1657,8 @@ let JP_EVAL_LOCAL = prove
     MATCH_MP_TAC TEXT_ITERATED_PARTIAL_LOCAL_AT THEN
     EXISTS_TAC `U:real^N->bool` THEN ASM_SIMP_TAC[o_THM];
     REPEAT STRIP_TAC THEN ASM_SIMP_TAC[];
-    MESON_TAC[];
-    MESON_TAC[]]);;
+    SMT_TAC[];
+    SMT_TAC[]]);;
 
 let PDE_JP_LAMBDA_LOCAL = prove
  (`!(E:num->num->pde_jpoly) U (G1:real^N->real^N^N) G2 y.
@@ -1837,7 +1837,7 @@ let PDE_LGLUE_MATCH = prove
     USE_THEN "EQ" (MP_TAC o SPECL [`b:real`; `y:real^N`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[REAL_LE_REFL]; DISCH_THEN SUBST1_TAC] THEN
     REWRITE_TAC[MATRIFY_VECTORIZE] THEN CONJ_TAC THENL
-     [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]];
+     [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ASM_SMT_TAC[LRG_METRIC_INVERTIBLE]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^(1,N)finite_sum->bool`; `GT:real->real^N->real^N^N`]
                 JP_ST_SMOOTH) THEN
@@ -1845,7 +1845,7 @@ let PDE_LGLUE_MATCH = prove
    [ASM_REWRITE_TAC[] THEN
     USE_THEN "GT" (fun th -> REWRITE_TAC[th]) THEN
     REWRITE_TAC[LIFT_DROP; PASTECART_FST_SND; VECTORIZE_MATRIFY; ETA_AX] THEN
-    ASM_MESON_TAC[SMOOTH_MAP_ON_SUBSET];
+    ASM_SMT_TAC[SMOOTH_MAP_ON_SUBSET];
     DISCH_THEN(LABEL_TAC "SM")] THEN
   REMOVE_THEN "GT" (K ALL_TAC) THEN
   SUBGOAL_THEN
@@ -2068,7 +2068,7 @@ let PDE_LGLUE_POINT = prove
    [EXISTS_TAC `min e (min (b - a) (c - b))` THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`d:real`; `r:real`] THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `ball(y0:real^N,r) SUBSET W` ASSUME_TAC THENL
-   [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\z. (vectorize:real^N^N->real^(N,N)finite_prod)
                       ((GG:real->real^N->real^N^N) (drop(fstcart z)) (sndcart z)) -
                       (FE:real^(1,N)finite_sum->real^(N,N)finite_prod) z`;
@@ -2096,7 +2096,7 @@ let PDE_LGLUE_POINT = prove
     DISCH_THEN(MP_TAC o SPEC `eps:real`) THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `d':real` THEN STRIP_TAC THEN
     ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET];
     DISCH_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
   EXISTS_TAC `\z. (FE:real^(1,N)finite_sum->real^(N,N)finite_prod) z +

@@ -471,7 +471,7 @@ let P2A_CORNER_TAU_BOUND = prove
                   P2A_CHAIN_SMOOTH_VD) THEN
     REWRITE_TAC[LIFT_DROP] THEN ANTS_TAC THENL [ASM SET_TAC[]; SIMP_TAC[]];
     ALL_TAC] THEN
-  CONJ_TAC THENL [REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   FIRST_ASSUM(SUBST1_TAC o MATCH_MP VECTOR_DERIVATIVE_AT) THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `B * norm(vector_derivative (\s. SND (c:(A->bool)#(A->real^N))
@@ -923,18 +923,18 @@ let P2A_BLEND_C1 = prove
     MATCH_MP_TAC P2A_BLEND_DERIV THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE];
+   [ASM_SMT_TAC[HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE];
     MATCH_MP_TAC CONTINUOUS_TRANSFORM_AT THEN
     MAP_EVERY EXISTS_TAC [`Bd:real^1->real^N`; `e:real`] THEN ASM_REWRITE_TAC[] THEN
     CONJ_TAC THENL
      [X_GEN_TAC `w:real^1` THEN DISCH_TAC THEN CONV_TAC SYM_CONV THEN
-      MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_MESON_TAC[];
+      MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     EXPAND_TAC "Bd" THEN MATCH_MP_TAC CONTINUOUS_ADD THEN CONJ_TAC THEN
     MATCH_MP_TAC CONTINUOUS_MUL THEN CONJ_TAC THENL
      [REWRITE_TAC[o_DEF; LIFT_SUB] THEN MATCH_MP_TAC CONTINUOUS_SUB THEN
       REWRITE_TAC[CONTINUOUS_CONST; P2A_BUMPK_CONT];
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       SUBGOAL_THEN
        `lift o (\w:real^1. inv k * drop(vector_derivative
                    (\w. lift(smooth_bump (&1 / &3) (&2 / &3) w)) (at (inv k % (w - lift s0))))) =
@@ -943,11 +943,11 @@ let P2A_BLEND_C1 = prove
       SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; o_THM; LIFT_CMUL; LIFT_DROP]; ALL_TAC] THEN
       MATCH_MP_TAC CONTINUOUS_CMUL THEN REWRITE_TAC[P2A_DBUMPK_CONT];
       MATCH_MP_TAC CONTINUOUS_SUB THEN REWRITE_TAC[CONTINUOUS_CONST] THEN
-      MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN ASM_MESON_TAC[]];
+      MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `vector_derivative (p2a_blend (Y:real^1->real^N) P s0 k) (at (lift s)) =
                 Bd(lift s)` SUBST1_TAC THENL
-   [MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   EXPAND_TAC "Bd" THEN
   SUBGOAL_THEN
    `&0 <= smooth_bump (&1 / &3) (&2 / &3) (inv k % (lift s - lift s0):real^1) /\
@@ -961,7 +961,7 @@ let P2A_BLEND_C1 = prove
      [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `C1:real`)) (concl th))) THEN
       ASM_SIMP_TAC[P2A_PHK_NORM; REAL_LE_LDIV_EQ] THEN ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ABBREV_TAC `p = smooth_bump (&1 / &3) (&2 / &3) (inv k % (lift s - lift s0):real^1)` THEN
   ABBREV_TAC `q = drop(vector_derivative (\w. lift(smooth_bump (&1 / &3) (&2 / &3) w))
@@ -1484,15 +1484,15 @@ let P2A_SLICE_DIST_BOUND = prove
      [SUBGOAL_THEN `(phi':A->real^N) w1 =
                     chart_trans (U INTER W,phi:A->real^N) (U',phi') (phi w1)`
       SUBST1_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
       SUBGOAL_THEN `(phi':A->real^N) w2 =
                     chart_trans (U INTER W,phi:A->real^N) (U',phi') (phi w2)`
       SUBST1_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]];
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `segment[(phi':A->real^N) w1,phi' w2] SUBSET cball(phi' x0,r2)` ASSUME_TAC THENL
    [MP_TAC(ISPEC `cball((phi':A->real^N) x0,r2)` CONVEX_CONTAINS_SEGMENT) THEN
-    REWRITE_TAC[CONVEX_CBALL] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[CONVEX_CBALL] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `mfd_length (p2a_vatlas (V:(real->A topology)#
@@ -1544,7 +1544,7 @@ let P2A_SLICE_DIST_BOUND = prove
   REWRITE_TAC[dist] THEN FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
     is_forall(concl th) && can (find_term ((=) `Lt:real`)) (concl th) &&
     can (find_term ((=) `r1:real`)) (concl th))) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ========================================================================= *)
 (* Generic tools for the corner rounding: a bound for the s-Lagrangian on    *)
@@ -2306,7 +2306,7 @@ let P2A_ROUND_PC1 = prove
     `(s0 - &7 * k / &8) pow 2`; `(s0 + &7 * k / &8) pow 2`; `P:real->bool`] THEN
   ASM_REWRITE_TAC[FINITE_DELETE] THEN
   SUBGOAL_THEN `FINITE(P:real->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_pc1]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_pc1]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(s0 - &7 * k / &8) pow 2 < (s0 - &3 * k / &4) pow 2 /\
                 (s0 - &3 * k / &4) pow 2 < (s0 + &3 * k / &4) pow 2 /\
@@ -2750,7 +2750,7 @@ let P2A_SMOOTH_INDUCT = prove
   SUBGOAL_THEN `&0 < tau1 /\ tau1 < b /\
                 p2a_atlas_const (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                    (real->A->real^N^N)) (tt - tau1)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[IN_INSERT]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[IN_INSERT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`tau1:real`; `P:real->bool`] P2A_REAL_FINITE_AVOID) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   ABBREV_TAC `e1 = min (e / &2) (d / &3)` THEN
@@ -2766,7 +2766,7 @@ let P2A_SMOOTH_INDUCT = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (LABEL_TAC "S1") (LABEL_TAC "D1"))))))) THEN
   USE_THEN "IH" (MP_TAC o SPECL [`gamma1:real->A`; `e1:real`]) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[IN_INSERT]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[IN_INSERT]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `gamma':real->A` (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (LABEL_TAC "S2") (LABEL_TAC "D2")))))) THEN
@@ -2786,7 +2786,7 @@ let P2A_SMOOTH_INDUCT = prove
      [USE_THEN "S2" MATCH_MP_TAC THEN X_GEN_TAC `s:real` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `s:real` o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `d:real`)) (concl th))) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `e1:real` THEN
     CONJ_TAC THENL [USE_THEN "D1" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ASM_REAL_ARITH_TAC];
@@ -2809,7 +2809,7 @@ let P2A_SMOOTHING_GEN = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `?P. p2a_pc1 (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                (real->A->real^N^N)) tt gamma (&0) b P`
-  (X_CHOOSE_TAC `P:real->bool`) THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  (X_CHOOSE_TAC `P:real->bool`) THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `gamma:real->A`; `b:real`; `P:real->bool`]
                 P2A_PC1_REDUCE) THEN
@@ -2822,9 +2822,9 @@ let P2A_SMOOTHING_GEN = prove
                                   (real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))
                                   (tt - s)}`) THEN
   ANTS_TAC THENL
-   [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_MESON_TAC[p2a_pc1]; ALL_TAC] THEN
+   [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_SMT_TAC[p2a_pc1]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPECL [`gamma:real->A`; `e:real`]) THEN
-  ASM_SIMP_TAC[IN_ELIM_THM] THEN MESON_TAC[]);;
+  ASM_SIMP_TAC[IN_ELIM_THM] THEN SMT_TAC[]);;
 
 let P2A_SMOOTHING_FIX = prove
  (`!u:A->bool. P2A_SMOOTHING_FIX_STATEMENT u`,

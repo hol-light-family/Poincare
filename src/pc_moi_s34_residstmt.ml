@@ -69,7 +69,7 @@ let MOI_S4X_LOCAL_RESID = prove
  (`!(tt:(real^N->bool)->bool) kk (f1:real^N->real^3) car dd rr.
      moi_s34_resid tt kk f1 car dd rr
      ==> !r. r IN moi_s34_simp kk (&3) ==> moi_s4x_local tt kk f1 car dd r (rr r)`,
-  REWRITE_TAC[moi_s34_resid; moi_s4x_local] THEN MESON_TAC[]);;
+  REWRITE_TAC[moi_s34_resid; moi_s4x_local] THEN SMT_TAC[]);;
 
 let MOI_S4X_GLUE = prove
  (mk_imp(MOI_S4X_RESID_A,mk_imp(MOI_S4Y_RESID_B,MOI_S34_RESID)),

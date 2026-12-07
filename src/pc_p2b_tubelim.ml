@@ -28,7 +28,7 @@ let P2BTL_DIFFEO_IMAGE_OPEN = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[mfd_diffeo] THEN STRIP_TAC THEN
   MATCH_MP_TAC OPEN_IN_TRANS_FULL THEN EXISTS_TAC `W':B->bool` THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `homeomorphic_map (subtopology top W,subtopology top' W') (f:A->B)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[HOMEOMORPHIC_MAPS_MAP]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[HOMEOMORPHIC_MAPS_MAP]; ALL_TAC] THEN
   MP_TAC(ISPECL [`f:A->B`; `subtopology top (W:A->bool)`; `subtopology top' (W':B->bool)`;
                  `X:A->bool`] HOMEOMORPHIC_MAP_OPENNESS) THEN
   ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN ANTS_TAC THENL
@@ -111,7 +111,7 @@ let P2BTL_CPT_NBHD = prove
    [MATCH_MP_TAC OPEN_IN_TRANS_FULL THEN EXISTS_TAC `U:A->bool` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `homeomorphic_map (subtopology euclidean (IMAGE (ph:A->real^N) U),
                                     subtopology top U) (ps:real^N->A)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[HOMEOMORPHIC_MAPS_MAP]; ALL_TAC] THEN
+     [ASM_SMT_TAC[HOMEOMORPHIC_MAPS_MAP]; ALL_TAC] THEN
     MP_TAC(ISPECL [`ps:real^N->A`; `subtopology euclidean (IMAGE (ph:A->real^N) U)`;
                    `subtopology top (U:A->bool)`; `ball(ph(z:A):real^N,r)`]
                   HOMEOMORPHIC_MAP_OPENNESS) THEN
@@ -593,7 +593,7 @@ let P2BTL_CHART_PARAM = prove
   SUBGOAL_THEN `open_in top (U:B->bool) /\ open_in top (W:B->bool)` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
      [UNDISCH_TAC `smooth_manifold_atlas (top:B topology) (atlas:((B->bool)#(B->real^3))->bool)` THEN
-      REWRITE_TAC[smooth_manifold_atlas] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[smooth_manifold_atlas] THEN ASM_SMT_TAC[];
       UNDISCH_TAC `mfd_diffeo (top:B topology) (atlas:((B->bool)#(B->real^3))->bool) W
                               (topX:A topology) (atlasX:((A->bool)#(A->real^3))->bool) W'
                               (f:B->A) f'` THEN SIMP_TAC[mfd_diffeo]];

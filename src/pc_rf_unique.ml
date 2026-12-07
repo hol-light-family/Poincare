@@ -357,7 +357,7 @@ let RFU_LDIV_RAISE = prove
    [GEN_REWRITE_TAC RAND_CONV [SUM_SWAP_NUMSEG] THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `i:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `a:num` THEN STRIP_TAC THEN BETA_TAC THEN
-    AP_THM_TAC THEN AP_TERM_TAC THEN ASM_MESON_TAC[LRG_MATRIX_INV_SYM];
+    AP_THM_TAC THEN AP_TERM_TAC THEN ASM_SMT_TAC[LRG_MATRIX_INV_SYM];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `sum(1..dimindex(:N)) (\i. sum(1..dimindex(:N)) (\c. sum(1..dimindex(:N)) (\d.
@@ -374,7 +374,7 @@ let RFU_LDIV_RAISE = prove
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `d:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `c:num` THEN STRIP_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `matrix_inv((G:real^N->real^N^N) y)$d$i = matrix_inv(G y)$i$d`
-    SUBST1_TAC THENL [ASM_MESON_TAC[LRG_MATRIX_INV_SYM]; REAL_ARITH_TAC];
+    SUBST1_TAC THENL [ASM_SMT_TAC[LRG_MATRIX_INV_SYM]; REAL_ARITH_TAC];
     ALL_TAC] THEN
   REWRITE_TAC[REAL_SUB_LDISTRIB; SUM_SUB_NUMSEG] THEN REAL_ARITH_TAC);;
 
@@ -583,7 +583,7 @@ let RFU_DIV_IDENTITY = prove
    [REWRITE_TAC[RFU_LTINNER_SUC] THEN GEN_REWRITE_TAC LAND_CONV [SUM_SWAP_NUMSEG] THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `a:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `b:num` THEN STRIP_TAC THEN BETA_TAC THEN
-    BINOP_TAC THENL [ASM_MESON_TAC[LRG_MATRIX_INV_SYM]; REWRITE_TAC[]];
+    BINOP_TAC THENL [ASM_SMT_TAC[LRG_MATRIX_INV_SYM]; REWRITE_TAC[]];
     ALL_TAC] THEN
   REWRITE_TAC[REAL_ADD_LDISTRIB; SUM_ADD_NUMSEG; GSYM SUM_LMUL] THEN
   REWRITE_TAC[REAL_MUL_AC] THEN REWRITE_TAC[REAL_ADD_AC]);;
@@ -1210,7 +1210,7 @@ let RFU_DENS_FIELDS = prove
     ASM_REWRITE_TAC[rfu_dgam] THEN REPEAT GEN_TAC THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_SUB_OPEN THEN ASM_SIMP_TAC[LRG_CHRISTOFFEL_SMOOTH];
     REWRITE_TAC[rfu_q] THEN MATCH_MP_TAC RFU_LOW4_FIELD THEN
-    ASM_MESON_TAC[RFU_DRM_TRILINEAR];
+    ASM_SMT_TAC[RFU_DRM_TRILINEAR];
     REWRITE_TAC[rfu_q] THEN MATCH_MP_TAC RFU_LOW4_SMOOTH THEN
     ASM_REWRITE_TAC[rfu_drm] THEN REPEAT GEN_TAC THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_SUB_OPEN THEN ASM_SIMP_TAC[LRG_LRIEMANN_SMOOTH]]);;
@@ -1541,7 +1541,7 @@ let RFU_LBILIN_LIP = prove
                    `(tg2:real^N->(num->real^N)->real) y (\m. (u:num->real^N)(m + p))`;
                    `abs K`; `d:real`] RFU_PROD_LIP) THEN
     ANTS_TAC THENL
-     [ASM_MESON_TAC[REAL_ARITH `x <= K ==> x <= abs K`]; ALL_TAC] THEN
+     [ASM_SMT_TAC[REAL_ARITH `x <= K ==> x <= abs K`]; ALL_TAC] THEN
     STRIP_TAC THEN CONJ_TAC THENL
      [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `abs K * abs K` THEN
       ASM_REWRITE_TAC[] THEN
@@ -1968,7 +1968,7 @@ let RFU_SM_P = prove
    `abs x <= c /\ abs y <= (n * n * K * K) * c ==> abs(x + y) <= (&1 + n * n * K * K) * c`) THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC RFU_CB_BTUP THEN MAP_EVERY EXISTS_TAC [`4`; `U:real^N->bool`] THEN
-    ASM_MESON_TAC[rfu_hyp];
+    ASM_SMT_TAC[rfu_hyp];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`4`; `u:num->real^N`; `1`] RFU_BTUP_IDX) THEN
   MP_TAC(ISPECL [`4`; `u:num->real^N`; `2`] RFU_BTUP_IDX) THEN
@@ -2309,7 +2309,7 @@ let RFU_LOT_Y = prove
      [MP_TAC(ISPECL [`4`; `U:real^N->bool`; `G2:real^N->real^N^N`;
                      `lrm4 (G2:real^N->real^N^N)`] LNABLA_TENSOR_FIELD) THEN
       ASM_REWRITE_TAC[ARITH] THEN ANTS_TAC THENL
-       [ASM_MESON_TAC[LRM4_TENSOR_FIELD]; SIMP_TAC[]];
+       [ASM_SMT_TAC[LRM4_TENSOR_FIELD]; SIMP_TAC[]];
       ASM_MESON_TAC[rfu_hyp; rfu_kbound]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -2531,7 +2531,7 @@ let RFU_C2_BOUNDS = prove
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC RFU_CB_BTUP THEN
     MAP_EVERY EXISTS_TAC [`5`; `U:real^N->bool`] THEN
     MP_TAC(BETA_RULE(ISPECL [`w:num->real^N`; `a:num`; `b:num`] RFU_BTUP_CPERM)) THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[rfu_hyp; rfu_kbound];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[rfu_hyp; rfu_kbound];
     ALL_TAC] THEN
   REWRITE_TAC[ltcontr; ltperm; GSYM SUM_SUB_NUMSEG; GSYM REAL_SUB_RDISTRIB] THEN
   CONJ_TAC THEN MATCH_MP_TAC RFU_SUM_ABS_BOUND_NUMSEG THEN X_GEN_TAC `a:num` THEN
@@ -2864,10 +2864,10 @@ let RFU_E1_BOUND = prove
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [MP_TAC(ISPECL [`4`; `U:real^N->bool`; `G2:real^N->real^N^N`;
                        `lrm4 (G2:real^N->real^N^N)`] LRG_LNABLA_ITER_FIELD) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[LRM4_TENSOR_FIELD]; ALL_TAC] THEN
+        ANTS_TAC THENL [ASM_SMT_TAC[LRM4_TENSOR_FIELD]; ALL_TAC] THEN
         DISCH_THEN(MP_TAC o SPEC `2`) THEN CONV_TAC(ONCE_DEPTH_CONV NUM_REDUCE_CONV) THEN
         SIMP_TAC[];
-        ASM_MESON_TAC[rfu_hyp; rfu_kbound]];
+        ASM_SMT_TAC[rfu_hyp; rfu_kbound]];
       ALL_TAC] THEN
     ONCE_REWRITE_TAC[REAL_ABS_SUB] THEN
     MP_TAC(ISPECL [`5`; `U:real^N->bool`; `G1:real^N->real^N^N`; `G2:real^N->real^N^N`;
@@ -2888,7 +2888,7 @@ let RFU_E1_BOUND = prove
                            `y:real^N`] RFU_SLOT_VEC_BOUND) THEN
       ASM_REWRITE_TAC[] THEN
       REPEAT CONJ_TAC THENL
-       [ASM_MESON_TAC[rfu_hyp; rfu_kbound];
+       [ASM_SMT_TAC[rfu_hyp; rfu_kbound];
         MATCH_MP_TAC RFU_BTUP_MONO THEN EXISTS_TAC `6` THEN ASM_REWRITE_TAC[ARITH];
         X_GEN_TAC `q:num` THEN STRIP_TAC THEN
         MP_TAC(SPECL [`K:real`; `c:real`; `U:real^N->bool`; `G1:real^N->real^N^N`;
@@ -2927,7 +2927,7 @@ let RFU_LTLAP_BOUND = prove
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`4`; `U:real^N->bool`; `G2:real^N->real^N^N`;
                    `lrm4 (G2:real^N->real^N^N)`] LRG_LNABLA_ITER_FIELD) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[LRM4_TENSOR_FIELD]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[LRM4_TENSOR_FIELD]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `2`) THEN CONV_TAC(ONCE_DEPTH_CONV NUM_REDUCE_CONV) THEN
     SIMP_TAC[];
     ALL_TAC] THEN
@@ -2942,7 +2942,7 @@ let RFU_LTLAP_BOUND = prove
   CONV_TAC(ONCE_DEPTH_CONV NUM_REDUCE_CONV) THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
   MATCH_MP_TAC RFU_CB_BTUP THEN MAP_EVERY EXISTS_TAC [`6`; `U:real^N->bool`] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[rfu_hyp; rfu_kbound];
+   [ASM_SMT_TAC[rfu_hyp; rfu_kbound];
     MP_TAC(ISPECL [`4`; `u:num->real^N`; `a:num`; `b:num`] RFU_BTUP_EXT2) THEN
     ASM_REWRITE_TAC[ARITH]]);;
 
@@ -3592,7 +3592,7 @@ let RFU_EHH_BOUND = prove
   EXISTS_TAC `&(CARD(index_tuples 2 (:N))) pow 2 * K pow 2 * c * (&2 * L * c)` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC RFU_LTINNER_CB THEN ASM_SIMP_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[rfu_hyp];
+     [ASM_SMT_TAC[rfu_hyp];
       ALL_TAC] THEN
     MATCH_MP_TAC RFU_CB_OF_BTUP THEN X_GEN_TAC `u:num->real^N` THEN DISCH_TAC THEN
     MAP_EVERY (fun (m,v) ->
@@ -3627,7 +3627,7 @@ let RFU_EAA_BOUND = prove
   EXISTS_TAC `&(CARD(index_tuples 3 (:N))) pow 2 * K pow 3 * c * (L * c)` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC RFU_LTINNER_CB THEN ASM_SIMP_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[rfu_hyp];
+     [ASM_SMT_TAC[rfu_hyp];
       ALL_TAC] THEN
     MATCH_MP_TAC RFU_CB_OF_BTUP THEN BETA_TAC THEN X_GEN_TAC `u:num->real^N` THEN
     DISCH_TAC THEN
@@ -3659,7 +3659,7 @@ let RFU_EQ_BOUND = prove
   EXISTS_TAC `&(CARD(index_tuples 4 (:N))) pow 2 * K pow 4 * c * (L * c)` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC RFU_LTINNER_CB THEN ASM_SIMP_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[rfu_hyp];
+     [ASM_SMT_TAC[rfu_hyp];
       ALL_TAC] THEN
     MATCH_MP_TAC RFU_CB_OF_BTUP THEN BETA_TAC THEN X_GEN_TAC `u:num->real^N` THEN
     DISCH_TAC THEN
@@ -3829,7 +3829,7 @@ let RFU_KOT_ALG = prove
                                  `G2:real^N->real^N^N`; `y:real^N`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `rfu_cb 4 (lrm4 (G1:real^N->real^N^N)) y K` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfu_kbound]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfu_kbound]; ALL_TAC] THEN
   SUBGOAL_THEN
    `ltensor_field 5 U
       (\z u. lnabla 4 (G1:real^N->real^N^N) (rfu_q G1 G2) z u - rfu_x G1 G2 z u)`
@@ -4003,7 +4003,7 @@ let PDE_KOT_DENSITY_ZERO = prove
     metric_field (IMAGE (SND c) (FST c)) (metric_local atlas c (g2:A->real^N^N)) /\
     SND (c:(A->bool)#(A->real^N)) x IN IMAGE (SND c) (FST c)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[riemannian_metric; FUN_IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[riemannian_metric; FUN_IN_IMAGE]; ALL_TAC] THEN
   REWRITE_TAC[pde_mkot_density] THEN ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)`;
                  `metric_local atlas (c:(A->bool)#(A->real^N)) (g1:A->real^N^N)`;
@@ -4366,7 +4366,7 @@ let RFU_NABLA_RM_PULLBACK = prove
             ltpullback h (lnabla 4 G (lrm4 G)) y u`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open (U':real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRM4_TENSOR_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MATCH_MP_TAC EQ_TRANS THEN
@@ -5098,7 +5098,7 @@ let RFU_LOCAL_LSMOOTH2 = prove
     MP_TAC(ISPECL [`O:real^(1,N)finite_sum->bool`; `V:real^N->bool`; `a:real`; `b:real`;
                    `Gc:real->real^N->real^N^N`;
                    `FF:real^(1,N)finite_sum->real^(N,N)finite_prod`] RFA_SYMM_EXT) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `Fs:real^(1,N)finite_sum->real^(N,N)finite_prod`
       STRIP_ASSUME_TAC) THEN
     MP_TAC(ISPECL [`O:real^(1,N)finite_sum->bool`;
@@ -5177,7 +5177,7 @@ let RFU_MKOT_SFUN = prove
               (metric_local atlas (c:(A->bool)#(A->real^N)) ((g1:real->A->real^N^N) t)) /\
             metric_field (IMAGE (SND c) (FST c))
               (metric_local atlas c ((g2:real->A->real^N^N) t))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN
    `pde_upto a b (IMAGE (SND c) (FST c))
       (\t y. lift(pde_mkot_density atlas ((g1:real->A->real^N^N) t) (g2 t)
@@ -5748,7 +5748,7 @@ let RFU_KOT_AT_CHART = prove
     CONJ_TAC THENL
      [X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN CONV_TAC SYM_CONV THEN
       MATCH_MP_TAC RFU_MKZ_VREP THEN EXISTS_TAC `top:A topology` THEN ASM_REWRITE_TAC[];
-      MATCH_MP_TAC RFU_KZ_SMOOTH THEN ASM_MESON_TAC[riemannian_metric]];
+      MATCH_MP_TAC RFU_KZ_SMOOTH THEN ASM_SMT_TAC[riemannian_metric]];
     DISCH_THEN SUBST1_TAC] THEN
   MATCH_MP_TAC LDIV_LOCAL THEN EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN

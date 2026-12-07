@@ -733,7 +733,7 @@ let RFA_HEAT0_AT = prove
     ((\s. Tf s y u) has_real_derivative
       ltlap 0 ((G:real->real^N->real^N^N) t) (Tf t) y u - rfa_rcact 0 (G t) (Tf t) y u +
       Hf t y u) (atreal t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfa_heat]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfa_heat]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (\x. lift((Tf:real->real^N->(num->real^N)->real) t x u))`
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`0`; `U:real^N->bool`; `a:real`; `b:real`; `G:real->real^N->real^N^N`;

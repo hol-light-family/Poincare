@@ -55,7 +55,7 @@ let P2AXR_GLUE_PC1X_GEN = prove
   REWRITE_TAC[IN_INSERT; IN_UNION; DE_MORGAN_THM] THEN STRIP_TAC THEN
   ASM_CASES_TAC `s0 < b'` THENL
    [SUBGOAL_THEN `(gamma':real->A) s0 IN FST(c:(A->bool)#(A->real^N))` ASSUME_TAC THENL
-     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_MESON_TAC[th]) THEN
+     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_SMT_TAC[th]) THEN
       USE_THEN "E1" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     USE_THEN "G'" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN
@@ -73,7 +73,7 @@ let P2AXR_GLUE_PC1X_GEN = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `b' < s0` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) s0 IN FST(c:(A->bool)#(A->real^N))` ASSUME_TAC THENL
-   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_MESON_TAC[th]) THEN
+   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_SMT_TAC[th]) THEN
     USE_THEN "E2" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   USE_THEN "G" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN
@@ -286,7 +286,7 @@ let P2AXR_REPLACE_X = prove
             real_integral (real_interval[b1,b2]) (p2a_L_integrand V tt sig b2)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < b1 /\ b1 < b2` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_lseg]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_lseg]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `x:A`; `sig:real->A`; `gamma:real->A`;
                  `\tau. if tau <= b1 then (gamma:real->A) tau else sig tau`;
@@ -327,7 +327,7 @@ let P2AXR_REPLACE_X = prove
    [MATCH_MP_TAC REAL_INTEGRABLE_SUBINTERVAL THEN
     MAP_EVERY EXISTS_TAC [`&0`; `b:real`] THEN
     REWRITE_TAC[SUBSET_REAL_INTERVAL] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[p2a_admx]; ASM_REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[p2a_admx]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`p2a_L_integrand (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                     (real->A->real^N^N)) tt (gamma:real->A) b`;
@@ -718,9 +718,9 @@ let P2AXR_MINX_ODE_PIECE = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     REPEAT CONJ_TAC THENL
      [USE_THEN "SOLU" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[];
       MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* Y is a competitor for the boundary value problem *)
   REMOVE_THEN "SOLMIN" (MP_TAC o SPECL [`Y:real^1->real^N`; `K:real->bool`; `abs M`]) THEN
@@ -794,7 +794,7 @@ let P2AXR_MINX_ODE_PIECE = prove
         can (find_term ((=) `Y:real^1->real^N`)) (concl th))) THEN
       REWRITE_TAC[LIFT_DROP] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       ASM_REAL_ARITH_TAC; ASM_REAL_ARITH_TAC;
-      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[]];
     STRIP_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(phi:A->real^N)((gamma:real->A)(s pow 2)) = (sol:real^1->real^N)(lift s)`
@@ -904,7 +904,7 @@ let P2AXR_MINX_ENERGY = prove
          real_integrable_on real_interval[p,q]`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP P2AXR_ADMX_SCONT) THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   SUBGOAL_THEN `!s. p <= s /\ s <= q
                     ==> (gamma:real->A)(s pow 2) IN U INTER W /\
                         a' < tt - s pow 2 /\ tt - s pow 2 <= b''`
@@ -985,9 +985,9 @@ let P2AXR_MINX_ENERGY = prove
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [ASM_REAL_ARITH_TAC; ASM_REAL_ARITH_TAC;
       FIRST_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
-      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[];
       MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* continuity of the L-integrand at tau = s^2 *)
   SUBGOAL_THEN `!s. p < s /\ s < q
@@ -1054,7 +1054,7 @@ let P2AXR_MINX_ENERGY = prove
     CONJ_TAC THENL
      [MATCH_MP_TAC REAL_INTEGRABLE_SUBINTERVAL THEN
       MAP_EVERY EXISTS_TAC [`&0`; `b:real`] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
       REWRITE_TAC[SUBSET_REAL_INTERVAL] THEN ASM_REWRITE_TAC[REAL_LE_POW_2];
       ALL_TAC] THEN
     CONJ_TAC THENL
@@ -1301,7 +1301,7 @@ let P2AXR_MINX_PUNCT_C1 = prove
     (CONJUNCTS_THEN2 (LABEL_TAC "AL") (LABEL_TAC "AR")))) THEN
   (* the corners away from s0^2 *)
   MP_TAC(ISPECL [`s0 pow 2`; `P:real->bool`] P2A_REAL_FINITE_AVOID) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[p2a_pc1x]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[p2a_pc1x]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `dP:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "DP"))) THEN
   MP_TAC(SPECL [`s0:real`; `min d1 (min dl dP)`] P2A_SQ_NEAR) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1873,9 +1873,9 @@ let P2AXR_LGEOD_CHART_UNIQUE_AT = prove
   ABBREV_TAC `t0 = tt - s0 pow 2` THEN
   ABBREV_TAC `p = (gamma:real->A)(s0 pow 2)` THEN
   SUBGOAL_THEN `a1 < t0 /\ t0 <= b1 /\ a2 < t0 /\ t0 <= b2` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "t0" THEN ASM_MESON_TAC[REAL_SUB_REFL; REAL_ABS_0]; ALL_TAC] THEN
+   [EXPAND_TAC "t0" THEN ASM_SMT_TAC[REAL_SUB_REFL; REAL_ABS_0]; ALL_TAC] THEN
   SUBGOAL_THEN `(p:A) IN U2 INTER W2` ASSUME_TAC THENL
-   [EXPAND_TAC "p" THEN ASM_MESON_TAC[REAL_SUB_REFL; REAL_ABS_0; REAL_LE_REFL];
+   [EXPAND_TAC "p" THEN ASM_SMT_TAC[REAL_SUB_REFL; REAL_ABS_0; REAL_LE_REFL];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `W1:A->bool`; `a1:real`; `b1:real`; `t0:real`]
@@ -2182,7 +2182,7 @@ let P2AXR_LGEOD_LOCAL_C1_AT = prove
         can (find_term (fun t -> is_const t && fst(dest_const t) = "ode_solution")) (concl th))) THEN
       REWRITE_TAC[P2A_LSOL_ODE] THEN DISCH_THEN(MP_TAC o SPEC `lift(sqrt tau)` o CONJUNCT2) THEN
       ASM_REWRITE_TAC[PASTECART_IN_PCROSS] THEN SIMP_TAC[];
-      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[VECTOR_DIFFERENTIABLE] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* the chart curves of the solution in slice charts *)
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
@@ -2376,7 +2376,7 @@ let P2AXR_MINX_PC1 = prove
      p2a_svs V /\ p2a_atlas_lc V /\ p2a_minx V tt x b gamma
      ==> p2a_pc1 V tt gamma (&0) b {}`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_minx; p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_minx; p2a_admx]; ALL_TAC] THEN
   SUBGOAL_THEN `!s0. &0 < s0 /\ s0 pow 2 <= b
                      ==> p2axr_lgeod_at (V:(real->A topology)#
                            (real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))
@@ -2409,5 +2409,5 @@ let P2AXR_MINX_MIN = prove
    [MATCH_MP_TAC P2AXR_MINX_PC1 THEN EXISTS_TAC `x:A` THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC P2AX_MINX_MIN THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC P2AX_ADMX_ADM THEN EXISTS_TAC `{}:real->bool` THEN
-  ASM_MESON_TAC[p2a_minx]);;
+  ASM_SMT_TAC[p2a_minx]);;
 

@@ -733,7 +733,7 @@ let P2AU_MFD_WEIGHTED_AREA = prove
                    `SND((d:num->(A->bool)#(A->real^N)) k)`; `hh:A->real`]
                   P2AU_WAREA_PIECE) THEN
     REWRITE_TAC[PAIR] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!k. &0 <= drop(integral (IMAGE (SND((d:num->(A->bool)#(A->real^N)) k))
@@ -752,7 +752,7 @@ let P2AU_MFD_WEIGHTED_AREA = prove
       EXPAND_TAC "tgt" THEN REWRITE_TAC[LIFT_DROP] THEN
       SUBGOAL_THEN `(Z:real^N) IN S /\
                     (Fm:real^N->A) Z IN FST((d:num->(A->bool)#(A->real^N)) k)`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `chart_inv ((d:num->(A->bool)#(A->real^N)) k)
                       (SND(d k) ((Fm:real^N->A) Z)) = Fm Z` SUBST1_TAC THENL
        [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -964,7 +964,7 @@ let P2AU_MIN_CONG = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[p2a_min] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "MIN"))
     (LABEL_TAC "EQ")) THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `x:A`; `b:real`; `gamma:real->A`;
                  `gamma':real->A`] P2AU_ADM_CONG) THEN
@@ -1168,7 +1168,7 @@ let P2AU_SMIN_COVER = prove
                    `topspace top:A->bool`] P2A_T81_S_MEASURABLE) THEN
     ASM_REWRITE_TAC[OPEN_IN_TOPSPACE] THEN
     MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
-    REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     USE_THEN "REP" (MP_TAC o SPEC `p:A`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; SET_TAC[]]]);;
 
@@ -1272,7 +1272,7 @@ let P2AU_FRV_UPPER = prove
                   (A->real^3))->bool)#(real->A->real^3^3)) b p tau Z *
                  (\q. exp(--(p2a_lx V b p tau q)) / sqrt tau pow 3) (p2a_Lexp V b p tau Z))) =
     integral S (\Z. lift(p2a_rvi V b p tau Z))`
-  (fun th -> ASM_MESON_TAC[th]) THEN
+  (fun th -> ASM_SMT_TAC[th]) THEN
   MATCH_MP_TAC INTEGRAL_EQ THEN X_GEN_TAC `Z:real^3` THEN DISCH_TAC THEN
   REWRITE_TAC[] THEN AP_TERM_TAC THEN
   USE_THEN "WT" (MP_TAC o SPEC `Z:real^3`) THEN
@@ -1466,7 +1466,7 @@ let P2AU_MFD_INTEGRAL_POS = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_integrable_on (top,atlas) (g:A->real^N^N) f O` MP_TAC THENL
    [MATCH_MP_TAC MFD_INTEGRABLE_SUBSET THEN EXISTS_TAC `topspace top:A->bool` THEN
-    ASM_SIMP_TAC[MFD_LEBESGUE_MEASURABLE_OPEN; mfd_integrable_on] THEN ASM_MESON_TAC[];
+    ASM_SIMP_TAC[MFD_LEBESGUE_MEASURABLE_OPEN; mfd_integrable_on] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[mfd_integrable_on] THEN DISCH_THEN(X_CHOOSE_TAC `wO:real`) THEN
   SUBGOAL_THEN `(c:real) * vO <= wO` ASSUME_TAC THENL
@@ -1577,7 +1577,7 @@ let P2AU_FRV_MONO = prove
                         sqrt tau1 pow 3`] P2AU_WAREA_LEXP) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
       X_GEN_TAC `q:A` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
       MATCH_MP_TAC REAL_LE_DIV THEN
       ASM_SIMP_TAC[REAL_EXP_POS_LE; REAL_POW_LE; SQRT_POS_LE; REAL_LT_IMP_LE];
@@ -1708,7 +1708,7 @@ let P2AU_FLOW_METRIC_NEAR = prove
   DISCH_THEN(X_CHOOSE_THEN `e1:real` (X_CHOOSE_THEN
     `Fx:real^(1,N)finite_sum->real^(N,N)finite_prod` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `(Fx:real^(1,N)finite_sum->real^(N,N)finite_prod) continuous
                 at (pastecart (lift b) z0)` MP_TAC THENL
    [MP_TAC(ISPECL [`Fx:real^(1,N)finite_sum->real^(N,N)finite_prod`;
@@ -1924,7 +1924,7 @@ let P2AU_CHORD_CURVE = prove
       X_GEN_TAC `s:real` THEN STRIP_TAC THEN REPEAT CONJ_TAC THENL
        [ASM SET_TAC[];
         REWRITE_TAC[differentiable] THEN EXISTS_TAC `\h:real^1. drop h % (w:real^3)` THEN
-        ASM_MESON_TAC[has_vector_derivative];
+        ASM_SMT_TAC[has_vector_derivative];
         SUBGOAL_THEN `(\v. vector_derivative (sol:real^1->real^3) (at v)) = (\v. w)`
         SUBST1_TAC THENL
          [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
@@ -2103,7 +2103,7 @@ let P2AU_CHORD_CL_BOUND = prove
       REWRITE_TAC[differentiable_on] THEN X_GEN_TAC `x:real^1` THEN DISCH_TAC THEN
       MATCH_MP_TAC DIFFERENTIABLE_AT_WITHIN THEN REWRITE_TAC[differentiable] THEN
       EXISTS_TAC `\h:real^1. drop h % (w:real^3)` THEN
-      ASM_MESON_TAC[has_vector_derivative];
+      ASM_SMT_TAC[has_vector_derivative];
       REWRITE_TAC[CONTINUOUS_ON_CONST];
       X_GEN_TAC `s:real` THEN STRIP_TAC THEN
       SUBGOAL_THEN `(sol:real^1->real^3)(lift s) IN ball((phi:A->real^3) p,rho)` MP_TAC THENL
@@ -2169,10 +2169,10 @@ let P2AU_CHORD_CL_BOUND = prove
        [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
           is_forall(concl th) && p2au_mentions "riemannian_metric" th)) THEN
         ASM_REAL_ARITH_TAC;
-        ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+        ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
       MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
       USE_THEN "RM" MATCH_MP_TAC THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]]];
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `w dot (metric_local atlas ((U:A->bool),(phi:A->real^3))
@@ -2239,7 +2239,7 @@ let P2AU_CHORD_LX = prove
   SUBGOAL_THEN `SND(c:(A->bool)#(A->real^3)) p IN IMAGE (SND(c:(A->bool)#(A->real^3))) (FST(c:(A->bool)#(A->real^3)))` ASSUME_TAC THENL
    [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^3))) (FST(c:(A->bool)#(A->real^3))))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `b:real`;
                  `g:real->A->real^3^3`; `c:(A->bool)#(A->real^3)`;
                  `SND(c:(A->bool)#(A->real^3)) p`; `e:real`] P2AU_FLOW_METRIC_NEAR) THEN
@@ -2741,7 +2741,7 @@ let P2AU_FRV_VALUE = prove
     ASM_REWRITE_TAC[] THEN SIMP_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [REWRITE_TAC[mfd_integrable_on] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[mfd_integrable_on] THEN ASM_SMT_TAC[];
     MATCH_MP_TAC(INST_TYPE [`:3`,`:N`] P2AU_MFD_INTEGRAL_POS) THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                           `(g:real->A->real^3^3)(b - tau)`;
@@ -2957,7 +2957,7 @@ let P2AU_FRV_CHART_INT = prove
   SUBGOAL_THEN `(W:A->bool) SUBSET topspace top /\ W SUBSET FST(c:(A->bool)#(A->real^3)) /\
                 IMAGE (SND c) W = E` STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET];
+     [ASM_SMT_TAC[OPEN_IN_SUBSET];
       EXPAND_TAC "W" THEN SET_TAC[];
       EXPAND_TAC "W" THEN ASM SET_TAC[]];
     ALL_TAC] THEN
@@ -3078,7 +3078,7 @@ let P2AU_FRV_LIMINF = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `transp(S:real^3^3) ** S = G0` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     REWRITE_TAC[DET_MUL; DET_TRANSP; GSYM REAL_POW_2; POW_2_SQRT_ABS] THEN
-    REWRITE_TAC[GSYM REAL_ABS_NZ] THEN ASM_MESON_TAC[INVERTIBLE_DET_NZ];
+    REWRITE_TAC[GSYM REAL_ABS_NZ] THEN ASM_SMT_TAC[INVERTIBLE_DET_NZ];
     ALL_TAC] THEN
   (* the Gaussian over a large ball *)
   MP_TAC(SPEC `eta:real` P2AU_GAUSS_BALL_LARGE) THEN ASM_REWRITE_TAC[] THEN

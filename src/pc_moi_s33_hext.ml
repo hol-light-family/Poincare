@@ -87,7 +87,7 @@ let MOI_S3HX_CIRCLE_ID = prove
         REWRITE_TAC[DISJOINT; INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC] THEN
         X_GEN_TAC `i':num` THEN STRIP_TAC THEN
         USE_THEN "d" (MP_TAC o SPECL [`j:num`; `i':num`]) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[DISJOINT]];
+        ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[DISJOINT]];
         UNDISCH_TAC `(x:real^N) IN C (j:num)` THEN
         UNDISCH_TAC `(x:real^N) IN (J:num->real^N->bool) i` THEN SET_TAC[]];
       MATCH_MP_TAC MOI_S3HX_CONNECTED_IN_ONE THEN
@@ -102,7 +102,7 @@ let MOI_S3HX_CIRCLE_ID = prove
         REWRITE_TAC[DISJOINT; INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC] THEN
         X_GEN_TAC `i':num` THEN STRIP_TAC THEN
         USE_THEN "d" (MP_TAC o SPECL [`i:num`; `i':num`]) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[DISJOINT]];
+        ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[DISJOINT]];
         UNDISCH_TAC `(x:real^N) IN C (j:num)` THEN
         UNDISCH_TAC `(x:real^N) IN (J:num->real^N->bool) i` THEN SET_TAC[]]];
     ALL_TAC] THEN
@@ -112,7 +112,7 @@ let MOI_S3HX_CIRCLE_ID = prove
   REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN DISCH_THEN(X_CHOOSE_TAC `y:real^N`) THEN
   SUBGOAL_THEN `(y:real^N) IN UNIONS {(J:num->real^N->bool) i | i <= k}` MP_TAC THENL
    [USE_THEN "u" (SUBST1_TAC o SYM) THEN REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN
-    EXISTS_TAC `(C:num->real^N->bool) j` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `(C:num->real^N->bool) j` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN
   DISCH_THEN(X_CHOOSE_THEN `s:real^N->bool` (CONJUNCTS_THEN2
@@ -120,7 +120,7 @@ let MOI_S3HX_CIRCLE_ID = prove
   EXISTS_TAC `i:num` THEN ASM_REWRITE_TAC[] THEN
   USE_THEN "one" (MP_TAC o C MP (ASSUME `i:num <= k`) o SPEC `i:num`) THEN
   DISCH_THEN(X_CHOOSE_THEN `j':num` STRIP_ASSUME_TAC) THEN
-  ASM_CASES_TAC `j':num = j` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_CASES_TAC `j':num = j` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "d" (MP_TAC o SPECL [`j:num`; `j':num`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   UNDISCH_TAC `(y:real^N) IN s` THEN UNDISCH_TAC `(y:real^N) IN C (j:num)` THEN
@@ -668,11 +668,11 @@ let MOI_S3HX_NORMAL = prove
        [USE_THEN "S1" (SUBST1_TAC o SYM) THEN REWRITE_TAC[IN_IMAGE] THEN
         DISCH_THEN(X_CHOOSE_THEN `y:real^2` STRIP_ASSUME_TAC) THEN
         SUBGOAL_THEN `x:real^2 = y` SUBST_ALL_TAC THENL
-         [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[]];
+         [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]];
         USE_THEN "S2" (SUBST1_TAC o SYM) THEN REWRITE_TAC[IN_IMAGE] THEN
         DISCH_THEN(X_CHOOSE_THEN `y:real^2` STRIP_ASSUME_TAC) THEN
         SUBGOAL_THEN `x:real^2 = y` SUBST_ALL_TAC THENL
-         [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[]];
+         [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]];
         UNDISCH_TAC `IMAGE (S:real^2->real^2) (R DIFF interior (moi_fsb_hc m)) =
                      R DIFF interior (moi_fsb_hc m)` THEN
         UNDISCH_TAC `(x:real^2) IN R DIFF interior (moi_fsb_hc m)` THEN SET_TAC[]];
@@ -777,7 +777,7 @@ let MOI_S3HX_NORMAL = prove
      [USE_THEN "hcd" (ACCEPT_TAC o C MP (ASSUME `~(i:num = j)`) o SPECL [`i:num`; `j:num`]);
       ALL_TAC] THEN
     ASM_CASES_TAC `i:num = m` THEN ASM_CASES_TAC `j:num = m` THEN ASM_REWRITE_TAC[] THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       USE_THEN "Shc" (MP_TAC o C MP (CONJ (ASSUME `j:num < k`) (ASSUME `~(j:num = m)`)) o
         SPEC `j:num`) THEN
       UNDISCH_TAC `i:num = m` THEN DISCH_THEN SUBST1_TAC THEN SET_TAC[];
@@ -1858,14 +1858,14 @@ let HOLED_EXT = prove
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN CONJ_TAC THENL
      [MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `UNIONS {(jj:num->real^N->bool) i | i <= k}` THEN
       CONJ_TAC THENL
-       [REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_SMT_TAC[];
         USE_THEN "fJ" (SUBST1_TAC o SYM) THEN
         UNDISCH_TAC `IMAGE (f:real^2->real^N) (holed_disk_model k) = a` THEN
         UNDISCH_TAC `frontier (holed_disk_model k) SUBSET holed_disk_model k` THEN SET_TAC[]];
       MATCH_MP_TAC SUBSET_TRANS THEN
       EXISTS_TAC `UNIONS {(jj':num->real^M->bool) i | i <= k}` THEN
       CONJ_TAC THENL
-       [REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN ASM_SMT_TAC[];
         USE_THEN "f'J" (SUBST1_TAC o SYM) THEN
         UNDISCH_TAC `IMAGE (f':real^2->real^M) (holed_disk_model k) = a'` THEN
         UNDISCH_TAC `frontier (holed_disk_model k) SUBSET holed_disk_model k` THEN SET_TAC[]]];

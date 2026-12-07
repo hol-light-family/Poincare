@@ -526,7 +526,7 @@ let P2BTL_WINDOW_POS = prove
      `rfs_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) (&0)`;
      `rfs_vmetric (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) (&0)`;
      `(gamma:real->A) s0`; `w:A`; `(gamma:real->A) sig`] MFD_DIST_TRIANGLE) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
   MP_TAC(ISPECL
     [`rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) (&0)`;
      `rfs_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) (&0)`;
@@ -1582,7 +1582,7 @@ let P2BTL_ENECK_AT = prove
                      (real->A->real^3^3)) ((sub:num->num) k)) (IMAGE ((phi:num->B->A) k) X) a (&0)` THEN
     REWRITE_TAC[P2BN_PERSISTS_ALT] THEN
     UNDISCH_TAC `a < --(&79 / &100 * inv(mfd_scalar atlas (g:B->real^3^3) y))` THEN
-    MESON_TAC[REAL_LT_TRANS];
+    SMT_TAC[REAL_LT_TRANS];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `--(&79 / &100 * inv(mfd_scalar atlas (g:B->real^3^3) y)) <

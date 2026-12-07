@@ -1145,7 +1145,7 @@ let SCH2_SIDES_CONT = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SCH2_IMAGE_SIDE_LEMMA THENL
    [EXISTS_TAC `inside(IMAGE (Fa:complex->complex) (sphere(Cx(&0),&1)))`;
     EXISTS_TAC `outside(IMAGE (Fa:complex->complex) (sphere(Cx(&0),&1)))`] THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[INTER_COMM]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[INTER_COMM]);;
 
 let SCH2_UNBOUNDED_IN_OUTSIDE = prove
  (`!s c:real^N->bool. connected c /\ ~bounded c /\ c INTER s = {} ==> c SUBSET outside s`,
@@ -1839,13 +1839,13 @@ let SCH2_INNER_CHART = prove
                  `U0:complex->bool`] SCH2_DIFFEO_RESTRICT) THEN
   ASM_REWRITE_TAC[SUBSET_UNIV] THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(U1:complex->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   ABBREV_TAC `U2 = IMAGE (E:complex->complex) U1` THEN
   MP_TAC(ISPECL [`(:complex)`; `(:complex)`; `E:complex->complex`; `E':complex->complex`;
                  `U1:complex->bool`] SCH2_DIFFEO_RESTRICT) THEN
   ASM_REWRITE_TAC[SUBSET_UNIV] THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(U2:complex->bool) /\ U2 SUBSET ball(Cx(&0),R)` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     EXPAND_TAC "U2" THEN MATCH_MP_TAC SUBSET_TRANS THEN
     EXISTS_TAC `IMAGE (E:complex->complex) (ball(Cx(&0),t))` THEN
     CONJ_TAC THENL
@@ -1859,7 +1859,7 @@ let SCH2_INNER_CHART = prove
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   ABBREV_TAC `U3 = IMAGE (Phi:complex->complex) U2` THEN
   SUBGOAL_THEN `open(U3:complex->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`(:complex)`; `(:complex)`; `w':complex->complex`; `w:complex->complex`;
                  `U3:complex->bool`] SCH2_DIFFEO_RESTRICT) THEN
   ASM_SIMP_TAC[SUBSET_UNIV; DIFFEOMORPHISM_ON_SYM] THEN DISCH_TAC THEN
@@ -2012,7 +2012,7 @@ let SCH2_R2_CORE = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `diffeomorphism_on (:complex) (:complex) (w:complex->complex) w'` THEN
     REWRITE_TAC[diffeomorphism_on; homeomorphism; IN_UNIV] THEN
-    MESON_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
+    SMT_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
     ALL_TAC] THEN
   (* The inner chart and the outer chart. *)
   MP_TAC(ISPECL [`w:complex->complex`; `w':complex->complex`; `Phi:complex->complex`;
@@ -2136,7 +2136,7 @@ let SCH2_R2_CORE = prove
     THENL
      [FIRST_X_ASSUM(CONJUNCTS_THEN ASSUME_TAC) THEN
       SUBGOAL_THEN `(inner:complex->complex) x = inner y` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       DISCH_THEN(MP_TAC o AP_TERM `k:complex->complex`) THEN
       UNDISCH_TAC `diffeomorphism_on (ball(Cx(&0),&5 / &8 * (&1 + e)))
                      (IMAGE (inner:complex->complex) (ball(Cx(&0),&5 / &8 * (&1 + e))))

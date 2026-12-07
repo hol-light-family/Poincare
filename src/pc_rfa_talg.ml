@@ -172,7 +172,7 @@ let RFA_LTPERM_FIELD = prove
    [GEN_TAC THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`s:num->num`; `1..k`] PERMUTES_IMAGE) THEN
     ASM_REWRITE_TAC[] THEN REWRITE_TAC[EXTENSION; IN_IMAGE; IN_NUMSEG] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
   REMOVE_THEN "f" (MP_TAC o SPEC `y:real^N`) THEN ASM_REWRITE_TAC[] THEN
@@ -190,12 +190,12 @@ let RFA_LTPERM_FIELD = prove
    (fun th -> REWRITE_TAC[th]) THENL
    [GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `m:num` THEN
     BETA_TAC THEN AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-    ASM_MESON_TAC[PERMUTES_INVERSE_EQ];
+    ASM_SMT_TAC[PERMUTES_INVERSE_EQ];
     ALL_TAC] THEN
   USE_THEN "fl" MATCH_MP_TAC THEN
   MP_TAC(ISPECL [`inverse(s:num->num)`; `1..k`] PERMUTES_IMAGE) THEN
   ASM_SIMP_TAC[PERMUTES_INVERSE] THEN
-  REWRITE_TAC[EXTENSION; IN_IMAGE; IN_NUMSEG] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[EXTENSION; IN_IMAGE; IN_NUMSEG] THEN ASM_SMT_TAC[]);;
 
 let RFA_LTPERM_SMOOTH = prove
  (`!s U (tf:real^N->(num->real^N)->real).
@@ -327,12 +327,12 @@ let RFA_LNABLA_LTPROD = prove
    `!x w w'. x IN U /\ (!m. 1 <= m /\ m <= p ==> w m = w' m)
              ==> (tf:real^N->(num->real^N)->real) x w = tf x w'`
   (LABEL_TAC "fd") THENL
-   [ASM_MESON_TAC[ltensor_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ltensor_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!x w w'. x IN U /\ (!m. 1 <= m /\ m <= q ==> w m = w' m)
              ==> (tg:real^N->(num->real^N)->real) x w = tg x w'`
   (LABEL_TAC "gd") THENL
-   [ASM_MESON_TAC[ltensor_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ltensor_field]; ALL_TAC] THEN
   REWRITE_TAC[LRG_LNABLA_EQ; ltprod] THEN
   REWRITE_TAC[ARITH_RULE `(p + q) + 1 = p + q + 1`;
               ARITH_RULE `(q + 1) + p = p + q + 1`] THEN
@@ -457,13 +457,13 @@ let RFA_LNABLA_LTPROD_PERM = prove
   (LABEL_TAC "nd") THENL
    [MP_TAC(ISPECL [`p:num`; `U:real^N->bool`; `G:real^N->real^N^N`;
                    `tf:real^N->(num->real^N)->real`] LNABLA_TENSOR_FIELD) THEN
-    ASM_REWRITE_TAC[ltensor_field] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[ltensor_field] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!w w'. (!m. 1 <= m /\ m <= q ==> w m = w' m)
            ==> (tg:real^N->(num->real^N)->real) y w = tg y w'`
   (LABEL_TAC "gd") THENL
-   [ASM_MESON_TAC[ltensor_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ltensor_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p:num`; `q:num`; `U:real^N->bool`; `G:real^N->real^N^N`;
                  `tf:real^N->(num->real^N)->real`;
                  `tg:real^N->(num->real^N)->real`; `y:real^N`; `u:num->real^N`]
@@ -525,7 +525,7 @@ let RFA_TUPLE_COMPOSE_PERM = prove
     ASM_MESON_TAC[];
     ALL_TAC] THEN
   CONJ_TAC THEN X_GEN_TAC `m:num` THEN DISCH_TAC THENL
-   [ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
     SUBGOAL_THEN `(s:num->num) m = m` (fun th -> ASM_MESON_TAC[th]) THEN
     RULE_ASSUM_TAC(REWRITE_RULE[permutes; IN_NUMSEG]) THEN ASM_MESON_TAC[]]);;
 
@@ -806,15 +806,15 @@ let RFA_TENSOR_FIELD_ADD = prove
         ltensor_field k U f /\ ltensor_field k U g
         ==> ltensor_field k U (\y u. f y u + g y u)`,
   REWRITE_TAC[ltensor_field] THEN REPEAT STRIP_TAC THENL
-   [BINOP_TAC THEN ASM_MESON_TAC[];
+   [BINOP_TAC THEN ASM_SMT_TAC[];
     REWRITE_TAC[LIFT_ADD] THEN MATCH_MP_TAC LINEAR_COMPOSE_ADD THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let RFA_TENSOR_FIELD_CMUL = prove
  (`!k U (f:real^N->(num->real^N)->real) c.
         ltensor_field k U f ==> ltensor_field k U (\y u. c * f y u)`,
   REWRITE_TAC[ltensor_field] THEN REPEAT STRIP_TAC THENL
-   [AP_TERM_TAC THEN ASM_MESON_TAC[];
+   [AP_TERM_TAC THEN ASM_SMT_TAC[];
     REWRITE_TAC[LIFT_CMUL] THEN MATCH_MP_TAC LINEAR_COMPOSE_CMUL THEN
     ASM_MESON_TAC[]]);;
 
@@ -881,17 +881,17 @@ let RFA_LBILIN_SMOOTH = prove
   MATCH_MP_TAC lbilin_INDUCT THEN REPEAT CONJ_TAC THEN
   REPEAT GEN_TAC THEN BETA_TAC THENL
    [STRIP_TAC THEN MATCH_MP_TAC RFA_LTPROD_SMOOTH THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
     MATCH_MP_TAC RFA_LTPERM_SMOOTH THEN ASM_MESON_TAC[];
     DISCH_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
-    MATCH_MP_TAC RFA_LTCONTR_SMOOTH THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC RFA_LTCONTR_SMOOTH THEN ASM_SMT_TAC[];
     STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN GEN_TAC THEN
     REWRITE_TAC[LIFT_ADD] THEN
-    MATCH_MP_TAC SMOOTH_MAP_ON_ADD_OPEN THEN ASM_MESON_TAC[metric_field];
+    MATCH_MP_TAC SMOOTH_MAP_ON_ADD_OPEN THEN ASM_SMT_TAC[metric_field];
     DISCH_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN GEN_TAC THEN
     REWRITE_TAC[LIFT_CMUL] THEN
-    MATCH_MP_TAC SMOOTH_MAP_ON_CMUL_OPEN THEN ASM_MESON_TAC[metric_field]]);;
+    MATCH_MP_TAC SMOOTH_MAP_ON_CMUL_OPEN THEN ASM_SMT_TAC[metric_field]]);;
 
 let RFA_LBILIN_FIELD = prove
  (`!k p q (B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
@@ -903,7 +903,7 @@ let RFA_LBILIN_FIELD = prove
                (!u. smooth_map_on U (\y. lift(tg y u)))
                ==> ltensor_field k U (B G tf tg) /\
                    (!u. smooth_map_on U (\y. lift(B G tf tg y u)))`,
-  MESON_TAC[RFA_LBILIN_TENSOR; RFA_LBILIN_SMOOTH]);;
+  SMT_TAC[RFA_LBILIN_TENSOR; RFA_LBILIN_SMOOTH]);;
 
 let RFA_LBILIN_TENSOR_ALT = prove
  (`!k p q (B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
@@ -933,10 +933,10 @@ let RFA_LBILIN_NORM = prove
                    ltensor_field p U tf /\ ltensor_field q U tg
                    ==> ltnorm2 k G (B G tf tg) y <=
                        C * ltnorm2 p G tf y * ltnorm2 q G tg y`
-  (fun th -> MESON_TAC[th]) THEN
+  (fun th -> SMT_TAC[th]) THEN
   MATCH_MP_TAC lbilin_INDUCT THEN REPEAT CONJ_TAC THEN
   REPEAT GEN_TAC THEN BETA_TAC THENL
-   [CONJ_TAC THENL [MESON_TAC[lbilin_RULES]; ALL_TAC] THEN
+   [CONJ_TAC THENL [SMT_TAC[lbilin_RULES]; ALL_TAC] THEN
     EXISTS_TAC `&1` THEN REWRITE_TAC[REAL_POS; REAL_MUL_LID] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_EQ_IMP_LE THEN
     MATCH_MP_TAC RFA_LTNORM2_LTPROD THEN ASM_MESON_TAC[];
@@ -951,7 +951,7 @@ let RFA_LBILIN_NORM = prove
       MAP_EVERY EXISTS_TAC [`p:num`; `q:num`] THEN ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     DISCH_THEN SUBST1_TAC THEN ASM_MESON_TAC[];
-    STRIP_TAC THEN CONJ_TAC THENL [ASM_MESON_TAC[lbilin_RULES]; ALL_TAC] THEN
+    STRIP_TAC THEN CONJ_TAC THENL [ASM_SMT_TAC[lbilin_RULES]; ALL_TAC] THEN
     EXISTS_TAC `&(dimindex(:N)) * C` THEN
     ASM_SIMP_TAC[REAL_LE_MUL; REAL_POS] THEN REPEAT STRIP_TAC THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -1037,7 +1037,7 @@ let RFA_LBILIN_NABLA = prove
   MATCH_MP_TAC lbilin_INDUCT THEN REPEAT CONJ_TAC THEN
   REPEAT GEN_TAC THEN BETA_TAC THENL
    [(* ltprod *)
-    CONJ_TAC THENL [MESON_TAC[lbilin_RULES]; ALL_TAC] THEN
+    CONJ_TAC THENL [SMT_TAC[lbilin_RULES]; ALL_TAC] THEN
     EXISTS_TAC
      `\(G:real^N->real^N^N) (a1:real^N->(num->real^N)->real)
        (a2:real^N->(num->real^N)->real).
@@ -1056,7 +1056,7 @@ let RFA_LBILIN_NABLA = prove
         (CONJUNCT1(CONJUNCT2 lbilin_RULES))) THEN
       REWRITE_TAC[RFA_CYC_PERMUTES] THEN
       MP_TAC(ISPECL [`p + 1`; `q:num`] (CONJUNCT1 lbilin_RULES)) THEN
-      REWRITE_TAC[ARITH_RULE `(p + 1) + q = (p + q) + 1`] THEN MESON_TAC[];
+      REWRITE_TAC[ARITH_RULE `(p + 1) + q = (p + q) + 1`] THEN SMT_TAC[];
       MP_TAC(ISPECL [`p:num`; `q + 1`] (CONJUNCT1 lbilin_RULES)) THEN
       REWRITE_TAC[ARITH_RULE `p + q + 1 = (p + q) + 1`];
       REPEAT STRIP_TAC THEN MATCH_MP_TAC RFA_LNABLA_LTPROD_PERM THEN
@@ -1087,7 +1087,7 @@ let RFA_LBILIN_NABLA = prove
     FIRST_ASSUM(fun th -> MATCH_MP_TAC th THEN EXISTS_TAC `U:real^N->bool` THEN
                           ASM_REWRITE_TAC[]);
     (* ltcontr *)
-    STRIP_TAC THEN CONJ_TAC THENL [ASM_MESON_TAC[lbilin_RULES]; ALL_TAC] THEN
+    STRIP_TAC THEN CONJ_TAC THENL [ASM_SMT_TAC[lbilin_RULES]; ALL_TAC] THEN
     EXISTS_TAC
      `\(G:real^N->real^N^N) (a1:real^N->(num->real^N)->real)
        (a2:real^N->(num->real^N)->real).
@@ -1146,7 +1146,7 @@ let RFA_LBILIN_NABLA = prove
     ASSUME_TAC THENL
      [REPEAT STRIP_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
       EXISTS_TAC `U:real^N->bool` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN
       MP_TAC(ISPECL [`k:num`; `p:num`; `q:num`; `B0:(real^N->real^N^N)->(real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->real^N->(num->real^N)->real`] RFA_LBILIN_SMOOTH) THEN
       ASM_REWRITE_TAC[] THEN
@@ -1157,7 +1157,7 @@ let RFA_LBILIN_NABLA = prove
     MP_TAC(ISPECL [`k:num`; `G:real^N->real^N^N`;
       `(B1:(real^N->real^N^N)->(real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->real^N->(num->real^N)->real) G tf tg`; `(B2:(real^N->real^N^N)->(real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->real^N->(num->real^N)->real) G tf tg`;
       `y:real^N`; `u:num->real^N`] LRG_LNABLA_ADD) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN SUBST1_TAC THEN
     REPEAT(FIRST_X_ASSUM(MP_TAC o SPECL [`U:real^N->bool`; `G:real^N->real^N^N`;
       `tf:real^N->(num->real^N)->real`; `tg:real^N->(num->real^N)->real`;
@@ -1185,7 +1185,7 @@ let RFA_LBILIN_NABLA = prove
     ANTS_TAC THENL
      [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
       EXISTS_TAC `U:real^N->bool` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN
       MP_TAC(ISPECL [`k:num`; `p:num`; `q:num`; `B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->real^N->(num->real^N)->real`] RFA_LBILIN_SMOOTH) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPECL [`U:real^N->bool`;

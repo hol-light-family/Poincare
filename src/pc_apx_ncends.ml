@@ -372,7 +372,7 @@ let APXN_DEEP_CLOSED = prove
   X_GEN_TAC `p:A` THEN DISCH_TAC THEN
   MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
   SUBGOAL_THEN `(p:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `c = max (mfd_scalar atlas (g:A->real^3^3) p) (&0) + &1` THEN
   SUBGOAL_THEN `&0 < c /\ mfd_scalar atlas (g:A->real^3^3) p < c` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "c" THEN REAL_ARITH_TAC; ALL_TAC] THEN
@@ -453,7 +453,7 @@ let APXN_DEEP_CLOSED = prove
     ALL_TAC] THEN
   UNDISCH_TAC `(p:A) IN top closure_of U` THEN REWRITE_TAC[IN_CLOSURE_OF] THEN
   DISCH_THEN(MP_TAC o SPEC `O:A->bool` o CONJUNCT2) THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 (* Frontiers of one-sided infinite chains with an arbitrary first or last   *)
 (* index; a bi-infinite chain has a closed union.                           *)
 
@@ -480,7 +480,7 @@ let APXN_DOWN_FRONTIER = prove
          top closure_of (IMAGE (e b) (apx_slab (inv(&2 * eps)) (inv eps)))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `riemannian_metric atlas (g:A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[apx_ch_ctx]; ALL_TAC] THEN
+   [ASM_SMT_TAC[apx_ch_ctx]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `eps:real`; `{i:int | i <= b}`; `x:int->A`; `e:int->real^3->A`]
                 APXN_CHAIN_REV) THEN
@@ -562,17 +562,17 @@ let APXN_BI_COVER = prove
       SUBGOAL_THEN `inv(&2 * eps) <= inv eps` MP_TAC THENL
        [REWRITE_TAC[REAL_INV_MUL] THEN
         SUBGOAL_THEN `&0 < inv eps` MP_TAC THENL
-         [MATCH_MP_TAC REAL_LT_INV THEN ASM_MESON_TAC[apx_ch_ctx]; REAL_ARITH_TAC];
+         [MATCH_MP_TAC REAL_LT_INV THEN ASM_SMT_TAC[apx_ch_ctx]; REAL_ARITH_TAC];
         REAL_ARITH_TAC];
       ALL_TAC] THEN
-    ASM_MESON_TAC[INT_ADD_LID];
+    ASM_SMT_TAC[INT_ADD_LID];
     ALL_TAC] THEN
   UNDISCH_TAC `(z:real^3) IN apx_slab (--inv(&2 * eps)) (inv eps)` THEN
   REWRITE_TAC[APX_SLAB_SVAL] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&1024 <= inv eps` MP_TAC THENL
    [MP_TAC(SPECL [`eps:real`; `&1 / &1024`] REAL_LE_INV2) THEN
     SUBGOAL_THEN `&0 < eps /\ eps <= &1 / &1024` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[apx_ch_ctx]; ALL_TAC] THEN
+     [ASM_SMT_TAC[apx_ch_ctx]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `inv(&2 * eps) = inv eps / &2` MP_TAC THENL
@@ -655,7 +655,7 @@ let APXN_FIN_EXIT = prove
                  ~(z IN apx_chain_union eps {i:int | a <= i /\ i <= b} e))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[apx_ch_ctx]; ALL_TAC] THEN
+   [ASM_SMT_TAC[apx_ch_ctx]; ALL_TAC] THEN
   ABBREV_TAC `U = apx_chain_union eps {i:int | a <= i /\ i <= b} (e:int->real^3->A)` THEN
   SUBGOAL_THEN `open_in top (U:A->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "U" THEN MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
@@ -877,7 +877,7 @@ let APXN_STEP_EXISTS = prove
       MAP_EVERY EXISTS_TAC [`a - &1:int`; `b:int`; `x':int->A`; `e':int->real^3->A`] THEN
       ASM_REWRITE_TAC[];
       SUBGOAL_THEN `apxn_upext top eps NK (X:A->bool) a b (e:int->real^3->A)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o C MATCH_MP (ASSUME
         `apxn_upext top eps NK (X:A->bool) a b (e:int->real^3->A)`)) THEN
       DISCH_THEN(X_CHOOSE_THEN `x':int->A` (X_CHOOSE_THEN `e':int->real^3->A`
@@ -892,7 +892,7 @@ let APXN_STEP_EXISTS = prove
       MAP_EVERY EXISTS_TAC [`a:int`; `b + &1:int`; `x':int->A`; `e':int->real^3->A`] THEN
       ASM_REWRITE_TAC[];
       SUBGOAL_THEN `apxn_downext top eps NK (X:A->bool) a b (e:int->real^3->A)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o C MATCH_MP (ASSUME
         `apxn_downext top eps NK (X:A->bool) a b (e:int->real^3->A)`)) THEN
       DISCH_THEN(X_CHOOSE_THEN `x':int->A` (X_CHOOSE_THEN `e':int->real^3->A`
@@ -1011,8 +1011,8 @@ let APXN_NESTED_LIMIT = prove
    [REPEAT GEN_TAC THEN DISCH_TAC THEN
     ABBREV_TAC `n0 = @n. (A:num->int) n <= i /\ i <= (B:num->int) n` THEN
     SUBGOAL_THEN `(A:num->int) n0 <= i /\ i <= (B:num->int) n0` STRIP_ASSUME_TAC THENL
-     [EXPAND_TAC "n0" THEN CONV_TAC SELECT_CONV THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-    DISJ_CASES_TAC(SPECL [`n:num`; `n0:num`] LE_CASES) THEN ASM_MESON_TAC[];
+     [EXPAND_TAC "n0" THEN CONV_TAC SELECT_CONV THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+    DISJ_CASES_TAC(SPECL [`n:num`; `n0:num`] LE_CASES) THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!i j. (?n. (A:num->int) n <= i /\ i <= (B:num->int) n) /\
                       (?n. A n <= j /\ j <= B n)
@@ -1032,7 +1032,7 @@ let APXN_NESTED_LIMIT = prove
     REPEAT CONJ_TAC THENL
      [MAP_EVERY X_GEN_TAC [`i:int`; `j:int`; `k:int`] THEN STRIP_TAC THEN
       USE_THEN "two" (MP_TAC o SPECL [`i:int`; `k:int`]) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_TAC `p:num`) THEN EXISTS_TAC `p:num` THEN ASM_ARITH_TAC;
       USE_THEN "ch" (MP_TAC o SPEC `0`) THEN
       REWRITE_TAC[apx_chain; GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN
@@ -1316,7 +1316,7 @@ let APXN_GROW_UP = prove
    [MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
     MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                           `xl:int->A`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_ch_ctx];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_ch_ctx];
     USE_THEN "ix" (fun th -> REWRITE_TAC[th]) THEN
     MATCH_MP_TAC APXN_UP_FRONTIER THEN
     MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
@@ -1393,7 +1393,7 @@ let APXN_GROW_DOWN = prove
    [MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
     MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                           `xl:int->A`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_ch_ctx];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_ch_ctx];
     USE_THEN "ix" (fun th -> REWRITE_TAC[th]) THEN
     MATCH_MP_TAC APXN_DOWN_FRONTIER THEN
     MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
@@ -1458,7 +1458,7 @@ let APXN_GROW_BI = prove
    [MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
     MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                           `xl:int->A`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_ch_ctx];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_ch_ctx];
     SUBGOAL_THEN `closed_in top (apx_chain_union eps (:int) (el:int->real^3->A)) /\
                   open_in top (apx_chain_union eps (:int) el)` MP_TAC THENL
      [CONJ_TAC THENL
@@ -1468,7 +1468,7 @@ let APXN_GROW_BI = prove
         MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
         MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                               `xl:int->A`] THEN
-        ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_ch_ctx]];
+        ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_ch_ctx]];
       SIMP_TAC[FRONTIER_OF_OPEN_IN; CLOSURE_OF_CLOSED_IN] THEN SET_TAC[]]]);;
 
 (* The fair two-sided growth from the NK-neck e0 at y0 in a connected set X *)
@@ -1521,11 +1521,11 @@ let APXN_GROW2 = prove
   MP_TAC(ISPECL [`A:num->int`; `B:num->int`] APXN_A_LE_B) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   SUBGOAL_THEN `(A:num->int) 0 <= &0 /\ &0 <= (B:num->int) 0` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(xl:int->A)(&0) = y0 /\ (el:int->real^3->A)(&0) = e0` STRIP_ASSUME_TAC THENL
    [USE_THEN "lim2" (MP_TAC o SPECL [`0`; `&0:int`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN(CONJUNCTS_THEN SUBST1_TAC)] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `~((X:A->bool) INTER apx_chain_union eps {i:int | ?n. (A:num->int) n <= i /\
                                                                    i <= (B:num->int) n}
@@ -1626,7 +1626,7 @@ let APXN_CAP_EXT = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `eps:real`; `e0:real^3->A`; `K:A->bool`; `U:A->bool`; `k:num`; `x:int->A`;
                  `e:int->real^3->A`] APX21_CAPPED_FRONTIER) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_balanced]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_balanced]; DISCH_TAC] THEN
   SUBGOAL_THEN `~((z:A) IN apx_chain_union eps {i:int | &0 <= i /\ i <= &k} e)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `(z:A) IN top frontier_of
@@ -1638,14 +1638,14 @@ let APXN_CAP_EXT = prove
       MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
       MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                             `x:int->A`] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[apx_ch_ctx]; ASM_MESON_TAC[apx_balanced]];
+      CONJ_TAC THENL [ASM_SMT_TAC[apx_ch_ctx]; ASM_SMT_TAC[apx_balanced]];
       SIMP_TAC[FRONTIER_OF_OPEN_IN; IN_DIFF; IN_UNION; DE_MORGAN_THM]];
     ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPECL [`&0:int`; `&k:int`; `x:int->A`; `e:int->real^3->A`; `z:A`;
                               `ez:real^3->A`] o REWRITE_RULE[apx21_ext] o check (fun th ->
     can (find_term (fun t -> is_const t && fst(dest_const t) = "apx21_ext")) (concl th))) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[INT_POS] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+   [ASM_REWRITE_TAC[INT_POS] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `ez':real^3->A` (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC)) THEN
   MAP_EVERY EXISTS_TAC [`\i:int. if i = &k + &1 then (z:A) else x i`;
@@ -1796,7 +1796,7 @@ let APXN_CAPPED_INF_CLOSED = prove
      ==> closed_in top (U UNION apx_chain_union eps {i:int | &0 <= i} e)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[apx_ch_ctx]; ALL_TAC] THEN
+   [ASM_SMT_TAC[apx_ch_ctx]; ALL_TAC] THEN
   ABBREV_TAC `V = apx_chain_union eps {i:int | &0 <= i} (e:int->real^3->A)` THEN
   SUBGOAL_THEN `open_in top (V:A->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "V" THEN MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
@@ -1832,7 +1832,7 @@ let APXN_CAPPED_INF_CLOSED = prove
     SUBGOAL_THEN `&1024 <= inv eps` MP_TAC THENL
      [MP_TAC(SPECL [`eps:real`; `&1 / &1024`] REAL_LE_INV2) THEN
       SUBGOAL_THEN `&0 < eps /\ eps <= &1 / &1024` STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[apx_ch_ctx]; ALL_TAC] THEN
+       [ASM_SMT_TAC[apx_ch_ctx]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN REAL_ARITH_TAC;
       REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -1919,7 +1919,7 @@ let APXN_NO_CAP_CORE = prove
   MAP_EVERY X_GEN_TAC [`x0:A`; `U:A->bool`; `Y:A->bool`] THEN STRIP_TAC THEN DISCH_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 hausdorff_space top /\ &0 < eps /\ eps <= &1 / &1024` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[apx_ch_ctx]; ALL_TAC] THEN
+   [ASM_SMT_TAC[apx_ch_ctx]; ALL_TAC] THEN
   SUBGOAL_THEN `&1024 <= inv eps` ASSUME_TAC THENL
    [MP_TAC(SPECL [`eps:real`; `&1 / &1024`] REAL_LE_INV2) THEN ASM_REWRITE_TAC[] THEN
     CONV_TAC REAL_RAT_REDUCE_CONV THEN REAL_ARITH_TAC;
@@ -2009,7 +2009,7 @@ let APXN_NO_CAP_CORE = prove
       MATCH_MP_TAC APXN_CHAIN_UNION_OPEN THEN
       MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                             `x:int->A`] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_balanced];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_balanced];
       ALL_TAC] THEN
     ASM_CASES_TAC `?z:A. z IN X /\ z IN top frontier_of V` THENL
      [FIRST_X_ASSUM(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
@@ -2027,7 +2027,7 @@ let APXN_NO_CAP_CORE = prove
                      `e0:real^3->A`; `K:A->bool`; `k:num`; `x:int->A`; `e:int->real^3->A`;
                      `U':A->bool`; `Y':A->bool`; `z:A`] APX21_UNION_COMPONENT) THEN
       ANTS_TAC THENL
-       [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_balanced];
+       [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_balanced];
         ALL_TAC] THEN
       ABBREV_TAC `V' = (U0 UNION apx_chain_union eps {i:int | &0 <= i /\ i <= &k}
                                    (e:int->real^3->A)) UNION (U':A->bool)` THEN
@@ -2048,13 +2048,13 @@ let APXN_NO_CAP_CORE = prove
         ASM_REWRITE_TAC[SUBSET_REFL] THEN CONJ_TAC THENL
          [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN EXISTS_TAC `q':A` THEN
           EXPAND_TAC "V" THEN ASM SET_TAC[];
-          ASM_MESON_TAC[]];
+          ASM_SMT_TAC[]];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                      `eps:real`; `k:num`; `x:int->A`; `e:int->real^3->A`]
                     APXN_FIN_CHAIN_R_BOUND) THEN
       ANTS_TAC THENL
-       [CONJ_TAC THENL [USE_THEN "rat" (fun th -> MESON_TAC[th]); ASM_MESON_TAC[apx_balanced]];
+       [CONJ_TAC THENL [USE_THEN "rat" (fun th -> MESON_TAC[th]); ASM_SMT_TAC[apx_balanced]];
         DISCH_THEN(X_CHOOSE_TAC `c1:real`)] THEN
       UNDISCH_TAC `~compact_in top (X:A->bool)` THEN REWRITE_TAC[] THEN
       MATCH_MP_TAC CLOSED_COMPACT_IN THEN
@@ -2325,7 +2325,7 @@ let APXN_HORN_CHAIN = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 riemannian_metric atlas (g:A->real^3^3)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[apx_ch_ctx]; ALL_TAC] THEN
+   [ASM_SMT_TAC[apx_ch_ctx]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `W:A->bool`]
                 APXN_COMPONENT_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -2357,7 +2357,7 @@ let APXN_HORN_CHAIN = prove
                   APXN_FINSET_CHAIN_R_BOUND) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[FINITE_INT_SEG] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[]; ASM_MESON_TAC[apx_balanced]];
+       [ASM_SMT_TAC[]; ASM_SMT_TAC[apx_balanced]];
       DISCH_THEN(X_CHOOSE_TAC `c:real`)] THEN
     UNDISCH_TAC `~compact_in top (Xb:A->bool)` THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC CLOSED_COMPACT_IN THEN
@@ -2734,7 +2734,7 @@ let APXN_CHART_PROPER = prove
       ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `&2 * mfd_scalar atlas (g:A->real^3^3) p` THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       MATCH_MP_TAC(REAL_ARITH `a <= c ==> &2 * a <= &2 * c`) THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   FIRST_X_ASSUM(X_CHOOSE_TAC `n:num` o REWRITE_RULE[IN_ELIM_THM] o
@@ -3889,7 +3889,7 @@ let APXN_ENDS_N = prove
                      `b:A->bool`; `b':A->bool`] CONNECTED_COMPONENTS_OF_DISJOINT) THEN
       MAP_EVERY UNDISCH_TAC [`(b:A->bool) IN N`; `(b':A->bool) IN N`] THEN
       EXPAND_TAC "N" THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      REPEAT STRIP_TAC THEN ASM_MESON_TAC[];
+      REPEAT STRIP_TAC THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     USE_THEN "hh" (MP_TAC o C MATCH_MP (ASSUME `(b:A->bool) IN N`)) THEN
     DISCH_THEN(MP_TAC o CONJUNCT1 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN

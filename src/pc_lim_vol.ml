@@ -32,7 +32,7 @@ let LIM_DIFFEO_PREIMAGE_OPEN = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top (U:A->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   UNDISCH_TAC `continuous_map (subtopology top (U:A->bool),top') (psi:A->B)` THEN
   REWRITE_TAC[CONTINUOUS_MAP] THEN DISCH_THEN(MP_TAC o SPEC `O:B->bool` o CONJUNCT2) THEN
   ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN
@@ -224,7 +224,7 @@ let LIM_VOL_STEP = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top (U:A->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   ABBREV_TAC `C1 = mfd_cball (top,atlas) (g:A->real^3^3) y (r2 + &1)` THEN
   ABBREV_TAC `C2 = IMAGE (psi:A->B) C1` THEN
   SUBGOAL_THEN `compact_in top' (C2:B->bool)` ASSUME_TAC THENL
@@ -293,7 +293,7 @@ let LIM_VOL_STEP = prove
       DISCH_THEN(X_CHOOSE_THEN `w:A` STRIP_ASSUME_TAC) THEN EXISTS_TAC `w:A` THEN
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [UNDISCH_TAC `(w:A) IN mfd_ball (top,atlas) (g:A->real^3^3) y rm` THEN
-        REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN ASM_MESON_TAC[REAL_LT_TRANS];
+        REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN ASM_SMT_TAC[REAL_LT_TRANS];
         UNDISCH_TAC `(z:B) IN Bk1` THEN ASM_REWRITE_TAC[]]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
@@ -573,7 +573,7 @@ let LIM_POINT_SEC_REV = prove
                 metric_field s0 (Lp:real^3->real^3^3)`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `open (IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+     [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     SUBGOAL_THEN `open (s0:real^3->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "s0" THEN MATCH_MP_TAC OPEN_INTER THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `metric_field s0 (Lp:real^3->real^3^3)` ASSUME_TAC THENL
@@ -675,7 +675,7 @@ let LIM_VIEW_RM_BOUND = prove
   ABBREV_TAC `VG = rfs_vmetric ((V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                     (real->A->real^3^3)) k) (t k + s / Q k)` THEN
   SUBGOAL_THEN `(z:B) IN W(k:num) /\ z IN topspace top` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]];
+   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(phi:num->B->A) k z IN topspace (VT:A topology)` ASSUME_TAC THENL
    [UNDISCH_TAC `mfd_diffeo (top:B topology) (atlas:((B->bool)#(B->real^3))->bool)
@@ -692,7 +692,7 @@ let LIM_VIEW_RM_BOUND = prove
       can (find_term (fun t -> is_const t && fst(dest_const t) = "riemannian_metric"))
           (concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_vtop")) (concl th))) THEN
-    ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric atlas ((g:real->B->real^3^3) s)` ASSUME_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -703,7 +703,7 @@ let LIM_VIEW_RM_BOUND = prove
                       (FST(chart_at atlas z))` THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `z:B`] CHART_AT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SIMP_TAC[FUN_IN_IMAGE] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+     [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM mfd_sectional] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -786,7 +786,7 @@ let LIM_DIFFEO_OPEN_TRANSFER = prove
   X_GEN_TAC `w:B` THEN EQ_TAC THENL [MESON_TAC[]; ALL_TAC] THEN DISCH_TAC THEN
   SUBGOAL_THEN `(w:B) IN IMAGE (f:A->B) U` MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[IN_IMAGE] THEN MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `z:A` THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 (* Unfolding noncollapsing for a general view V.                             *)
 
 let LIM_KNC_VIEW = prove

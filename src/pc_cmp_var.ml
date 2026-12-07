@@ -57,7 +57,7 @@ let CMPV_FAMILY_CHART_OPEN = prove
         ==> open {pastecart (lift s) (lift t) | s IN S0 /\ t IN J /\ f s t IN FST c}`,
   REWRITE_TAC[cmp_family] THEN REPEAT STRIP_TAC THEN
   MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN EXISTS_TAC `top:A topology` THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFDM_CHART]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFDM_CHART]);;
 
 (* The two velocity fields of a family are smooth fields along it. *)
 
@@ -101,7 +101,7 @@ let CMPV_CHRISTOFFEL_MOVING = prove
         ==> smooth_map_on s (\x. christoffel G (y x) (u x) (v x))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
   EXISTS_TAC
    `\x. vsum(1..dimindex(:N))
@@ -164,7 +164,7 @@ let CMPV_COVD_T_FIELD = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND c) (FST c))
                  (metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN `!z. z IN D ==> (fc:real^(1,1)finite_sum->real^N) z IN
                                IMAGE (SND c) (FST (c:(A->bool)#(A->real^N)))`
   ASSUME_TAC THENL
@@ -227,7 +227,7 @@ let CMPV_COVD_S_FIELD = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND c) (FST c))
                  (metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN `!z. z IN D ==> (fc:real^(1,1)finite_sum->real^N) z IN
                                IMAGE (SND c) (FST (c:(A->bool)#(A->real^N)))`
   ASSUME_TAC THENL
@@ -759,7 +759,7 @@ let CMPV_ENERGY_SMOOTH = prove
   REWRITE_TAC[FORALL_IN_GSPEC] THEN MAP_EVERY X_GEN_TAC [`s:real`; `t:real`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `(f:real->real->A) s t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CMPC_PAIR_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CMPC_PAIR_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(f:real->real->A) s t`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -783,7 +783,7 @@ let CMPV_ENERGY_SMOOTH = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND c) (FST c))
                  (metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
   EXISTS_TAC
    `\z. lift(frechet_derivative (fc:real^(1,1)finite_sum->real^N) (at z)
@@ -801,7 +801,7 @@ let CMPV_ENERGY_SMOOTH = prove
                    `c:(A->bool)#(A->real^N)`; `s':real`; `t':real`] GEOC_VEL_CHART2) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT2) THEN
     MATCH_MP_TAC GEOC_BILIN_CHART THEN EXISTS_TAC `top:A topology` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[CMPC_PAIR_IN_TOPSPACE];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[CMPC_PAIR_IN_TOPSPACE];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_DOT_OPEN THEN ASM_SIMP_TAC[SMOOTH_MAP_ON_FRECHET_DERIVATIVE] THEN
   MATCH_MP_TAC LRG_SMOOTH_MATVEC THEN ASM_SIMP_TAC[SMOOTH_MAP_ON_FRECHET_DERIVATIVE] THEN
@@ -1267,7 +1267,7 @@ let CMPV_EXP_DOM_OPEN = prove
      [ASM_REWRITE_TAC[LIFT_DROP]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN EXPAND_TAC "Phi" THEN REWRITE_TAC[] THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `gamma:real->A`; `X:real->real^N`;
                    `c:(A->bool)#(A->real^N)`; `drop(fstcart(z:real^(1,1)finite_sum))`;
@@ -1319,7 +1319,7 @@ let CMPV_EXP_FAMILY_LOCAL = prove
    [MATCH_MP_TAC OPEN_INTER THEN ASM_SIMP_TAC[GEOC_PAIR_DOMAIN_OPEN];
     X_GEN_TAC `s:real` THEN DISCH_TAC THEN
     REWRITE_TAC[IN_INTER; GEOC_PAIR_DOMAIN_OPEN; IN_ELIM_THM; SNDCART_PASTECART] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; EXISTS_TAC `t0:real` THEN ASM_REWRITE_TAC[]];
+    CONJ_TAC THENL [ASM_SMT_TAC[]; EXISTS_TAC `t0:real` THEN ASM_REWRITE_TAC[]];
     MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
     EXISTS_TAC `{z:real^(1,1)finite_sum |
                  sndcart z IN {lift t | t IN J /\ (gamma:real->A) t IN
@@ -1335,7 +1335,7 @@ let CMPV_EXP_FAMILY_LOCAL = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `X:real->real^N`;
                  `c:(A->bool)#(A->real^N)`; `s:real`; `t:real`] CMPV_EXP_VAR_EQ) THEN
@@ -1466,7 +1466,7 @@ let CMPV_EXP_FAMILY = prove
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(gamma:real->A) t`] MFD_EXP_DOM) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[GEOL_GEODESIC_IN_TOPSPACE]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[GEOL_GEODESIC_IN_TOPSPACE]; SIMP_TAC[]];
     DISCH_THEN(X_CHOOSE_THEN `d1:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "tube")))] THEN
   MP_TAC(ISPECL [`J:real->bool`; `a:real`; `b:real`] CMPV_OPEN_INTERVAL_ROOM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC) THEN
@@ -1557,7 +1557,7 @@ let CMPV_EXP_FAMILY = prove
    [X_GEN_TAC `c':(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN CONJ_TAC THENL
      [MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN EXISTS_TAC `top:A topology` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFDM_CHART];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFDM_CHART];
       ALL_TAC] THEN
     REWRITE_TAC[FORALL_IN_GSPEC] THEN MAP_EVERY X_GEN_TAC [`s0:real`; `t0:real`] THEN
     STRIP_TAC THEN

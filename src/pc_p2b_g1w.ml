@@ -326,7 +326,7 @@ let P2BX_PHI_CHAIN = prove
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [X_GEN_TAC `w:real^(N,1)finite_sum` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
       SUBGOAL_THEN `(w:real^(N,1)finite_sum) IN O` (fun th -> ASM_SIMP_TAC[th]) THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[DIST_SYM];
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[DIST_SYM];
       MATCH_MP_TAC DIFF_CHAIN_AT THEN EXPAND_TAC "DH" THEN ASM_REWRITE_TAC[] THEN
       EXPAND_TAC "D0" THEN REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
       ASM_REWRITE_TAC[]];
@@ -728,7 +728,7 @@ let P2BX_TRANSFER_POINT = prove
                              (lift(lam * drop(sndcart z)))` THEN
   ABBREV_TAC `M = matrix(frechet_derivative (H:real^N->real^N) (at (fstcart (z:real^(N,1)finite_sum))))` THEN
   SUBGOAL_THEN `fstcart(z:real^(N,1)finite_sum) IN U` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `invertible(M:real^N^N)` ASSUME_TAC THENL
    [EXPAND_TAC "M" THEN MATCH_MP_TAC LRG_DIFFEO_JACOBIAN_INVERTIBLE THEN
     MAP_EVERY EXISTS_TAC [`V:real^N->bool`; `U:real^N->bool`; `H':real^N->real^N`] THEN
@@ -741,7 +741,7 @@ let P2BX_TRANSFER_POINT = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(G:real^(N,1)finite_sum->real^N^N) z =
                 inv lam %% (transp(M:real^N^N) ** (G0:real^(N,1)finite_sum->real^N^N) zz ** M)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `V:real^N->bool`; `H:real^N->real^N`; `H':real^N->real^N`;
                  `lam:real`; `l0:real^(N,1)finite_sum->real`; `l:real^(N,1)finite_sum->real`;
                  `N0:real^(N,1)finite_sum->bool`; `z:real^(N,1)finite_sum`] P2BX_PHI_CHAIN) THEN
@@ -1035,7 +1035,7 @@ let P2BX_WEAK_TRANSFER_GEN = prove
      [UNDISCH_TAC `(K:real^(N,1)finite_sum->bool) SUBSET N0` THEN
       UNDISCH_TAC `(y:real^(N,1)finite_sum) IN K` THEN SET_TAC[];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_SIMP_TAC[REAL_MUL_LZERO; REAL_ADD_LID; REAL_MUL_RZERO] THEN
   SUBGOAL_THEN
@@ -1442,7 +1442,7 @@ let P2BX_XDER_SUM = prove
 
 let P2BX_LEBM_SUBSET = prove
  (`!(s:real^M->bool) t h. p2bw_lebm s h /\ t SUBSET s ==> p2bw_lebm t h`,
-  REWRITE_TAC[p2bw_lebm] THEN MESON_TAC[SUBSET_TRANS]);;
+  REWRITE_TAC[p2bw_lebm] THEN SMT_TAC[SUBSET_TRANS]);;
 
 let P2BX_LOCLIP_SUBSET = prove
  (`!(s:real^M->bool) t u. wan_loclip s u /\ t SUBSET s ==> wan_loclip t u`,

@@ -479,7 +479,7 @@ let RDT_COMPOSE_TERM = prove
       ASM_SIMP_TAC[PDE_INDEX_LISTS_MONO; PDE_INDEX_LISTS_FINITE];
       MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN REWRITE_TAC[FINITE_NUMSEG] THEN
       REWRITE_TAC[SUBSET; IN_NUMSEG; IN_DIFF] THEN
-      CONJ_TAC THENL [ASM_ARITH_TAC; ASM_MESON_TAC[]];
+      CONJ_TAC THENL [ASM_ARITH_TAC; ASM_SMT_TAC[]];
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `pde_jetn (SUC m) (Phi:real^M->real^P) ((K:real^N->real^M) x)` THEN
       ASM_SIMP_TAC[PDE_JETN_PARTIAL] THEN MATCH_MP_TAC PDE_JETN_MONO THEN ASM_ARITH_TAC];
@@ -803,7 +803,7 @@ let RDT_INT_IBP = prove
   MP_TAC(ISPECL [`\y. lift(partial_derivative k (a:real^N->real^Q) y dot (b:real^N->real^Q) y)`;
                  `\y. lift((a:real^N->real^Q) y dot partial_derivative k (b:real^N->real^Q) y)`;
                  `U:real^N->bool`] INTEGRAL_ADD) THEN
-  ANTS_TAC THENL [CONJ_TAC THEN MATCH_MP_TAC RDT_CS_INTEGRABLE THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [CONJ_TAC THEN MATCH_MP_TAC RDT_CS_INTEGRABLE THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   REWRITE_TAC[rdt_int] THEN
   DISCH_THEN(MP_TAC o AP_TERM `drop`) THEN REWRITE_TAC[DROP_ADD; DROP_VEC] THEN
@@ -2278,7 +2278,7 @@ let RDT_ENERGY_X = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(!y. y IN U /\ ~(y IN K) ==> (u:real^N->real^Q) y = vec 0) /\
                 (!y. y IN U /\ ~(y IN K) ==> (X:real^N->real^Q) y = vec 0)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `C1 = &(CARD(pde_index_lists n (:N))) * ((c * M) pow 2 / eta) + &1` THEN
   SUBGOAL_THEN `smooth_map_on U (iterated_partial l (u:real^N->real^Q))` ASSUME_TAC THENL
    [ASM_SIMP_TAC[SMOOTH_MAP_ON_ITERATED_PARTIAL]; ALL_TAC] THEN
@@ -2475,7 +2475,7 @@ let RDT_ENERGY_ONE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(!y. y IN U /\ ~(y IN K) ==> (u:real^N->real^Q) y = vec 0) /\
                 (!y. y IN U /\ ~(y IN K) ==> (Fo:real^N->real^Q) y = vec 0)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `ALL (\i. 1 <= i /\ i <= dimindex(:N)) l` ASSUME_TAC THENL
    [UNDISCH_TAC `l IN pde_index_lists s (:N)` THEN
     SIMP_TAC[pde_index_lists; IN_ELIM_THM];
@@ -2690,7 +2690,7 @@ let RDT_ENERGY_ABS = prove
   SUBST1_TAC THENL
    [MP_TAC(ISPECL [`U:real^N->bool`; `K:real^N->bool`; `u:real^N->real^Q`; `s:num`]
       RDT_HS_SUC) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[ADD1] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[REAL_ARITH `(c + b) - c:real = b`] THEN
     MP_TAC(ISPECL [`\(l:num list) (i:num).
@@ -2702,7 +2702,7 @@ let RDT_ENERGY_ABS = prove
   (* the facts for the final arithmetic *)
   SUBGOAL_THEN `(!y. y IN U /\ ~(y IN K) ==> (u:real^N->real^Q) y = vec 0) /\
                 (!y. y IN U /\ ~(y IN K) ==> (Fo:real^N->real^Q) y = vec 0)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `&0 <= rdt_hs U s (u:real^N->real^Q) /\ &0 <= rdt_hs U (s + 1) u /\
     &0 <= rdt_hs U (s - 1) (Fo:real^N->real^Q) /\
@@ -2850,7 +2850,7 @@ let RDT_CHART_ENERGY = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(!y. y IN U /\ ~(y IN K) ==> (u:real^N->real^Q) y = vec 0) /\
                 (!y. y IN U /\ ~(y IN K) ==> (Fo:real^N->real^Q) y = vec 0)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= rdt_hs U s (u:real^N->real^Q) /\ &0 <= rdt_hs U (s - 1) (Fo:real^N->real^Q)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC RDT_HS_POS THEN EXISTS_TAC `K:real^N->bool` THEN
@@ -3062,7 +3062,7 @@ let RDT_CHART_ENERGY0 = prove
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `norm(vectorize((B:real^N->num->real^Q^Q) y i)) * pde_jetn 1 (u:real^N->real^Q) y` THEN
       CONJ_TAC THENL
-       [FIRST_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+       [FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
         MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[PDE_JETN_POS] THEN
         MP_TAC(ISPECL [`1`; `\x. vectorize((B:real^N->num->real^Q^Q) x i)`; `[]:num list`;
                        `y:real^N`] RDT_NORM_LE_JETN) THEN

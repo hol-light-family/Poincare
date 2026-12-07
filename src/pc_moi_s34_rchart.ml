@@ -54,7 +54,7 @@ let MOI_S4YC_IOD = prove
       ASM_REWRITE_TAC[];
       MAP_EVERY X_GEN_TAC [`y:real^N`; `z:real^N`] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(f:real^N->real^M) y = f z` (fun th -> ASM_MESON_TAC[th]) THEN
-      ASM_MESON_TAC[SUBSET; FUN_IN_IMAGE]];
+      ASM_SMT_TAC[SUBSET; FUN_IN_IMAGE]];
     ALL_TAC] THEN
   SUBGOAL_THEN `open_in (subtopology euclidean u) (IMAGE (f:real^N->real^M) oo)` ASSUME_TAC THENL
    [SUBGOAL_THEN `IMAGE (f:real^N->real^M) oo =
@@ -63,7 +63,7 @@ let MOI_S4YC_IOD = prove
      [REWRITE_TAC[GSYM IMAGE_o; o_DEF] THEN
       MATCH_MP_TAC(SET_RULE `(!x:real^N. x IN s ==> (f:real^N->real^M) x = g x)
                              ==> IMAGE f s = IMAGE g s`) THEN
-      ASM_MESON_TAC[SUBSET; FUN_IN_IMAGE];
+      ASM_SMT_TAC[SUBSET; FUN_IN_IMAGE];
       ALL_TAC] THEN
     MATCH_MP_TAC HOMEOMORPHISM_IMP_OPEN_MAP THEN
     MAP_EVERY EXISTS_TAC [`c:real^M->real^N`; `IMAGE (c:real^M->real^N) u`] THEN
@@ -96,8 +96,8 @@ let MOI_S4YC_HALF_OPEN = prove
   ABBREV_TAC `n = dimindex(:N)` THEN
   SUBGOAL_THEN `&0 < ((h:real^M->real^N) x)$n` ASSUME_TAC THENL
    [SUBGOAL_THEN `(h:real^M->real^N) x IN oo INTER {y | &0 <= y$n}` MP_TAC THENL
-     [ASM_MESON_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
-    REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_MESON_TAC[REAL_LT_LE];
+     [ASM_SMT_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
+    REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_SMT_TAC[REAL_LT_LE];
     ALL_TAC] THEN
   ABBREV_TAC `o3 = {y | y IN oo INTER {y:real^N | &0 < y$n} /\ (h':real^N->real^M) y IN v0}` THEN
   SUBGOAL_THEN `oo INTER {y:real^N | &0 < y$n} SUBSET IMAGE (h:real^M->real^N) w` ASSUME_TAC THENL
@@ -117,13 +117,13 @@ let MOI_S4YC_HALF_OPEN = prove
      [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `IMAGE (h:real^M->real^N) w` THEN
       ASM_REWRITE_TAC[] THEN EXPAND_TAC "o3" THEN ASM SET_TAC[];
       MAP_EVERY X_GEN_TAC [`y:real^N`; `z:real^N`] THEN EXPAND_TAC "o3" THEN
-      REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN ASM_MESON_TAC[SUBSET];
+      REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN ASM_SMT_TAC[SUBSET];
       EXPAND_TAC "o3" THEN REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
       X_GEN_TAC `y:real^N` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `(h':real^N->real^M) y IN w` MP_TAC THENL [ASM SET_TAC[]; ASM SET_TAC[]];
       REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `(h:real^M->real^N) x` THEN
       EXPAND_TAC "o3" THEN REWRITE_TAC[IN_ELIM_THM; IN_INTER] THEN ASM_SIMP_TAC[] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[FUN_IN_IMAGE; IN_INTER]; ASM SET_TAC[]]];
+      CONJ_TAC THENL [ASM_SMT_TAC[FUN_IN_IMAGE; IN_INTER]; ASM SET_TAC[]]];
     ALL_TAC] THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `v:real^M->bool` THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN
@@ -135,7 +135,7 @@ let MOI_S4YC_HALF_OPEN = prove
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     DISCH_TAC THEN
     SUBGOAL_THEN `((h:real^M->real^N) ((h':real^N->real^M) y))$n = &0` MP_TAC THENL
-     [ASM_MESON_TAC[]; ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];
+     [ASM_SMT_TAC[]; ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];
     ASM SET_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -199,7 +199,7 @@ let MOI_S4YC_GLUE = prove
                 y0 IN IMAGE (h1:real^M->real^N) w1 /\ h2 x IN IMAGE h2 w2 /\
                 (h1':real^N->real^M) y0 = x /\ (h2':real^N->real^M) (h2 x) = x`
   STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "y0" THEN REPEAT CONJ_TAC THEN TRY(ASM_MESON_TAC[FUN_IN_IMAGE]);
+   [EXPAND_TAC "y0" THEN REPEAT CONJ_TAC THEN TRY(ASM_SMT_TAC[FUN_IN_IMAGE]);
     ALL_TAC] THEN
   (* continuity data *)
   ABBREV_TAC `g = v INTER v2 INTER (v3:real^M->bool)` THEN
@@ -359,7 +359,7 @@ let MOI_S4YC_GLUE = prove
       ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     SUBGOAL_THEN `(h1':real^N->real^M) q IN b1` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(h1':real^N->real^M) q IN b2 /\ h1' q IN w2` STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `(h1':real^N->real^M) q IN g` THEN EXPAND_TAC "g" THEN
       REWRITE_TAC[IN_INTER] THEN STRIP_TAC THEN
@@ -367,7 +367,7 @@ let MOI_S4YC_GLUE = prove
       ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `((h2:real^M->real^N) ((h1':real^N->real^M) q))$n = &0` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `dist((h2:real^M->real^N) ((h1':real^N->real^M) q),h2 x) < d2 / &2`
     ASSUME_TAC THENL
      [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall (concl th) &&
@@ -508,19 +508,19 @@ let MOI_S4YC_GLUE = prove
     SUBGOAL_THEN `~((h2':real^N->real^M) z' IN b2)` ASSUME_TAC THENL
      [DISCH_TAC THEN
       SUBGOAL_THEN `((h2:real^M->real^N) ((h2':real^N->real^M) z'))$n = &0` MP_TAC THENL
-       [ASM_MESON_TAC[]; ASM_REWRITE_TAC[] THEN UNDISCH_TAC `(y':real^N)$n < &0` THEN
+       [ASM_SMT_TAC[]; ASM_REWRITE_TAC[] THEN UNDISCH_TAC `(y':real^N)$n < &0` THEN
         REAL_ARITH_TAC];
       ALL_TAC] THEN
     DISCH_TAC THEN ASM_CASES_TAC `(y:real^N)$n = &0` THENL
      [SUBGOAL_THEN `(h1':real^N->real^M) y IN b1` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(h1':real^N->real^M) y IN b2` MP_TAC THENL
        [UNDISCH_TAC `(h1':real^N->real^M) y IN g` THEN EXPAND_TAC "g" THEN ASM SET_TAC[];
         ASM_REWRITE_TAC[]];
       SUBGOAL_THEN `~((h1':real^N->real^M) y IN b1)` ASSUME_TAC THENL
        [DISCH_TAC THEN
         SUBGOAL_THEN `((h1:real^M->real^N) ((h1':real^N->real^M) y))$n = &0` MP_TAC THENL
-         [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]];
+         [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]];
         ALL_TAC] THEN
       UNDISCH_TAC `DISJOINT (x1 DIFF b1) (x2 DIFF (b2:real^M->bool))` THEN
       REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; IN_DIFF; NOT_IN_EMPTY] THEN
@@ -538,7 +538,7 @@ let MOI_S4YC_GLUE = prove
         (ASSUME `&0 <= (y:real^N)$n`)) o SPEC `y:real^N`) THEN
       USE_THEN "up" (MP_TAC o C MP (CONJ (ASSUME `(y':real^N) IN ball(y0,eps)`)
         (ASSUME `&0 <= (y':real^N)$n`)) o SPEC `y':real^N`) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       USE_THEN "mix" (MP_TAC o SPECL [`y:real^N`; `y':real^N`]) THEN ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ASM_REWRITE_TAC[]];
       USE_THEN "mix" (MP_TAC o SPECL [`y':real^N`; `y:real^N`]) THEN ANTS_TAC THENL
@@ -555,9 +555,9 @@ let MOI_S4YC_GLUE = prove
     SUBGOAL_THEN
      `(h2:real^M->real^N) ((h1':real^N->real^M) (y - (y$n) % basis n)) - (y$n) % basis n =
       h2 (h1' (y' - (y'$n) % basis n)) - (y'$n) % basis n`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(y:real^N)$n = (y':real^N)$n` ASSUME_TAC THENL
-     [MATCH_MP_TAC(REAL_ARITH `--a = --b ==> a = b`) THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [MATCH_MP_TAC(REAL_ARITH `--a = --b ==> a = b`) THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(SUBST_ALL_TAC o check (fun th -> concl th = `(y:real^N)$n = (y':real^N)$n`)) THEN
     SUBGOAL_THEN `(h2:real^M->real^N) ((h1':real^N->real^M) (y - (y'$n) % basis n)) =
                   h2 (h1' (y' - (y'$n) % basis n))` ASSUME_TAC THENL
@@ -565,7 +565,7 @@ let MOI_S4YC_GLUE = prove
       EXISTS_TAC `((y':real^N)$n) % basis n:real^N` THEN FIRST_ASSUM ACCEPT_TAC;
       ALL_TAC] THEN
     SUBGOAL_THEN `(y:real^N) - (y'$n) % basis n = y' - (y'$n) % basis n` MP_TAC THENL
-     [ASM_MESON_TAC[]; VECTOR_ARITH_TAC];
+     [ASM_SMT_TAC[]; VECTOR_ARITH_TAC];
     ALL_TAC] THEN
   (* invariance of domain *)
   MP_TAC(ISPECL [`m:real^M->bool`; `x:real^M`; `u:real^M->bool`; `c:real^M->real^N`;
@@ -1224,7 +1224,7 @@ let MOI_S4YC_SEG_WINDOW_CHART = prove
      [EXPAND_TAC "h'" THEN REWRITE_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [X_GEN_TAC `w:real^N` THEN ASM_REWRITE_TAC[LIFT_COMPONENT; REAL_SUB_ADD] THEN STRIP_TAC THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       X_GEN_TAC `t:real^1` THEN REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN
       ASM_REWRITE_TAC[REAL_ARITH `(x + c) - c = x:real`] THEN
       DISCH_TAC THEN REWRITE_TAC[GSYM drop; LIFT_DROP];
@@ -1233,7 +1233,7 @@ let MOI_S4YC_SEG_WINDOW_CHART = prove
        [DISCH_THEN(X_CHOOSE_THEN `w:real^N` STRIP_ASSUME_TAC) THEN
         ASM_REWRITE_TAC[LIFT_COMPONENT] THEN
         SUBGOAL_THEN `&0 <= (lam:real^N->real) w` MP_TAC THENL
-         [ASM_MESON_TAC[]; ALL_TAC] THEN
+         [ASM_SMT_TAC[]; ALL_TAC] THEN
         ASM_REAL_ARITH_TAC;
         STRIP_TAC THEN EXISTS_TAC `a + ((t:real^1)$1 + c) % (b - a):real^N` THEN
         ASM_REWRITE_TAC[REAL_ARITH `(x + c) - c = x:real`] THEN REPEAT CONJ_TAC THENL
@@ -1277,7 +1277,7 @@ let MOI_S4YC_SEG_WINDOW_CHART = prove
        [DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[];
         DISCH_TAC THEN
         SUBGOAL_THEN `y:real^N = a + lam y % (b - a)` SUBST1_TAC THENL
-         [ASM_MESON_TAC[]; ASM_REWRITE_TAC[] THEN VECTOR_ARITH_TAC]];
+         [ASM_SMT_TAC[]; ASM_REWRITE_TAC[] THEN VECTOR_ARITH_TAC]];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]);;
 
@@ -1392,13 +1392,13 @@ let MOI_S4YC_HCHART_BOUNDARY = prove
                   {u | (e:real^P->real^N) u IN oo}` SUBST1_TAC THENL
      [REWRITE_TAC[EXTENSION; IN_IMAGE; o_THM; IN_ELIM_THM] THEN X_GEN_TAC `u:real^P` THEN
       EQ_TAC THENL
-       [DISCH_THEN(X_CHOOSE_THEN `y:real^M` STRIP_ASSUME_TAC) THEN ASM_MESON_TAC[];
+       [DISCH_THEN(X_CHOOSE_THEN `y:real^M` STRIP_ASSUME_TAC) THEN ASM_SMT_TAC[];
         DISCH_TAC THEN
         SUBGOAL_THEN `(e:real^P->real^N) u IN IMAGE (h:real^M->real^N) w` MP_TAC THENL
          [ASM_REWRITE_TAC[IN_INTER; IN_ELIM_THM; REAL_LE_REFL]; ALL_TAC] THEN
         REWRITE_TAC[IN_IMAGE] THEN MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y:real^M` THEN
         STRIP_TAC THEN CONJ_TAC THENL
-         [ASM_MESON_TAC[]; REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[]]];
+         [ASM_SMT_TAC[]; REWRITE_TAC[IN_INTER] THEN ASM_SMT_TAC[]]];
       MATCH_MP_TAC CONTINUOUS_OPEN_PREIMAGE_UNIV THEN ASM_SIMP_TAC[LINEAR_CONTINUOUS_AT]];
     MATCH_MP_TAC HOMEOMORPHISM_COMPOSE THEN
     EXISTS_TAC `IMAGE (h:real^M->real^N) (w INTER b1)` THEN CONJ_TAC THENL

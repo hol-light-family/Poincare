@@ -475,7 +475,7 @@ let MFD_LOCAL_ISOMETRY_EXP = prove
                    (g':B->real^N^N) W (f:A->B)`) THEN
   REWRITE_TAC[mfd_local_isometry] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x:A`; `v:real^N`] MFD_GEO_MAXIMAL) THEN
   ASM_REWRITE_TAC[] THEN
@@ -671,7 +671,7 @@ let GEOI_RIGID_PROP = prove
         ==> !z. z IN mfd_ball (top,atlas) g y rho ==> f1 z = f2 z`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_local_isometry; OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_local_isometry; OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `y:A`; `rho:real`] MFD_EXP_BALL) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
@@ -732,7 +732,7 @@ let GEOI_RIGID_STEP = prove
                       ==> ?U. open_in top U /\ x0 IN U /\ !z. z IN U ==> f1 z = f2 z`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in top (W:A->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_local_isometry]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_local_isometry]; ALL_TAC] THEN
   SUBGOAL_THEN `(x0:A) IN topspace top` ASSUME_TAC THENL
    [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -795,7 +795,7 @@ let MFD_LOCAL_ISOMETRY_RIGID = prove
         ==> !x. x IN W ==> f1 x = f2 x`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in top (W:A->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_local_isometry]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_local_isometry]; ALL_TAC] THEN
   ABBREV_TAC
    `S2 = {x:A | x IN W /\
                 ?U. open_in top U /\ x IN U /\ !z. z IN U ==> (f1:A->B) z = f2 z}` THEN
@@ -845,7 +845,7 @@ let MFD_LOCAL_ISOMETRY_RIGID = prove
       (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "prop")))) THEN
     EXISTS_TAC `mfd_ball (top,atlas) (g:A->real^N^N) x0 rho` THEN
     ASM_SIMP_TAC[MFD_BALL_OPEN; MFD_CENTRE_IN_BALL] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     REWRITE_TAC[SUBSET; IN_DIFF] THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN DISCH_TAC THEN
     UNDISCH_TAC `~((x0:A) IN S2)` THEN REWRITE_TAC[] THEN
@@ -859,7 +859,7 @@ let MFD_LOCAL_ISOMETRY_RIGID = prove
     DISCH_THEN(X_CHOOSE_THEN `rho:real` (CONJUNCTS_THEN2 ASSUME_TAC
       (CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `a:A`)))) THEN
     ANTS_TAC THENL
-     [ASM_SIMP_TAC[MFD_CENTRE_IN_BALL] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+     [ASM_SIMP_TAC[MFD_CENTRE_IN_BALL] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       ALL_TAC] THEN
     EXPAND_TAC "S2" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
@@ -1154,11 +1154,11 @@ let GEOI_LISOM_FROM_DIFF = prove
   SUBGOAL_THEN `(x:A) IN topspace top /\ (f:A->B) x IN topspace top'`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       UNDISCH_TAC `continuous_map (subtopology top W,top') (f:A->B)` THEN
       REWRITE_TAC[continuous_map; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN
       DISCH_THEN(MATCH_MP_TAC o CONJUNCT1) THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+      ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`]
     CHART_AT) THEN
@@ -1191,7 +1191,7 @@ let GEOI_LISOM_FROM_DIFF = prove
      `(\y. SND (c1:(B->bool)#(B->real^N)) ((f:A->B) (chart_inv (c0:(A->bool)#(A->real^N)) y))) =
       SND c1 o f o chart_inv c0`
     SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
-    ASM_MESON_TAC[has_derivative];
+    ASM_SMT_TAC[has_derivative];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `linear(chart_jac (c:(A->bool)#(A->real^N)) c0 x) /\
@@ -1288,7 +1288,7 @@ let GEOI_LISOM_EQ = prove
          (f2:A->B) x IN FST (c':(B->bool)#(B->real^N))} =
     {x | x IN FST c INTER W /\ (f1:A->B) x IN FST c'}`
   ASSUME_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   FIRST_X_ASSUM(SUBST_ALL_TAC o check (fun th -> is_eq(concl th) &&
     can (term_match [] `{x | x IN FST (c:(A->bool)#(A->real^N)) INTER W /\
                              (f2:A->B) x IN FST (c':(B->bool)#(B->real^N))} = s`) (concl th))) THEN
@@ -1483,7 +1483,7 @@ let MFD_CARTAN_CONST1 = prove
   REPEAT(FIRST_X_ASSUM(CONJUNCTS_THEN ASSUME_TAC o check (is_conj o concl))) THEN
   ABBREV_TAC `U = IMAGE (E:real^N->A) W` THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `!y. y IN U ==> (e':A->real^N) y IN W /\ (E:real^N->A)(e' y) = y`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THENL

@@ -96,7 +96,7 @@ let MOI_S3RC_CM_UNIONS = prove
    [GEN_TAC THEN DISCH_TAC THEN
     USE_THEN "cm" (MP_TAC o C MP (ASSUME `(m:(real^N->bool)->bool) IN ff`) o
                    SPEC `m:(real^N->bool)->bool`) THEN
-    REWRITE_TAC[combinatorial_manifold; lf_simplicial_complex] THEN MESON_TAC[];
+    REWRITE_TAC[combinatorial_manifold; lf_simplicial_complex] THEN SMT_TAC[];
     ALL_TAC] THEN
   (* membership in a unique member *)
   SUBGOAL_THEN `!m m' (s:real^N->bool) s'.
@@ -214,7 +214,7 @@ let RECROSS = prove
   STRIP_TAC THEN
   (* the margins *)
   SUBGOAL_THEN `compact (s:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_STD_PL_SOLID_TORUS_COMPACT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_STD_PL_SOLID_TORUS_COMPACT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:real^3->bool`; `w:real^3->bool`] MOI_S4Q_COMPACT_IN_OPEN) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `e1:real` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`a:real^3->bool`; `interior s:real^3->bool`] MOI_S4Q_COMPACT_IN_OPEN) THEN
@@ -303,7 +303,7 @@ let RECROSS = prove
   DISCH_THEN(X_CHOOSE_THEN `f:real^3->real^3` (X_CHOOSE_THEN `g:real^3->real^3`
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `homeomorphism ((:real^3),(:real^3)) ((f:real^3->real^3),g)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[pl_homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pl_homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN `(!x. (g:real^3->real^3) ((f:real^3->real^3) x) = x) /\ (!y. f (g y) = y)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `homeomorphism ((:real^3),(:real^3)) ((f:real^3->real^3),g)` THEN

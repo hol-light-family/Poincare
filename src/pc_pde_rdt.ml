@@ -155,7 +155,7 @@ let RDT_RHS_CHART = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[riemannian_metric];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[riemannian_metric];
     DISCH_THEN SUBST1_TAC] THEN
   GEN_REWRITE_TAC (LAND_CONV o RATOR_CONV) [metric_local] THEN
   CONV_TAC(LAND_CONV BETA_CONV) THEN ASM_REWRITE_TAC[pde_rdt_rhs; chart_jac]);;
@@ -380,7 +380,7 @@ let PDE_RDT_REMAINDER_SMOOTH = prove
    [REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `metric_field U (metric_local atlas (c:(A->bool)#(A->real^N))
                                    ((g:real->A->real^N^N) t))` ASSUME_TAC THENL
-     [EXPAND_TAC "U" THEN ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+     [EXPAND_TAC "U" THEN ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
     SUBGOAL_THEN `pastecart (lift t) y IN (S0:real^(1,N)finite_sum->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "S0" THEN ASM_REWRITE_TAC[PASTECART_IN_PCROSS; IN_INTERVAL_1; LIFT_DROP] THEN
       ASM_REAL_ARITH_TAC;

@@ -84,7 +84,7 @@ let HMRM_LOCAL_CONT = prove
   DISCH_THEN(X_CHOOSE_THEN `C:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "CAMP"))) THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `wan_w12 s (u:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
   ABBREV_TAC `E0 = hmrm_en s (u:real^2->real^K) (ball(x0,R0))` THEN
   SUBGOAL_THEN `&0 <= E0` ASSUME_TAC THENL
    [EXPAND_TAC "E0" THEN MATCH_MP_TAC HMRM_EN_POS THEN
@@ -304,7 +304,7 @@ let HMRM_GLUE_LOCAL = prove
       SUBGOAL_THEN `!y. y IN ball(x:real^N,rr x)
                         ==> (ww:real^N->real^N->real^K) x continuous at y`
       MP_TAC THENL
-       [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_BALL]; ALL_TAC] THEN
+       [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_BALL]; ALL_TAC] THEN
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[CENTRE_IN_BALL]];
     ALL_TAC] THEN
   MP_TAC(ISPEC `IMAGE (\x:real^N. ball(x,rr x)) s` LINDELOF) THEN
@@ -319,7 +319,7 @@ let HMRM_GLUE_LOCAL = prove
     X_GEN_TAC `b:real^N->bool` THEN DISCH_TAC THEN
     SUBGOAL_THEN `?x. x IN s /\ b = ball(x:real^N,rr x)` STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `(f:(real^N->bool)->bool) SUBSET IMAGE (\x. ball(x,rr x)) s` THEN
-      REWRITE_TAC[SUBSET; IN_IMAGE] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[SUBSET; IN_IMAGE] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     USE_THEN "LOC" (STRIP_ASSUME_TAC o C MATCH_MP (ASSUME `(x:real^N) IN s`)) THEN
     MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
@@ -357,7 +357,7 @@ let HMRM_CONT_REP = prove
   FIRST_ASSUM(X_CHOOSE_THEN `eps0:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "LC")) o
               MATCH_MP HMRM_LOCAL_CONT) THEN
   SUBGOAL_THEN `wan_w12 s (u:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
   MATCH_MP_TAC HMRM_GLUE_LOCAL THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`s:real^2->bool`; `u:real^2->real^K`; `eps0:real`] HMRM_SMALL_BALL) THEN
@@ -421,7 +421,7 @@ let HMRM_MINIMIZER_SMOOTH = prove
   SUBGOAL_THEN `!x. x IN ball(a:real^2,r) ==> (w:real^2->real^K) x IN S` ASSUME_TAC THENL
    [SUBGOAL_THEN
      `?Z. negligible Z /\ !x. x IN ball(a:real^2,r) DIFF Z ==> (u:real^2->real^K) x IN S`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
     MATCH_MP_TAC HMRM_CONT_AE_IN THEN
     MAP_EVERY EXISTS_TAC [`u:real^2->real^K`; `Z:real^2->bool`] THEN
     ASM_REWRITE_TAC[OPEN_BALL] THEN

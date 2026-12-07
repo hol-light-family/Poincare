@@ -76,7 +76,7 @@ let P3E_TR_FACTS = prove
                p3e_tf g0 A0 (&0) = exp(--((A0 + &4) / sqrt(&2)))`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   SUBGOAL_THEN `&0 < A0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   MP_TAC P3E_SQRT2_LOG2 THEN STRIP_TAC THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `A0 + &4`] P3S_RINV_FACTS) THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `A0 + &4 + sqrt(&2) * log(&2)`]

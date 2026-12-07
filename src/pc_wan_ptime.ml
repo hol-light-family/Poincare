@@ -104,7 +104,7 @@ let WAN_DPART_SYM = prove
      ==> wan_dpart l (wan_dpart k phi) x = wan_dpart k (wan_dpart l phi) x`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM WAN_DROP_PD_LIFT] THEN AP_TERM_TAC THEN
   REWRITE_TAC[LIFT_DROP; ETA_AX] THEN MATCH_MP_TAC WAN_PD_SYM THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[wan_test]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[wan_test]);;
 
 let WAN_VEC_CHAIN4 = prove
  (`!a c b e d:real^N. b = --c /\ e = --b /\ d = --a /\ d = e ==> a = --c`,
@@ -225,7 +225,7 @@ let WAN_HT_MUL = prove
                   (u:real^(N,1)finite_sum->real^1) x + c x % w x` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC WAN_WPD_MUL_SMOOTH THEN ASM_REWRITE_TAC[OPEN_UNIV] THEN
-    ASM_MESON_TAC[wan_cc];
+    ASM_SMT_TAC[wan_cc];
     MATCH_MP_TAC WAN_HT_ADD THEN CONJ_TAC THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (is_forall o concl)) THEN
     ASM_SIMP_TAC[WAN_CC_DPART; ETA_AX]]);;
@@ -376,11 +376,11 @@ let WAN_GWEAK_TDER = prove
                    (g:num->real^(N,1)finite_sum->real^1) i z) /\
             wan_lloc (:real^(N,1)finite_sum)
               ((dH:num->real^(N,1)finite_sum->real^1) i)`
-  (LABEL_TAC "hl") THENL [ASM_MESON_TAC[wan_wpd]; ALL_TAC] THEN
+  (LABEL_TAC "hl") THENL [ASM_SMT_TAC[wan_wpd]; ALL_TAC] THEN
   REWRITE_TAC[wan_wpd] THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC WAN_LLOC_ADD THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC WAN_LLOC_VSUM THEN REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `phi:real^(N,1)finite_sum->real` THEN DISCH_TAC THEN
   SUBGOAL_THEN

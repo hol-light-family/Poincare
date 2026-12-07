@@ -41,7 +41,7 @@ let P2C_LTENSOR_FIELD_EQ = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[ltensor_field] THEN STRIP_TAC THEN
   X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(tf:real^N->(num->real^N)->real) y = tg y` SUBST1_TAC THENL
-   [REWRITE_TAC[FUN_EQ_THM] THEN ASM_SIMP_TAC[]; ASM_MESON_TAC[]]);;
+   [REWRITE_TAC[FUN_EQ_THM] THEN ASM_SIMP_TAC[]; ASM_SMT_TAC[]]);;
 
 let P2C_LBILIN_ON_SMOOTH = prove
  (`!k p q (E:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
@@ -62,7 +62,7 @@ let P2C_LBILIN_ON_SMOOTH = prove
     ALL_TAC] THEN
   X_GEN_TAC `u:num->real^N` THEN MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
   EXISTS_TAC `\y. lift((B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->real^N->(num->real^N)->real) G tf tg y u)` THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `p:num`; `q:num`; `(B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->real^N->(num->real^N)->real)`] RFA_LBILIN_SMOOTH) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o SPECL [`U:real^N->bool`; `G:real^N->real^N^N`;
@@ -116,7 +116,7 @@ let P2C_LBILIN_ON_NABLA = prove
           (real^N->(num->real^N)->real)->real^N->(num->real^N)->real) G tf tg) y u` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC LRG_LNABLA_LOCAL THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[metric_field];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[metric_field];
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
       length(fst(strip_forall(concl th))) = 6)) THEN
     EXISTS_TAC `U:real^N->bool` THEN ASM_REWRITE_TAC[]]);;
@@ -259,7 +259,7 @@ let P2C_LBILIN_ON_D2NORM = prove
                        `y:real^N`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p:num`; `U:real^N->bool`; `G:real^N->real^N^N`;
                  `tf:real^N->(num->real^N)->real`] LNABLA_TENSOR_FIELD) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -2015,7 +2015,7 @@ let P2C_RMD_BOUNDS = prove
     ALL_TAC] THEN
   (* scalar facts *)
   SUBGOAL_THEN `&0 <= d /\ &0 <= K` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `abs K = K` SUBST_ALL_TAC THENL
    [ASM_REWRITE_TAC[REAL_ABS_REFL]; ALL_TAC] THEN
   ASSUME_TAC(MATCH_MP REAL_LT_IMP_LE (ASSUME `&0 < Caf`)) THEN
@@ -2497,7 +2497,7 @@ let P2C_DRM_BOUNDS = prove
     EXISTS_TAC `s:real^N->bool` THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= d /\ &0 <= K` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `abs K = K` SUBST_ALL_TAC THENL
    [ASM_REWRITE_TAC[REAL_ABS_REFL]; ALL_TAC] THEN
   ABBREV_TAC

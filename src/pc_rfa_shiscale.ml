@@ -36,7 +36,7 @@ let RFA_RFS_FLOW_UPTO_RESCALE = prove
   DISCH_THEN(X_CHOOSE_THEN `e:real` (X_CHOOSE_THEN `Fx:real^(1,3)finite_sum->real^(3,3)finite_prod`
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^3))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN; ricci_flow_on]; ALL_TAC] THEN
   EXISTS_TAC `q * e` THEN
   EXISTS_TAC `\z:real^(1,3)finite_sum.
                 q % (Fx:real^(1,3)finite_sum->real^(3,3)finite_prod)
@@ -211,7 +211,7 @@ let RFA_P2A_REQ_SHI_SCALED = prove
   STRIP_TAC THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_flow_upto (top,atlas) a b (g:real->A->real^3^3)` THEN

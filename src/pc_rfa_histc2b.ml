@@ -125,7 +125,7 @@ let RFA_HC2_HIST_DB = prove
       ALL_TAC] THEN
     REWRITE_TAC[rfs_strong_canonical; rfs_canonical_nbhd; rfs_strong_neck;
                 rfs_evolving_neck] THEN
-    ASM_REWRITE_TAC[] THEN MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`rfs_view (hs:(A)rfs_history)`; `u:real`; `w:A`] P2C_REGULAR_SLICE) THEN
   ASM_REWRITE_TAC[rfs_view; rfs_vtop; rfs_vatlas; rfs_vmetric; rfs_vscalar] THEN STRIP_TAC THEN
@@ -162,7 +162,7 @@ let RFA_HC2_HIST_BACK = prove
     UNDISCH_TAC `rfs_persists (rfs_view (hs:(A)rfs_history)) B a t` THEN
     REWRITE_TAC[rfs_persists; rfs_view] THEN
     DISCH_THEN(MP_TAC o SPEC `u:real`) THEN ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ASM_REAL_ARITH_TAC]);;
 
 
@@ -283,7 +283,7 @@ let RFA_HC2_EARLY = prove
     ASM_REWRITE_TAC[LE_0; ADD_CLAUSES] THEN SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric (hs_atlas hs 0) (hs_metric (hs:(A)rfs_history) 0 (&0))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN
   (* doubling on slab 0 *)
   USE_THEN "dbl" (MP_TAC o SPECL [`hs_top (hs:(A)rfs_history) 0`; `hs_atlas (hs:(A)rfs_history) 0`;
     `&0`; `hs_time (hs:(A)rfs_history) 1`; `hs_metric (hs:(A)rfs_history) 0`; `H0:real`]) THEN
@@ -292,7 +292,7 @@ let RFA_HC2_EARLY = prove
     X_GEN_TAC `y:A` THEN DISCH_TAC THEN USE_THEN "h0" MATCH_MP_TAC THEN
     EXISTS_TAC `hs_top (hs:(A)rfs_history) 0` THEN ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `rfs_normalized (hs_top hs 0,hs_atlas hs 0) (hs_metric (hs:(A)rfs_history) 0 (&0))` THEN
-    REWRITE_TAC[rfs_normalized] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[rfs_normalized] THEN ASM_SMT_TAC[];
     REWRITE_TAC[REAL_SUB_RZERO] THEN DISCH_THEN(LABEL_TAC "four")] THEN
   SUBGOAL_THEN `!s. &0 <= s /\ s < inv(Cp * sqrt H0) ==> Cp * sqrt H0 * s <= &1`
   (LABEL_TAC "time") THENL
@@ -661,12 +661,12 @@ let RFA_HC2_PERSIST_RMD = prove
   FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [p3_struct]) THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2c_regular_view (rfs_view (hs:(A)rfs_history))` ASSUME_TAC THENL
    [UNDISCH_TAC `P2C_HISTORY_REGULAR_STATEMENT (:A)` THEN
-    REWRITE_TAC[P2C_HISTORY_REGULAR_STATEMENT] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[P2C_HISTORY_REGULAR_STATEMENT] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(!s. &0 <= s ==> &0 < (rp:real->real) s) /\
                 (!s t. &0 <= s /\ s <= t ==> (rp:real->real) t <= rp s)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < (rp:real->real) t` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < (rp:real->real) t` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `eps <= &1 / &2 /\ eps <= sqrt Tst /\ eps <= e1 /\ eps <= e2 /\ eps <= e3`
   STRIP_ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   MP_TAC(ISPECL [`hs:(A)rfs_history`; `t:real`] RFA_HC2_SLICE_FACTS) THEN
@@ -767,12 +767,12 @@ let RFA_HC2_PERSIST_RMD = prove
      [UNDISCH_TAC `rfs_persists (rfs_view (hs:(A)rfs_history)) W (t - tau0 / q) t` THEN
       REWRITE_TAC[rfs_persists; rfs_view] THEN
       DISCH_THEN(MP_TAC o SPEC `s:real`) THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+      ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       ALL_TAC] THEN
     SUBGOAL_THEN `rfs_pinched_at (rfs_atlas_at hs s) (rfs_metric_at (hs:(A)rfs_history) s) s w`
     ASSUME_TAC THENL
      [UNDISCH_TAC `rfs_pinched (rfs_view (hs:(A)rfs_history))` THEN
-      REWRITE_TAC[rfs_pinched; rfs_view] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[rfs_pinched; rfs_view] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`rfs_top_at (hs:(A)rfs_history) s`; `rfs_atlas_at (hs:(A)rfs_history) s`;
                    `rfs_metric_at (hs:(A)rfs_history) s`; `s:real`; `w:A`] RFA_PINCH_RM) THEN

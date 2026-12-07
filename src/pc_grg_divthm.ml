@@ -218,7 +218,7 @@ let GRGT_LDIV_PULLBACK = prove
        [X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
         CONV_TAC SYM_CONV THEN USE_THEN "ZZ" MATCH_MP_TAC THEN
         UNDISCH_TAC `ball(y:real^N,d) SUBSET U'` THEN
-        REWRITE_TAC[SUBSET; IN_BALL] THEN ASM_MESON_TAC[DIST_SYM];
+        REWRITE_TAC[SUBSET; IN_BALL] THEN ASM_SMT_TAC[DIST_SYM];
         MATCH_MP_TAC GRGT_DH_APPLY_HAS_DERIVATIVE THEN
         EXISTS_TAC `U':real^N->bool` THEN ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
@@ -498,11 +498,11 @@ let GRGT_DET_FIELD_HAS_DERIVATIVE = prove
     differentiable at (y:real^N)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < det((G:real^N->real^N^N) y)` ASSUME_TAC THENL
    [MATCH_MP_TAC DET_POSITIVE_DEFINITE THEN
-    REWRITE_TAC[positive_definite; symmetric_matrix] THEN ASM_MESON_TAC[metric_field];
+    REWRITE_TAC[positive_definite; symmetric_matrix] THEN ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(\z. lift(det((G:real^N->real^N^N) z))) =
@@ -548,7 +548,7 @@ let GRGT_SQRT_DET_HAS_DERIVATIVE = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `&0 < det((G:real^N->real^N^N) y)` ASSUME_TAC THENL
    [MATCH_MP_TAC DET_POSITIVE_DEFINITE THEN
-    REWRITE_TAC[positive_definite; symmetric_matrix] THEN ASM_MESON_TAC[metric_field];
+    REWRITE_TAC[positive_definite; symmetric_matrix] THEN ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `y:real^N`]
                 GRGT_DET_FIELD_HAS_DERIVATIVE) THEN
@@ -1237,7 +1237,7 @@ let GRGT_MFD_DIV_ZERO_OPEN = prove
    [MATCH_MP_TAC LDIV_LOCAL THEN
     EXISTS_TAC `IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c INTER W)` THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[metric_field];
+     [ASM_SMT_TAC[metric_field];
       REWRITE_TAC[IN_IMAGE; IN_INTER] THEN ASM_MESON_TAC[];
       REWRITE_TAC[FORALL_IN_IMAGE; IN_INTER] THEN X_GEN_TAC `z:A` THEN STRIP_TAC THEN
       REWRITE_TAC[mfd_vrep] THEN
@@ -1434,7 +1434,7 @@ let GRGT_DIV_SUPPORTED_ZERO = prove
       SUBGOAL_THEN
        `chart_inv (U,phi) y IN (U:A->bool) /\
         (phi:A->real^N)(chart_inv (U,phi) y) = y`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `Z:A->real^N`; `U:A->bool`; `phi:A->real^N`;
                      `chart_inv (U:A->bool,phi:A->real^N) y`] GRGT_MFD_DIV_CHART) THEN
@@ -1473,7 +1473,7 @@ let GRGT_DIV_SUPPORTED_ZERO = prove
       SUBGOAL_THEN
        `chart_inv (U,phi) y IN (U:A->bool) /\
         (phi:A->real^N)(chart_inv (U,phi) y) = y`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       USE_THEN "ZK" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
       ALL_TAC] THEN
     STRIP_TAC THEN REPEAT CONJ_TAC THENL
@@ -1607,7 +1607,7 @@ let MFD_DIVERGENCE_THEOREM = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND(c0:(A->bool)#(A->real^N))) (FST c0))
                  (metric_local atlas c0 (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN `SND(c0:(A->bool)#(A->real^N)) x IN IMAGE (SND c0) (FST c0)`
   ASSUME_TAC THENL [ASM_SIMP_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
   CONV_TAC SYM_CONV THEN
@@ -1639,7 +1639,7 @@ let MFD_DIVERGENCE_THEOREM = prove
     (fun th -> REWRITE_TAC[th; VECTOR_MUL_LID]) THEN
     USE_THEN "SUM1" MATCH_MP_TAC THEN
     SUBGOAL_THEN `chart_inv (c0:(A->bool)#(A->real^N)) y IN FST c0` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `FST(c0:(A->bool)#(A->real^N)) SUBSET topspace top` MP_TAC THENL
      [ASM_SIMP_TAC[OPEN_IN_SUBSET]; SET_TAC[]];
     ALL_TAC] THEN

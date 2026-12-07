@@ -160,7 +160,7 @@ let ODE_PICARD_LINDELOF_LEFT = prove
       not (ode_pl_has_var "v" (concl th)))) THEN
     REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART;
                 VECTOR_ARITH `&2 % t0 - (&2 % t0 - t):real^1 = t`] THEN
-    ASM_MESON_TAC[ODE_PL_REFLECT_MEMBER];
+    ASM_SMT_TAC[ODE_PL_REFLECT_MEMBER];
     X_GEN_TAC `v:real^1->real^N` THEN STRIP_TAC THEN X_GEN_TAC `t:real^1` THEN
     DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `\t. (v:real^1->real^N) (&2 % t0 - t)` o
@@ -176,7 +176,7 @@ let ODE_PICARD_LINDELOF_LEFT = prove
           ode_pl_has_const "pastecart" (concl th) &&
           not (ode_pl_has_const "has_vector_derivative" (concl th)) &&
           ode_pl_has_var "v" (concl th))) THEN
-        ASM_MESON_TAC[ODE_PL_REFLECT_MEMBER];
+        ASM_SMT_TAC[ODE_PL_REFLECT_MEMBER];
         X_GEN_TAC `tau:real^1` THEN DISCH_TAC THEN
         MP_TAC(ISPECL [`v:real^1->real^N`;
           `(f:real^(1,N)finite_sum->real^N)
@@ -187,10 +187,10 @@ let ODE_PICARD_LINDELOF_LEFT = prove
         FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
           ode_pl_has_const "has_vector_derivative" (concl th) &&
           ode_pl_has_var "v" (concl th))) THEN
-        ASM_MESON_TAC[ODE_PL_REFLECT_MEMBER]];
+        ASM_SMT_TAC[ODE_PL_REFLECT_MEMBER]];
       DISCH_THEN(MP_TAC o SPEC `&2 % t0 - t:real^1`) THEN
       REWRITE_TAC[VECTOR_ARITH `&2 % t0 - (&2 % t0 - t):real^1 = t`] THEN
-      ASM_MESON_TAC[ODE_PL_REFLECT_MEMBER]]]);;
+      ASM_SMT_TAC[ODE_PL_REFLECT_MEMBER]]]);;
 
 let ODE_PL_INTERVAL_SPLIT = prove
  (`!t0:real^1 r. &0 <= r
@@ -261,7 +261,7 @@ let ODE_PICARD_LINDELOF_TWO_SIDED = prove
    [REWRITE_TAC[IN_INTERVAL_1; DROP_SUB; DROP_ADD; LIFT_DROP] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   EXISTS_TAC `u:real^1->real^N` THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
     X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN
     GEN_REWRITE_TAC (RAND_CONV o RAND_CONV)
      [ASSUME `interval[t0 - lift r0,t0 + lift r0] =
@@ -278,7 +278,7 @@ let ODE_PICARD_LINDELOF_TWO_SIDED = prove
              not (ode_pl_has_const "has_vector_derivative" (concl th))
              then MATCH_MP_TAC th else NO_TAC) THEN ASM_REWRITE_TAC[];
           SUBGOAL_THEN `(u:real^1->real^N) t = uL t` SUBST1_TAC THENL
-           [ASM_MESON_TAC[]; ALL_TAC] THEN
+           [ASM_SMT_TAC[]; ALL_TAC] THEN
           FIRST_X_ASSUM(fun th -> if is_forall(concl th) &&
              ode_pl_has_var "uL" (concl th) &&
              ode_pl_has_const "has_vector_derivative" (concl th) &&
@@ -297,7 +297,7 @@ let ODE_PICARD_LINDELOF_TWO_SIDED = prove
              not (ode_pl_has_const "has_vector_derivative" (concl th))
              then MATCH_MP_TAC th else NO_TAC) THEN ASM_REWRITE_TAC[];
           SUBGOAL_THEN `(u:real^1->real^N) t = uR t` SUBST1_TAC THENL
-           [ASM_MESON_TAC[]; ALL_TAC] THEN
+           [ASM_SMT_TAC[]; ALL_TAC] THEN
           FIRST_X_ASSUM(fun th -> if is_forall(concl th) &&
              ode_pl_has_var "uR" (concl th) &&
              ode_pl_has_const "has_vector_derivative" (concl th) &&
@@ -352,7 +352,7 @@ let ODE_PICARD_LINDELOF_TWO_SIDED = prove
      [UNDISCH_TAC `t IN interval[t0 - lift r0,t0 + lift r0]` THEN
       REWRITE_TAC[IN_INTERVAL_1; DROP_SUB; DROP_ADD; LIFT_DROP] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[]]);;
+    STRIP_TAC THEN ASM_SMT_TAC[]]);;
 
 let ODE_GRONWALL_G_DERIV = prove
  (`!(w:real->real) t0 e c L t s.
@@ -624,11 +624,11 @@ let ODE_SOLUTION_GLUE = prove
   X_GEN_TAC `t:real^1` THEN REWRITE_TAC[IN_UNION] THEN STRIP_TAC THENL
    [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC ODE_HAS_VECTOR_DERIVATIVE_INTERVAL_UNION THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     ONCE_REWRITE_TAC[UNION_COMM] THEN
     MATCH_MP_TAC ODE_HAS_VECTOR_DERIVATIVE_INTERVAL_UNION THEN
-    ASM_MESON_TAC[INTER_COMM]]);;
+    ASM_SMT_TAC[INTER_COMM]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Membership in the maximal interval, and its interval property.            *)
@@ -653,7 +653,7 @@ let ODE_MAXINT_IS_INTERVAL = prove
        (X_CHOOSE_THEN `ub:real^1->real^N` STRIP_ASSUME_TAC))
      STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `is_interval(Ja:real^1->bool) /\ is_interval(Jb:real^1->bool)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ode_solution]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ode_solution]; ALL_TAC] THEN
   ASM_CASES_TAC `drop x <= drop(fstcart(z:real^(1,N)finite_sum))` THENL
    [MAP_EVERY EXISTS_TAC [`Ja:real^1->bool`; `ua:real^1->real^N`];
     MAP_EVERY EXISTS_TAC [`Jb:real^1->bool`; `ub:real^1->real^N`]] THEN
@@ -759,7 +759,7 @@ let ODE_LOCALLY_LIPSCHITZ_COMPACT = prove
   DISCH_THEN(X_CHOOSE_TAC `N2:num`) THEN
   ABBREV_TAC `m = (r:num->num)(N1 + N2 + 1)` THEN
   SUBGOAL_THEN `N1 + N2 + 1 <= m` ASSUME_TAC THENL
-   [EXPAND_TAC "m" THEN ASM_MESON_TAC[MONOTONE_BIGGER]; ALL_TAC] THEN
+   [EXPAND_TAC "m" THEN ASM_SMT_TAC[MONOTONE_BIGGER]; ALL_TAC] THEN
   REMOVE_THEN "conv" (MP_TAC o SPEC `N1 + N2 + 1`) THEN
   ANTS_TAC THENL [ARITH_TAC; ASM_REWRITE_TAC[]] THEN DISCH_TAC THEN
   REMOVE_THEN "seq" (MP_TAC o SPEC `m:num`) THEN
@@ -917,7 +917,7 @@ let ODE_C1_IMP_LOCALLY_LIPSCHITZ = prove
       MATCH_MP_TAC LINEAR_COMPOSE THEN CONJ_TAC THENL
        [REWRITE_TAC[linear; PASTECART_ADD; GSYM PASTECART_CMUL] THEN
         REWRITE_TAC[VECTOR_ADD_LID; VECTOR_MUL_RZERO];
-        ASM_MESON_TAC[has_derivative]];
+        ASM_SMT_TAC[has_derivative]];
       ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o CONJUNCT2 o MATCH_MP ONORM) THEN
     DISCH_THEN MATCH_MP_TAC THEN X_GEN_TAC `w:real^N` THEN
@@ -1082,7 +1082,7 @@ let ODE_LOCAL_EXISTENCE_UNIFORM = prove
       MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
       EXISTS_TAC `D:real^(1,N)finite_sum->bool` THEN
       ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
-      ASM_MESON_TAC[SUBSET]];
+      ASM_SMT_TAC[SUBSET]];
     DISCH_THEN(X_CHOOSE_THEN `g:real^(1,N)finite_sum->real^N`
       STRIP_ASSUME_TAC)] THEN
   MP_TAC(ISPECL [`(:real^(1,N)finite_sum)`; `g:real^(1,N)finite_sum->real^N`;
@@ -1418,7 +1418,7 @@ let ODE_SOLUTION_UNIQUE_LOCAL = prove
       USE_THEN "u" (MP_TAC o SPEC `s:real^1`) THEN
       USE_THEN "v" (MP_TAC o SPEC `s:real^1`) THEN
       ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-      ONCE_REWRITE_TAC[DIST_SYM] THEN ASM_MESON_TAC[]];
+      ONCE_REWRITE_TAC[DIST_SYM] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `t:real^1`) THEN
   ASM_REWRITE_TAC[IN_INTER; IN_BALL; VECTOR_SUB_REFL; NORM_0; REAL_MUL_LZERO] THEN
@@ -1434,7 +1434,7 @@ let ODE_SOLUTION_UNIQUE = prove
     ==> !t. t IN J INTER J' ==> u t = v t`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `is_interval(J INTER J':real^1->bool)` ASSUME_TAC THENL
-   [MATCH_MP_TAC IS_INTERVAL_INTER THEN ASM_MESON_TAC[ode_solution]; ALL_TAC] THEN
+   [MATCH_MP_TAC IS_INTERVAL_INTER THEN ASM_SMT_TAC[ode_solution]; ALL_TAC] THEN
   SUBGOAL_THEN
    `ode_solution (f:real^(1,N)finite_sum->real^N) D (J INTER J') u /\
     ode_solution f D (J INTER J') v`

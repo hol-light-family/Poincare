@@ -227,7 +227,7 @@ let RFA_S2_SOLITON_DR = prove
                 (\c. lricci G y (transp S ** basis b) (transp S ** basis c) *
                      rfa_sh_df pf y (rfa_ft S [c]))`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `pf:real^N->real`] RFA_SH_P_EQON) THEN
   ASM_REWRITE_TAC[rfa_eqon] THEN DISCH_TAC THEN
   SUBGOAL_THEN `ltensor_field 3 U (lnabla 2 G (lric2 (G:real^N->real^N^N)))` ASSUME_TAC THENL
@@ -297,7 +297,7 @@ let RFA_S2_DR_DF = prove
      ==> drop(frechet_derivative (\x. lift(lscalar G x)) (at y) v) =
          lscalar G y * drop(frechet_derivative (\x. lift(pf x)) (at y) v)`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `open(U:real^2->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^2->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^2->bool`; `G:real^2->real^2^2`; `y:real^2`] LRG_METRIC_INV_FACTOR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `S:real^2^2` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `invertible((G:real^2->real^2^2) y)` ASSUME_TAC THENL
@@ -370,7 +370,7 @@ let RFA_S2_LOGR_DERIV0 = prove
      &0 < lscalar G z
      ==> ((\w. lift(log(lscalar G w) - pf w)) has_derivative (\v. vec 0)) (at z)`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `open(U:real^2->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^2->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\w. lift(lscalar (G:real^2->real^2^2) w)) has_derivative
      frechet_derivative (\x. lift(lscalar G x)) (at z)) (at z)`
@@ -469,7 +469,7 @@ let RFA_S2_LOCCONST_CHART = prove
       ALL_TAC] THEN
     MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
     REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; EXTENSION; IN_ELIM_THM; IN_INTER] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     REWRITE_TAC[IN_ELIM_THM; CENTRE_IN_BALL] THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `x':A` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
@@ -553,7 +553,7 @@ let RFA_S2_SCAL_EXPF = prove
      [X_GEN_TAC `w:real^2` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(w:real^2) IN IMAGE (phi:A->real^2) U` ASSUME_TAC THENL
        [SUBGOAL_THEN `(w:real^2) IN ball(z,d)` MP_TAC THENL
-         [REWRITE_TAC[IN_BALL] THEN ASM_MESON_TAC[DIST_SYM]; ASM SET_TAC[]];
+         [REWRITE_TAC[IN_BALL] THEN ASM_SMT_TAC[DIST_SYM]; ASM SET_TAC[]];
         ALL_TAC] THEN
       ASM_SIMP_TAC[];
       ALL_TAC] THEN
@@ -563,7 +563,7 @@ let RFA_S2_SCAL_EXPF = prove
                   mfd_scalar atlas g (chart_inv (U:A->bool,phi:A->real^2) z)`
     SUBST1_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   DISCH_TAC THEN
   MP_TAC(ISPECL [`top:A topology`;

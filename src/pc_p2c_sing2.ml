@@ -780,7 +780,7 @@ let SNGL_STRONG_SLICE = prove
   REWRITE_TAC[FORALL_PAIR_THM] THEN
   REWRITE_TAC[rfs_strong_canonical; rfs_canonical_nbhd; rfs_strong_neck;
               rfs_evolving_neck; rfs_vtop; rfs_vatlas; rfs_vmetric] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 let SNGL_SCALAR_POS_UPTO = prove
  (`!(V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3))
@@ -3272,7 +3272,7 @@ let SNGL_LIMIT_CANON = prove
      [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     STRIP_TAC THENL
      [DISJ1_TAC THEN MAP_EVERY EXISTS_TAC [`T0 - d / &2`; `e:real^3->A`] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       DISJ2_TAC THEN DISJ1_TAC THEN
       MAP_EVERY EXISTS_TAC [`T0 - d / &2`; `U:A->bool`; `Y:A->bool`] THEN ASM_REWRITE_TAC[];
       DISJ2_TAC THEN DISJ2_TAC THEN DISJ1_TAC THEN

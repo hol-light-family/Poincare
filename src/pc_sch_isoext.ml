@@ -242,7 +242,7 @@ let SCHI_TRACK_DET = prove
   STRIP_TAC THEN
   ABBREV_TAC `k = sndcart(h:real^(1,N)finite_sum)` THEN
   SUBGOAL_THEN `h = pastecart (vec 0:real^1) (k:real^N)` SUBST_ALL_TAC THENL
-   [EXPAND_TAC "k" THEN ASM_MESON_TAC[PASTECART_FST_SND]; ALL_TAC] THEN
+   [EXPAND_TAC "k" THEN ASM_SMT_TAC[PASTECART_FST_SND]; ALL_TAC] THEN
   MP_TAC(ISPECL [`H:real->real^N->real^N`; `U:real^N->bool`; `drop s`; `x:real^N`]
     SCHI_SLICE_DERIV) THEN
   ASM_REWRITE_TAC[LIFT_DROP] THEN
@@ -455,7 +455,7 @@ let SCHI_ISOTOPY_EXTENSION = prove
       ASM_SIMP_TAC[LINEAR_CONTINUOUS_ON; LINEAR_SNDCART];
       UNDISCH_TAC `L1 SUBSET W INTER ((:real^1) PCROSS (V:real^N->bool))` THEN
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTER] THEN
-      MESON_TAC[PASTECART_FST_SND; PASTECART_IN_PCROSS]];
+      SMT_TAC[PASTECART_FST_SND; PASTECART_IN_PCROSS]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`fv:real^(1,N)finite_sum->real^N`; `(:real^1)`; `(:real^N)`;
                  `IMAGE sndcart (L1:real^(1,N)finite_sum->bool)`] ODE_FLOW_ISOTOPY) THEN

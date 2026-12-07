@@ -287,7 +287,7 @@ let MOI_S6E_OUTER_COVER = prove
     ASM_REWRITE_TAC[moi_s6e_outer; IN_ELIM_THM];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_sphere 1 (jj:real^2->bool) /\ pl_sphere 1 (j3:real^2->bool)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j3:real^2->bool`; `jj:real^2->bool`] MOI_S6E_NEST_IN) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC
@@ -526,7 +526,7 @@ let MOI_S6E_PASTE = prove
       ASM_CASES_TAC `?k:real^2->bool. k IN moi_s6e_outer cc c0 /\ x IN inside k` THENL
        [FIRST_X_ASSUM(X_CHOOSE_THEN `k:real^2->bool` STRIP_ASSUME_TAC) THEN
         EXISTS_TAC `k:real^2->bool` THEN ASM_REWRITE_TAC[] THEN
-        COND_CASES_TAC THENL [ASM_MESON_TAC[]; ASM SET_TAC[]];
+        COND_CASES_TAC THENL [ASM_SMT_TAC[]; ASM SET_TAC[]];
         EXISTS_TAC `c0:real^2->bool` THEN REWRITE_TAC[IN_DIFF; UNIONS_GSPEC; IN_ELIM_THM] THEN
         ASM_MESON_TAC[]];
       REWRITE_TAC[FORALL_IN_INSERT] THEN CONJ_TAC THENL
@@ -724,7 +724,7 @@ let MOI_S6E_NULL_DISK = prove
     STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[o_THM] THEN
     SUBGOAL_THEN `(h':real^2->real^2) (h z) = z` SUBST1_TAC THENL
-     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[SPHERE_SUBSET_CBALL; SUBSET];
+     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[SPHERE_SUBSET_CBALL; SUBSET];
       ASM_SIMP_TAC[o_THM]]]);;
 
 (* The standard triangle T (local copies of the elementary facts; the loop   *)
@@ -1021,7 +1021,7 @@ let MOI_S6E_BC_FACTS = prove
          (!x. x IN m PCROSS interval[--vec 1,vec 1] ==> rho' (rho x) = x) /\
          (!y. y IN w ==> rho (rho' y) = y) /\
          (!x. x IN m ==> rho (pastecart x (vec 0)) = x)`,
-  REWRITE_TAC[moi_s26_bicollar; pl_homeomorphism; homeomorphism] THEN MESON_TAC[]);;
+  REWRITE_TAC[moi_s26_bicollar; pl_homeomorphism; homeomorphism] THEN SMT_TAC[]);;
 
 (* Membership in a slab of the bicollar through the collar coordinate.       *)
 
@@ -1098,16 +1098,16 @@ let MOI_S6E_BAND = prove
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
     ASM_SIMP_TAC[COMPACT_PCROSS; COMPACT_SING] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; PCROSS_MONO; SUBSET_REFL];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; PCROSS_MONO; SUBSET_REFL];
     MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
     ASM_SIMP_TAC[COMPACT_PCROSS; COMPACT_SING] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; PCROSS_MONO; SUBSET_REFL];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; PCROSS_MONO; SUBSET_REFL];
     X_GEN_TAC `y:real^3` THEN STRIP_TAC THEN
     UNDISCH_TAC `sndcart ((rho':real^3->real^(3,1)finite_sum) y) = lift e` THEN
     ASM_REWRITE_TAC[LIFT_EQ] THEN ASM_REAL_ARITH_TAC;
     MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
     ASM_SIMP_TAC[COMPACT_PCROSS; COMPACT_INTERVAL] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; PCROSS_MONO; SUBSET_REFL];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; PCROSS_MONO; SUBSET_REFL];
     GEN_TAC THEN DISCH_TAC THEN ASM_REAL_ARITH_TAC;
     GEN_TAC THEN DISCH_TAC THEN ASM_REAL_ARITH_TAC;
     ALL_TAC;
@@ -1716,7 +1716,7 @@ let MOI_S6E_CORE_J = prove
        [SUBGOAL_THEN `pl_sphere 1 (j:real^2->bool)` (fun th ->
           MP_TAC(MATCH_MP MOI_S6E_JORDAN th)) THENL
          [ASM_MESON_TAC[moi_s6e_circles]; SIMP_TAC[]];
-        ASM_MESON_TAC[moi_s6e_circles; pairwise]];
+        ASM_SMT_TAC[moi_s6e_circles; pairwise]];
       ALL_TAC] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN DISJ2_TAC THEN
     MP_TAC(MATCH_MP MOI_S6E_JORDAN (ASSUME `pl_sphere 1 (j0:real^2->bool)`)) THEN
@@ -2098,7 +2098,7 @@ let MOI_S6E_LOOP = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
        [MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
-         [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+         [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
           SUBGOAL_THEN `(\y. fstcart((rho':real^3->real^(3,1)finite_sum) y)) = fstcart o rho'`
           SUBST1_TAC THENL [REWRITE_TAC[o_DEF]; ALL_TAC] THEN
           MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN
@@ -2198,7 +2198,7 @@ let MOI_S6E_FINISH = prove
   SUBGOAL_THEN `relative_frontier (k:real^3->bool) SUBSET k` ASSUME_TAC THENL
    [REWRITE_TAC[relative_frontier] THEN
     SUBGOAL_THEN `closed (k:real^3->bool)` (fun th -> SIMP_TAC[th; CLOSURE_CLOSED]) THENL
-     [ASM_MESON_TAC[SIMPLEX_IMP_CLOSED]; SET_TAC[]];
+     [ASM_SMT_TAC[SIMPLEX_IMP_CLOSED]; SET_TAC[]];
     ALL_TAC] THEN
   MAP_EVERY UNDISCH_TAC
    [`d INTER frontier (UNIONS (wx:(real^3->bool)->bool)) =
@@ -2298,7 +2298,7 @@ let S26_EXT = prove
   DISCH_THEN(X_CHOOSE_THEN `W:(real^3->bool)->bool` (X_CHOOSE_THEN `s:(real^3->bool)->bool`
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `lf_simplicial_complex (W:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   SUBGOAL_THEN `UNIONS (c:(real^3->bool)->bool) SUBSET interior (UNIONS W) /\
                 IMAGE (f:real^2->real^3) std_triangle SUBSET interior (UNIONS W) /\
                 interior (UNIONS (W:(real^3->bool)->bool)) SUBSET UNIONS W`
@@ -2310,13 +2310,13 @@ let S26_EXT = prove
   (* s is a combinatorial surface *)
   SUBGOAL_THEN `FINITE (s:(real^3->bool)->bool) /\ simplicial_complex s` STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `(s:(real^3->bool)->bool) SUBSET W` ASSUME_TAC THENL
-     [ASM_MESON_TAC[simplicial_subcomplex]; ALL_TAC] THEN
+     [ASM_SMT_TAC[simplicial_subcomplex]; ALL_TAC] THEN
     SUBGOAL_THEN `FINITE (s:(real^3->bool)->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[FINITE_SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[FINITE_SUBSET]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `lf_simplicial_complex (s:(real^3->bool)->bool)` MP_TAC THENL
      [MATCH_MP_TAC MOI_FM3_LF_SUBCOMPLEX THEN EXISTS_TAC `W:(real^3->bool)->bool` THEN
-      ASM_MESON_TAC[simplicial_subcomplex];
+      ASM_SMT_TAC[simplicial_subcomplex];
       REWRITE_TAC[lf_simplicial_complex; simplicial_complex] THEN STRIP_TAC THEN
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -2392,7 +2392,7 @@ let S26_EXT = prove
     EXISTS_TAC `pathstart ((f:real^2->real^3) o std_triangle_loop)` THEN
     MATCH_MP_TAC HOMOTOPIC_LOOPS_TRANS THEN
     EXISTS_TAC `(f:real^2->real^3) o std_triangle_loop` THEN
-    ASM_MESON_TAC[HOMOTOPIC_LOOPS_SYM];
+    ASM_SMT_TAC[HOMOTOPIC_LOOPS_SYM];
     ALL_TAC] THEN
   (* the minimal essential level circle *)
   MP_TAC(ISPECL [`f:real^2->real^3`; `cc:(real^2->bool)->bool`;
@@ -2541,7 +2541,7 @@ let S26_EXT = prove
     ASM_REWRITE_TAC[] THEN
     (CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
      MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `W:(real^3->bool)->bool` THEN
-     ASM_MESON_TAC[simplicial_subcomplex]);
+     ASM_SMT_TAC[simplicial_subcomplex]);
     ALL_TAC] THEN
   SUBGOAL_THEN `DISJOINT (UNIONS (c:(real^3->bool)->bool)) Y /\ open (Y:real^3->bool)`
   STRIP_ASSUME_TAC THENL

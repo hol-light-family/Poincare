@@ -33,7 +33,7 @@ let RFA_SLOT_LINEAR = prove
   SUBGOAL_THEN
    `linear (\v. lift((tf:real^N->(num->real^N)->real) y
                        (\j. if j = i then v else u j)))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ltensor_field]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ltensor_field]; ALL_TAC] THEN
   FIRST_X_ASSUM(fun th ->
     MP_TAC(MATCH_MP LINEAR_ADD th) THEN MP_TAC(MATCH_MP LINEAR_SUB th) THEN
     MP_TAC(MATCH_MP LINEAR_CMUL th) THEN MP_TAC(MATCH_MP LINEAR_0 th)) THEN
@@ -128,7 +128,7 @@ let RFA_DERIV_LNABLA = prove
                                   (at y) e))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ABBREV_TAC `X:real^N = w(k + 1)` THEN
   SUBGOAL_THEN
    `frechet_derivative (\z. lift(lnabla k (G:real^N->real^N^N) tf z w)) (at y) =
@@ -459,7 +459,7 @@ let RFA_LBILIN_ON_PERM = prove
                 (real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->
                 real^N->(num->real^N)->real) G tf tg)` THEN
   ASM_SIMP_TAC[lbilin_RULES] THEN REPEAT STRIP_TAC THEN REWRITE_TAC[ltperm] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let RFA_LBILIN_ON_CONTR = prove
  (`!k p q (E:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
@@ -477,7 +477,7 @@ let RFA_LBILIN_ON_CONTR = prove
   ASM_SIMP_TAC[lbilin_RULES] THEN REPEAT STRIP_TAC THEN REWRITE_TAC[ltcontr] THEN
   MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `a:num` THEN STRIP_TAC THEN
   BETA_TAC THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `b:num` THEN
-  STRIP_TAC THEN BETA_TAC THEN AP_TERM_TAC THEN ASM_MESON_TAC[]);;
+  STRIP_TAC THEN BETA_TAC THEN AP_TERM_TAC THEN ASM_SMT_TAC[]);;
 
 let RFA_LBILIN_ON_ADD = prove
  (`!k p q (E1:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
@@ -503,7 +503,7 @@ let RFA_LBILIN_ON_ADD = prove
                 G tf tg y u` THEN
   CONJ_TAC THENL
    [ASM_SIMP_TAC[lbilin_RULES];
-    REPEAT STRIP_TAC THEN BETA_TAC THEN BINOP_TAC THEN ASM_MESON_TAC[]]);;
+    REPEAT STRIP_TAC THEN BETA_TAC THEN BINOP_TAC THEN ASM_SMT_TAC[]]);;
 
 let RFA_LBILIN_ON_CMUL = prove
  (`!k p q c (E:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
@@ -683,7 +683,7 @@ let RFA_METRIC_EXPAND = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(BETA_RULE(ISPECL [`(tf:real^N->(num->real^N)->real) y`; `i:num`;
                            `u:num->real^N`; `v:real^N`] LRG_SLOT_EXPAND)) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[ltensor_field]; DISCH_THEN SUBST1_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[ltensor_field]; DISCH_THEN SUBST1_TAC] THEN
   CONV_TAC(RAND_CONV(ONCE_REWRITE_CONV[SUM_SWAP_NUMSEG])) THEN
   MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `b:num` THEN STRIP_TAC THEN
   BETA_TAC THEN REWRITE_TAC[REAL_MUL_ASSOC; SUM_RMUL] THEN AP_THM_TAC THEN
@@ -889,7 +889,7 @@ let RFA_RICCI_IDENTITY_LB = prove
          RFA_RACT_LRM4) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
   USE_THEN "agree" MATCH_MP_TAC THEN EXISTS_TAC `U:real^N->bool` THEN
-  ASM_MESON_TAC[LRM4_TENSOR_FIELD]);;
+  ASM_SMT_TAC[LRM4_TENSOR_FIELD]);;
 
 (* ========================================================================= *)
 (* Substitution rules for lbilin_on: exchanging the arguments,               *)

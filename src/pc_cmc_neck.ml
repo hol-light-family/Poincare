@@ -600,7 +600,7 @@ let CMC_NREP_CLOSE1 = prove
   EXISTS_TAC `(rho / c) pow 2 * inv(rho pow 2) * mu * c pow 2` THEN CONJ_TAC THENL
    [MATCH_MP_TAC REAL_LE_LMUL THEN SIMP_TAC[REAL_LE_POW_2] THEN
     MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[REAL_LE_INV_EQ; REAL_LE_POW_2] THEN
-    ASM_MESON_TAC[REAL_LE_TRANS];
+    ASM_SMT_TAC[REAL_LE_TRANS];
     MATCH_MP_TAC REAL_EQ_IMP_LE THEN
     UNDISCH_TAC `&0 < c` THEN UNDISCH_TAC `&0 < rho` THEN CONV_TAC REAL_FIELD]);;
 
@@ -696,7 +696,7 @@ let CMC_NREP = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `eL:real`; `C:num->real`;
                  `w:real^2->real^K`; `y + rho % a:real^2`; `rho * R / &8`] CMC_REP_ONE) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `v:real^2->real^K` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `wan_dir (ball(y + rho % a,rho * R / &8)) (\x. (w:real^2->real^K) x - v x)
                 <= mu * c pow 2` ASSUME_TAC THENL
@@ -1375,7 +1375,7 @@ let CMC_OFFSET_NEAR = prove
      [MATCH_MP_TAC(SET_RULE `~((s:real^2->bool) = {}) ==> ?z. z IN s`) THEN DISCH_TAC THEN
       UNDISCH_TAC `&0 < measure(s:real^2->bool)` THEN
       ASM_REWRITE_TAC[MEASURE_EMPTY; REAL_LT_REFL];
-      ASM_MESON_TAC[NORM_POS_LE; REAL_LE_TRANS]];
+      ASM_SMT_TAC[NORM_POS_LE; REAL_LE_TRANS]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(\z. (V1:real^2->real^K) z - V2 z) IN lspace s (&2) /\
                 lnorm s (&2) (\z. V1 z - V2 z) <= sqrt(measure s) * (&2 * B)`
@@ -1437,7 +1437,7 @@ let CMC_OFFSET_NEAR = prove
   MP_TAC THENL
    [MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `(sqrt m + sqrt m) + sqrt(measure(s:real^2->bool)) * (&2 * B)` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[REAL_ADD_RDISTRIB] THEN
     SUBGOAL_THEN `(&2 * sqrt(m / measure(s:real^2->bool))) * sqrt(measure s) = sqrt m + sqrt m`
     SUBST1_TAC THENL
@@ -3110,10 +3110,10 @@ let CMC_B31_CYLAPPLY = prove
   REWRITE_TAC[REAL_MUL_LID; VECTOR_SUB_RZERO; REAL_LT_01] THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[REAL_EXP_POS_LE];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `x:real^2` THEN STRIP_TAC THEN
     SUBGOAL_THEN `(x:real^2) IN O` ASSUME_TAC THENL
      [FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET]) THEN ASM_REWRITE_TAC[IN_ELIM_THM];
@@ -3145,7 +3145,7 @@ let CMC_B31_CORE = prove
   ABBREV_TAC `A2 = {x:real^2 | exp(--(&2 * l)) <= norm x /\ norm x <= exp(&2 * l)}` THEN
   ABBREV_TAC `a0:real^2 = exp(--(&2 * l)) % basis 1` THEN
   SUBGOAL_THEN `(A2:real^2->bool) SUBSET cmc_cs l` ASSUME_TAC THENL
-   [EXPAND_TAC "A2" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "A2" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   (* offsets *)
   SUBGOAL_THEN `!a. a IN cmc_cs l
                     ==> ?M. !j. norm((P:num->real^2->real^K) j a - P j a0) <= M * c j`
@@ -3578,7 +3578,7 @@ let CMC_B31 = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN X_GEN_TAC `j:num` THEN
     USE_THEN "SEQ" (MP_TAC o SPEC `j:num`) THEN USE_THEN "RAT" (MP_TAC o SPEC `j:num`) THEN
-    SIMP_TAC[] THEN REPEAT STRIP_TAC THEN ASM_MESON_TAC[REAL_LE_TRANS];
+    SIMP_TAC[] THEN REPEAT STRIP_TAC THEN ASM_SMT_TAC[REAL_LE_TRANS];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `P:num->real^2->real^K` (X_CHOOSE_THEN
     `V:num->real^2->real^2->real^K` (LABEL_TAC "DAT"))) THEN

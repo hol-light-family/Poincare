@@ -119,7 +119,7 @@ let P2AL65_UPTO_SCALAR_LEFT = prove
      ==> c0 <= mfd_scalar atlas (g b) x`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `c = chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A)` THEN STRIP_TAC THEN
@@ -172,7 +172,7 @@ let P2AL65_KSOL_SCALAR_LE0 = prove
   SUBGOAL_THEN `rfs_flow_upto (top,atlas) (t - &1) (&0) (g:real->B->real^3^3)` ASSUME_TAC THENL
    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) (t - &1) (&0) (g:real->B->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   MATCH_MP_TAC P2AL65_UPTO_SCALAR_LEFT THEN
   MAP_EVERY EXISTS_TAC [`top:B topology`; `t - &1`; `t:real`] THEN
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `u:real` THEN STRIP_TAC THEN
@@ -382,7 +382,7 @@ let P2AL65_P3_SUBSEQ = prove
    [GEN_TAC THEN MATCH_MP_TAC SUBSET_TRANS THEN
     EXISTS_TAC `(top:B topology) closure_of (W:num->B->bool) k` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CLOSURE_OF_SUBSET THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP P2B_EXHAUST_MONO) THEN
   SUBGOAL_THEN `!m n. m <= n ==> (ts:num->real) m <= ts n` ASSUME_TAC THENL
@@ -397,7 +397,7 @@ let P2AL65_P3_SUBSEQ = prove
     REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN X_GEN_TAC `y:B` THEN
     EQ_TAC THENL
      [DISCH_THEN(X_CHOOSE_THEN `s:B->bool` (CONJUNCTS_THEN2 (X_CHOOSE_TAC `k:num`) MP_TAC)) THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       DISCH_TAC THEN
       SUBGOAL_THEN `(y:B) IN UNIONS {(W:num->B->bool) k | k IN (:num)}` MP_TAC THENL
        [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -406,7 +406,7 @@ let P2AL65_P3_SUBSEQ = prove
       ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
       EXISTS_TAC `(W:num->B->bool) ((sub:num->num) k)` THEN
       CONJ_TAC THENL [EXISTS_TAC `k:num` THEN REWRITE_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[SUBSET]];
+      ASM_SMT_TAC[SUBSET]];
     X_GEN_TAC `k:num` THEN ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `SUC((sub:num->num) k)` THEN
     ASM_REWRITE_TAC[] THEN ARITH_TAC;
@@ -743,7 +743,7 @@ let P2AL65_SLIM_BASIC = prove
   SUBGOAL_THEN `hausdorff_space (top':B topology) /\
                 smooth_manifold_atlas top' (atlas':((B->bool)#(B->real^3))->bool) /\
                 (xl:B) IN topspace top' /\ (!k. (phi:num->B->B) k xl = x k)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [X_GEN_TAC `n:num` THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `n:num` o check (fun th ->
@@ -949,7 +949,7 @@ let P2AL65_SLIM_LOCAL = prove
   MAP_EVERY X_GEN_TAC [`s:real`; `y:B`] THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:B) IN topspace top'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`kappa:real`; `top:num->B topology`; `atlas:num->((B->bool)#(B->real^3))->bool`;
                  `g:num->real->B->real^3^3`; `x:num->B`; `Q:num->real`; `top':B topology`;
                  `atlas':((B->bool)#(B->real^3))->bool`; `g':real->B->real^3^3`; `xl:B`;
@@ -1094,7 +1094,7 @@ let P2AL65_BG_NC = prove
     mfd_ball (top,atlas) (g(&0)) q ((A + &2) * rho)` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; mfd_ball; IN_ELIM_THM] THEN X_GEN_TAC `z:B` THEN STRIP_TAC THEN
     SUBGOAL_THEN `(z:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     SUBGOAL_THEN `mfd_joinable (top,atlas:((B->bool)#(B->real^3))->bool) (q:B) z /\
                   mfd_joinable (top,atlas) q x0`
     STRIP_ASSUME_TAC THENL
@@ -1734,7 +1734,7 @@ let P2AL65_SMALL_NC = prove
     REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE];
+    ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `v0:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `riemannian_metric atlas ((g:real->B->real^3^3)(&0))` ASSUME_TAC THENL

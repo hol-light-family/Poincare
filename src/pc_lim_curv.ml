@@ -86,7 +86,7 @@ let LIM_POINT_CURV = prove
                 metric_field s0 (Lp:real^3->real^3^3)`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `open (IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+     [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     SUBGOAL_THEN `open (s0:real^3->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "s0" THEN MATCH_MP_TAC OPEN_INTER THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `metric_field s0 (Lp:real^3->real^3^3)` ASSUME_TAC THENL
@@ -223,7 +223,7 @@ X_GEN_TAC `alpha:real` THEN DISCH_TAC THEN
         can (find_term (fun t -> is_const t && fst(dest_const t) = "riemannian_metric"))
             (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_vtop")) (concl th))) THEN
-      ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;

@@ -700,7 +700,7 @@ let P4_FINITE_EXTINCTION_FROM_WIDTH = prove
     `iota:A->A+num#num#real^3`; `iota':A+num#num#real^3->A`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `rfs_history_ok (hs:(A+num#num#real^3)rfs_history)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_controlled]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_controlled]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `hs:(A+num#num#real^3)rfs_history`; `iota:A->A+num#num#real^3`;
                  `iota':A+num#num#real^3->A`] RFS_INITIAL_STAGE) THEN

@@ -157,7 +157,7 @@ let P2B_SOLITON_CLASS_ROUTE = prove
                        `g:real->B->real^3^3`; `f:real->B->real`] THEN
   DISCH_TAC THEN
   SUBGOAL_THEN `p2b_ancflow kappa (top,atlas) (g:real->B->real^3^3) (&1)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2b_sflow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2b_sflow]; ALL_TAC] THEN
   SUBGOAL_THEN `!s. s < &1 ==> ?K. !x. x IN topspace top
                                        ==> mfd_rm_norm atlas ((g:real->B->real^3^3) s) x <= K`
   ASSUME_TAC THENL
@@ -166,7 +166,7 @@ let P2B_SOLITON_CLASS_ROUTE = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC P2BSK_KSOL_SHIFT THEN EXISTS_TAC `&1` THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[p2b_ancflow]; REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[p2b_ancflow]; REAL_ARITH_TAC];
     USE_THEN "t942" MATCH_MP_TAC THEN
     MAP_EVERY EXISTS_TAC [`kappa:real`; `f:real->B->real`] THEN ASM_REWRITE_TAC[]]);;
 
@@ -486,7 +486,7 @@ let P2B_THM_9_42F_ROUTE = prove
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ ~(x = &0) ==> &0 < x`) THEN
     CONJ_TAC THENL
      [USE_THEN "sec" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* Prop 9.46 on the shrinker slice 2 g(1/2): compactness *)
   USE_THEN "sm" (MP_TAC o SPEC `&1 / &2`) THEN
@@ -521,7 +521,7 @@ let P2B_THM_9_42F_ROUTE = prove
       USE_THEN "pos" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC P2BSK_NONCOLL_SCALE THEN REWRITE_TAC[ETA_AX] THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC P2BSK_SLICE_NONCOLL THEN EXISTS_TAC `&1` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[p2b_ancflow]; REAL_ARITH_TAC]];
+      CONJ_TAC THENL [ASM_SMT_TAC[p2b_ancflow]; REAL_ARITH_TAC]];
     ALL_TAC] THEN
   SUBGOAL_THEN `compact_space (top:B topology)` ASSUME_TAC THENL
    [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
@@ -556,7 +556,7 @@ let P2B_THM_9_42F_ROUTE = prove
     REPEAT STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ ~(x = &0) ==> &0 < x`) THEN
     CONJ_TAC THENL
      [USE_THEN "sec" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
-      ASM_MESON_TAC[]]]);;
+      ASM_SMT_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Static necks pass from a flow limit at time 0                            *)
@@ -1244,7 +1244,7 @@ let P2BSK_COR_9_53_CORE = prove
       MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                      `(g:real->B->real^3^3) s`; `p:B`; `&1`] MFD_BALL_OPEN) THEN
       ASM_SIMP_TAC[OPEN_IN_SUBSET];
-      ASM_MESON_TAC[REAL_ABS_LE; REAL_LE_TRANS]];
+      ASM_SMT_TAC[REAL_ABS_LE; REAL_LE_TRANS]];
     ALL_TAC] THEN
   (* the points pp k *)
   SUBGOAL_THEN `?pp. (!k. pp k IN topspace top) /\

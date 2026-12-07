@@ -272,7 +272,7 @@ let P2BKS_PRIM_PARAM_DERIV = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[p2bkg_prim] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(psi:real^3->A) y IN V` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(psi:real^3->A) y IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `(psi:real^3->A) y`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -298,7 +298,7 @@ let P2BKS_PRIM_PARAM_DERIV = prove
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(\z. SND (c:(A->bool)#(A->real^3)) ((psi:real^3->A) z)) differentiable at y`
-  ASSUME_TAC THENL [REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_SIMP_TAC[P2BPC_PULL_DOT] THEN
   ABBREV_TAC `D = frechet_derivative (\z. SND (c:(A->bool)#(A->real^3)) ((psi:real^3->A) z)) (at y)` THEN
   SUBGOAL_THEN
@@ -635,14 +635,14 @@ let P2BKS_PFORM_COMPOSE = prove
   ASSUME_TAC THENL
    [REWRITE_TAC[mfd_differential] THEN MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN
     SUBGOAL_THEN `(p:real^3->B) y IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `(p:real^3->B) y`]
                   CHART_AT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(phi:B->A) ((p:real^3->B) y) IN topspace top1` ASSUME_TAC THENL
      [UNDISCH_TAC `continuous_map (subtopology top W,top1) (phi:B->A)` THEN
       REWRITE_TAC[CONTINUOUS_MAP; SUBSET; FORALL_IN_IMAGE; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top1:A topology`; `atlas1:((A->bool)#(A->real^3))->bool`;
                    `(phi:B->A) ((p:real^3->B) y)`] CHART_AT) THEN
@@ -739,14 +739,14 @@ let P2BKS_PFORM_CLOSE_POINT = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top (W:B->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(p:real^3->B) y IN W` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(p:real^3->B) y IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(phi:B->A) ((p:real^3->B) y) IN topspace top1` ASSUME_TAC THENL
    [UNDISCH_TAC `continuous_map (subtopology top W,top1) (phi:B->A)` THEN
     REWRITE_TAC[CONTINUOUS_MAP; SUBSET; FORALL_IN_IMAGE; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `(p:real^3->B) y`]
                 CHART_AT) THEN
@@ -1322,7 +1322,7 @@ let P2BKS_SHELLS_FROM_LIMIT = prove
   USE_THEN "qz" (MP_TAC o C MATCH_MP (ASSUME `&0 < q0`)) THEN
   DISCH_THEN(X_CHOOSE_THEN `n3:num` (LABEL_TAC "qn")) THEN
   SUBGOAL_THEN `!n. n <= (sub:num->num) n` ASSUME_TAC THENL
-   [MATCH_MP_TAC MONOTONE_BIGGER THEN ASM_MESON_TAC[p3_subseq]; ALL_TAC] THEN
+   [MATCH_MP_TAC MONOTONE_BIGGER THEN ASM_SMT_TAC[p3_subseq]; ALL_TAC] THEN
   ABBREV_TAC `N = n1 + n2 + n3:num` THEN
   SUBGOAL_THEN `N <= (sub:num->num) N` ASSUME_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `k = (sub:num->num) N` THEN

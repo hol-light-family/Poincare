@@ -119,7 +119,7 @@ let P3E_ORIENTABLE_COMPONENTS = prove
       ANTS_TAC THENL [ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER]; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_THEN `U:A->bool` (X_CHOOSE_THEN `phi:A->real^3`
         STRIP_ASSUME_TAC)) THEN
-      MAP_EVERY EXISTS_TAC [`U:A->bool`; `phi:A->real^3`] THEN ASM_MESON_TAC[];
+      MAP_EVERY EXISTS_TAC [`U:A->bool`; `phi:A->real^3`] THEN ASM_SMT_TAC[];
       MAP_EVERY X_GEN_TAC [`U:A->bool`; `phi:A->real^3`; `V:A->bool`; `psi:A->real^3`] THEN
       DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `C:A->bool` STRIP_ASSUME_TAC)
                                  (X_CHOOSE_THEN `C':A->bool` STRIP_ASSUME_TAC)) THEN
@@ -146,14 +146,14 @@ let P3E_ORIENTABLE_COMPONENTS = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [(* atlas UNION A' *)
     REWRITE_TAC[smooth_manifold_atlas; IN_UNION] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[smooth_manifold_atlas];
-      ASM_MESON_TAC[smooth_manifold_atlas];
+     [ASM_SMT_TAC[smooth_manifold_atlas];
+      ASM_SMT_TAC[smooth_manifold_atlas];
       ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`U:A->bool`; `phi:A->real^3`; `V:A->bool`; `psi:A->real^3`] THEN
     ASM_CASES_TAC `((U:A->bool),(phi:A->real^3)) IN atlas` THEN
     ASM_CASES_TAC `((V:A->bool),(psi:A->real^3)) IN atlas` THEN
     ASM_REWRITE_TAC[] THENL
-     [ASM_MESON_TAC[smooth_manifold_atlas];
+     [ASM_SMT_TAC[smooth_manifold_atlas];
       DISCH_THEN(X_CHOOSE_THEN `C:A->bool` STRIP_ASSUME_TAC) THEN
       USE_THEN "CH" (MP_TAC o SPECL [`V:A->bool`; `psi:A->real^3`; `C:A->bool`]) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -180,7 +180,7 @@ let P3E_ORIENTABLE_COMPONENTS = prove
                       ALL_TAC] THEN
       SUBGOAL_THEN `(U:A->bool) INTER (V INTER C) = U INTER V` SUBST1_TAC THENL
        [ASM SET_TAC[]; REWRITE_TAC[]];
-      ASM_MESON_TAC[smooth_manifold_atlas]];
+      ASM_SMT_TAC[smooth_manifold_atlas]];
     (* A' is oriented *)
     REWRITE_TAC[mfd_oriented_atlas; FORALL_PAIR_THM] THEN
     MAP_EVERY X_GEN_TAC [`U:A->bool`; `phi:A->real^3`; `V:A->bool`; `psi:A->real^3`;

@@ -394,7 +394,7 @@ let CMR_VARIATION_W12 = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPEC `\y. closest_point S ((u:real^3->real^K) y + e % phi y)` CMT_REXT_WD_AE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[smooth_map_on]; SIMP_TAC[wan_s2_w12]]);;
+  ANTS_TAC THENL [ASM_SMT_TAC[smooth_map_on]; SIMP_TAC[wan_s2_w12]]);;
 
 let CMR_FV = prove
  (`!S (G:real^K->real^K^K) d (u:real^3->real^K) (phi:real^3->real^K).
@@ -442,7 +442,7 @@ let CMR_FV = prove
     [MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
      ASM_SIMP_TAC[SUBSET_UNIV; CMR_SPHERE_CHART_SMOOTH; ORTHOGONAL_MATRIX_ID];
      X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-     ASM_MESON_TAC[CMR_CAPMAP_FACTS; ORTHOGONAL_MATRIX_ID]]));;
+     ASM_SMT_TAC[CMR_CAPMAP_FACTS; ORTHOGONAL_MATRIX_ID]]));;
 
 
 (* ========================================================================= *)
@@ -550,7 +550,7 @@ let CMR_FVC_ADD = prove
                 (!x. (v:real^2->real^K) x IN S)`
   STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["v"; "p1"; "p2"] THEN ASM_SIMP_TAC[CMR_SPHERE_CHART_SMOOTH] THEN
-    GEN_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[CMR_CAPMAP_FACTS];
+    GEN_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[CMR_CAPMAP_FACTS];
     ALL_TAC] THEN
   SUBGOAL_THEN `(\x. (phi1:real^3->real^K)(cm_capmap (Q:real^3^3) x) +
                      (phi2:real^3->real^K)(cm_capmap Q x)) =
@@ -573,9 +573,9 @@ let CMR_FVC_ADD = prove
     SUBST1_TAC THENL
      [REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `y:real^2` THEN
       MATCH_MP_TAC PARTIAL_DERIVATIVE_ADD THEN
-      ASM_MESON_TAC[SMOOTH_MAP_ON_DIFFERENTIABLE; OPEN_UNIV; IN_UNIV];
+      ASM_SMT_TAC[SMOOTH_MAP_ON_DIFFERENTIABLE; OPEN_UNIV; IN_UNIV];
       ALL_TAC] THEN
-    MATCH_MP_TAC CMR_LD_ADD THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC CMR_LD_ADD THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC INTEGRAL_ADD THEN CONJ_TAC THEN
   MATCH_MP_TAC CMR_FVC_TERM_INTEGRABLE THEN EXISTS_TAC `d:real` THEN
@@ -651,7 +651,7 @@ let CMR_FV_LOCAL = prove
      [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `sphere(vec 0:real^3,&1)`)) (concl th) &&
         can (find_term ((=) `S:real^K->bool`)) (concl th))) THEN
-      ASM_MESON_TAC[CMR_CAPMAP_FACTS];
+      ASM_SMT_TAC[CMR_CAPMAP_FACTS];
       ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   GEN_REWRITE_TAC LAND_CONV [REAL_ARITH `&0 = &0 + &0`] THEN
@@ -788,7 +788,7 @@ let CMR_S2_PARTITION = prove
       can (find_term ((=) `kf:real^3->num`)) (concl th))) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `orthogonal_matrix((Q:num->real^3^3)(kf(y:real^3)))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP CMR_CAPMAP_FACTS) THEN
     EXPAND_TAC "U" THEN REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_OPEN_PREIMAGE THEN
@@ -802,9 +802,9 @@ let CMR_S2_PARTITION = prove
     REWRITE_TAC[IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [UNDISCH_TAC `(y:real^3) IN sphere(vec 0,&1)` THEN
       REWRITE_TAC[IN_SPHERE_0] THEN CONV_TAC NORM_ARITH;
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       SUBGOAL_THEN `cmr_chart ((Q:num->real^3^3)(kf(y:real^3))) y = (xf:real^3->real^2) y`
-      SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[CENTRE_IN_BALL] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MP_TAC(ISPEC `sphere(vec 0:real^3,&1)` COMPACT_IMP_HEINE_BOREL) THEN
@@ -812,7 +812,7 @@ let CMR_S2_PARTITION = prove
   DISCH_THEN(MP_TAC o SPEC `IMAGE (U:real^3->real^3->bool) (sphere(vec 0,&1))`) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FORALL_IN_IMAGE] THEN REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `f':(real^3->bool)->bool` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`U:real^3->real^3->bool`; `sphere(vec 0:real^3,&1)`;
@@ -834,9 +834,9 @@ let CMR_S2_PARTITION = prove
      [UNDISCH_TAC `(t:real^3->bool) SUBSET sphere(vec 0,&1)` THEN
       UNDISCH_TAC `(t:real^3->bool) = IMAGE (g:num->real^3) (1..m)` THEN
       DISCH_THEN SUBST1_TAC THEN
-      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_NUMSEG] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_NUMSEG] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!l. 1 <= l /\ l <= m
@@ -858,7 +858,7 @@ let CMR_S2_PARTITION = prove
    `!y. y IN sphere(vec 0,&1) ==> &0 < sum(1..m) (\l. (beta:num->real^3->real) l y)`
   ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN MATCH_MP_TAC SUM_POS_LT THEN
-    REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `sphere(vec 0:real^3,&1) SUBSET UNIONS f'` THEN
     ASM_REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN
     DISCH_THEN(MP_TAC o SPEC `y:real^3`) THEN ASM_REWRITE_TAC[IN_NUMSEG] THEN
@@ -913,9 +913,9 @@ let CMR_S2_PARTITION = prove
       SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; wan_rext; LIFT_DROP]; ALL_TAC] THEN
       MATCH_MP_TAC SMOOTH_MAP_ON_LIFT_DIV THEN REWRITE_TAC[OPEN_NONZERO] THEN
       REPEAT CONJ_TAC THENL
-       [REWRITE_TAC[ETA_AX] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[ETA_AX] THEN ASM_SMT_TAC[];
         MATCH_MP_TAC SMOOTH_MAP_ON_LIFT_SUM THEN
-        REWRITE_TAC[OPEN_NONZERO; FINITE_NUMSEG; IN_NUMSEG; ETA_AX] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[OPEN_NONZERO; FINITE_NUMSEG; IN_NUMSEG; ETA_AX] THEN ASM_SMT_TAC[];
         REWRITE_TAC[IN_ELIM_THM; LIFT_DROP; wan_rext] THEN X_GEN_TAC `z:real^3` THEN
         DISCH_TAC THEN MATCH_MP_TAC REAL_LT_IMP_NZ THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
         ASM_SIMP_TAC[SMT_NORMALIZE_SPHERE]];
@@ -975,7 +975,7 @@ let CMR_FV_VSUM = prove
      ==> cmr_fv S G u (\y. vsum(1..m) (\l. f l y)) = sum(1..m) (\l. cmr_fv S G u (f l))`,
   REPLICATE_TAC 5 GEN_TAC THEN INDUCT_TAC THENL
    [REWRITE_TAC[VSUM_CLAUSES_NUMSEG; SUM_CLAUSES_NUMSEG; ARITH] THEN
-    MESON_TAC[CMR_FV_ZERO];
+    SMT_TAC[CMR_FV_ZERO];
     ALL_TAC] THEN
   STRIP_TAC THEN
   REWRITE_TAC[VSUM_CLAUSES_NUMSEG; SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC m`] THEN
@@ -1023,14 +1023,14 @@ let CMR_SHARMONIC_FROM_CAPS = prove
     DISCH_THEN(X_CHOOSE_THEN `k:num` (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
       (X_CHOOSE_THEN `x:real^2` STRIP_ASSUME_TAC)))) THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `k:num`) THEN ASM_REWRITE_TAC[cm_harmonic] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[cm_sharmonic] THEN X_GEN_TAC `phi:real^3->real^K` THEN DISCH_TAC THEN
   SUBGOAL_THEN `cmr_fv S G (u:real^3->real^K) phi = &0` (fun th ->
     MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `u:real^3->real^K`;
                    `phi:real^3->real^K`] CMR_FV) THEN ASM_REWRITE_TAC[th]) THEN
   MP_TAC(ISPECL [`n:num`; `Q:num->real^3^3`; `D:num->real^2->bool`] CMR_S2_PARTITION) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
   MAP_EVERY X_GEN_TAC [`m:num`; `kk:num->num`; `c:num->real^2`; `r:num->real`;
                        `chi:num->real^3->real`] THEN

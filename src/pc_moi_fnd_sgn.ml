@@ -475,7 +475,7 @@ let MOI_FSTR_TRI_EQ = prove
     ASM_REWRITE_TAC[] THEN MESON_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN
-  DISCH_THEN(MP_TAC o SPEC `c:real^N`) THEN ASM_MESON_TAC[]);;
+  DISCH_THEN(MP_TAC o SPEC `c:real^N`) THEN ASM_SMT_TAC[]);;
 
 (* Points of a triangle lie in its plane. *)
 let MOI_FSTR_TRI_PLANE = prove
@@ -642,7 +642,7 @@ let MOI_FSTR_RELINT_FLAT = prove
   SUBGOAL_THEN `(tau INTER s:real^3->bool) face_of tau /\ (tau INTER s) face_of s`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `lf_simplicial_complex (m:(real^3->bool)->bool)` THEN
-    REWRITE_TAC[lf_simplicial_complex] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[lf_simplicial_complex] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `tau INTER s:real^3->bool = tau` ASSUME_TAC THENL
    [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
@@ -738,7 +738,7 @@ let MOI_FSTR_EDGE_PAGES = prove
   SUBGOAL_THEN `(e0 INTER s:real^3->bool) face_of e0 /\ (e0 INTER s) face_of s`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `lf_simplicial_complex (m:(real^3->bool)->bool)` THEN
-    REWRITE_TAC[lf_simplicial_complex] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[lf_simplicial_complex] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `e0 INTER s:real^3->bool = e0` ASSUME_TAC THENL
    [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
@@ -755,8 +755,8 @@ let MOI_FSTR_EDGE_PAGES = prove
         REWRITE_TAC[lf_simplicial_complex] THEN
         DISCH_THEN(MP_TAC o SPEC `s:real^3->bool` o CONJUNCT1) THEN
         ASM_REWRITE_TAC[] THEN MESON_TAC[SIMPLEX_IMP_CONVEX];
-        ASM_MESON_TAC[];
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[];
+        ASM_SMT_TAC[]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`m:(real^3->bool)->bool`; `s:real^3->bool`] MOI_FSA_CM_DIM) THEN
     ASM_REWRITE_TAC[] THEN INT_ARITH_TAC;
@@ -774,7 +774,7 @@ let MOI_FSTR_EDGE_PAGES = prove
       ASM_REWRITE_TAC[];
       ASM_REWRITE_TAC[IN_ELIM_THM] THEN ASM SET_TAC[]];
     ALL_TAC] THEN
-  STRIP_TAC THEN ASM_MESON_TAC[]);;
+  STRIP_TAC THEN ASM_SMT_TAC[]);;
 
 (* The page of one triangle at an edge is not on the page of the other. *)
 let MOI_FSTR_SEPARATE_PAGES = prove
@@ -848,7 +848,7 @@ let MOI_FSTR_SEPARATE_PAGES = prove
   SUBGOAL_THEN `(tau INTER tau':real^3->bool) face_of tau /\ (tau INTER tau') face_of tau'`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `lf_simplicial_complex (m:(real^3->bool)->bool)` THEN
-    REWRITE_TAC[lf_simplicial_complex] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[lf_simplicial_complex] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `tau INTER tau':real^3->bool = tau'` ASSUME_TAC THENL
    [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
@@ -856,7 +856,7 @@ let MOI_FSTR_SEPARATE_PAGES = prove
       FACE_OF_DISJOINT_RELATIVE_INTERIOR) THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `y + l % (c' - y) IN (tau':real^3->bool)` MP_TAC THENL
-     [ASM_MESON_TAC[SUBSET; RELATIVE_INTERIOR_SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET; RELATIVE_INTERIOR_SUBSET]; ALL_TAC] THEN
     UNDISCH_TAC `y + l % (c' - y) IN relative_interior (tau':real^3->bool)` THEN
     UNDISCH_TAC `y + l % (c' - y) IN (tau:real^3->bool)` THEN SET_TAC[];
     ALL_TAC] THEN
@@ -866,7 +866,7 @@ let MOI_FSTR_SEPARATE_PAGES = prove
     ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
        [EXPAND_TAC "tau" THEN REWRITE_TAC[CONVEX_CONVEX_HULL];
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ASM_MESON_TAC[]];
       ASM_REWRITE_TAC[] THEN INT_ARITH_TAC];
     ALL_TAC] THEN
@@ -1022,7 +1022,7 @@ let MOI_FSTR_POSN_UNIFORM = prove
     SUBGOAL_THEN `n dot (x - a:real^3) = &0 /\ n dot (y - a:real^3) = &0`
     STRIP_ASSUME_TAC THENL
      [CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-      ASM_MESON_TAC[SUBSET; RELATIVE_INTERIOR_SUBSET];
+      ASM_SMT_TAC[SUBSET; RELATIVE_INTERIOR_SUBSET];
       ALL_TAC] THEN
     FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC) THENL
      [(* alternative 1 at a: every point near a has its half-ball in D *)
@@ -1390,14 +1390,14 @@ let MOI_FSTR_SECTOR_SIDES = prove
                             (moi_fstr_perp (b - a) (c - a)) (z - y)} SUBSET D)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (m:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold]; ALL_TAC] THEN
   MP_TAC(ISPECL [`m:(real^3->bool)->bool`; `a:real^3`; `b:real^3`; `c:real^3`; `c':real^3`]
     MOI_FSTR_EDGE_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   UNDISCH_TAC `moi_fstr_sides (UNIONS m) (v:real^3) r D E` THEN
   REWRITE_TAC[moi_fstr_sides] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:real^3) IN segment[a,b]` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET; SEGMENT_OPEN_SUBSET_CLOSED]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET; SEGMENT_OPEN_SUBSET_CLOSED]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:real^3) IN UNIONS m` ASSUME_TAC THENL
    [REWRITE_TAC[IN_UNIONS] THEN EXISTS_TAC `convex hull {a:real^3,b,c}` THEN
     ASM_REWRITE_TAC[] THEN
@@ -1406,7 +1406,7 @@ let MOI_FSTR_SECTOR_SIDES = prove
       ASM SET_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(y:real^3) IN ball(v,r)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET; CENTRE_IN_BALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET; CENTRE_IN_BALL]; ALL_TAC] THEN
   (* points of the sectors are off the surface *)
   SUBGOAL_THEN
    `!z:real^3. z IN ball(y,rho) /\
@@ -1624,7 +1624,7 @@ let MOI_FSTR_SG_EDGE = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC HULL_INC THEN ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < r /\ DISJOINT (D:real^3->bool) E` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_fstr_sides]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_fstr_sides]; ALL_TAC] THEN
   MP_TAC(ISPECL [`a:real^3`; `b:real^3`; `v:real^3`; `r:real`] MOI_FSTR_SEG_NEAR) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC) THEN

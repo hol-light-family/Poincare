@@ -298,11 +298,11 @@ let SCHWARZ_PARTIAL_DERIVATIVES = prove
    [SUBGOAL_THEN `(x + s' % basis i + t % basis j:real^N) IN s`
       ASSUME_TAC THENL
     [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     SUBGOAL_THEN `(x + s' % basis i + t % basis j:real^N) IN s`
       ASSUME_TAC THENL
     [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[]];
+    ASM_SMT_TAC[]];
    ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `c1:real`
     (X_CHOOSE_THEN `c2:real` STRIP_ASSUME_TAC)) THEN
@@ -317,14 +317,14 @@ let SCHWARZ_PARTIAL_DERIVATIVES = prove
                     x + t % basis i + s' % basis j:real^N` SUBST1_TAC THENL
      [VECTOR_ARITH_TAC;
       FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
-     ASM_MESON_TAC[]];
+     ASM_SMT_TAC[]];
     SUBGOAL_THEN `(x + s' % basis j + t % basis i:real^N) IN s`
       ASSUME_TAC THENL
     [SUBGOAL_THEN `x + s' % basis j + t % basis i =
                     x + t % basis i + s' % basis j:real^N` SUBST1_TAC THENL
      [VECTOR_ARITH_TAC;
       FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
-     ASM_MESON_TAC[]]];
+     ASM_SMT_TAC[]]];
    ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d1':real`
     (X_CHOOSE_THEN `d2':real` STRIP_ASSUME_TAC)) THEN
@@ -353,8 +353,8 @@ let SCHWARZ_PARTIAL_DERIVATIVES = prove
       f (x + h % basis j + h % basis i) -
         f (x + h % basis j) -
       f (x + h % basis i) + f x:real^1`
-      MP_TAC THENL [VECTOR_ARITH_TAC; ASM_MESON_TAC[]];
-    ASM_MESON_TAC[VECTOR_MUL_LCANCEL]];
+      MP_TAC THENL [VECTOR_ARITH_TAC; ASM_SMT_TAC[]];
+    ASM_SMT_TAC[VECTOR_MUL_LCANCEL]];
    ALL_TAC] THEN
   (* Get distance bound for Di at c1,c2 *)
   SUBGOAL_THEN
@@ -403,7 +403,7 @@ let SCHWARZ_PARTIAL_DERIVATIVES = prove
   [SUBGOAL_THEN
      `Di = (\z:real^N. frechet_derivative (f:real^N->real^1)
                          (at z) (basis i))`
-     SUBST1_TAC THENL [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]];
+     SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]];
    ALL_TAC] THEN
   SUBGOAL_THEN
     `frechet_derivative (Dj:real^N->real^1)
@@ -412,7 +412,7 @@ let SCHWARZ_PARTIAL_DERIVATIVES = prove
   [SUBGOAL_THEN
      `Dj = (\z:real^N. frechet_derivative (f:real^N->real^1)
                          (at z) (basis j))`
-     SUBST1_TAC THENL [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]];
+     SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]];
    ALL_TAC] THEN
   (* Triangle inequality + contradiction *)
   MP_TAC(ASSUME
@@ -428,11 +428,11 @@ let SCHWARZ_PARTIAL_DERIVATIVES = prove
   SUBGOAL_THEN
     `dist(A:real^1, frechet_derivative (Di:real^N->real^1) (at x) (basis j))
        < e / &2`
-    ASSUME_TAC THENL [ASM_MESON_TAC[DIST_SYM]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[DIST_SYM]; ALL_TAC] THEN
   SUBGOAL_THEN
     `dist(A:real^1, frechet_derivative (Dj:real^N->real^1) (at x) (basis i))
        < e / &2`
-    ASSUME_TAC THENL [ASM_MESON_TAC[DIST_SYM]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[DIST_SYM]; ALL_TAC] THEN
   ASM_REAL_ARITH_TAC);;
 
 let continuously_differentiable = define
@@ -553,7 +553,7 @@ let CONTINUOUSLY_DIFFERENTIABLE_EQ_OPEN = prove
      `?f'. (!x:real^M. x IN s ==> ((f:real^M->real^N) has_derivative f' x)
             (at x)) /\
            !h. continuously_differentiable n s (\x. f' x h)` MP_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+     [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `f':real^M->real^M->real^N` THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
@@ -620,7 +620,7 @@ let CONTINUOUSLY_DIFFERENTIABLE_LINEAR_O = prove
      `?f'. (!x:real^M. x IN s ==> ((f:real^M->real^N) has_derivative f' x)
             (at x)) /\
            !h. continuously_differentiable n s (\x. f' x h)` MP_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+     [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `f':real^M->real^M->real^N`
       STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `(\x:real^M. (g:real^N->real^P) o
@@ -975,13 +975,13 @@ let CONTINUOUSLY_DIFFERENTIABLE_ADD_OPEN = prove
           (at x)) /\
          !h. continuously_differentiable n s (\x. f' x h)`
    STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?g'. (!x:real^M. x IN s ==> ((g:real^M->real^N) has_derivative g' x)
           (at x)) /\
          !h. continuously_differentiable n s (\x. g' x h)`
    STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
   EXISTS_TAC `(\x h:real^M.
     (f':real^M->real^M->real^N) x h + (g':real^M->real^M->real^N) x h)` THEN
   REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -1034,13 +1034,13 @@ let CONTINUOUSLY_DIFFERENTIABLE_BILINEAR_OPEN = prove
           (at x)) /\
          !h. continuously_differentiable n s (\x. f' x h)`
    STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?g'. (!x:real^M. x IN s ==> ((g:real^M->real^B) has_derivative g' x)
           (at x)) /\
          !h. continuously_differentiable n s (\x. g' x h)`
    STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
   EXISTS_TAC `(\x:real^M h:real^M.
     (b:real^A->real^B->real^C) ((f:real^M->real^A) x)
       ((g':real^M->real^M->real^B) x h) +
@@ -1107,20 +1107,20 @@ let CONTINUOUSLY_DIFFERENTIABLE_COMPOSE_OPEN = prove
           (at x)) /\
          !h. continuously_differentiable n s (\x. f' x h)`
    STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?g'. (!y:real^N. y IN t ==> ((g:real^N->real^P) has_derivative g' y)
           (at y)) /\
          !h. continuously_differentiable n t (\y. g' y h)`
    STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
   EXISTS_TAC `(\x:real^M.
     (g':real^N->real^N->real^P) ((f:real^M->real^N) x) o
     (f':real^M->real^M->real^N) x)` THEN
   REWRITE_TAC[] THEN
   SUBGOAL_THEN `!x:real^M. x IN s ==> linear((g':real^N->real^N->real^P)
     ((f:real^M->real^N) x))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative_at; SUBSET; IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative_at; SUBSET; IN_IMAGE]; ALL_TAC] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
     MATCH_MP_TAC DIFF_CHAIN_AT THEN ASM_SIMP_TAC[] THEN
@@ -1439,8 +1439,8 @@ let DIFFEOMORPHISM_ON_COMPOSE = prove
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[IMAGE_o] THEN ASM_MESON_TAC[];
     ASM_REWRITE_TAC[IMAGE_o] THEN ASM_MESON_TAC[];
-    REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[IN_IMAGE; EXTENSION];
-    REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[IN_IMAGE; EXTENSION];
+    REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[IN_IMAGE; EXTENSION];
+    REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[IN_IMAGE; EXTENSION];
     MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
     EXISTS_TAC `t:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
     ASM_MESON_TAC[SUBSET_REFL];
@@ -1895,12 +1895,12 @@ let SMOOTH_INVERSE_FUNCTION_THEOREM = prove
    [REWRITE_TAC[smooth_map_on] THEN GEN_TAC THEN
     MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_SUBSET THEN
     EXISTS_TAC `s:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[smooth_map_on]; ALL_TAC] THEN
+    ASM_SMT_TAC[smooth_map_on]; ALL_TAC] THEN
   REWRITE_TAC[smooth_map_on] THEN INDUCT_TAC THENL
    [REWRITE_TAC[CONTINUOUSLY_DIFFERENTIABLE_0] THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   ASM_SIMP_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN] THEN
   EXISTS_TAC `g':real^N->real^N->real^N` THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   X_GEN_TAC `h:real^N` THEN
   SUBGOAL_THEN `!y:real^N. y IN u ==>
     ~(det(matrix(frechet_derivative (f:real^N->real^N) (at (g y)))) = &0)`
@@ -1912,14 +1912,14 @@ let SMOOTH_INVERSE_FUNCTION_THEOREM = prove
       linear(frechet_derivative (f:real^N->real^N) (at (g y)))`
       STRIP_ASSUME_TAC THENL
      [CONJ_TAC THENL
-       [ASM_MESON_TAC[HAS_DERIVATIVE_LINEAR; has_derivative];
+       [ASM_SMT_TAC[HAS_DERIVATIVE_LINEAR; has_derivative];
         SUBGOAL_THEN `(g:real^N->real^N) y IN t` MP_TAC THENL
          [ASM SET_TAC[]; ALL_TAC] THEN
-        ASM_MESON_TAC[HAS_DERIVATIVE_LINEAR; has_derivative]]; ALL_TAC] THEN
+        ASM_SMT_TAC[HAS_DERIVATIVE_LINEAR; has_derivative]]; ALL_TAC] THEN
     ASM_SIMP_TAC[GSYM MATRIX_COMPOSE] THEN
     SUBGOAL_THEN `(g':real^N->real^N->real^N) y o
       frechet_derivative (f:real^N->real^N) (at (g y)) = I` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[MATRIX_I]; ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^N. y IN u ==>
     g' y (h:real^N) =
@@ -1930,10 +1930,10 @@ let SMOOTH_INVERSE_FUNCTION_THEOREM = prove
       linear(frechet_derivative (f:real^N->real^N) (at (g y)))`
       STRIP_ASSUME_TAC THENL
      [CONJ_TAC THENL
-       [ASM_MESON_TAC[HAS_DERIVATIVE_LINEAR; has_derivative];
+       [ASM_SMT_TAC[HAS_DERIVATIVE_LINEAR; has_derivative];
         SUBGOAL_THEN `(g:real^N->real^N) y IN t` MP_TAC THENL
          [ASM SET_TAC[]; ALL_TAC] THEN
-        ASM_MESON_TAC[HAS_DERIVATIVE_LINEAR; has_derivative]]; ALL_TAC] THEN
+        ASM_SMT_TAC[HAS_DERIVATIVE_LINEAR; has_derivative]]; ALL_TAC] THEN
     SUBGOAL_THEN
       `matrix_inv(matrix(frechet_derivative (f:real^N->real^N) (at (g y)))) =
        matrix((g':real^N->real^N->real^N) y)` SUBST1_TAC THENL
@@ -1941,7 +1941,7 @@ let SMOOTH_INVERSE_FUNCTION_THEOREM = prove
       ASM_SIMP_TAC[GSYM MATRIX_COMPOSE] THEN
       SUBGOAL_THEN `frechet_derivative (f:real^N->real^N) (at (g y)) o
         (g':real^N->real^N->real^N) y = I` SUBST1_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[MATRIX_I]; ALL_TAC] THEN
     ASM_SIMP_TAC[MATRIX_WORKS]; ALL_TAC] THEN
   MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_EQ_OPEN THEN
@@ -2041,7 +2041,7 @@ let CONTINUOUSLY_DIFFERENTIABLE_LOCAL_OPEN = prove
                 (at y)) /\
                (!h:real^M. continuously_differentiable n t (\y. f' y h))`
         MP_TAC THENL
-         [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
+         [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_WITHIN_OPEN]; ALL_TAC] THEN
         STRIP_TAC THEN
         MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_EQ_OPEN THEN
         EXISTS_TAC `\y:real^M. (f':real^M->real^M->real^N) y h` THEN

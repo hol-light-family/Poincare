@@ -160,7 +160,7 @@ let P3H_LCK_SCALE_BASE = prove
       MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
       ASM_CASES_TAC `x:real^N = vec 0` THEN
       ASM_REWRITE_TAC[MATRIX_VECTOR_MUL_RZERO; DOT_RZERO; REAL_LE_REFL] THEN
-      MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_MESON_TAC[metric_field];
+      MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[metric_field];
       MATCH_MP_TAC REAL_LE_RMUL THEN CONJ_TAC THENL
        [MATCH_MP_TAC REAL_POW_MONO THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC;
         MATCH_MP_TAC LTNORM2_POS THEN EXISTS_TAC `Z0:real^N->bool` THEN
@@ -195,8 +195,8 @@ let P3H_LCK_SCALE_BASE = prove
        [UNDISCH_TAC `ltensor_field 2 Z0 (lmetric2 (G0:real^N->real^N^N))` THEN
         REWRITE_TAC[ltensor_field] THEN REWRITE_TAC[LIFT_CMUL] THEN
         REPEAT STRIP_TAC THENL
-         [AP_TERM_TAC THEN ASM_MESON_TAC[];
-          MATCH_MP_TAC LINEAR_COMPOSE_CMUL THEN ASM_MESON_TAC[]];
+         [AP_TERM_TAC THEN ASM_SMT_TAC[];
+          MATCH_MP_TAC LINEAR_COMPOSE_CMUL THEN ASM_SMT_TAC[]];
         MP_TAC(ISPECL [`Z0:real^N->bool`; `G0:real^N->real^N^N`; `G:real^N->real^N^N`]
                LRG_LMETRIC2_DIFF_FIELD) THEN ASM_SIMP_TAC[];
         GEN_TAC THEN ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC];
@@ -254,7 +254,7 @@ let P3H_CMP_BASE = prove
      [MATCH_MP_TAC REAL_LT_DIV THEN ASM_REAL_ARITH_TAC; REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `open(Z0:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field Z0 (cylinder_flow t')` ASSUME_TAC THENL
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3) DELETE vec 0` THEN
     ASM_SIMP_TAC[RFB_CYL_METRIC_FIELD];
@@ -1096,7 +1096,7 @@ let P3H_NECK_TUBE = prove
                                      (\z. R %% rfs_pullback atlas e (Gf s) z) y < th`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC
-  THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `Gf:real->A->real^3^3`; `a:real`; `b:real`; `R:real`; `s0:real`; `k:num`;
                  `IMAGE (e:real^3->A) K0`; `th:real`] P2BL_SLICES_TUBE) THEN
@@ -1135,7 +1135,7 @@ let P3H_NECK_ENDPOINT_GEN = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "cl"))))))))))))) THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC
-  THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   ABBREV_TAC `t0 = c0 + s0 / R` THEN
   SUBGOAL_THEN `!s. s0 <= s /\ s < s0 + w ==> a < c0 + s / R /\ c0 + s / R < b`
   (LABEL_TAC "rng") THENL
@@ -1261,7 +1261,7 @@ let P3H_NECK_ENDPOINT_GEN = prove
      [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3) DELETE vec 0` THEN
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [MATCH_MP_TAC RFB_CYL_METRIC_FIELD THEN ASM_REAL_ARITH_TAC;
-        ASM_MESON_TAC[GRGD_PARAM_FACTS]];
+        ASM_SMT_TAC[GRGD_PARAM_FACTS]];
       USE_THEN "mf" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   ASM_SIMP_TAC[SQRT_MONO_LE_EQ] THEN EXPAND_TAC "G" THEN ASM_REWRITE_TAC[]);;
@@ -1290,7 +1290,7 @@ let P3H_NECK_SHIFT_GEN = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "cl"))))))))))))) THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC
-  THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(SPEC `k:num` (REWRITE_RULE[P2B_REQ_LRG_BASE_STATEMENT] P2B_REQ_LRG_BASE)) THEN
   DISCH_THEN(X_CHOOSE_THEN `M:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "base"))) THEN
   MP_TAC(SPECL [`k + 2`; `sqrt d1`; `sqrt d2`; `M:real`] P2BL_EXT_ARITH) THEN
@@ -1382,7 +1382,7 @@ let P3H_NECK_SHIFT_GEN = prove
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `(:real^3) DELETE vec 0` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC RFB_CYL_METRIC_FIELD THEN ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[GRGD_PARAM_FACTS]];
+      ASM_SMT_TAC[GRGD_PARAM_FACTS]];
     ALL_TAC] THEN
   ASM_SIMP_TAC[SQRT_MONO_LE_EQ] THEN EXPAND_TAC "G1" THEN SIMP_TAC[]);;
 
@@ -1557,7 +1557,7 @@ let P3H_NECK_EXT_VIEW = prove
                                     (real->A->real^3^3)) eps x t (e:real^3->A)` THEN
     SIMP_TAC[rfs_strong_neck; P2B9_EVOLVING_NECK_ALT];
     ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `Q = rfs_vscalar (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                  (real->A->real^3^3)) t x` THEN
   ABBREV_TAC `S = rfs_neck_dom (eps / p1)` THEN
@@ -2356,7 +2356,7 @@ let P3H_NECK_OPEN_I = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o REWRITE_RULE[rfs_close_fam; IN_ELIM_THM])))) THEN
   DISCH_THEN(X_CHOOSE_THEN `d1:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "cl"))) THEN
-  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `Q = rfs_vscalar (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                  (real->A->real^3^3)) t x` THEN
   ABBREV_TAC `d1' = max (&0) d1` THEN
@@ -2461,7 +2461,7 @@ let P3H_NECK_OPEN_I = prove
                   (real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) t)
                   (rfs_vatlas V t) (rfs_neck_dom eps) (e:real^3->A) /\
                 (x:A) IN IMAGE e (sphere(vec 0,&1))` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `dd = min d0 (min (eta / &2) (w0 / (&4 * Q)))` THEN
   SUBGOAL_THEN `&0 < dd /\ dd <= d0 /\ dd <= eta / &2 /\ Q * dd <= w0 / &4`
   STRIP_ASSUME_TAC THENL

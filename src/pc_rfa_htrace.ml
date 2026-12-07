@@ -1254,7 +1254,7 @@ let RFA_HT_HSET = prove
                 (!t. a < t /\ t < b ==> riemannian_metric atlas ((g:real->A->real^3^3) t))`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` THEN
-    REWRITE_TAC[ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!t x c. s <= t /\ t <= T2 /\ x IN topspace top /\ c IN atlas /\ x IN FST c
@@ -1367,7 +1367,7 @@ let RFA_HT_TRACE_S = prove
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` THEN
-    REWRITE_TAC[ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1506,7 +1506,7 @@ let RFA_P2B_REQ_RFA_HARNACK = prove
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` THEN
-    REWRITE_TAC[ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN

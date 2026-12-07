@@ -221,7 +221,7 @@ let P3E_LOGNORM_SEGMENT = prove
       MATCH_MP_TAC P3E_LOGDOT_DERIV THEN ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `linear(frechet_derivative (f:real^N->real^N) (at z))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[FRECHET_DERIVATIVE_WORKS; has_derivative]; ALL_TAC] THEN
+     [ASM_SMT_TAC[FRECHET_DERIVATIVE_WORKS; has_derivative]; ALL_TAC] THEN
     SUBGOAL_THEN `&0 < norm((f:real^N->real^N) z)` ASSUME_TAC THENL
      [ASM_REWRITE_TAC[NORM_POS_LT]; ALL_TAC] THEN
     SUBGOAL_THEN `&0 < norm(z:real^N)` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -487,7 +487,7 @@ let P3E_CONFORMAL_ISOM_DERIV = prove
              sqrt(al / be) * norm(psi z) * norm v / norm z`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `v:real^N` THEN
   SUBGOAL_THEN `linear(frechet_derivative (psi:real^N->real^N) (at z))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FRECHET_DERIVATIVE_WORKS; has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FRECHET_DERIVATIVE_WORKS; has_derivative]; ALL_TAC] THEN
   ABBREV_TAC `w = frechet_derivative (psi:real^N->real^N) (at z) v` THEN
   SUBGOAL_THEN
    `(v:real^N) dot ((A:real^N->real^N^N) z ** v) =
@@ -625,7 +625,7 @@ let P3E_ISOM_JET_BOUND = prove
   USE_THEN "JBM" (MP_TAC o SPECL [`n:num`; `z:real^N`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC; STRIP_TAC] THEN
   SUBGOAL_THEN `(psis:num->real^N->real^N) n z IN Vs n` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on; FUN_IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on; FUN_IN_IMAGE]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
    [`(Us:num->real^N->bool) n`; `(Vs:num->real^N->bool) n`;
     `(psis:num->real^N->real^N) n`; `(psis':num->real^N->real^N) n`;
@@ -645,7 +645,7 @@ let P3E_ISOM_JET_BOUND = prove
        [ASM_SIMP_TAC[] THEN
         MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
         EXISTS_TAC `(Us:num->real^N->bool) n` THEN
-        ASM_MESON_TAC[diffeomorphism_on];
+        ASM_SMT_TAC[diffeomorphism_on];
         DISCH_THEN(MP_TAC o SPEC `j:num`) THEN ASM_REWRITE_TAC[]]];
     DISCH_THEN(MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[]]);;
 
@@ -678,7 +678,7 @@ let P3E_ISOM_SUBSEQ = prove
     EXISTS_TAC `(Us:num->real^N->bool) n` THEN
     USE_THEN "SUB" (MP_TAC o SPEC `n:num`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[diffeomorphism_on];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[diffeomorphism_on];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\(i:num) n. (psis:num->real^N->real^N) n`;
                  `\i:num. ball(y0:real^N,&2 * r)`; `\i:num. (y0:real^N)`; `\i:num. (r:real)`]
@@ -702,7 +702,7 @@ let P3E_ISOM_SUBSEQ = prove
   CONJ_TAC THENL
    [REWRITE_TAC[SUBSET; IN_BALL] THEN ASM_REAL_ARITH_TAC;
     USE_THEN "SM" MATCH_MP_TAC THEN MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `n:num` THEN
-    ASM_MESON_TAC[MONOTONE_BIGGER]]);;
+    ASM_SMT_TAC[MONOTONE_BIGGER]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Rescaled pullbacks of near-cylinder families by convergent                *)

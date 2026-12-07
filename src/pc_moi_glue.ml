@@ -111,12 +111,12 @@ let MOI_GLUE_PL_ATLAS_COMPACT_SECOND_COUNTABLE = prove
   SUBGOAL_THEN `?phi:A->real^N. (w:A->bool,phi) IN (atlas:((A->bool)#(A->real^N))->bool)`
   STRIP_ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`subtopology top (w:A->bool)`;
                  `subtopology euclidean (IMAGE (phi:A->real^N) w)`;
                  `phi:A->real^N`] MOI_GLUE_HOMEOMORPHIC_SECOND_COUNTABLE) THEN
   DISCH_THEN MATCH_MP_TAC THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC SECOND_COUNTABLE_SUBTOPOLOGY THEN
   REWRITE_TAC[MOI_GLUE_SECOND_COUNTABLE_EUCLIDEAN]);;
 
@@ -192,7 +192,7 @@ let MOI_COMPACT_TRIANGULATION = prove
   MP_TAC(ISPECL [`subtopology euclidean (UNIONS c:real^N->bool)`; `top:A topology`]
                 HOMEOMORPHIC_COMPACT_SPACE) THEN
   ANTS_TAC THENL
-   [REWRITE_TAC[homeomorphic_space] THEN ASM_MESON_TAC[HOMEOMORPHIC_MAP_MAPS];
+   [REWRITE_TAC[homeomorphic_space] THEN ASM_SMT_TAC[HOMEOMORPHIC_MAP_MAPS];
     DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[]]);;
 
 (* Image equality: approximations with small error have the same image.     *)
@@ -405,7 +405,7 @@ let MOI_GLUE_ATLAS_CHART = prove
             ?q. homeomorphic_maps (subtopology top U,
                                    subtopology euclidean (IMAGE phi U)) (phi,q)`,
   REWRITE_TAC[pl_manifold_atlas; GSYM HOMEOMORPHIC_MAP_MAPS] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 let MOI_GLUE_ATLAS_OPEN_IMAGE = prove
  (`!(top:A topology) (atlas:((A->bool)#(A->real^N))->bool) U phi w.
@@ -416,7 +416,7 @@ let MOI_GLUE_ATLAS_OPEN_IMAGE = prove
    `open_in top (U:A->bool) /\ open (IMAGE (phi:A->real^N) U) /\
     homeomorphic_map (subtopology top U,subtopology euclidean (IMAGE phi U)) phi`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[pl_manifold_atlas]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pl_manifold_atlas]; ALL_TAC] THEN
   MATCH_MP_TAC OPEN_IN_OPEN_TRANS THEN
   EXISTS_TAC `IMAGE (phi:A->real^N) U` THEN ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`phi:A->real^N`; `subtopology top (U:A->bool)`;
@@ -476,7 +476,7 @@ let MOI_GLUE_ATLAS_INJECTIVE_EMBEDDING = prove
       IMAGE (f o (q:real^N->A)) (IMAGE (phi:A->real^N) (w INTER U))`
     SUBST1_TAC THENL
      [REWRITE_TAC[GSYM IMAGE_o] THEN MATCH_MP_TAC IMAGE_EQ THEN
-      REWRITE_TAC[o_THM; IN_INTER] THEN ASM_MESON_TAC[SUBSET];
+      REWRITE_TAC[o_THM; IN_INTER] THEN ASM_SMT_TAC[SUBSET];
       ALL_TAC] THEN
     MATCH_MP_TAC INVARIANCE_OF_DOMAIN THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
@@ -494,8 +494,8 @@ let MOI_GLUE_ATLAS_INJECTIVE_EMBEDDING = prove
       X_GEN_TAC `x:A` THEN REPEAT DISCH_TAC THEN
       X_GEN_TAC `y:A` THEN REPEAT DISCH_TAC THEN
       SUBGOAL_THEN `(q:real^N->A) (phi(x:A)) = x /\ q (phi y) = y`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
-      ASM_MESON_TAC[SUBSET]];
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+      ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC INJECTIVE_OPEN_IMP_EMBEDDING_MAP THEN ASM_MESON_TAC[];
@@ -526,7 +526,7 @@ let MOI_GLUE_TRANSFER_CHART = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (X_CHOOSE_TAC `q:real^3->A`))) THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [homeomorphic_maps] o
     check (fun th -> free_in `q:real^3->A` (concl th))) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [homeomorphic_maps] o
@@ -549,26 +549,26 @@ let MOI_GLUE_TRANSFER_CHART = prove
   ASSUME_TAC THENL
    [REWRITE_TAC[homeomorphism; IN_ELIM_THM; o_THM] THEN REPEAT CONJ_TAC THENL
      [X_GEN_TAC `x:real^N` THEN STRIP_TAC THEN ASM_SIMP_TAC[] THEN
-      ASM_MESON_TAC[SUBSET];
+      ASM_SMT_TAC[SUBSET];
       REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN
       X_GEN_TAC `y:real^3` THEN EQ_TAC THENL
        [DISCH_THEN(X_CHOOSE_THEN `x:real^N` STRIP_ASSUME_TAC) THEN
-        EXISTS_TAC `(t:real^N->A) x` THEN ASM_MESON_TAC[];
+        EXISTS_TAC `(t:real^N->A) x` THEN ASM_SMT_TAC[];
         DISCH_THEN(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
-        EXISTS_TAC `(s:A->real^N) z` THEN ASM_MESON_TAC[SUBSET]];
-      ASM_MESON_TAC[PL_MAP_ON_IMP_CONTINUOUS_ON];
+        EXISTS_TAC `(s:A->real^N) z` THEN ASM_SMT_TAC[SUBSET]];
+      ASM_SMT_TAC[PL_MAP_ON_IMP_CONTINUOUS_ON];
       REWRITE_TAC[FORALL_IN_IMAGE] THEN X_GEN_TAC `z:A` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(q:real^3->A) (phi(z:A)) = z /\ (t:real^N->A) (s z) = z /\
                     (s z) IN UNIONS c`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       ASM_SIMP_TAC[];
       REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM; o_THM] THEN
       X_GEN_TAC `x:real^N` THEN EQ_TAC THENL
        [DISCH_THEN(X_CHOOSE_THEN `y:real^3` (CONJUNCTS_THEN2 SUBST1_TAC
           (X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC))) THEN
-        ASM_MESON_TAC[SUBSET];
+        ASM_SMT_TAC[SUBSET];
         STRIP_TAC THEN EXISTS_TAC `(phi:A->real^3) ((t:real^N->A) x)` THEN
-        CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
         EXISTS_TAC `(t:real^N->A) x` THEN ASM_REWRITE_TAC[]];
       REWRITE_TAC[GSYM CONTINUOUS_MAP_EUCLIDEAN] THEN
       MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
@@ -593,7 +593,7 @@ let MOI_GLUE_TRANSFER_CHART = prove
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [homeomorphism]) THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN SET_TAC[];
     X_GEN_TAC `z:A` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
-    AP_TERM_TAC THEN AP_TERM_TAC THEN ASM_MESON_TAC[SUBSET]]);;
+    AP_TERM_TAC THEN AP_TERM_TAC THEN ASM_SMT_TAC[SUBSET]]);;
 
 let MOI_TRANSFER = prove
  (`!(u:A->bool) (v:N->bool).
@@ -660,11 +660,11 @@ let MOI_TRANSFER = prove
      [REWRITE_TAC[GSYM CONTINUOUS_MAP_EUCLIDEAN] THEN
       MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
       EXISTS_TAC `top:A topology` THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       MATCH_MP_TAC MOI_GLUE_CONTINUOUS_MAP_LIFT THEN
       MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
       EXISTS_TAC `top:A topology` THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REWRITE_TAC[o_THM] THEN
   DISCH_THEN(X_CHOOSE_THEN `g:real^N->real^3` STRIP_ASSUME_TAC) THEN
@@ -677,8 +677,8 @@ let MOI_TRANSFER = prove
      [MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
       EXISTS_TAC `subtopology euclidean (UNIONS c:real^N->bool)` THEN
       ASM_REWRITE_TAC[CONTINUOUS_MAP_EUCLIDEAN] THEN
-      ASM_MESON_TAC[PL_MAP_ON_IMP_CONTINUOUS_ON];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[PL_MAP_ON_IMP_CONTINUOUS_ON];
+      ASM_SMT_TAC[]];
     REWRITE_TAC[pl_in_charts] THEN
     MAP_EVERY X_GEN_TAC [`U:A->bool`; `phi:A->real^3`] THEN DISCH_TAC THEN
     REWRITE_TAC[o_THM] THEN MATCH_MP_TAC MOI_GLUE_TRANSFER_CHART THEN
@@ -688,8 +688,8 @@ let MOI_TRANSFER = prove
     ASM_SIMP_TAC[];
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
     SUBGOAL_THEN `(t:real^N->A) ((s:A->real^N) x) = x /\ s x IN UNIONS c`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[]]);;
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    ASM_SMT_TAC[]]);;
 
 
 (* Chart gluing, part 1: restriction of PL atlases to open subsets.         *)
@@ -714,7 +714,7 @@ let MOI_GLUE_PL_ATLAS_RESTRICT = prove
     SUBGOAL_THEN
      `open_in top (U:A->bool) /\ open (IMAGE (psi:A->real^N) U) /\
       homeomorphic_map (subtopology top U,subtopology euclidean (IMAGE psi U)) psi`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [ONCE_REWRITE_TAC[INTER_COMM] THEN
       ASM_SIMP_TAC[OPEN_IN_SUBTOPOLOGY_INTER_OPEN];
@@ -759,7 +759,7 @@ let MOI_GLUE_PL_ATLAS_RESTRICT = prove
      `?g:real^N->real^N. pl_map_on (IMAGE (phi:A->real^N) (U1 INTER U2)) g /\
                          !x. x IN U1 INTER U2 ==> g(phi x) = (psi:A->real^N) x`
     (X_CHOOSE_THEN `g:real^N->real^N` STRIP_ASSUME_TAC) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     EXISTS_TAC `g:real^N->real^N` THEN CONJ_TAC THENL
      [MATCH_MP_TAC PL_MAP_ON_SUBSET THEN
       EXISTS_TAC `IMAGE (phi:A->real^N) (U1 INTER U2)` THEN
@@ -769,7 +769,7 @@ let MOI_GLUE_PL_ATLAS_RESTRICT = prove
       SUBST1_TAC THENL [SET_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC MOI_GLUE_ATLAS_OPEN_IMAGE THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC OPEN_IN_INTER THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC OPEN_IN_INTER THEN ASM_SMT_TAC[];
       REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[IN_INTER]]]);;
 
 (* Chart gluing, part 2: the glued self-map of Euclidean space.             *)
@@ -847,7 +847,7 @@ let MOI_GLUE_GLUED_HOMEOMORPHISM = prove
       EXISTS_TAC `y:real^N` THEN ASM_REWRITE_TAC[]];
     X_GEN_TAC `u:real^N->bool` THEN DISCH_TAC THEN
     MATCH_MP_TAC INVARIANCE_OF_DOMAIN THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV]]);;
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV]]);;
 
 (* Chart gluing, part 3: the new atlas after one gluing step.               *)
 
@@ -895,7 +895,7 @@ let MOI_GLUE_NEW_CHART = prove
     REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; TOPSPACE_EUCLIDEAN] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (G:real^3->real^3) (:real^3) = (:real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE ((G:real^3->real^3) o (h:A->real^3)) u = (:real^3)`
   ASSUME_TAC THENL [ASM_REWRITE_TAC[IMAGE_o]; ALL_TAC] THEN
   ASM_REWRITE_TAC[SUBTOPOLOGY_SUBTOPOLOGY; SUBTOPOLOGY_UNIV] THEN
@@ -1082,7 +1082,7 @@ let MOI_GLUE_SUB_ATLAS_CHART = prove
    `open_in (subtopology top w) (V:A->bool) /\ open (IMAGE (phi:A->real^N) V) /\
     homeomorphic_map (subtopology (subtopology top w) V,
                       subtopology euclidean (IMAGE phi V)) phi`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[pl_manifold_atlas]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[pl_manifold_atlas]; ALL_TAC] THEN
   SUBGOAL_THEN `(V:A->bool) SUBSET w` ASSUME_TAC THENL
    [ASM_MESON_TAC[OPEN_IN_IMP_SUBSET]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL

@@ -312,7 +312,7 @@ let P2AW_DQ_1D = prove
    [MAP_EVERY EXPAND_TAC ["X"; "Y"; "D"] THEN POP_ASSUM_LIST(K ALL_TAC) THEN
     REWRITE_TAC[REAL_POW_2] THEN CONV_TAC REAL_FIELD;
     ALL_TAC] THEN
-  ASM_CASES_TAC `h = &0` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_CASES_TAC `h = &0` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   (* Error bounds of the four factors. *)
   SUBGOAL_THEN `abs(X - q1(&0)) <= M / &2 * abs h` ASSUME_TAC THENL
    [EXPAND_TAC "X" THEN
@@ -751,7 +751,7 @@ let P2AW_LOCALIZE_CONT = prove
     ASM_SIMP_TAC[REAL_MUL_LID];
     ALL_TAC] THEN
   SUBGOAL_THEN `(\y. lift((chi:real^M->real) y)) continuous_on (:real^M)` ASSUME_TAC THENL
-   [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_MESON_TAC[wan_test]; ALL_TAC] THEN
+   [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_SMT_TAC[wan_test]; ALL_TAC] THEN
   SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV] THEN
   X_GEN_TAC `y:real^M` THEN ASM_CASES_TAC `(y:real^M) IN s` THENL
    [MATCH_MP_TAC CONTINUOUS_TRANSFORM_AT THEN
@@ -1175,7 +1175,7 @@ let P2AW_TEST_PRODUCT_D1 = prove
                  `e:real^M`; `x:real^M`; `s:real^M->bool`] P2AW_D1_LOCAL) THEN
   ASM_SIMP_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN `smooth_map_on (:real^M) (\y. lift((phi:real^M->real) y))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[wan_test]; ALL_TAC] THEN
+   [ASM_SMT_TAC[wan_test]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:real^M->bool`; `\y. p2aw_d1 (phi:real^M->real) e y`; `w:real^M->real`;
                  `e:real^M`; `x:real^M`] P2AW_D1_PRODUCT) THEN
   ASM_SIMP_TAC[] THEN ANTS_TAC THENL
@@ -1372,7 +1372,7 @@ let P2AW_NBP_GLOBAL = prove
                  `\n x. sum Ix (\k. p2aw_dq ((gW:K->real^M->real) k) (e k) ((hn:num->real) n) gu x)`;
                  `Fb:real^M->real`; `kp:real^M->bool`; `C:real`] P2AW_LIMSUP_INT) THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV]; ALL_TAC] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   (* summation by parts *)
   SUBGOAL_THEN
@@ -1808,20 +1808,20 @@ let P2AW_NBP = prove
                    `K1:real^M->bool`] P2AW_DQ_LOCAL) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN X_GEN_TAC `y:real^M` THEN DISCH_TAC THEN CONJ_TAC THEN
-      ASM_MESON_TAC[SUBSET];
+      ASM_SMT_TAC[SUBSET];
       DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC P2AW_DQ_SEMI_UPPER THEN
     SUBGOAL_THEN `(x:real^M) IN s` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `!y. y IN K1 ==> (W:K->real^M->real) k y = gW k y` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN `!y y'. abs((gW:K->real^M->real) k y - gW k y') <= Lk k * norm(y - y') /\
                          abs(gW k y) <= Bk k /\ abs((Lk:K->real) k) <= Lw /\
                          abs((Bk:K->real) k) <= Bw /\ norm((e:K->real^M) k) <= Em`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SIMP_TAC[REAL_ABS_POS; REAL_ARITH `&0 <= max c (&0)`] THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
      [USE_THEN "W" (MP_TAC o SPEC `k:K`) THEN ASM_SIMP_TAC[];
-      ASM_SIMP_TAC[] THEN ASM_MESON_TAC[REAL_ARITH `abs a <= b /\ abs b <= c ==> a <= c`];
+      ASM_SIMP_TAC[] THEN ASM_SMT_TAC[REAL_ARITH `abs a <= b /\ abs b <= c ==> a <= c`];
       ASM_SIMP_TAC[] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `(Lk:K->real) k * norm((x + (hn:num->real) n / &2 % (e:K->real^M) k) - x)` THEN
       ASM_REWRITE_TAC[VECTOR_ARITH `(x + c % e) - x:real^M = c % e`; NORM_MUL] THEN
@@ -1838,13 +1838,13 @@ let P2AW_NBP = prove
       ASM_REAL_ARITH_TAC;
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `Lu * norm((x + (hn:num->real) n % (e:K->real^M) k) - x)` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[VECTOR_ARITH `(x + c % e) - x:real^M = c % e`; NORM_MUL] THEN
       MATCH_MP_TAC P2AW_LIP_SCALE THEN
       ASM_SIMP_TAC[REAL_LE_MUL; REAL_ABS_POS; NORM_POS_LE; REAL_LE_REFL];
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `Lu * norm((x - (hn:num->real) n % (e:K->real^M) k) - x)` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[VECTOR_ARITH `(x - c % e) - x:real^M = --(c % e)`; NORM_NEG; NORM_MUL] THEN
       MATCH_MP_TAC P2AW_LIP_SCALE THEN
       ASM_SIMP_TAC[REAL_LE_MUL; REAL_ABS_POS; NORM_POS_LE; REAL_LE_REFL];
@@ -1901,9 +1901,9 @@ let P2AW_NBP = prove
                      `K1:real^M->bool`] P2AW_DQ_LOCAL) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN X_GEN_TAC `y:real^M` THEN DISCH_TAC THEN CONJ_TAC THEN
-        ASM_MESON_TAC[SUBSET];
+        ASM_SMT_TAC[SUBSET];
         DISCH_THEN SUBST1_TAC] THEN
-      SUBGOAL_THEN `norm((e:K->real^M) k) <= Em` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBGOAL_THEN `norm((e:K->real^M) k) <= Em` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MP_TAC(ISPECL [`x:real^M`; `(hn:num->real) n`; `(e:K->real^M) k`; `r:real`; `Em:real`]
                     P2AW_BALL_STEP) THEN
       MP_TAC(ISPECL [`x:real^M`; `(hn:num->real) n / &2`; `(e:K->real^M) k`; `r:real`; `Em:real`]
@@ -2003,10 +2003,10 @@ let P2AW_NBP = prove
     MATCH_MP_TAC INTEGRAL_EQ THEN X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
     REWRITE_TAC[LIFT_EQ] THEN ASM_CASES_TAC `(x:real^M) IN kp` THENL
      [SUBGOAL_THEN `(gu:real^M->real) x = u x` SUBST1_TAC THENL
-       [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       AP_TERM_TAC THEN MATCH_MP_TAC SUM_EQ THEN X_GEN_TAC `k:K` THEN DISCH_TAC THEN
       BETA_TAC THEN MATCH_MP_TAC P2AW_DLIM_LOCAL THEN
-      EXISTS_TAC `(uW:K->real^M->bool) k` THEN ASM_MESON_TAC[SUBSET];
+      EXISTS_TAC `(uW:K->real^M->bool) k` THEN ASM_SMT_TAC[SUBSET];
       SUBGOAL_THEN
        `sum Ix (\k. p2aw_dlim ((gW:K->real^M->real) k) (e k) phi x) = &0 /\
         sum Ix (\k. p2aw_dlim ((W:K->real^M->real) k) (e k) phi x) = &0`

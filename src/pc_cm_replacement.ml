@@ -24,8 +24,8 @@ let CMR_SHARMONIC_SPHERE_EQ = prove
    [MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN EXISTS_TAC `wan_rext (u:real^3->real^K)` THEN
     ASM_REWRITE_TAC[IN_ELIM_THM] THEN MATCH_MP_TAC CMT_REXT_SPHERE_EQ THEN
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `phi:real^3->real^K` THEN DISCH_TAC THEN
     SUBGOAL_THEN
      `(\e. cm_sen G (\y. closest_point S ((u':real^3->real^K) y + e % phi y))) =
@@ -101,7 +101,7 @@ let CMR_AH_BOUND = prove
                 wan_w12 B' (w:real^2->real^K)`
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[cm_cmap]; ASM_MESON_TAC[cm_cmap];
+     [ASM_SMT_TAC[cm_cmap]; ASM_SMT_TAC[cm_cmap];
       UNDISCH_TAC `cm_minimizer S G (B':real^2->bool) (w:real^2->real^K)` THEN
       SIMP_TAC[cm_minimizer; cm_wmap]];
     ALL_TAC] THEN
@@ -222,7 +222,7 @@ let CMR_AH_CONST = prove
     SUBGOAL_THEN `(\y. (u:real^3->real^K)(cm_capmap ((Q:num->real^3^3) k) y)) = (\y. q)`
     SUBST1_TAC THENL
      [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-      ASM_MESON_TAC[CMR_CAPMAP_FACTS];
+      ASM_SMT_TAC[CMR_CAPMAP_FACTS];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `q:real^K`; `(c:num->real^2) k`;
                    `(r:num->real) k`; `Lam:real`] CMW_CONST_FACTS) THEN
@@ -262,7 +262,7 @@ let CMR_AH_TERM = prove
   SUBGOAL_THEN `open(ball(a:real^2,s))` ASSUME_TAC THENL [REWRITE_TAC[OPEN_BALL]; ALL_TAC] THEN
   SUBGOAL_THEN `wan_w12 (ball(a:real^2,s)) (f:real^2->real^K) /\
                 wan_w12 (ball(a,s)) (cmr_minw S G a s f)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[cm_cmap]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[cm_cmap]; ALL_TAC] THEN
   MP_TAC(ISPECL [`ball(a:real^2,s)`; `f:real^2->real^K`;
                  `cmr_minw S G (a:real^2) s (f:real^2->real^K)`] CMW_DIR_SUB_SYM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
@@ -332,7 +332,7 @@ let CMR_AH_SUM = prove
                    `\j. (r:num->real) j / &8`; `\y. (h:real^3->real^K) y - g y`]
                   CMR_CAP_DIR_SUM) THEN
     ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [MATCH_MP_TAC CMR_S2_W12_SUB THEN ASM_MESON_TAC[cm_smap]; SIMP_TAC[]];
+     [MATCH_MP_TAC CMR_S2_W12_SUB THEN ASM_SMT_TAC[cm_smap]; SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!k. 1 <= k /\ k <= n
@@ -347,7 +347,7 @@ let CMR_AH_SUM = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     SUBGOAL_THEN `&0 < r(k:num) / &8` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     SUBGOAL_THEN `orthogonal_matrix((Q:num->real^3^3) k)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+     [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
     MP_TAC(ISPECL [`ball((c:num->real^2) k,r k / &8)`;
                    `\x. (h:real^3->real^K)(cm_capmap ((Q:num->real^3^3) k) x) -
                         g(cm_capmap (Q k) x)`;
@@ -429,14 +429,14 @@ let CMR_CORE_CHAIN = prove
     EXPAND_TAC "u1" THEN MATCH_MP_TAC CMR_REPN_FOP_BOUND THEN
     MAP_EVERY EXISTS_TAC [`e:real`; `Lam:real`] THEN ASM_REWRITE_TAC[] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`; `M:num`;
                  `QQ:num->real^3^3`; `ce:num->real^2`; `R1:num->real`; `u0:real^3->real^K`]
                 CMR_L3_DROP) THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
     STRIP_TAC] THEN
   SUBGOAL_THEN `&5 * e / &8 <= cm_sen G (u1:real^3->real^K)` ASSUME_TAC THENL
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -453,7 +453,7 @@ let CMR_CORE_CHAIN = prove
                 CMR_L3_DROP) THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
     STRIP_TAC] THEN
   ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC);;
 
@@ -485,8 +485,8 @@ let CMR_HALF_LE = prove
   MATCH_MP_TAC CMR_DEC_MONO THEN
   MAP_EVERY EXISTS_TAC [`e:real`; `Lam:real`] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[cmr_l3hyp; cm_smap];
-    ASM_MESON_TAC[cmr_l3hyp; cmr_dfam];
+   [ASM_SMT_TAC[cmr_l3hyp; cm_smap];
+    ASM_SMT_TAC[cmr_l3hyp; cmr_dfam];
     ASM_REAL_ARITH_TAC;
     ASM_REAL_ARITH_TAC;
     USE_THEN "en1" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
@@ -858,12 +858,12 @@ let CMR_TIGHT_CORE = prove
   (* small D: the energies on the test family *)
   ABBREV_TAC `W = cmr_fop n Q (c:num->real^2) r` THEN
   SUBGOAL_THEN `open_in (subtopology euclidean (sphere(vec 0:real^3,&1))) W` ASSUME_TAC THENL
-   [EXPAND_TAC "W" THEN MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+   [EXPAND_TAC "W" THEN MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
   SUBGOAL_THEN `cmr_sen_on G (ga:real^3->real^K) W = Sg / &2` ASSUME_TAC THENL
    [EXPAND_TAC "W" THEN EXPAND_TAC "Sg" THEN
     MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `ga:real^3->real^K`; `n:num`;
                    `Q:num->real^3^3`; `c:num->real^2`; `r:num->real`] CMR_SEN_FAM_SUM) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cm_smap]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cm_smap]; ALL_TAC] THEN
     DISCH_THEN(SUBST1_TAC o CONJUNCT2) THEN
     REWRITE_TAC[cm_gen; real_div; SUM_RMUL];
     ALL_TAC] THEN
@@ -1121,7 +1121,7 @@ let CMR_CHAIN_FACTS = prove
     MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `u1:real^3->real^K`; `M:num`;
                    `QQ:num->real^3^3`; `cc:num->real^2`; `R2:num->real`; `k:num`]
                   CMR_FAM_CAP_BOUND) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cm_smap]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cm_smap]; ALL_TAC] THEN
     REWRITE_TAC[cm_gen] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`; `M:num`;
@@ -1255,7 +1255,7 @@ let CMR_LOW_POS = prove
              ==> &0 < cmr_e S G ee (\y. sigma y t)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `t:real` THEN STRIP_TAC THEN
   SUBGOAL_THEN `cm_smap S (\y. (sigma:real^3->real->real^K) y t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_sweep]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_sweep]; ALL_TAC] THEN
   SUBGOAL_THEN `!y. y IN sphere(vec 0,&1) ==> (sigma:real^3->real->real^K) y t IN S`
   ASSUME_TAC THENL
    [UNDISCH_TAC `cm_smap S (\y. (sigma:real^3->real->real^K) y t)` THEN SIMP_TAC[cm_smap];
@@ -1275,7 +1275,7 @@ let CMR_LOW_POS = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [UNDISCH_TAC `cm_smap S (\y. (sigma:real^3->real->real^K) y t)` THEN SIMP_TAC[cm_smap];
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `e:real`; `Lam:real`;
@@ -1381,7 +1381,7 @@ let CMR_TIGHTEN_FROM_CHAIN = prove
     ALL_TAC] THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN
   SUBGOAL_THEN `cm_smap S (\y. (sigma:real^3->real->real^K) y t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_sweep]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_sweep]; ALL_TAC] THEN
   SUBGOAL_THEN `cm_sen G (\y. (sigma:real^3->real->real^K) y t) <=
                 cm_sen G (\y. (gamma0:real^3->real->real^K) y t)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[]; ALL_TAC] THEN

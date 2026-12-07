@@ -375,7 +375,7 @@ let P2C_SCALAR_CURVE_DERIV = prove
     ASM_REWRITE_TAC[FST; SND];
     ALL_TAC] THEN
   SUBGOAL_THEN `open(IMAGE (phi:A->real^N) U)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `(phi:A->real^N)((gamma:real->A) t) IN IMAGE phi U` ASSUME_TAC THENL
    [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(\z. lift(lscalar (G:real^N->real^N^N) z)) differentiable at ((phi:A->real^N)((gamma:real->A) t))`
@@ -416,7 +416,7 @@ let P2C_SCALAR_CURVE_DERIV = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `gamma:real->A`; `a:real`; `b:real`; `U:A->bool`; `t:real`]
          GRGD_CURVE_TIMES_BALL) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[GRGD_ATLAS_CHART; FST]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[GRGD_ATLAS_CHART; FST]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   MATCH_MP_TAC HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL THEN
   MAP_EVERY EXISTS_TAC [`\s. lscalar (G:real^N->real^N^N) ((phi:A->real^N)((gamma:real->A) s))`;
@@ -498,7 +498,7 @@ let P2C_SCALAR_CURVE_CONT = prove
    [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
   MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN EXISTS_TAC `top:A topology` THEN
   CONJ_TAC THENL
-   [ASM_MESON_TAC[mfd_c1_curve];
+   [ASM_SMT_TAC[mfd_c1_curve];
     MATCH_MP_TAC MFD_SCALAR_CONTINUOUS THEN ASM_REWRITE_TAC[]]);;
 
 let P2C_SCALAR_CURVE_DERIV2 = prove
@@ -628,7 +628,7 @@ let P2C_SPATIAL_BOUND = prove
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   MP_TAC(ISPECL [`fR:real->real`; `&0`; `&1`; `Q:real`] P2C_LAST_AT) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[REAL_POS] THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+   [ASM_REWRITE_TAC[REAL_POS] THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `c:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `!s. c <= s /\ s <= &1 ==> Q <= (fR:real->real) s` ASSUME_TAC THENL
@@ -693,7 +693,7 @@ let P2C_SPATIAL_BOUND = prove
     MATCH_MP_TAC REAL_INTEGRAL_LE THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC REAL_INTEGRABLE_NEG THEN MATCH_MP_TAC REAL_INTEGRABLE_LMUL THEN
       ASM_REWRITE_TAC[];
-      REWRITE_TAC[real_integrable_on] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[real_integrable_on] THEN ASM_SMT_TAC[];
       X_GEN_TAC `s:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN STRIP_TAC THEN
       EXPAND_TAC "du" THEN COND_CASES_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -788,7 +788,7 @@ let P2C_PULLBACK_METRIC_LOCAL_W = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (W':B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:A->B) x IN topspace top'` ASSUME_TAC THENL
    [MP_TAC(MATCH_MP OPEN_IN_SUBSET (ASSUME `open_in top' (W':B->bool)`)) THEN
     UNDISCH_TAC `IMAGE (f:A->B) W SUBSET W'` THEN
@@ -1003,7 +1003,7 @@ let P2C_REP_TRANSFER = prove
          ltnorm2 2 G (lric2 G) y = ltnorm2 2 G' (lric2 G') (h y)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(t:real^N->bool) /\ open(t':real^N->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!z. z IN t ==> lscalar (G:real^N->real^N^N) z = lscalar G' ((h:real^N->real^N) z)`
   ASSUME_TAC THENL
@@ -1171,7 +1171,7 @@ let P2C_PULLBACK_CURV = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_DIFFEO_SYM THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `open_in topb (W:A->bool) /\ open_in topu W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace topu` ASSUME_TAC THENL
    [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(SPECL [`topu:A topology`; `atlasu:((A->bool)#(A->real^N))->bool`; `x:A`] CHART_AT) THEN
@@ -1201,7 +1201,7 @@ let P2C_PULLBACK_CURV = prove
         DISCH_THEN(MP_TAC o SPEC `(V:A->bool,psi:A->real^N)`) THEN
         ASM_REWRITE_TAC[FST; SND];
         ALL_TAC] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
       MATCH_MP_TAC IMAGE_SUBSET THEN SET_TAC[];
       MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_ELIM_THM; IN_INTER];
       REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM; IN_INTER] THEN
@@ -1564,7 +1564,7 @@ let P2C_FROM_SFAMILY = prove
   REWRITE_TAC[ricci_flow_on] THEN STRIP_TAC THEN
   REWRITE_TAC[p2a_lsmooth] THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `s:real` THEN STRIP_TAC THEN
     SUBGOAL_THEN `riemannian_metric atlas ((g:real->A->real^N^N)(tt + s pow 2))` MP_TAC THENL
@@ -1755,7 +1755,7 @@ let P2C_BALL_CURVE = prove
                    gamma(&0) = (x:A) /\ gamma(&1) = y}`; `r:real`] INF_APPROACH) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN ASM_SMT_TAC[];
       EXISTS_TAC `&0` THEN ASM_MESON_TAC[GRGD_LENGTHS_POS_LE]];
     REWRITE_TAC[GRGD_IN_LENGTHS] THEN MESON_TAC[]]);;
 

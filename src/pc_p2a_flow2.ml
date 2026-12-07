@@ -64,7 +64,7 @@ let P2AU_FLOW_LX_CONT = prove
                                 `chart_at (atlas:((A->bool)#(A->real^3))->bool) (q0:A)`]) THEN
   ANTS_TAC THENL
    [UNDISCH_TAC `p2a_cbflow (top,atlas) a b (g:real->A->real^3^3)` THEN
-    REWRITE_TAC[P2AF_CBFLOW_3] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[P2AF_CBFLOW_3] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o CONJUNCT1) THEN REWRITE_TAC[wan_loclip] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -231,7 +231,7 @@ let P2AU_LX_PROPER = prove
     check (fun th -> can (find_term (fun t -> t = `D0:real`)) (concl th) &&
                      is_forall(concl th))) THEN
   ASM_REWRITE_TAC[REAL_LE_REFL] THEN ANTS_TAC THENL
-   [ASM_MESON_TAC[p2a_min; REAL_LT_IMP_LE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min; REAL_LT_IMP_LE]; ALL_TAC] THEN
   ASM_MESON_TAC[]);;
 
 (* A positive lower bound for finitely many positive numbers.                *)
@@ -381,7 +381,7 @@ let P2AU_LX_SLICE_MIN = prove
       REWRITE_TAC[EXISTS_IN_IMAGE; FORALL_IN_IMAGE]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(Kb:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
   EXISTS_TAC `qm:A` THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   X_GEN_TAC `q:A` THEN DISCH_TAC THEN
   ASM_CASES_TAC `(q:A) IN Kb` THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
@@ -455,7 +455,7 @@ let P2AU_LX_SEMICONT = prove
     REWRITE_TAC[mfd_complete] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(Cb:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`lxf:real->A->real`; `top:A topology`; `Cb:A->bool`; `tau0:real`; `e:real`]
                 P2AU_UNIF_CONT_COMPACT) THEN
   ANTS_TAC THENL

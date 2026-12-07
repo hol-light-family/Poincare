@@ -98,7 +98,7 @@ let RFA_LAP_CHART = prove
       REWRITE_TAC[riemannian_metric] THEN
       DISCH_THEN(MP_TAC o SPEC `(V:A->bool,psi:A->real^N)`) THEN
       ASM_REWRITE_TAC[FST; SND];
-      ASM_MESON_TAC[diffeomorphism_on];
+      ASM_SMT_TAC[diffeomorphism_on];
       MATCH_MP_TAC IMAGE_SUBSET THEN SET_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`IMAGE (psi:A->real^N) (U INTER V)`; `IMAGE (phi:A->real^N) (U INTER V)`;
@@ -124,7 +124,7 @@ let RFA_LAP_CHART = prove
     ALL_TAC] THEN
   DISCH_THEN(SUBST1_TAC o SYM) THEN
   MATCH_MP_TAC LLAP_LOCAL THEN EXISTS_TAC `IMAGE (phi:A->real^N) (U INTER V)` THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   CONJ_TAC THENL [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[FORALL_IN_IMAGE] THEN X_GEN_TAC `w:A` THEN DISCH_TAC THEN
   CONJ_TAC THENL
@@ -215,7 +215,7 @@ let RFA_MFD_SPREAD = prove
                  `U:A->bool`; `phi:A->real^N`] CHART_INV) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "ci1") (LABEL_TAC "ci2")) THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `y0 = (phi:A->real^N) z0` THEN
   ABBREV_TAC `Om = IMAGE (phi:A->real^N) U` THEN
   (* chart-level data *)
@@ -372,7 +372,7 @@ let RFA_SSUP_LOCAL = prove
                           ==> &0 < ff t2 z'`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^N))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfa_ssup]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfa_ssup]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`]
          CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN

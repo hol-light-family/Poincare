@@ -116,7 +116,7 @@ let P3S_LEIBNIZ = prove
   EXISTS_TAC `&2 * c1 + &2 * c2` THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p:num`; `U:real^N->bool`; `G:real^N->real^N^N`; `tf:real^N->(num->real^N)->real`]
                 P3S_LNABLA_FIELD1) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -494,7 +494,7 @@ let P3S_BLEND_LCK = prove
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^3->bool`; `a:real^3->real`] P3S_SCALAR_FIELD0) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^3->bool`; `G0:real^3->real^3^3`; `Hn:real^3->real^3^3`;
@@ -1263,7 +1263,7 @@ let P3S_NECK_GS = prove
   ABBREV_TAC `Ann = {y:real^3 | exp(&0 / sqrt(&2)) < norm y /\
                                 norm y < exp(&3 / sqrt(&2))}` THEN
   SUBGOAL_THEN `open(W:real^3->bool) /\ open(Ann:real^3->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:real^3) IN W` ASSUME_TAC THENL
    [EXPAND_TAC "W" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^3. y IN Ann ==> ~(y = vec 0) /\ &0 < p3s_sy y /\ p3s_sy y < &3`

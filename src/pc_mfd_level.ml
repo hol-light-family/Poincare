@@ -186,7 +186,7 @@ let LVS_ATLAS_IN = prove
                          (IMAGE e s) e e' /\
               IMAGE e s SUBSET W /\ (!y. y IN s ==> f(e y) = u + y$3) /\
               c = (IMAGE e s INTER lvs_set W f u,(\x. lvs_proj(e' x)))`,
-  REWRITE_TAC[lvs_atlas; IN_ELIM_THM] THEN MESON_TAC[]);;
+  REWRITE_TAC[lvs_atlas; IN_ELIM_THM] THEN SMT_TAC[]);;
 
 let LVS_ATLAS_MEMBER = prove
  (`!top (atlas:((A->bool)#(A->real^3))->bool) W f u s e e'.
@@ -252,7 +252,7 @@ let LVS_ADAPTED_LEAF = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `z:real^2` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(e:real^3->A)(lvs_iota z) IN IMAGE e s` ASSUME_TAC THENL
-     [ASM_MESON_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
     ASM_SIMP_TAC[IN_INTER; lvs_set; IN_ELIM_THM; LVS_PROJ_IOTA;
                  LVS_IOTA_COMPONENT; REAL_ADD_RID] THEN
     ASM SET_TAC[];
@@ -280,8 +280,8 @@ let LVS_CHART_INV = prove
   X_GEN_TAC `x:A` THEN EQ_TAC THENL
    [STRIP_TAC THEN
     SUBGOAL_THEN `lvs_iota z = (e':A->real^3) x` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[IN_INTER];
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
+    ASM_SMT_TAC[IN_INTER];
     DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -432,7 +432,7 @@ let LVS_COMPLETE_LINEAR = prove
         drop((L:real^3->real^1) h) % basis 3 = vec 0` THEN
       ASM_REWRITE_TAC[VECTOR_MUL_LZERO; VECTOR_ADD_RID; VECTOR_SUB_RZERO];
       ALL_TAC] THEN
-    ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION_INJECTIVE; LINEAR_0]]);;
+    ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION_INJECTIVE; LINEAR_0]]);;
 
 let LVS_STRAIGHTEN = prove
  (`!S0 (g:real^3->real) y0 c.
@@ -516,7 +516,7 @@ let LVS_STRAIGHTEN = prove
   SUBGOAL_THEN
    `linear (\h. (R:real^3->real^3) h + drop((L:real^3->real^1) h) % basis 3)`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[LRG_HAS_DERIVATIVE_IMP_LINEAR]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LRG_HAS_DERIVATIVE_IMP_LINEAR]; ALL_TAC] THEN
   SUBGOAL_THEN
    `~(det(matrix(frechet_derivative (Phi:real^3->real^3) (at y0))) = &0)`
   ASSUME_TAC THENL
@@ -637,7 +637,7 @@ let LVS_ADAPTED_EXISTS = prove
     SUBGOAL_THEN
      `(f:A->real)(chart_inv (V,psi) ((Psi:real^3->real^3) y)) =
       u + ((Phi:real^3->real^3)(Psi y))$3`
-    SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[];
     REWRITE_TAC[IN_IMAGE; o_THM] THEN
     EXISTS_TAC `(Phi:real^3->real^3)((psi:A->real^3) x)` THEN
@@ -907,11 +907,11 @@ let LVS_PARAM_CHART_SMOOTH = prove
   CONJ_TAC THENL
    [REWRITE_TAC[OPEN_IN] THEN MATCH_MP_TAC MFDM_OPEN_IN_PREIMAGE THEN
     EXISTS_TAC `top:A topology` THEN ASM_REWRITE_TAC[GSYM OPEN_IN] THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_smooth_map (open_set_atlas (:real^N))
                   (atlas:((A->bool)#(A->real^N))->bool) s (e:real^N->A)`
-  MP_TAC THENL [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   REWRITE_TAC[mfd_smooth_map; open_set_atlas; IN_SING] THEN
   DISCH_THEN(MP_TAC o SPECL [`((:real^N),(\x:real^N. x))`;
                              `c:(A->bool)#(A->real^N)`]) THEN
@@ -935,7 +935,7 @@ let LVS_PARAM_SMOOTH_COMPOSE = prove
   MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(e:real^N->A) y IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FUN_IN_IMAGE; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FUN_IN_IMAGE; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(e:real^N->A) y`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -951,7 +951,7 @@ let LVS_PARAM_SMOOTH_COMPOSE = prove
   EXISTS_TAC `((k:A->real^K) o chart_inv (c:(A->bool)#(A->real^N))) o
               (SND c o (e:real^N->A))` THEN
   CONJ_TAC THENL
-   [REWRITE_TAC[IN_ELIM_THM; o_THM] THEN ASM_MESON_TAC[MFDM_CHART];
+   [REWRITE_TAC[IN_ELIM_THM; o_THM] THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
   EXISTS_TAC `IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c INTER W)` THEN
@@ -959,10 +959,10 @@ let LVS_PARAM_SMOOTH_COMPOSE = prove
    [MATCH_MP_TAC MFDM_CHART_IMAGE_OPEN THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
     ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; o_THM] THEN
     X_GEN_TAC `z:real^N` THEN STRIP_TAC THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
-    ASM_REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[FUN_IN_IMAGE; SUBSET];
+    ASM_REWRITE_TAC[IN_INTER] THEN ASM_SMT_TAC[FUN_IN_IMAGE; SUBSET];
     UNDISCH_TAC `mfd_smooth_on (atlas:((A->bool)#(A->real^N))->bool) W
                                (k:A->real^K)` THEN
     REWRITE_TAC[mfd_smooth_on] THEN DISCH_THEN MATCH_MP_TAC THEN
@@ -1229,7 +1229,7 @@ let LVS_REGULAR_ADAPTED = prove
    [UNDISCH_TAC `(x:A) IN lvs_set W f u` THEN SIMP_TAC[lvs_set; IN_ELIM_THM];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -1242,7 +1242,7 @@ let LVS_REGULAR_ADAPTED = prove
   SUBGOAL_THEN
    `y0 IN {y | y IN s /\ (e:real^3->A) y IN FST(c:(A->bool)#(A->real^3))}`
   ASSUME_TAC THENL
-   [REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC
    `K = frechet_derivative (SND(c:(A->bool)#(A->real^3)) o (e:real^3->A)) (at y0)` THEN
   SUBGOAL_THEN
@@ -1268,7 +1268,7 @@ let LVS_REGULAR_ADAPTED = prove
       MAP_EVERY EXISTS_TAC [`top:A topology`;
                             `atlas:((A->bool)#(A->real^3))->bool`] THEN
       ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-      ASM_MESON_TAC[MFDM_CHART];
+      ASM_SMT_TAC[MFDM_CHART];
       UNDISCH_TAC `mfd_smooth_on (atlas:((A->bool)#(A->real^3))->bool) W
                                  (\x. lift((f:A->real) x))` THEN
       REWRITE_TAC[mfd_smooth_on] THEN
@@ -1298,7 +1298,7 @@ let LVS_REGULAR_ADAPTED = prove
      [REWRITE_TAC[IN_ELIM_THM; o_THM] THEN X_GEN_TAC `y:real^3` THEN STRIP_TAC THEN
       SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^3)) (SND c ((e:real^3->A) y)) =
                     e y` SUBST1_TAC THENL
-       [ASM_MESON_TAC[MFDM_CHART]; ASM_SIMP_TAC[]];
+       [ASM_SMT_TAC[MFDM_CHART]; ASM_SIMP_TAC[]];
       REWRITE_TAC[LIFT_ADD] THEN
       GEN_REWRITE_TAC (RATOR_CONV o RAND_CONV o ABS_CONV)
         [GSYM VECTOR_ADD_LID] THEN

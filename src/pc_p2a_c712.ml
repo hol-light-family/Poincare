@@ -206,7 +206,7 @@ let P2A_CONST_SMALL_TIME = prove
       X_GEN_TAC `sig:real` THEN STRIP_TAC THEN REWRITE_TAC[p2a_smooth] THEN
       MAP_EVERY EXISTS_TAC [`W:A->bool`; `a':real`; `tt:real`] THEN
       ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-      REWRITE_TAC[real_integrable_on] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[real_integrable_on] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REWRITE_TAC[p2a_L_length] THEN
   FIRST_ASSUM(SUBST1_TAC o MATCH_MP REAL_INTEGRAL_UNIQUE) THEN

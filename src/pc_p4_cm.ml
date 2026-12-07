@@ -125,11 +125,11 @@ let P4_CM_TRANSPORT = prove
                 <= L pow 2 * p4_sweep_area atlasX (gX:B->real^3^3) sigma`
   (LABEL_TAC "tr") THENL
    [GEN_TAC THEN DISCH_TAC THEN MATCH_MP_TAC P4_CM_TRANSPORT_SWEEPOUT THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   FIRST_ASSUM(X_CHOOSE_TAC `sigma0:real^3->real->B` o REWRITE_RULE[p4_cm_adm]) THEN
   CONJ_TAC THENL
-   [REWRITE_TAC[p4_cm_adm] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[p4_cm_adm] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < L pow 2` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_POW_LT THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -138,14 +138,14 @@ let P4_CM_TRANSPORT = prove
   MP_TAC THENL
    [GEN_REWRITE_TAC RAND_CONV [p4_cm_width] THEN
     MATCH_MP_TAC REAL_LE_INF THEN CONJ_TAC THENL
-     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       REWRITE_TAC[FORALL_IN_GSPEC] THEN X_GEN_TAC `sigma:real^3->real->B` THEN
       DISCH_TAC THEN ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `p4_sweep_area atlasY (gY:B->real^3^3) (\y t. (p:B->B)(sigma y t))` THEN
       CONJ_TAC THENL
-       [MATCH_MP_TAC P4_CM_WIDTH_LE THEN ASM_MESON_TAC[];
-        ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN ASM_MESON_TAC[]]];
+       [MATCH_MP_TAC P4_CM_WIDTH_LE THEN ASM_SMT_TAC[];
+        ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN ASM_SMT_TAC[]]];
     ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN REAL_ARITH_TAC]);;
 
 let P4_CM_WIDTH_SYSTEM = prove
@@ -254,7 +254,7 @@ let P4_DINI_MONO = prove
   SUBGOAL_THEN `!t. t IN S ==> s <= t` (LABEL_TAC "infle") THENL
    [REPEAT STRIP_TAC THEN EXPAND_TAC "s" THEN MATCH_MP_TAC REAL_INF_LE THEN
     MAP_EVERY EXISTS_TAC [`a:real`; `t:real`] THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!y. (!t. t IN S ==> y <= t) ==> y <= s` (LABEL_TAC "infge") THENL
    [REPEAT STRIP_TAC THEN EXPAND_TAC "s" THEN MATCH_MP_TAC REAL_LE_INF THEN
@@ -295,7 +295,7 @@ let P4_DINI_MONO = prove
        [USE_THEN "infge" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     SUBGOAL_THEN `s <= t /\ a <= t /\ t <= b /\ (f:real->real) a + e * (t - a) + e < f t`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `t:real` o check (fun th ->
       can (find_term (fun u -> u = `abs(x' - s) < d`)) (concl th))) THEN
     ANTS_TAC THENL
@@ -354,7 +354,7 @@ let P4_DINI_MONO = prove
   USE_THEN "infge" MATCH_MP_TAC THEN
   X_GEN_TAC `t:real` THEN DISCH_TAC THEN
   SUBGOAL_THEN `s <= t /\ a <= t /\ t <= b /\ (f:real->real) a + e * (t - a) + e < f t`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[GSYM REAL_NOT_LT] THEN DISCH_TAC THEN
   ASM_CASES_TAC `t:real = s` THENL
    [UNDISCH_TAC `(f:real->real) a + e * (t - a) + e < f t` THEN
@@ -879,7 +879,7 @@ let P4_CM_DINI_FROM_C1 = prove
   ANTS_TAC THENL [MATCH_MP_TAC REAL_LT_DIV THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `sigma:real^3->real->A` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `p4_sweepout (top,atlas:((A->bool)#(A->real^3))->bool) (sigma:real^3->real->A)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p4_sweepout_in]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p4_sweepout_in]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `p4_sweep_area atlas ((g:real->A->real^3^3) (tau + h)) sigma` THEN
   CONJ_TAC THENL

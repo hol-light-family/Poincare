@@ -40,7 +40,7 @@ let GRGD_ISOMETRY_C1 = prove
   MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                         `topspace top:A->bool`] THEN
   ASM_REWRITE_TAC[OPEN_IN_TOPSPACE] THEN
-  ASM_MESON_TAC[MFD_C1_CURVE_IN_TOPSPACE]);;
+  ASM_SMT_TAC[MFD_C1_CURVE_IN_TOPSPACE]);;
 
 let GRGD_ISOMETRY_SPEED = prove
  (`!top atlas (g:A->real^N^N) top' atlas' (g':B->real^N^N) f f'
@@ -64,7 +64,7 @@ let GRGD_ISOMETRY_SPEED = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:A->B)((gamma:real->A) t) IN topspace top'` ASSUME_TAC THENL
    [UNDISCH_TAC `IMAGE (f:A->B) (topspace top) SUBSET topspace top'` THEN
     UNDISCH_TAC `(gamma:real->A) t IN topspace top` THEN SET_TAC[];
@@ -143,7 +143,7 @@ let GRGD_ISOMETRY_SPEED = prove
     ALL_TAC] THEN
   REWRITE_TAC[mpullback; o_THM] THEN
   SUBGOAL_THEN `chart_inv (U:A->bool,phi:A->real^N) (phi((gamma:real->A) t)) = gamma t`
-  SUBST1_TAC THENL [ASM_MESON_TAC[CHART_INV]; ALL_TAC] THEN
+  SUBST1_TAC THENL [ASM_SMT_TAC[CHART_INV]; ALL_TAC] THEN
   AP_TERM_TAC THEN MATCH_MP_TAC GRGD_QUAD_CONGR THEN ASM_REWRITE_TAC[]);;
 
 let GRGD_ISOMETRY_LENGTH = prove
@@ -388,7 +388,7 @@ let MFD_DIST_ISOMETRY = prove
                   GRGD_JOINABLE_LENGTHS) THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `x:A`; `y:A`] GRGD_JOINABLE_LENGTHS) THEN
-    ASM_REWRITE_TAC[] THEN MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN SMT_TAC[];
     REWRITE_TAC[mfd_dist] THEN ASM_REWRITE_TAC[]]);;
 
 (* Teeth: translations of flat real^N are isometries, the dilation by 2 is   *)

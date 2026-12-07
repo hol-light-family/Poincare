@@ -356,7 +356,7 @@ let P2AS_NECK_METRIC = prove
   ABBREV_TAC `h = inv(sqrt(mfd_scalar atlas (g:A->real^3^3) x))` THEN
   SUBGOAL_THEN `&0 < h` ASSUME_TAC THENL
    [EXPAND_TAC "h" THEN MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN
-    ASM_MESON_TAC[rfs_neck];
+    ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   SUBGOAL_THEN `sphere(vec 0:real^3,&1) SUBSET rfs_neck_dom eps` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; IN_SPHERE_0; rfs_neck_dom; annulus; IN_ELIM_THM] THEN
@@ -637,7 +637,7 @@ let P2AS_NECK_SEP = prove
    [REWRITE_TAC[mfd_neck_chart] THEN MATCH_MP_TAC MFD_PARAM_RESTRICT THEN
     EXISTS_TAC `rfs_neck_dom eps:real^3->bool` THEN
     REWRITE_TAC[OPEN_ANNULUS] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
     ASM_REWRITE_TAC[SUBSET; rfs_neck_dom; annulus; IN_ELIM_THM] THEN
     X_GEN_TAC `y:real^3` THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -803,7 +803,7 @@ let P2AS_CIRCLE = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                    `mfd_exp (top,atlas) (g:A->real^3^3) p`; `mfd_tball (g:A->real^3^3) p r`]
                   GEOJR_PARAM_FACTS) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[mfd_inj_ball]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[mfd_inj_ball]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPECL [`(V:real->real^3) t`; `--((V:real->real^3) t)`] o
                CONJUNCT1 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
     ASM_REWRITE_TAC[mfd_tball; IN_ELIM_THM] THEN
@@ -857,7 +857,7 @@ let P2AS_CIRCLE = prove
     SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool)
                     ((q:real->A) t0) (q(t0 + pi))` ASSUME_TAC THENL
      [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `p:A` THEN
-      ASM_MESON_TAC[MFD_JOINABLE_SYM];
+      ASM_SMT_TAC[MFD_JOINABLE_SYM];
       ALL_TAC] THEN
     ASM_SIMP_TAC[MFD_DIST_POS_LE; MFD_DIST_EQ_0];
     ALL_TAC] THEN
@@ -991,7 +991,7 @@ let P2AS_LOCAL_MAX_NOT_REGULAR = prove
   SUBGOAL_THEN `~(v0:real^3 = vec 0)` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                    `g:A->real^3^3`; `x:A`; `p:A`] MFD_COMPLETE_MINIMIZING_GEODESIC) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `w:real^3` STRIP_ASSUME_TAC) THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `w:real^3`) THEN ASM_REWRITE_TAC[IN_UNIV] THEN
     DISCH_TAC THEN DISCH_THEN SUBST_ALL_TAC THEN
@@ -1112,7 +1112,7 @@ let P2AS_LOCAL_MAX_NOT_REGULAR = prove
     SUBGOAL_THEN `(gam:real->A) t IN U INTER W` ASSUME_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(gam:real->A) t IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
     SUBGOAL_THEN `(gam:real->A) t IN FST(c0:(A->bool)#(A->real^3))` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
@@ -1174,7 +1174,7 @@ let P2AS_LOCAL_MAX_NOT_REGULAR = prove
   SUBGOAL_THEN `&0 < mfd_dist (top,atlas) (g:A->real^3^3) x ((gam:real->A)(&1))`
   ASSUME_TAC THENL
    [SUBGOAL_THEN `~(x:A = (gam:real->A)(&1))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                    `x:A`; `(gam:real->A)(&1)`] MFD_DIST_EQ_0) THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
@@ -1543,7 +1543,7 @@ let P2AS_CASE_A = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `!a b:A. a IN topspace top /\ b IN topspace top
                         ==> mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) a b`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_CONNECTED]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_CONNECTED]; ALL_TAC] THEN
   SUBGOAL_THEN
    `connected_component_of (subtopology top (topspace top DIFF S)) p
        (mfd_exp (top,atlas) (g:A->real^3^3) p v1) /\
@@ -1575,10 +1575,10 @@ let P2AS_CASE_A = prove
    [CONJ_TAC THEN DISCH_TAC THEN
     UNDISCH_TAC `~(connected_component_of (subtopology top Ts) (c:A) p)` THEN
     REWRITE_TAC[] THEN
-    ASM_MESON_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
+    ASM_SMT_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
     ALL_TAC] THEN
   SUBGOAL_THEN `~(q1:A = y) /\ ~(q2:A = y)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   (* the two minimizing segments from y *)
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `g:A->real^3^3`; `y:A`; `q1:A`] P2AS_SEGMENT) THEN
@@ -1740,9 +1740,9 @@ let P2AS_NECK_CONTRA = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `!a b:A. a IN topspace top /\ b IN topspace top
                         ==> mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) a b`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_CONNECTED]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_CONNECTED]; ALL_TAC] THEN
   SUBGOAL_THEN `!a b:A. mfd_dist (top,atlas) (g:A->real^3^3) a b = mfd_dist (top,atlas) g b a`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFD_DIST_SYM]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFD_DIST_SYM]; ALL_TAC] THEN
   SUBGOAL_THEN `!w w'. w IN S /\ w' IN S
                        ==> mfd_dist (top,atlas) (g:A->real^3^3) w w' <= &7 * h`
   ASSUME_TAC THENL
@@ -1780,7 +1780,7 @@ let P2AS_NECK_CONTRA = prove
          `~(connected_component_of (subtopology top (topspace top DIFF S))
                 ((e:real^3->A)(&3 / &4 % basis 1)) (e(&4 / &3 % basis 1)))` THEN
         REWRITE_TAC[] THEN
-        ASM_MESON_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
+        ASM_SMT_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
         X_GEN_TAC `w:A` THEN DISCH_TAC THEN
         REMOVE_THEN "FAR" (MP_TAC o SPECL [`w:A`; `T1:real`]) THEN ASM_REWRITE_TAC[]];
       MAP_EVERY EXISTS_TAC [`(e:real^3->A)(&3 / &4 % basis 1)`;
@@ -1845,7 +1845,7 @@ let P2AS_NECK_CONTRA = prove
                    `g:A->real^3^3`; `p:A`; `v2:real^3`] CMPH_EXP_DIST_LE) THEN
     ASM_REWRITE_TAC[IN_UNIV] THEN REPEAT STRIP_TAC THENL
      [ASM_REAL_ARITH_TAC; ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]];
+      ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]];
     ALL_TAC] THEN
   MATCH_MP_TAC P2AS_CASE_A THEN
   MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -1939,6 +1939,6 @@ let P2AS_PROP_2_19_SEP = prove
     REWRITE_TAC[GSYM REAL_NOT_LE] THEN DISCH_TAC THEN
     SUBGOAL_THEN `mfd_scalar atlas (g:A->real^3^3) x <= B1` MP_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[MFD_JOINABLE_CONNECTED];
+      ASM_SMT_TAC[MFD_JOINABLE_CONNECTED];
       ASM_REAL_ARITH_TAC]]);;
 

@@ -455,8 +455,8 @@ let P2CA_SEQHYP_REINDEX = prove
      p2ca_seqhyp V a b Gs ==> p2ca_seqhyp V a b (\n. Gs (f n))`,
   REWRITE_TAC[p2ca_seqhyp] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     ASM_MESON_TAC[];
     X_GEN_TAC `K:real^N->bool` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `K:real^N->bool` o check (fun th ->
@@ -482,7 +482,7 @@ let P2CA_SEQHYP_SUBSET = prove
      [MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
       EXISTS_TAC `interval(lift(a - e),lift(b + e)) PCROSS (V:real^N->bool)` THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC PCROSS_MONO THEN ASM_REWRITE_TAC[SUBSET_REFL];
-      ASM_MESON_TAC[SUBSET]];
+      ASM_SMT_TAC[SUBSET]];
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[];
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]]);;
 
@@ -683,7 +683,7 @@ let P2CA_RICCI_FLOW_ON_CHARTS = prove
     X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
     USE_THEN "loc" (MP_TAC o C MP (ASSUME `(c:(A->bool)#(A->real^N)) IN atlas`) o
       SPEC `c:(A->bool)#(A->real^N)`) THEN
-    REWRITE_TAC[lricci_flow] THEN MESON_TAC[];
+    REWRITE_TAC[lricci_flow] THEN SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`t:real`; `x:A`; `i:num`; `j:num`] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`]
                   CHART_AT) THEN
@@ -939,7 +939,7 @@ let P2CA_ACTX_SEQHYP = prove
                        ==> p2ca_seqhyp (IMAGE (SND c) (FST c INTER W m)) (al j) (be j)
                                        (\n s. metric_local atlas c (P (N + n) s))`,
   REWRITE_TAC[p2ca_actx; p2ca_set] THEN REPEAT STRIP_TAC THEN
-  FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]);;
+  FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[]);;
 
 let P2CA_ACTX_MF = prove
  (`!top atlas W J (P:num->real->A->real^N^N) g0 nl cs zs rs al be sub GG.
@@ -979,12 +979,12 @@ let P2CA_ACTX_PIECE = prove
    `(cs:num->num->(A->bool)#(A->real^N)) m i IN atlas /\ &0 < rs m i /\
     cball(zs m i,&2 * rs m i) SUBSET
     IMAGE (SND(cs m i)) (FST(cs m i) INTER (W:num->A->bool) (SUC m))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `ball(zs m i,&2 * rs m i) SUBSET
     IMAGE (SND((cs:num->num->(A->bool)#(A->real^N)) m i))
           (FST(cs m i) INTER (W:num->A->bool) (SUC m))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->num->(A->bool)#(A->real^N)) m i`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SIMP_TAC[] THEN
@@ -1031,7 +1031,7 @@ let P2CA_ACTX_BASIC = prove
                 ==> ?i. 1 <= i /\ i <= nl m /\ y IN FST(cs m i) /\
                         SND(cs m i) y IN ball(zs m i,rs m i))`,
   REWRITE_TAC[p2ca_actx; p2ca_set] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let P2CA_CHART_IMAGE_OPEN_C = prove
  (`!top (atlas:((A->bool)#(A->real^N))->bool) c O.
@@ -1123,7 +1123,7 @@ let P2CA_ACTX_IDENT_NZ = prove
   ABBREV_TAC `x = chart_inv ((cs:num->num->(A->bool)#(A->real^N)) m i) y` THEN
   SUBGOAL_THEN `(x:A) IN FST((cs:num->num->(A->bool)#(A->real^N)) m i) /\
                 SND(cs m i) x = (y:real^N)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\n. (vectorize:real^N^N->real^(N,N)finite_prod)
             (metric_local atlas ((cs:num->num->(A->bool)#(A->real^N)) m i)
@@ -1188,11 +1188,11 @@ let P2CA_ACTX_IDENT_Z = prove
   MP_TAC(ISPECL (p2ca_avars @ [`m:num`; `i:num`; `j:num`]) P2CA_ACTX_PIECE) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(al:num->real) j <= &0 /\ &0 <= (be:num->real) j` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `x = chart_inv ((cs:num->num->(A->bool)#(A->real^N)) m i) y` THEN
   SUBGOAL_THEN `(x:A) IN FST((cs:num->num->(A->bool)#(A->real^N)) m i) /\
                 x IN (W:num->A->bool) (SUC m) /\ SND(cs m i) x = (y:real^N)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(cs:num->num->(A->bool)#(A->real^N)) m i`] PDM_CHART_OPEN_C) THEN
@@ -1228,7 +1228,7 @@ let P2CA_ACTX_IDENT_Z = prove
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (SND((cs:num->num->(A->bool)#(A->real^N)) m i)) (FST(cs m i))` THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; EXPAND_TAC "S" THEN SET_TAC[]];
+     [ASM_SMT_TAC[riemannian_metric]; EXPAND_TAC "S" THEN SET_TAC[]];
     ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPECL [`SUC m`; `j:num`] o MATCH_MP P2CA_ACTX_MF) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `N1:num` (LABEL_TAC "mf")) THEN
@@ -1303,7 +1303,7 @@ let P2CA_ACTX_IDENT_Z = prove
       UNDISCH_TAC `metric_field S (metric_local atlas ((cs:num->num->(A->bool)#(A->real^N)) m i)
                                                 (g0:A->real^N^N))` THEN
       REWRITE_TAC[metric_field] THEN DISCH_THEN(MP_TAC o SPEC `y:real^N` o last o CONJUNCTS) THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* and to those of the local limit *)
   SUBGOAL_THEN
@@ -1329,7 +1329,7 @@ let P2CA_ACTX_IDENT_Z = prove
      [UNDISCH_TAC `metric_field S (metric_local atlas ((cs:num->num->(A->bool)#(A->real^N)) m i)
                                                   (g0:A->real^N^N))` THEN
       REWRITE_TAC[metric_field] THEN DISCH_THEN(MP_TAC o SPEC `y:real^N` o last o CONJUNCTS) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       UNDISCH_TAC `p2ca_loclim (ball((zs:num->num->real^N) m i,&2 * (rs:num->num->real) m i))
                      ((al:num->real) j) ((be:num->real) j)
                      (\n s. metric_local atlas ((cs:num->num->(A->bool)#(A->real^N)) m i)
@@ -1338,7 +1338,7 @@ let P2CA_ACTX_IDENT_Z = prove
       REWRITE_TAC[p2ca_loclim] THEN
       DISCH_THEN(MP_TAC o SPEC `&0` o CONJUNCT1 o CONJUNCT2) THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[metric_field] THEN DISCH_THEN(MP_TAC o SPEC `y:real^N` o last o CONJUNCTS) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       X_GEN_TAC `w:real^N` THEN MATCH_MP_TAC(ISPEC `sequentially:(num)net` REALLIM_UNIQUE) THEN
       EXISTS_TAC `\n. w dot (metric_local atlas ((cs:num->num->(A->bool)#(A->real^N)) m i)
                               ((P:num->real->A->real^N^N) ((sub:num->num) n) (&0)) y ** w)` THEN
@@ -1395,7 +1395,7 @@ let P2CA_ACTX_CONV = prove
     REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM; IN_UNIV] THEN
     DISCH_THEN(X_CHOOSE_TAC `m:num`) THEN EXISTS_TAC `m:num` THEN
     MP_TAC(ISPECL [`top:A topology`; `(W:num->A->bool) m`] CLOSURE_OF_SUBSET) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ASM SET_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ASM SET_TAC[]];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`m:num`; `x:A`] o check (fun th ->
     can (find_term ((=) `(closure_of):(A)topology->(A->bool)->(A->bool)`)) (concl th) &&
@@ -1448,16 +1448,16 @@ let P2CA_ACTX_LOCAL = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   ABBREV_TAC `x = chart_inv (c:(A->bool)#(A->real^N)) y` THEN
   SUBGOAL_THEN `(x:A) IN FST(c:(A->bool)#(A->real^N)) /\ SND c x = y` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `?m. (x:A) IN top closure_of (W:num->A->bool) m` STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `(x:A) IN UNIONS {(W:num->A->bool) k | k IN (:num)}` MP_TAC THENL
      [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM; IN_UNIV] THEN
     DISCH_THEN(X_CHOOSE_TAC `m:num`) THEN EXISTS_TAC `m:num` THEN
     MP_TAC(ISPECL [`top:A topology`; `(W:num->A->bool) m`] CLOSURE_OF_SUBSET) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ASM SET_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ASM SET_TAC[]];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`m:num`; `x:A`] o check (fun th ->
     can (find_term ((=) `(closure_of):(A)topology->(A->bool)->(A->bool)`)) (concl th) &&
@@ -1493,7 +1493,7 @@ let P2CA_ACTX_RIEM = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2CA_ACTX_BASIC) THEN
   REWRITE_TAC[riemannian_metric] THEN X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
   MATCH_MP_TAC MFDR_METRIC_FIELD_LOCAL THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
   MP_TAC(ISPECL (p2ca_avars @ [`c:(A->bool)#(A->real^N)`; `y:real^N`; `s:real`; `s:real`])
                 P2CA_ACTX_LOCAL) THEN
@@ -1549,7 +1549,7 @@ let P2CA_ACTX_RF = prove
   MATCH_MP_TAC P2CA_RICCI_FLOW_ON_CHARTS THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
   MATCH_MP_TAC RFA_LRICCI_FLOW_UNION THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
   MP_TAC(ISPECL (p2ca_avars @ [`c:(A->bool)#(A->real^N)`; `y:real^N`; `a:real`; `b:real`])
                 P2CA_ACTX_LOCAL) THEN
@@ -1644,14 +1644,14 @@ let P2CA_ACTX_LCK = prove
     can (SPECL [`a:real`; `b:real`]) th)) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `j:num` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`top:A topology`; `W:num->A->bool`; `K:A->bool`] P2CA_COMPACT_IN_W) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_THEN(X_CHOOSE_TAC `m:num`)] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_THEN(X_CHOOSE_TAC `m:num`)] THEN
   SUBGOAL_THEN `(K:A->bool) SUBSET top closure_of (W:num->A->bool) m /\
                 top closure_of W m SUBSET W (SUC m)`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+   [CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
     MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `(W:num->A->bool) m` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CLOSURE_OF_SUBSET THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   (* uniform bounds on the pieces of level m *)
   MP_TAC(ISPECL
@@ -1809,7 +1809,7 @@ let P2CA_ASSEMBLY = prove
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     EXISTS_TAC `\n:num. n` THEN EXISTS_TAC `\s:real. (g0:A->real^N^N)` THEN
-    REWRITE_TAC[IN_SING] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[IN_SING] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPEC `J:real->bool` P2CA_INTERVALS) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `al:num->real` (X_CHOOSE_THEN `be:num->real` STRIP_ASSUME_TAC)) THEN
@@ -1849,7 +1849,7 @@ let P2CA_ASSEMBLY = prove
     MATCH_MP_TAC P2CA_SEQHYP_SUBSET THEN
     EXISTS_TAC `IMAGE (SND((cs:num->num->(A->bool)#(A->real^N)) m i))
                       (FST(cs m i) INTER (W:num->A->bool) (SUC m))` THEN
-    ASM_REWRITE_TAC[OPEN_BALL] THEN ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS];
+    ASM_REWRITE_TAC[OPEN_BALL] THEN ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `sub:num->num` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "dg"))) THEN
   SUBGOAL_THEN

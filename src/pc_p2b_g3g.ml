@@ -126,7 +126,7 @@ let P2BX_BOX_STEP = prove
           ==> x IN FST c0 /\ pastecart (SND c0 x) (lift t) IN kp`
   (LABEL_TAC "msupp") THENL
    [REPEAT GEN_TAC THEN REWRITE_TAC[p2bx_mfun] THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!t x. x IN FST(c0:(B->bool)#(B->real^3)) /\ pastecart (SND c0 x) (lift t) IN kp
@@ -135,7 +135,7 @@ let P2BX_BOX_STEP = prove
   (LABEL_TAC "kpf") THENL
    [REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `(x:B) IN topspace top'` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `pastecart (SND(c0:(B->bool)#(B->real^3)) x) (lift t)` o
       check (fun th -> is_forall(concl th) && can (find_term ((=) `eta:real->real`)) (concl th) &&
         can (find_term ((=) `kp:real^(3,1)finite_sum->bool`)) (concl th))) THEN
@@ -566,7 +566,7 @@ let P2BX_BOX_WEQ_NONNEG = prove
                         (p2bx_uf (linf:real->B->real)) psi z = &0`
       (fun th -> REWRITE_TAC[th]) THENL
      [GEN_TAC THEN MATCH_MP_TAC P2BX_WINT_ZERO THEN EXISTS_TAC `(:real^(3,1)finite_sum)` THEN
-      REWRITE_TAC[OPEN_UNIV; IN_UNIV] THEN ASM_MESON_TAC[NOT_IN_EMPTY];
+      REWRITE_TAC[OPEN_UNIV; IN_UNIV] THEN ASM_SMT_TAC[NOT_IN_EMPTY];
       REWRITE_TAC[LIFT_NUM; INTEGRAL_0; DROP_VEC; REAL_LE_REFL]];
     ALL_TAC] THEN
   (* the times of the support and the time cutoff *)
@@ -607,13 +607,13 @@ let P2BX_BOX_WEQ_NONNEG = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `z:real^(3,1)finite_sum` THEN DISCH_TAC THEN
     SUBGOAL_THEN `t1 <= drop(sndcart(z:real^(3,1)finite_sum)) /\ drop(sndcart z) <= t2`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < t1 / &2 /\ t1 / &2 <= t2 + &1` STRIP_ASSUME_TAC THENL
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `!t. &0 <= (eta:real->real) t` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   (* the lower bound for every n *)
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:real->A->real^3^3`;
                  `p:A`; `tau:num->real`; `q:num->A`; `top':B topology`;

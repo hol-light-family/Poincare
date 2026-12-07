@@ -138,7 +138,7 @@ let P2FL_CLAIM_11_14 = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `~(y:B = xl) /\ ~(z:B = y)` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN DISCH_THEN SUBST_ALL_TAC THEN
-    ASM_MESON_TAC[MFD_DIST_REFL; REAL_LT_REFL];
+    ASM_SMT_TAC[MFD_DIST_REFL; REAL_LT_REFL];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                  `(g:real->B->real^3^3) (&0)`; `y:B`; `xl:B`; `z:B`] P2FL_AVOID_POINT) THEN
@@ -224,7 +224,7 @@ let P2FL_CLAIM_11_14 = prove
   REWRITE_TAC[connected_component_of] THEN EXISTS_TAC `P:B->bool` THEN
   ASM_REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN
   SUBGOAL_THEN `(P:B->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
   REWRITE_TAC[SUBSET; IN_DIFF] THEN X_GEN_TAC `q:B` THEN DISCH_TAC THEN
   CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN DISCH_TAC THEN
   SUBGOAL_THEN `(q:B) IN mfd_cball (top,atlas) ((g:real->B->real^3^3) s) y (M * r)`
@@ -450,7 +450,7 @@ let P2FL_COR_NONCOMPACT = prove
         SUBGOAL_THEN `mfd_joinable (top,atlas:((B->bool)#(B->real^3))->bool) xl p`
         ASSUME_TAC THENL
          [MATCH_MP_TAC MFD_JOINABLE_CONNECTED THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-        ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_MESON_TAC[];
+        ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[];
         MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]];
       ALL_TAC] THEN
     UNDISCH_TAC `mfd_complete (top,atlas) ((g:real->B->real^3^3) (&0))` THEN
@@ -477,7 +477,7 @@ let P2FL_COR_NONCOMPACT = prove
   EXISTS_TAC `Kx:real` THEN MAP_EVERY X_GEN_TAC [`s:real`; `y:B`] THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_joinable (top,atlas:((B->bool)#(B->real^3))->bool) y0 y /\
                 mfd_joinable (top,atlas:((B->bool)#(B->real^3))->bool) y0 xl`
   STRIP_ASSUME_TAC THENL
@@ -493,7 +493,7 @@ let P2FL_COR_NONCOMPACT = prove
     EXISTS_TAC `subtopology euclideanreal (real_interval[&0,&1])` THEN
     REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY; SUBSET_REFL;
                 CONNECTED_IN_EUCLIDEANREAL_INTERVAL] THEN
-    ASM_MESON_TAC[mfd_c1_curve];
+    ASM_SMT_TAC[mfd_c1_curve];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN REPEAT STRIP_TAC THEN
     MATCH_MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`]
                         MFD_C1_CURVE_IN_TOPSPACE) THEN

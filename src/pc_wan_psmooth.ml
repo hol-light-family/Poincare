@@ -571,6 +571,6 @@ let WAN_LOCAL_SMOOTH_AE = prove
   ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; IN_INTER; IN_ELIM_THM] THEN
   X_GEN_TAC `z:real^M` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(w:real^M->real^M->real^K) z z = w y z`
-    (fun th -> ASM_MESON_TAC[th]) THEN
+    (fun th -> ASM_SMT_TAC[th]) THEN
   USE_THEN "agree" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 

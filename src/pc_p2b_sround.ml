@@ -567,7 +567,7 @@ let P2BRD_LIMIT_GSPLIT = prove
                      `(g:real->B->real^3^3) s`; `y:B`] RIEMANNIAN_METRIC_POS) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN USE_THEN "rm" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; SIMP_TAC[]];
-      ASM_MESON_TAC[p3_subseq];
+      ASM_SMT_TAC[p3_subseq];
       X_GEN_TAC `e:real` THEN DISCH_TAC THEN
       USE_THEN "c0" (MP_TAC o SPECL [`{y:B}`; `e:real`]) THEN
       REWRITE_TAC[COMPACT_IN_SING; IN_SING; FORALL_UNWIND_THM2] THEN

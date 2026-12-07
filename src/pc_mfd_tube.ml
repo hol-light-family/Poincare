@@ -91,7 +91,7 @@ let GRGE_NEAREST_FIRST_ORDER = prove
     ASM_SIMP_TAC[FUN_IN_IMAGE];
     ALL_TAC] THEN
   SUBGOAL_THEN `linear(D:real^N->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN
    `mfd_emb_jac (atlas:((A->bool)#(A->real^N))->bool) (f:A->real^K) x =
     matrix(D:real^N->real^K)`
@@ -116,7 +116,7 @@ let GRGE_NEAREST_FIRST_ORDER = prove
       DISJ2_TAC THEN REWRITE_TAC[FORALL_IN_IMAGE; LIFT_DROP; o_THM] THEN
       X_GEN_TAC `p:A` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
       MATCH_MP_TAC REAL_POW_LE2 THEN REWRITE_TAC[NORM_POS_LE; GSYM dist] THEN
-      USE_THEN "MIN" MATCH_MP_TAC THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+      USE_THEN "MIN" MATCH_MP_TAC THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o C AP_THM
     `transp(matrix(D:real^N->real^K)) ** ((z:real^K) - f(x:A))`) THEN
@@ -399,7 +399,7 @@ let GRGE_LOCAL_IFT = prove
     MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
     EXISTS_TAC `u:real^(N,K)finite_sum->bool` THEN
     ASM_REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
       MATCH_MP_TAC SMOOTH_MAP_ON_PASTECART_OPEN THEN
       REWRITE_TAC[OPEN_BALL; SMOOTH_MAP_ON_CONST; SMOOTH_MAP_ON_ID]];
     X_GEN_TAC `z:real^K` THEN DISCH_TAC THEN
@@ -482,7 +482,7 @@ let GRGE_EMBEDDING_CHART_NBHD = prove
    [FIRST_ASSUM(MP_TAC o MATCH_MP HOMEOMORPHIC_IMP_INJECTIVE_MAP) THEN
     DISCH_THEN(MP_TAC o SPECL [`x:A`; `x':A`]) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   UNDISCH_TAC `(x':A) IN O` THEN EXPAND_TAC "O" THEN REWRITE_TAC[IN_ELIM_THM]);;
 
@@ -565,7 +565,7 @@ let GRGE_TUBE_LOCAL = prove
   MP_TAC(ISPECL [`(f:A->real^K) o chart_inv (c:(A->bool)#(A->real^N))`;
                  `IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)`;
                  `SND(c:(A->bool)#(A->real^N)) (x0:A)`] GRGE_LOCAL_IFT) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
   SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) (SND c (x0:A)) = x0`
   (fun th -> REWRITE_TAC[o_THM; th]) THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `r1:real` (X_CHOOSE_THEN `Y:real^K->real^N`
@@ -658,7 +658,7 @@ let GRGE_TUBE_LOCAL = prove
     MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `dist(z:real^K,f(chart_inv (c:(A->bool)#(A->real^N)) ((Y:real^K->real^N)
         z)))` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "PI" (fun th -> REWRITE_TAC[GSYM(MATCH_MP th (ASSUME `(z:real^K) IN
         ball(f(x0:A),r)`))]) THEN
     MP_TAC(ISPECL [`IMAGE (f:A->real^K) (topspace top)`; `z:real^K`]
@@ -795,7 +795,7 @@ let GRGE_TUBE_UNIFORM = prove
      [MATCH_MP_TAC GRGE_MFD_SMOOTH_CONTINUOUS THEN
       EXISTS_TAC `atlas:((A->bool)#(A->real^N))->bool` THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC GRGE_IMMERSION_SMOOTH THEN EXISTS_TAC `top:A topology` THEN
-      ASM_MESON_TAC[mfd_embedding];
+      ASM_SMT_TAC[mfd_embedding];
       GEN_TAC THEN DISCH_TAC THEN
       USE_THEN "LOC" (MP_TAC o C MATCH_MP (ASSUME `(x:A) IN topspace top`)) THEN
       SIMP_TAC[]];
@@ -839,7 +839,7 @@ let GRGE_TUBE_DERIV = prove
   ASSUME_TAC THENL
    [EXPAND_TAC "L" THEN ASM_REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS]; ALL_TAC] THEN
   SUBGOAL_THEN `linear(L:real^K->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -880,7 +880,7 @@ let GRGE_TUBE_DERIV = prove
       EXISTS_TAC `IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)` THEN
       ASM_SIMP_TAC[FUN_IN_IMAGE] THEN X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
       REWRITE_TAC[o_THM] THEN CONV_TAC SYM_CONV THEN MATCH_MP_TAC CLOSEST_POINT_SELF THEN
-      MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+      MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!v. mfd_tproj (atlas:((A->bool)#(A->real^N))->bool) (f:A->real^K) x ** v = vec 0
@@ -1164,7 +1164,7 @@ let GRGE_TUBE_RETRACT_LOCAL = prove
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC) THEN
     MATCH_MP_TAC GRGE_EMB_INV_LEFT THEN
     EXISTS_TAC `atlas:((A->bool)#(A->real^N))->bool` THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   ABBREV_TAC
    `O = IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c INTER FST(c':(A->bool)#(A->real^N)))`
@@ -1304,7 +1304,7 @@ let MFD_TUBULAR_NEIGHBOURHOOD = prove
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `ball((f:A->real^K) x,&2 * d) SUBSET B` THEN
     REWRITE_TAC[SUBSET; IN_BALL] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_MESON_TAC[DIST_SYM];
+    ASM_SMT_TAC[DIST_SYM];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `smooth_map_on {z | ?p. p IN IMAGE (f:A->real^K) (topspace top) /\ dist(z,p) < &2 * d}
@@ -1323,7 +1323,7 @@ let MFD_TUBULAR_NEIGHBOURHOOD = prove
     MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
     EXISTS_TAC `IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)` THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[MFDM_CHART];
+     [ASM_SMT_TAC[MFDM_CHART];
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SIMP_TAC[];
       UNDISCH_TAC `mfd_smooth (atlas:((A->bool)#(A->real^N))->bool) (f:A->real^K)` THEN
       REWRITE_TAC[mfd_smooth] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
@@ -1341,7 +1341,7 @@ let MFD_TUBULAR_NEIGHBOURHOOD = prove
     UNDISCH_TAC `ball((f:A->real^K) x,&2 * d) SUBSET B` THEN
     REWRITE_TAC[SUBSET; IN_BALL] THEN DISCH_TAC THEN CONJ_TAC THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[DIST_SYM; DIST_REFL; REAL_ARITH `&0 < d ==> &0 < &2 * d`];
+    ASM_SMT_TAC[DIST_SYM; DIST_REFL; REAL_ARITH `&0 < d ==> &0 < &2 * d`];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!x. x IN topspace top
@@ -1375,7 +1375,7 @@ let MFD_TUBULAR_NEIGHBOURHOOD = prove
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
     EXISTS_TAC
      `{z | ?p. p IN IMAGE (f:A->real^K) (topspace top) /\ dist(z,p) < &2 * d}` THEN

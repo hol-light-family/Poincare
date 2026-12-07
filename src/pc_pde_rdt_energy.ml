@@ -28,7 +28,7 @@ let RDT_CUTOFF_CHART = prove
     PDE_ME_CUTOFF_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
     EXISTS_TAC `\z. lift(if z IN IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)
@@ -60,9 +60,9 @@ let RDT_CHART_TDERIV = prove
           vectorize(metric_local atlas c (f t) z))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `pde_tfam_from atlas a b (v:real->A->real^N^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[pde_mlin_sol]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pde_mlin_sol]; ALL_TAC] THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`; `phi:A->real`; `K:real^N->bool`;
                  `v:real->A->real^N^N`; `a:real`; `b:real`] PDM_TFAM_PIECE_UPTO) THEN
@@ -162,7 +162,7 @@ let RDT_CHART_TD_SPLIT = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   ABBREV_TAC `U = IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)` THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [EXPAND_TAC "U" THEN ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [EXPAND_TAC "U" THEN ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`; `phi:A->real`; `K:real^N->bool`] RDT_CUTOFF_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -172,7 +172,7 @@ let RDT_CHART_TD_SPLIT = prove
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `a:real`; `b:real`;
                    `v:real->A->real^N^N`; `t:real`] PDE_ML_TFAM_SLICE) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[pde_mlin_sol; REAL_LT_IMP_LE]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[pde_mlin_sol; REAL_LT_IMP_LE]; ALL_TAC] THEN
     EXPAND_TAC "U" THEN REWRITE_TAC[mfd_tensor2_smooth; o_DEF] THEN
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -321,7 +321,7 @@ let RDT_MCHART = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)) /\ a < b /\ a <= t`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`; `phi:A->real`; `K:real^N->bool`] RDT_CUTOFF_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -332,7 +332,7 @@ let RDT_MCHART = prove
                 mfd_tensor2_smooth atlas ((f:real->A->real^N^N) t)` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC PDE_ML_TFAM_SLICE THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `a:real`; `b:real`] THEN
-    ASM_MESON_TAC[pde_mlin_sol];
+    ASM_SMT_TAC[pde_mlin_sol];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `smooth_map_on (IMAGE (SND c) (FST c))
@@ -1231,7 +1231,7 @@ let RDT_COEF_SMOOTH = prove
                   (pde_mlcc G H x))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool) /\ (!z. z IN U ==> ~(det((G:real^N->real^N^N) z) = &0))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (rdt_kc (G:real^N->real^N^N) H)` ASSUME_TAC THENL
    [REWRITE_TAC[RDT_KC_FUN] THEN MATCH_MP_TAC SMOOTH_MAP_ON_PASTECART_OPEN THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -1300,7 +1300,7 @@ let RDT_PIECE = prove
                  `c:(A->bool)#(A->real^N)`; `phi:A->real`; `K:real^N->bool`] RDT_CUTOFF_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   REWRITE_TAC[VECTORIZE_CMUL] THEN CONJ_TAC THENL
    [MP_TAC(ISPECL [`IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)`;
                    `\z. lift((phi:A->real)(chart_inv (c:(A->bool)#(A->real^N)) z))`;
@@ -1443,7 +1443,7 @@ let RDT_BALL_COEF = prove
      `metric_field (IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i)))
                    (metric_local atlas (cs i) (g:A->real^N^N)) /\
       metric_field (IMAGE (SND(cs i)) (FST(cs i))) (metric_local atlas (cs i) (h:A->real^N^N))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
     SUBGOAL_THEN `y IN IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i))` ASSUME_TAC
     THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `pde_jetn (s - dimindex(:N))
@@ -1507,7 +1507,7 @@ let RDT_BALL_COEF = prove
   SUBGOAL_THEN
    `metric_field U (metric_local atlas ((cs:num->(A->bool)#(A->real^N)) i) (g:A->real^N^N)) /\
     metric_field U (metric_local atlas (cs i) (h:A->real^N^N))`
-  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) i`; `(TH:num->A->real) i`;
                  `(KT:num->real^N->bool) i`; `g:A->real^N^N`] RDT_PIECE) THEN
@@ -1634,7 +1634,7 @@ let RDT_BALL_PT = prove
      `metric_field (IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i)))
                    (metric_local atlas (cs i) (g:A->real^N^N)) /\
       metric_field (IMAGE (SND(cs i)) (FST(cs i))) (metric_local atlas (cs i) (h:A->real^N^N))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
     SUBGOAL_THEN `y IN IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i))` ASSUME_TAC
     THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `pde_tensor_smooth atlas (g:A->real^N^N)` ASSUME_TAC THENL
@@ -1839,7 +1839,7 @@ let RDT_BALL_FORCING = prove
   SUBGOAL_THEN
    `metric_field U (metric_local atlas ((cs:num->(A->bool)#(A->real^N)) i) (g:A->real^N^N)) /\
     metric_field U (metric_local atlas (cs i) (h:A->real^N^N))`
-  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) i`; `(TH:num->A->real) i`;
                  `(KT:num->real^N->bool) i`; `g:A->real^N^N`] RDT_PIECE) THEN

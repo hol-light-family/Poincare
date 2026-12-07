@@ -116,7 +116,7 @@ let MOI_FSB_DEG1_COUNT = prove
          2 * CARD {u | {u} IN L}`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `FINITE (L:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `FINITE {u:real^N | {u} IN L}` ASSUME_TAC THENL
    [MATCH_MP_TAC FINITE_IMAGE_INJ THEN ASM_REWRITE_TAC[] THEN SET_TAC[];
     ALL_TAC] THEN
@@ -263,7 +263,7 @@ let MOI_FSB_BD_DEGREE = prove
    [EXPAND_TAC "A1" THEN MATCH_MP_TAC FINITE_SUBSET THEN
     EXISTS_TAC `{u:real^N | {u} IN L}` THEN CONJ_TAC THENL
      [MATCH_MP_TAC FINITE_IMAGE_INJ THEN
-      CONJ_TAC THENL [SET_TAC[]; ASM_MESON_TAC[simplicial_complex]];
+      CONJ_TAC THENL [SET_TAC[]; ASM_SMT_TAC[simplicial_complex]];
       SET_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(a0:real^N) IN A1` ASSUME_TAC THENL
@@ -277,7 +277,7 @@ let MOI_FSB_BD_DEGREE = prove
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     MP_TAC(ISPEC `L:(real^N->bool)->bool` COMPLEX_EULER_VALUES) THEN
     ANTS_TAC THENL
-     [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[INT_LE_TRANS; INT_ARITH `&1:int <= &2`];
+     [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[INT_LE_TRANS; INT_ARITH `&1:int <= &2`];
       ALL_TAC] THEN
     DISCH_THEN(fun th -> let cs = CONJUNCTS th in
       LABEL_TAC "E0" (el 0 cs) THEN LABEL_TAC "E1" (el 1 cs)) THEN
@@ -389,7 +389,7 @@ let MOI_FSB_BD_CIRCLES = prove
       EXISTS_TAC `e:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
       EXISTS_TAC `e:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC FACE_OF_REFL THEN
-      ASM_MESON_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]];
+      ASM_SMT_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]];
     ALL_TAC] THEN
   MATCH_MP_TAC MOI_S4L_CM1_CIRCLES THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `lf_simplicial_complex (c:(real^N->bool)->bool)` ASSUME_TAC THENL

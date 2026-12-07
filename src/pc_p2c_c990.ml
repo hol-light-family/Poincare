@@ -399,7 +399,7 @@ let P2KD_COMPACT_BOUND = prove
   SUBGOAL_THEN `?a b c. a IN topspace (top':B topology) /\ b IN topspace top' /\
                         c IN topspace top' /\
                         p = (phi:num->B->B) n a /\ q = phi n b /\ z = phi n c`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN USE_THEN "fin" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 
 
@@ -483,7 +483,7 @@ let P2KD_NO_BAD_SEQ = prove
     MP_TAC(SPEC `B:real` REAL_ARCH_SIMPLE) THEN DISCH_THEN(X_CHOOSE_TAC `M:num`) THEN
     ABBREV_TAC `m = N + M:num` THEN
     SUBGOAL_THEN `m <= (sub:num->num) m` ASSUME_TAC THENL
-     [ASM_MESON_TAC[P2BX0_SUBSEQ_GE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[P2BX0_SUBSEQ_GE]; ALL_TAC] THEN
     USE_THEN "bd" (MP_TAC o SPECL [`m:num`; `(p:num->B) (sub (m:num))`;
                                    `(q:num->B) (sub (m:num))`; `(z:num->B) (sub (m:num))`]) THEN
     USE_THEN "bad" (MP_TAC o SPEC `(sub:num->num) m`) THEN

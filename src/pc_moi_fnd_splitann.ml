@@ -47,7 +47,7 @@ let MOI_FSN_SETUP = prove
    [SUBGOAL_THEN `!s:real^3->bool. s IN m ==> polytope s` ASSUME_TAC THENL
      [REPEAT STRIP_TAC THEN
       SUBGOAL_THEN `?n. n simplex (s:real^3->bool)` STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[combinatorial_manifold; lf_simplicial_complex]; ALL_TAC] THEN
+       [ASM_SMT_TAC[combinatorial_manifold; lf_simplicial_complex]; ALL_TAC] THEN
       ASM_MESON_TAC[SIMPLEX_IMP_POLYTOPE];
       ALL_TAC] THEN
     CONJ_TAC THENL
@@ -91,7 +91,7 @@ let MOI_FSN_SETUP = prove
   ASM_REWRITE_TAC[] THEN REPEAT(DISCH_THEN STRIP_ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `FINITE (t:(real^3->bool)->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "t" THEN MATCH_MP_TAC MOI_FSP_ITER_FINITE THEN
-    ASM_MESON_TAC[simplicial_complex];
+    ASM_SMT_TAC[simplicial_complex];
     ALL_TAC] THEN
   SUBGOAL_THEN `simplicial_complex (t:(real^3->bool)->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_SCF_LF_SC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -102,7 +102,7 @@ let MOI_FSN_SETUP = prove
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `FINITE (lm:(real^3->bool)->bool)` ASSUME_TAC THENL
      [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `t:(real^3->bool)->bool` THEN
-      ASM_MESON_TAC[simplicial_subcomplex];
+      ASM_SMT_TAC[simplicial_subcomplex];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MOI_SCF_LF_SC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MOI_FDN_LF_SUBCOMPLEX THEN EXISTS_TAC `t:(real^3->bool)->bool` THEN
@@ -112,7 +112,7 @@ let MOI_FSN_SETUP = prove
    [MP_TAC(ISPECL [`m:(real^3->bool)->bool`; `lm:(real^3->bool)->bool`;
                    `\x:real^3. x`; `\x:real^3. x`] MOI_FRB_SURF_INVARIANT) THEN
     ASM_REWRITE_TAC[HOMEOMORPHISM_ID] THEN ANTS_TAC THENL
-     [ASM_MESON_TAC[combinatorial_manifold; combinatorial_manifold_with_boundary];
+     [ASM_SMT_TAC[combinatorial_manifold; combinatorial_manifold_with_boundary];
       SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!w:real^3. {w} IN ld ==> pl_sphere 2 (UNIONS (simplicial_link t w))`
@@ -180,7 +180,7 @@ let MOI_FSN_N_FACTS = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[moi_fsp_box] THEN STRIP_TAC THEN
   SUBGOAL_THEN `FINITE (la:(real^3->bool)->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `t:(real^3->bool)->bool` THEN
-    ASM_MESON_TAC[simplicial_subcomplex];
+    ASM_SMT_TAC[simplicial_subcomplex];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`t:(real^3->bool)->bool`; `la:(real^3->bool)->bool`] DERIVED_NBHD_BASIC) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -426,7 +426,7 @@ let MOI_FSN_TRACES = prove
     MOI_FN2_DERIVED_TRACE) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (lm:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold]; ALL_TAC] THEN
   MP_TAC(ISPECL [`lm:(real^3->bool)->bool`; `l1:(real^3->bool)->bool`] DERIVED_NBHD_BASIC) THEN
   MP_TAC(ISPECL [`lm:(real^3->bool)->bool`; `l2:(real^3->bool)->bool`] DERIVED_NBHD_BASIC) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN STRIP_TAC THEN
@@ -436,7 +436,7 @@ let MOI_FSN_TRACES = prove
   DISCH_THEN(fun th -> MAP_EVERY ASSUME_TAC (CONJUNCTS th)) THEN
   DISCH_THEN(fun th -> MAP_EVERY ASSUME_TAC (CONJUNCTS th)) THEN
   SUBGOAL_THEN `~(j1:real^3->bool = {}) /\ ~(j2:real^3->bool = {})` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_FSP_SPHERE1_NONEMPTY]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_FSP_SPHERE1_NONEMPTY]; ALL_TAC] THEN
   MP_TAC(ISPECL [`a1:real^3->bool`; `k11:real^3->bool`; `k12:real^3->bool`] MOI_S5C_ANN_COMPACT) THEN
   MP_TAC(ISPECL [`a2:real^3->bool`; `k21:real^3->bool`; `k22:real^3->bool`] MOI_S5C_ANN_COMPACT) THEN
   MP_TAC(ISPECL [`a1:real^3->bool`; `k11:real^3->bool`; `k12:real^3->bool`] MOI_S5C_ANN_ENDS_SUBSET) THEN
@@ -560,7 +560,7 @@ let MOI_FSN_COMPL2 = prove
   ABBREV_TAC `C2 = {s | s IN K /\ s SUBSET closure (X DIFF (a2:real^N->bool))}` THEN
   SUBGOAL_THEN `closed (X:real^N->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "X" THEN MATCH_MP_TAC CLOSED_UNIONS THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[MOI_FM3_LF_COMPACT; COMPACT_IMP_CLOSED];
+    ASM_SMT_TAC[MOI_FM3_LF_COMPACT; COMPACT_IMP_CLOSED];
     ALL_TAC] THEN
   SUBGOAL_THEN `FINITE (C:(real^N->bool)->bool) /\ FINITE (C1:(real^N->bool)->bool) /\
                 FINITE (C2:(real^N->bool)->bool)` STRIP_ASSUME_TAC THENL
@@ -866,7 +866,7 @@ let MOI_FSN_ANN_COMPLEX_REF = prove
     MATCH_MP_TAC(SET_RULE `(!x:real^2. x IN s ==> f x = x) ==> IMAGE f s = s`) THEN
     REWRITE_TAC[o_THM] THEN ASM SET_TAC[];
     MP_TAC(ISPEC `D:(real^N->bool)->bool` COMPLEX_EULER_VALUES) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[MOI_FSB_DIM]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[MOI_FSB_DIM]; ALL_TAC] THEN
     DISCH_THEN(MATCH_MP_TAC o el 4 o CONJUNCTS) THEN ASM_REWRITE_TAC[]]);;
 
 (* The union of two surfaces with disjoint polyhedra. *)
@@ -893,15 +893,15 @@ let MOI_FSN_DISJ_UNION_CMWB2 = prove
     UNDISCH_TAC `lf_simplicial_complex (d:(real^N->bool)->bool)` THEN
     REWRITE_TAC[lf_simplicial_complex; IN_UNION] THEN
     STRIP_TAC THEN STRIP_TAC THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[];
-      ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
+      ASM_SMT_TAC[];
       REPEAT GEN_TAC THEN STRIP_TAC THENL
-       [ASM_MESON_TAC[];
+       [ASM_SMT_TAC[];
         SUBGOAL_THEN `(s:real^N->bool) INTER s' = {}` SUBST1_TAC THENL
-         [ASM_MESON_TAC[]; REWRITE_TAC[EMPTY_FACE_OF]];
+         [ASM_SMT_TAC[]; REWRITE_TAC[EMPTY_FACE_OF]];
         SUBGOAL_THEN `(s:real^N->bool) INTER s' = {}` SUBST1_TAC THENL
-         [ASM_MESON_TAC[INTER_COMM]; REWRITE_TAC[EMPTY_FACE_OF]];
-        ASM_MESON_TAC[]];
+         [ASM_SMT_TAC[INTER_COMM]; REWRITE_TAC[EMPTY_FACE_OF]];
+        ASM_SMT_TAC[]];
       REPEAT STRIP_TAC THEN EXISTS_TAC `(:real^N)` THEN
       REWRITE_TAC[OPEN_UNIV; IN_UNIV] THEN
       MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `c UNION d:(real^N->bool)->bool` THEN
@@ -922,7 +922,7 @@ let MOI_FSN_DISJ_UNION_CMWB2 = prove
       ALL_TAC] THEN
     EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     TRY(EXISTS_TAC `t:real^N->bool` THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
-    ASM_MESON_TAC[lf_simplicial_complex];
+    ASM_SMT_TAC[lf_simplicial_complex];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!v:real^N. {v} IN d ==> simplicial_link (c UNION d) v = simplicial_link d v`
@@ -935,7 +935,7 @@ let MOI_FSN_DISJ_UNION_CMWB2 = prove
       ALL_TAC] THEN
     EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     TRY(EXISTS_TAC `t:real^N->bool` THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
-    ASM_MESON_TAC[lf_simplicial_complex];
+    ASM_SMT_TAC[lf_simplicial_complex];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [REWRITE_TAC[combinatorial_manifold_with_boundary] THEN CONV_TAC NUM_REDUCE_CONV THEN
@@ -1051,7 +1051,7 @@ let MOI_FSN_M_COMPL = prove
   ABBREV_TAC `l1 = {s | s IN la INTER lm /\ s SUBSET (j1:real^3->bool)}` THEN
   ABBREV_TAC `l2 = {s | s IN la INTER lm /\ s SUBSET (j2:real^3->bool)}` THEN
   SUBGOAL_THEN `lf_simplicial_complex (lm:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold]; ALL_TAC] THEN
   MP_TAC(ISPECL [`lm:(real^3->bool)->bool`; `l1:(real^3->bool)->bool`] DERIVED_NBHD_BASIC) THEN
   MP_TAC(ISPECL [`lm:(real^3->bool)->bool`; `l2:(real^3->bool)->bool`] DERIVED_NBHD_BASIC) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN STRIP_TAC THEN
@@ -1091,7 +1091,7 @@ let MOI_FSN_M_COMPL = prove
    [MATCH_MP_TAC COMPACT_IMP_CLOSED THEN MATCH_MP_TAC COMPACT_UNIONS THEN
     ASM_REWRITE_TAC[] THEN X_GEN_TAC `s:real^3->bool` THEN DISCH_TAC THEN
     MATCH_MP_TAC MOI_FM3_LF_COMPACT THEN EXISTS_TAC `m:(real^3->bool)->bool` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[combinatorial_manifold];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[combinatorial_manifold];
     ALL_TAC] THEN
   (* the two traces as one surface *)
   MP_TAC(ISPECL [`derived_nbhd_complex lm (l1:(real^3->bool)->bool)`;
@@ -1159,8 +1159,8 @@ let MOI_FSN_M_COMPL = prove
    [MATCH_MP_TAC MOI_FEU_COMPLEX_EULER_SAME_POLYHEDRON THEN
     REWRITE_TAC[MOI_SIMPLICIAL_COMPLEX_LF] THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[combinatorial_manifold_with_boundary];
-      ASM_MESON_TAC[combinatorial_manifold];
+     [ASM_SMT_TAC[combinatorial_manifold_with_boundary];
+      ASM_SMT_TAC[combinatorial_manifold];
       MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
        [REWRITE_TAC[UNION_SUBSET] THEN CONJ_TAC THENL
          [MATCH_MP_TAC CLOSURE_MINIMAL THEN ASM_REWRITE_TAC[] THEN SET_TAC[];
@@ -1206,12 +1206,12 @@ let MOI_FSN_MPRIME = prove
   (LABEL_TAC "BC") THENL
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`b:real^3->bool`; `b:real^3->bool`; `b:real^3->bool`] MOI_FSP_TRIANGULATE3) THEN
-    ANTS_TAC THENL [REWRITE_TAC[SUBSET_REFL] THEN ASM_MESON_TAC[MOI_S5C_ANN_POLYHEDRON]; ALL_TAC] THEN
+    ANTS_TAC THENL [REWRITE_TAC[SUBSET_REFL] THEN ASM_SMT_TAC[MOI_S5C_ANN_POLYHEDRON]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `B:(real^3->bool)->bool` (X_CHOOSE_THEN `lx:(real^3->bool)->bool`
       (X_CHOOSE_THEN `ly:(real^3->bool)->bool` STRIP_ASSUME_TAC))) THEN
     EXISTS_TAC `B:(real^3->bool)->bool` THEN
     SUBGOAL_THEN `FINITE (B:(real^3->bool)->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MOI_FSN_ANN_COMPLEX_REF THEN
     MAP_EVERY EXISTS_TAC [`A1:(real^3->bool)->bool`; `k11:real^3->bool`; `k12:real^3->bool`] THEN
@@ -1309,9 +1309,9 @@ let MOI_FSN_CUT_CTX = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[moi_fsp_box] o check (fun th ->
     can (term_match [] `moi_fsp_box m a v p q t la (lm:(real^3->bool)->bool)`) (concl th))) THEN
   SUBGOAL_THEN `lf_simplicial_complex (y:(real^3->bool)->bool) /\ FINITE y` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
     MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `t:(real^3->bool)->bool` THEN
-    ASM_MESON_TAC[simplicial_subcomplex];
+    ASM_SMT_TAC[simplicial_subcomplex];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `simplicial_subcomplex la (y:(real^3->bool)->bool)` ASSUME_TAC THENL
@@ -1419,7 +1419,7 @@ let MOI_FSN_CUT_CORNER = prove
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `simplicial_subcomplex yT (T2:(real^3->bool)->bool)` THEN
     EXPAND_TAC "T2" THEN REWRITE_TAC[simplicial_subcomplex; SUBSET] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_sphere 2 (UNIONS (simplicial_link T2 (w:real^3)))` ASSUME_TAC THENL
    [MP_TAC(ISPEC `T2:(real^3->bool)->bool` BOUNDARY_COMPLEX_SURFACE) THEN
@@ -1762,7 +1762,7 @@ let MOI_FSN_SIDE_TOP4 = prove
     MAP_EVERY UNDISCH_TAC
      [`~((m1:real^N) IN k11 /\ m2 IN k11)`; `~((m1:real^N) IN k12 /\ m2 IN k12)`;
       `(m1:real^N) IN k11 UNION k12`; `(m2:real^N) IN k11 UNION k12`] THEN
-    REWRITE_TAC[IN_UNION] THEN MESON_TAC[];
+    REWRITE_TAC[IN_UNION] THEN SMT_TAC[];
     ALL_TAC] THEN
   MAP_EVERY UNDISCH_TAC
    [`FR = b1 UNION b2 UNION c1 UNION (c2:real^N->bool)`;
@@ -1827,7 +1827,7 @@ let MOI_FSN_SIDE_CYCLE_AT = prove
   ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (ldT:(real^N->bool)->bool) /\
                 lf_simplicial_complex (lmT:(real^N->bool)->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary; combinatorial_manifold]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary; combinatorial_manifold]; ALL_TAC] THEN
   SUBGOAL_THEN `!s:real^N->bool. (s IN ldT ==> s IN TT) /\ (s IN lmT ==> s IN TT)`
   ASSUME_TAC THENL
    [MAP_EVERY UNDISCH_TAC
@@ -1897,7 +1897,7 @@ let MOI_FSN_SIDE_CYCLE_AT = prove
                 (!i j. i < dd /\ j < dd /\ (U:num->real^N) i = U j ==> i = j)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `moi_fn2_kcyc (simplicial_link (simplicial_link TT v0) y0) dd (U:num->real^N)` THEN
-    REWRITE_TAC[moi_fn2_kcyc] THEN MESON_TAC[];
+    REWRITE_TAC[moi_fn2_kcyc] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!i. ~((U:num->real^N) i = U(SUC i))` ASSUME_TAC THENL
    [GEN_TAC THEN MATCH_MP_TAC MOI_FN2_CYC_NEQ_SUC_ALL THEN EXISTS_TAC `dd:num` THEN
@@ -2122,7 +2122,7 @@ let MOI_FSN_SIDE_2D_GEN = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   ABBREV_TAC `lmT = barycentric_subdivision (barycentric_subdivision (lm:(real^3->bool)->bool))` THEN
   SUBGOAL_THEN `lf_simplicial_complex (lmT:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold]; ALL_TAC] THEN
   MP_TAC(ISPECL [`t:(real^3->bool)->bool`; `lm:(real^3->bool)->bool`] MOI_FRN_SETUP) THEN
   MP_TAC(ISPECL [`t:(real^3->bool)->bool`; `lm:(real^3->bool)->bool`] MOI_FSP_BSD2) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(STRIP_ASSUME_TAC) THEN DISCH_THEN(STRIP_ASSUME_TAC) THEN
@@ -2171,7 +2171,7 @@ let MOI_FSN_SIDE_2D_GEN = prove
      [MATCH_MP_TAC CLOSED_UNIONS THEN CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_REWRITE_TAC[];
         REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN MATCH_MP_TAC COMPACT_IMP_CLOSED THEN
-        ASM_MESON_TAC[MOI_FM3_LF_COMPACT]];
+        ASM_SMT_TAC[MOI_FM3_LF_COMPACT]];
       ALL_TAC] THEN
     REWRITE_TAC[closed; OPEN_CONTAINS_BALL] THEN
     DISCH_THEN(MP_TAC o SPEC `p:real^3`) THEN
@@ -2209,7 +2209,7 @@ let MOI_FSN_SIDE_2D_GEN = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `?e2. &0 < e2 /\ ball(p:real^3,e2) INTER (q1 UNION q2) = {}` STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `closed (q1 UNION q2:real^3->bool)` MP_TAC THENL
-     [MATCH_MP_TAC CLOSED_UNION THEN ASM_MESON_TAC[MOI_SLV_CIRCLE_CLOSED]; ALL_TAC] THEN
+     [MATCH_MP_TAC CLOSED_UNION THEN ASM_SMT_TAC[MOI_SLV_CIRCLE_CLOSED]; ALL_TAC] THEN
     REWRITE_TAC[closed; OPEN_CONTAINS_BALL] THEN
     DISCH_THEN(MP_TAC o SPEC `p:real^3`) THEN
     ANTS_TAC THENL
@@ -2866,11 +2866,11 @@ let MOI_FSN_CUT_SIDE = prove
     STRIP_TAC] THEN
   (* the side principle *)
   SUBGOAL_THEN `lf_simplicial_complex (y:(real^3->bool)->bool) /\ FINITE y` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
     UNDISCH_TAC `moi_fsp_box m a v p q t la (lm:(real^3->bool)->bool)` THEN
     REWRITE_TAC[moi_fsp_box] THEN STRIP_TAC THEN
     MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `t:(real^3->bool)->bool` THEN
-    ASM_MESON_TAC[simplicial_subcomplex];
+    ASM_SMT_TAC[simplicial_subcomplex];
     ALL_TAC] THEN
   SUBGOAL_THEN `frontier (UNIONS y) = UNIONS m UNION (B:real^3->bool)` ASSUME_TAC THENL
    [MP_TAC(ISPEC `y:(real^3->bool)->bool` COMPLEX_BOUNDARY_FRONTIER_3) THEN
@@ -2959,8 +2959,8 @@ let MOI_FSN_CUT = prove
     REWRITE_TAC[moi_fsn_ends] THEN STRIP_TAC THEN FIRST_ASSUM ACCEPT_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `lf_simplicial_complex (y:(real^3->bool)->bool) /\ FINITE y` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
-    ASM_MESON_TAC[FINITE_SUBSET; simplicial_subcomplex];
+   [CONJ_TAC THENL [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+    ASM_SMT_TAC[FINITE_SUBSET; simplicial_subcomplex];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`t:(real^3->bool)->bool`; `la:(real^3->bool)->bool`;
                  `y:(real^3->bool)->bool`] MOI_FN2_DERIVED_TRACE) THEN
@@ -3067,7 +3067,7 @@ let MOI_FSN_CUT = prove
      [MP_TAC(ISPEC `y:(real^3->bool)->bool` COMPLEX_BOUNDARY_FRONTIER_3) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT2) THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC COMPACT_IMP_CLOSED THEN
-      MATCH_MP_TAC COMPACT_UNIONS THEN ASM_MESON_TAC[MOI_FM3_LF_COMPACT]];
+      MATCH_MP_TAC COMPACT_UNIONS THEN ASM_SMT_TAC[MOI_FM3_LF_COMPACT]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `pl_annulus_with_ends (b1:real^3->bool) k11 k21 /\ pl_annulus_with_ends (b2:real^3->bool) k12 k22 /\
@@ -3174,9 +3174,9 @@ let MOI_FSN_X_CONTEXT = prove
   UNDISCH_TAC `moi_fsp_box m a v p q t la (lm:(real^3->bool)->bool)` THEN
   REWRITE_TAC[moi_fsp_box] THEN STRIP_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (x:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   SUBGOAL_THEN `compact (UNIONS x:real^3->bool)` ASSUME_TAC THENL
-   [MATCH_MP_TAC COMPACT_UNIONS THEN ASM_MESON_TAC[MOI_FM3_LF_COMPACT]; ALL_TAC] THEN
+   [MATCH_MP_TAC COMPACT_UNIONS THEN ASM_SMT_TAC[MOI_FM3_LF_COMPACT]; ALL_TAC] THEN
   SUBGOAL_THEN `UNIONS x SUBSET interval(p:real^3,q)` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_FSP_X_IN_BOX THEN EXISTS_TAC `UNIONS m:real^3->bool` THEN
     ASM_SIMP_TAC[COMPACT_IMP_BOUNDED] THEN
@@ -3342,7 +3342,7 @@ let MOI_FSN_XCASE_A = prove
     SUBGOAL_THEN `UNIONS yA = closure (interval[p,q] DIFF (X:real^3->bool))` ASSUME_TAC THENL
      [EXPAND_TAC "yA" THEN ASM_SIMP_TAC[MOI_FSP_COMP_UNIONS2]; ALL_TAC] THEN
     SUBGOAL_THEN `FINITE (yA:(real^3->bool)->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[FINITE_SUBSET; simplicial_subcomplex]; ALL_TAC] THEN
+     [ASM_SMT_TAC[FINITE_SUBSET; simplicial_subcomplex]; ALL_TAC] THEN
     MP_TAC(ISPECL [`X:real^3->bool`; `interval[p:real^3,q]`] MOI_FSP_FRONTIER_COMPL_BOX) THEN
     ASM_SIMP_TAC[CLOSED_INTERVAL; COMPACT_IMP_CLOSED] THEN
     DISCH_THEN(fun th -> let th1 = CONJUNCT1 th and th2 = CONJUNCT2 th in
@@ -3422,9 +3422,9 @@ let MOI_FSN_XCASE_A = prove
     ASM_REWRITE_TAC[] THEN EXPAND_TAC "cy" THEN MATCH_MP_TAC MOI_FSP_RESTRICT_SUBCX THEN
     MP_TAC(ISPECL [`yA:(real^3->bool)->bool`; `yA:(real^3->bool)->bool`] MOI_FSP_BSD2) THEN
     ANTS_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
       REWRITE_TAC[simplicial_subcomplex; SUBSET_REFL] THEN
-      ASM_MESON_TAC[combinatorial_manifold_with_boundary; MOI_FM3_LF_FACE];
+      ASM_SMT_TAC[combinatorial_manifold_with_boundary; MOI_FM3_LF_FACE];
       SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `closed (Z:real^3->bool) /\ closure (interior Z) = Z` STRIP_ASSUME_TAC THENL
@@ -3557,7 +3557,7 @@ let MOI_FSN_XCLAUSE = prove
                    `x:(real^3->bool)->bool`] MOI_FSN_XCASE_B) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `x':(real^3->bool)->bool` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `x':(real^3->bool)->bool` THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    EXISTS_TAC `x':(real^3->bool)->bool` THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     MP_TAC(ISPECL [`m:(real^3->bool)->bool`; `a:real^3->bool`; `j1:real^3->bool`; `j2:real^3->bool`;
                    `v:real^3->bool`; `p:real^3`; `q:real^3`; `t:(real^3->bool)->bool`;
                    `la:(real^3->bool)->bool`; `lm:(real^3->bool)->bool`;
@@ -3567,7 +3567,7 @@ let MOI_FSN_XCLAUSE = prove
                    `x:(real^3->bool)->bool`] MOI_FSN_XCASE_A) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `x':(real^3->bool)->bool` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `x':(real^3->bool)->bool` THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]]);;
+    EXISTS_TAC `x':(real^3->bool)->bool` THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* The split at an annulus (Moise 33.1 Lemma 4, p.232), from the antecedent  *)

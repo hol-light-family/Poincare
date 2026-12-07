@@ -849,7 +849,7 @@ let MOI_S8C_SIMPLE_LIFT = prove
     FIRST_X_ASSUM(MP_TAC o SPECL [`x':real^1`; `x'':real^1`] o check (fun th ->
       is_forall (concl th) && can (find_term ((=) `G:real^1->real^2`)) (concl th) &&
       can (find_term ((=) `vec 1:real^1`)) (concl th))) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `v:real^2` THEN STRIP_TAC THEN
     REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; IN_IMAGE; NOT_IN_EMPTY; path_image] THEN
     X_GEN_TAC `w:real^2` THEN
@@ -1104,7 +1104,7 @@ let MOI_S8C_ESSENTIAL_CARRIES = prove
       EXISTS_TAC `1` THEN ASM_MESON_TAC[];
       DISCH_THEN(X_CHOOSE_THEN `j':real^3->bool` STRIP_ASSUME_TAC)] THEN
     ASM_CASES_TAC `j':real^3->bool = j` THENL
-     [MATCH_MP_TAC MOI_S4U_LOOP_CLASS_IMAGE THEN ASM_MESON_TAC[];
+     [MATCH_MP_TAC MOI_S4U_LOOP_CLASS_IMAGE THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`th:real^3->bool`; `j:real^3->bool`; `g:real^1->real^3`]
       MOI_S4U_CURVE_LOOPS) THEN

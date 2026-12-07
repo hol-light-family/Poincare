@@ -622,12 +622,12 @@ let MOI_FZ2_LINK_DCONN = prove
    [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `s:real^N->bool` THEN STRIP_TAC THEN
     SUBGOAL_THEN `(s:real^N->bool) IN c` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MOI_FM3_LINK_IN]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MOI_FM3_LINK_IN]; ALL_TAC] THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC MOI_FM3_LF_COMPACT THEN EXISTS_TAC `c:(real^N->bool)->bool` THEN
       ASM_REWRITE_TAC[];
       MATCH_MP_TAC MOI_FZ2_CONVEX_INFINITE THEN ASM_REWRITE_TAC[] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[MOI_FM3_LF_CONVEX]; INT_ARITH_TAC]];
+      CONJ_TAC THENL [ASM_SMT_TAC[MOI_FM3_LF_CONVEX]; INT_ARITH_TAC]];
     SUBGOAL_THEN `UNIONS {s | s IN simplicial_link c v /\ aff_dim s = &2} =
                   UNIONS (simplicial_link c (v:real^N))` SUBST1_TAC THENL
      [MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL [SET_TAC[]; ALL_TAC] THEN
@@ -817,7 +817,7 @@ let MOI_FZ2_DCONN3 = prove
     UNDISCH_TAC `aff_dim (t':real^N->bool) = &3` THEN
     UNDISCH_TAC `t' = convex hull ((v:real^N) INSERT s')` THEN
     DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[] THEN INT_ARITH_TAC;
-    EXPAND_TAC "Zl" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]]);;
+    EXPAND_TAC "Zl" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The image of L.  L of a boundary triangle is {INL r, INR b}, of          *)
@@ -867,7 +867,7 @@ let MOI_FZ2_L_SING = prove
       SUBST1_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[CARD_CLAUSES; ODD]]];
     ALL_TAC] THEN
   REWRITE_TAC[moi_fz2_ly; moi_fz2_lr; IN_UNION; IN_IMAGE; IN_ELIM_THM] THEN
-  ASM_REWRITE_TAC[] THEN MESON_TAC[sum_DISTINCT; sum_INJECTIVE]);;
+  ASM_REWRITE_TAC[] THEN SMT_TAC[sum_DISTINCT; sum_INJECTIVE]);;
 
 (* A boundary triangle has one tetrahedron and lies in one component. *)
 
@@ -916,7 +916,7 @@ let MOI_FZ2_BD_TRI = prove
       COMPONENTS_NONOVERLAP) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC(TAUT `~p ==> (p <=> ~q) ==> q`) THEN
     REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN EXISTS_TAC `x:real^N` THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[]]);;
 
 (* An interior triangle r INTER r' gives {INL r, INL r'}. *)
@@ -1227,7 +1227,7 @@ let MOI_FZ2_EULER_BOUND = prove
     ALL_TAC] THEN
   MP_TAC(ISPEC `c:(real^N->bool)->bool` MOI_FTD_EULER_BOUNDARY) THEN
   MP_TAC(ISPEC `c:(real^N->bool)->bool` MOI_FTD_EULER_DIM3) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[CM_WB_DIM]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[CM_WB_DIM]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `1 <= CARD (components (complex_boundary (c:(real^N->bool)->bool)))`
   ASSUME_TAC THENL

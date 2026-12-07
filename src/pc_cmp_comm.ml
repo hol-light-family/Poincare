@@ -406,7 +406,7 @@ let CMPC_LINE_T_C1 = prove
                         ((f:real->real->A) (drop(fstcart z)) (drop(sndcart z)))`;
                  `r:real`] CMPC_LINE_T_SMOOTH) THEN
   ANTS_TAC THENL
-   [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN
   DISCH_THEN(MP_TAC o SPEC `1` o REWRITE_RULE[smooth_map_on] o CONJUNCT2) THEN
   DISCH_TAC THEN MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_SUBSET THEN
@@ -461,7 +461,7 @@ let CMPC_LINE_S_C1 = prove
                         ((f:real->real->A) (drop(fstcart z)) (drop(sndcart z)))`;
                  `r:real`] CMPC_LINE_S_SMOOTH) THEN
   ANTS_TAC THENL
-   [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN
   DISCH_THEN(MP_TAC o SPEC `1` o REWRITE_RULE[smooth_map_on] o CONJUNCT2) THEN
   DISCH_TAC THEN MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_SUBSET THEN
@@ -509,7 +509,7 @@ let CMPC_LINE_T_FIELD_DIFF = prove
                        ((Z:real->real->real^N) (drop(fstcart z)) (drop(sndcart z)))`;
                  `r:real`] CMPC_LINE_T_SMOOTH) THEN
   ANTS_TAC THENL
-   [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN STRIP_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
   EXISTS_TAC `{lift t | t IN J /\ (f:real->real->A) r t IN FST(c0:(A->bool)#(A->real^N))}` THEN
@@ -550,7 +550,7 @@ let CMPC_LINE_S_FIELD_DIFF = prove
                        ((Z:real->real->real^N) (drop(fstcart z)) (drop(sndcart z)))`;
                  `r:real`] CMPC_LINE_S_SMOOTH) THEN
   ANTS_TAC THENL
-   [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN STRIP_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
   EXISTS_TAC `{lift s | s IN S0 /\ (f:real->real->A) s r IN FST(c0:(A->bool)#(A->real^N))}` THEN
@@ -613,7 +613,7 @@ let CMPC_COVD_REP_T = prove
                     (f:real->real->A) s t IN FST(c:(A->bool)#(A->real^N))}` THEN
   SUBGOAL_THEN `open (Oc:real^(1,1)finite_sum->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "Oc" THEN MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN
-    EXISTS_TAC `top:A topology` THEN ASM_MESON_TAC[MFDM_CHART];
+    EXISTS_TAC `top:A topology` THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN `pastecart (lift r) (lift t) IN (Oc:real^(1,1)finite_sum->bool)`
   ASSUME_TAC THENL [EXPAND_TAC "Oc" THEN ASM_REWRITE_TAC[GEOC_IN_PAIR_SET]; ALL_TAC] THEN
@@ -700,7 +700,7 @@ let CMPC_COVD_REP_S = prove
                     (f:real->real->A) s t IN FST(c:(A->bool)#(A->real^N))}` THEN
   SUBGOAL_THEN `open (Oc:real^(1,1)finite_sum->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "Oc" THEN MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN
-    EXISTS_TAC `top:A topology` THEN ASM_MESON_TAC[MFDM_CHART];
+    EXISTS_TAC `top:A topology` THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN `pastecart (lift s) (lift r) IN (Oc:real^(1,1)finite_sum->bool)`
   ASSUME_TAC THENL [EXPAND_TAC "Oc" THEN ASM_REWRITE_TAC[GEOC_IN_PAIR_SET]; ALL_TAC] THEN
@@ -778,7 +778,7 @@ let MFD_COVD_COMMUTATOR = prove
                     (f:real->real->A) s t IN FST(c0:(A->bool)#(A->real^N))}` THEN
   SUBGOAL_THEN `open (O0:real^(1,1)finite_sum->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "O0" THEN MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN
-    EXISTS_TAC `top:A topology` THEN ASM_MESON_TAC[MFDM_CHART];
+    EXISTS_TAC `top:A topology` THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN `pastecart (lift s) (lift t) IN (O0:real^(1,1)finite_sum->bool)`
   ASSUME_TAC THENL [EXPAND_TAC "O0" THEN ASM_REWRITE_TAC[GEOC_IN_PAIR_SET]; ALL_TAC] THEN

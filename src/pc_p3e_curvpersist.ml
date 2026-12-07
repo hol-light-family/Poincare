@@ -61,7 +61,7 @@ let P3E_SCALAR_EVOL = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) atlas /\
                 riemannian_metric atlas ((g:real->A->real^3^3) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `(g:real->A->real^3^3) t`; `x:A`] P3E_RFA_LAP_SCALAR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
@@ -236,7 +236,7 @@ let P3E_HIST_CANON_BOUND = prove
     RULE_ASSUM_TAC(REWRITE_RULE[rfs_view; rfs_vtop; rfs_vatlas; rfs_vmetric]) THEN
     REWRITE_TAC[rfs_view; rfs_strong_canonical; rfs_canonical_nbhd; rfs_strong_neck;
                 rfs_evolving_neck] THEN
-    ASM_REWRITE_TAC[] THEN MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN SMT_TAC[];
     ALL_TAC] THEN
   USE_THEN "CD" (MP_TAC o SPECL
     [`hs_top (hs:(A)rfs_history) (hs_count hs)`; `hs_atlas (hs:(A)rfs_history) (hs_count hs)`;
@@ -381,7 +381,7 @@ let P3E_DISAPPEAR_T1 = prove
         FINITE_SUBSET_IMAGE) THEN
       ASM_REWRITE_TAC[] THEN
       DISCH_THEN(X_CHOOSE_THEN `F1:A->bool` STRIP_ASSUME_TAC) THEN
-      EXISTS_TAC `F1:A->bool` THEN ASM_MESON_TAC[]];
+      EXISTS_TAC `F1:A->bool` THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* t1 = the largest of T - d0 and the s_y of the subcover *)
   MP_TAC(ISPEC `(rfs_horizon (hs:(A)rfs_history) - d0) INSERT IMAGE (sf:A->real) F0`
@@ -395,7 +395,7 @@ let P3E_DISAPPEAR_T1 = prove
    [CONJ_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_INSERT];
       REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-      REWRITE_TAC[IN_INSERT; IN_IMAGE] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[IN_INSERT; IN_IMAGE] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `t1 < rfs_horizon (hs:(A)rfs_history)` ASSUME_TAC THENL
    [UNDISCH_TAC `t1 IN (rfs_horizon (hs:(A)rfs_history) - d0) INSERT IMAGE (sf:A->real) F0` THEN
@@ -409,7 +409,7 @@ let P3E_DISAPPEAR_T1 = prove
   MAP_EVERY X_GEN_TAC [`t:real`; `x:A`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `?y:A. y IN F0 /\ (x:A) IN (Vf:A->A->bool) y` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `K SUBSET UNIONS (IMAGE (Vf:A->A->bool) F0)` THEN
-    REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   UNDISCH_TAC `(x:A) IN Vf (y:A)` THEN EXPAND_TAC "Vf" THEN
   REWRITE_TAC[IN_ELIM_THM; real_gt] THEN STRIP_TAC THEN

@@ -133,11 +133,11 @@ let P2BX46_GRADF_VREP = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   X_GEN_TAC `w:real^N` THEN
   SUBGOAL_THEN `(c0:(A->bool)#(A->real^N)) IN atlas /\ (x:A) IN FST c0` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `FST(c:(A->bool)#(A->real^N))`; `SND(c:(A->bool)#(A->real^N))`;
                  `FST(c0:(A->bool)#(A->real^N))`; `SND(c0:(A->bool)#(A->real^N))`;
@@ -167,7 +167,7 @@ let P2BX46_GRADF_VREP = prove
   MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
   EXISTS_TAC `IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)` THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[metric_field]; MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]]);;
+   [ASM_SMT_TAC[metric_field]; MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]]);;
 
 (* The soliton field grad f / |t| on t < 0 is smooth in every chart. *)
 
@@ -275,7 +275,7 @@ let P2BX46_SOL_ESCAPE = prove
   SUBGOAL_THEN `mfd_smooth (atlas:((A->bool)#(A->real^N))->bool) (\x:A. lift((f:A->real) x))` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `\x:A. lift((f:A->real) x)`] MFD_SMOOTH_ON_TOPSPACE) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `continuous_map (top,euclideanreal) (f:A->real)` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -317,7 +317,7 @@ let P2BX46_SOL_ESCAPE = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `f:A->real`; `chart_at (atlas:((A->bool)#(A->real^N))->bool) (x:A)`]
     RFA_SH_CHART_DATA) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[CHART_AT]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[CHART_AT]; STRIP_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `x:A`] CMPF_LOCAL_METRIC) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -328,7 +328,7 @@ let P2BX46_SOL_ESCAPE = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   FIRST_ASSUM(fun th -> REWRITE_TAC[MATCH_MP LINEAR_CMUL th]) THEN
   ASM_REWRITE_TAC[DROP_CMUL; p2bx46_gradf] THEN
@@ -702,7 +702,7 @@ let P2BX46_PULLBACK_STATIC_DERIV = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND (c':(A->bool)#(A->real^N))) (FST c'))
                  (metric_local atlas c' (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN
    `smooth_map_on ((J:real^1->bool) PCROSS IMAGE (SND (c':(A->bool)#(A->real^N))) (FST c'))
       ((vectorize:real^N^N->real^(N,N)finite_prod) o
@@ -720,7 +720,7 @@ let P2BX46_PULLBACK_STATIC_DERIV = prove
      [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; FORALL_PASTECART; PASTECART_IN_PCROSS;
                   SNDCART_PASTECART] THEN SIMP_TAC[];
       MATCH_MP_TAC GEOL_SMOOTH_LINEAR THEN ASM_REWRITE_TAC[LINEAR_SNDCART];
-      ASM_MESON_TAC[metric_field]];
+      ASM_SMT_TAC[metric_field]];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`O1:real^(1,N)finite_sum->bool`;
@@ -781,7 +781,7 @@ let P2BX46_PULLBACK_STATIC_DERIV = prove
       P2BX46_STATIC_TDERIV_ZERO) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SIMP_TAC[]; ASM_MESON_TAC[metric_field]];
+       [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SIMP_TAC[]; ASM_SMT_TAC[metric_field]];
       DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[MATRIX_ADD_LID]]]);;
 
 
@@ -877,7 +877,7 @@ let P2BX46_LLIE_SOLITON = prove
   MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)`; `G:real^N->real^N^N`;
                  `y:real^N`; `a:real^N`; `b:real^N`] LRICCI_SYM) THEN
   SUBGOAL_THEN `transp((G:real^N->real^N^N) y) = G y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `b dot ((G:real^N->real^N^N) y ** a) = a dot (G y ** b)` ASSUME_TAC THENL
    [GEN_REWRITE_TAC LAND_CONV [DOT_SYM] THEN
     FIRST_ASSUM(fun th -> GEN_REWRITE_TAC (LAND_CONV o LAND_CONV o LAND_CONV) [GSYM th]) THEN
@@ -928,7 +928,7 @@ let P2BX46_LLIE_SOLFIELD = prove
    [CONJ_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN ASM_REWRITE_TAC[] THENL
      [MATCH_MP_TAC P3S_CGRAD_SMOOTH THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[metric_field]];
+      ASM_SMT_TAC[metric_field]];
     ALL_TAC] THEN
   TRANS_TAC EQ_TRANS
    `llie (\z. inv(abs t) % p3s_cgrad (metric_local atlas (c:(A->bool)#(A->real^N))
@@ -1019,7 +1019,7 @@ let P2BX46_SOL_TDERIV = prove
   ABBREV_TAC `x1 = (phi:A->A) x` THEN
   ABBREV_TAC `c' = chart_at atlas (x1:A):(A->bool)#(A->real^N)` THEN
   SUBGOAL_THEN `(c0:(A->bool)#(A->real^N)) IN atlas /\ x IN FST c0` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "c0" THEN ASM_MESON_TAC[CHART_AT]; ALL_TAC] THEN
+   [EXPAND_TAC "c0" THEN ASM_SMT_TAC[CHART_AT]; ALL_TAC] THEN
   SUBGOAL_THEN `(x1:A) IN topspace top` ASSUME_TAC THENL
    [EXPAND_TAC "x1" THEN EXPAND_TAC "phi" THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -1028,7 +1028,7 @@ let P2BX46_SOL_TDERIV = prove
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(c':(A->bool)#(A->real^N)) IN atlas /\ x1 IN FST c'` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "c'" THEN ASM_MESON_TAC[CHART_AT]; ALL_TAC] THEN
+   [EXPAND_TAC "c'" THEN ASM_SMT_TAC[CHART_AT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c0:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -1170,7 +1170,7 @@ let P2BX46_SOL_JOINT_SMOOTH = prove
     ALL_TAC] THEN
   ABBREV_TAC `c' = chart_at atlas (x1:A):(A->bool)#(A->real^N)` THEN
   SUBGOAL_THEN `(c':(A->bool)#(A->real^N)) IN atlas /\ x1 IN FST c'` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "c'" THEN ASM_MESON_TAC[CHART_AT]; ALL_TAC] THEN
+   [EXPAND_TAC "c'" THEN ASM_SMT_TAC[CHART_AT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c':(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -1252,7 +1252,7 @@ let P2BX46_SOL_JOINT_SMOOTH = prove
      [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; FORALL_PASTECART; PASTECART_IN_PCROSS;
                   SNDCART_PASTECART] THEN SIMP_TAC[];
       MATCH_MP_TAC GEOL_SMOOTH_LINEAR THEN ASM_SIMP_TAC[OPEN_PCROSS; LINEAR_SNDCART];
-      ASM_MESON_TAC[riemannian_metric; metric_field]];
+      ASM_SMT_TAC[riemannian_metric; metric_field]];
     REWRITE_TAC[FORALL_PASTECART; FSTCART_PASTECART; PASTECART_IN_PCROSS] THEN
     MAP_EVERY X_GEN_TAC [`r:real^1`; `y:real^N`] THEN EXPAND_TAC "O1" THEN
     REWRITE_TAC[IN_ELIM_PASTECART_THM] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN

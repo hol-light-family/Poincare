@@ -99,7 +99,7 @@ let P2BK_OSA_DIFFEO = prove
     X_GEN_TAC `y:B` THEN EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `(y:B) IN IMAGE (e:real^N->B) U` THEN REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(X_CHOOSE_THEN `u:real^N` STRIP_ASSUME_TAC) THEN
-    ASM_MESON_TAC[SUBSET]]);;
+    ASM_SMT_TAC[SUBSET]]);;
 
 (* ========================================================================= *)
 (* The two halves of the distance comparison for an open-set source.  Upper  *)
@@ -593,7 +593,7 @@ let P2BK_OSA_DIST_COMPARE = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_joinable (subtopology euclidean U,open_set_atlas U) (w:real^3) y1`
     ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_joinable (subtopology euclidean U,open_set_atlas U) (w:real^3) w'`
     ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `y1:real^3` THEN ASM_REWRITE_TAC[];
@@ -947,5 +947,5 @@ let P2BK_LOCAL_LIMIT_DIST = prove
               mfd_dist ((top:num->B topology) k,(atlas:num->((B->bool)#(B->real^3))->bool) k)
                 ((gM:num->B->real^3^3) k) ((phi:num->real^3->B) k w) (phi k u)` THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC MFD_DIST_POS_LE THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  MATCH_MP_TAC MFD_DIST_POS_LE THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 

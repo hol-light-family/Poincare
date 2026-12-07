@@ -238,7 +238,7 @@ let P2AL_DIV_GRAD = prove
     MP_TAC(ISPECL [`U:real^N->bool`; `\w. lift(lscalar (G:real^N->real^N^N) w)`;
                    `y:real^N`; `basis l:real^N`] LRG_SMOOTH_FRECHET_DIFFERENTIABLE) THEN
     ASM_SIMP_TAC[LRG_LSCALAR_SMOOTH] THEN ANTS_TAC THENL
-     [ASM_MESON_TAC[metric_field]; SIMP_TAC[]];
+     [ASM_SMT_TAC[metric_field]; SIMP_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `om:real^N->real^N`; `y:real^N`]
@@ -301,7 +301,7 @@ let P2AL_DIV_RICOP = prove
   REWRITE_TAC[] THEN ANTS_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `U:real^N->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+     [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRG_LRIC2_FIELD) THEN
     ASM_REWRITE_TAC[] THEN
     DISCH_THEN(MP_TAC o SPEC `\m. if m = 1 then A:real^N else basis l` o CONJUNCT2) THEN
@@ -384,7 +384,7 @@ let P2AL_DIV_RICOP = prove
     frechet_derivative (\z. lift(lricci G z A (basis l))) (at y)`
   SUBST1_TAC THENL
    [MATCH_MP_TAC LRG_FRECHET_DERIVATIVE_EQ_OPEN THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN AP_TERM_TAC THEN MATCH_MP_TAC LRICCI_SYM THEN
     EXISTS_TAC `U:real^N->bool` THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -649,7 +649,7 @@ let P2AL_TG_TIME = prove
   REPEAT STRIP_TAC THEN
   ABBREV_TAC `t0 = tt - s pow 2` THEN
   SUBGOAL_THEN `metric_field U ((Gt:real->real^N->real^N^N) t0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?w:num->real^N.
       !j. 1 <= j /\ j <= dimindex(:N)
@@ -913,9 +913,9 @@ let P2AL_TG_CURVE = prove
            p2al_tg (Gs s) (y(lift s)) A')) (atreal s)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_lsmooth]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_lsmooth]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. sa < t /\ t < sb ==> metric_field U ((Gs:real->real^N->real^N^N) t)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p2a_lsmooth]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p2a_lsmooth]; ALL_TAC] THEN
   MP_TAC(ISPECL [`y:real^1->real^N`; `y':real^N`; `s:real`; `U:real^N->bool`]
                 P2AL_HVD_NEAR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `d0:real` STRIP_ASSUME_TAC) THEN
@@ -1144,7 +1144,7 @@ let P2AL_RICCATI_EQ = prove
          (atreal s)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((Gt:real->real^N->real^N^N)(tt - s pow 2))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   ABBREV_TAC `G = (Gt:real->real^N->real^N^N)(tt - s pow 2)` THEN
   ABBREV_TAC `y0 = (y:real^1->real^N)(lift s)` THEN
   ABBREV_TAC `A0 = (A:real^1->real^N)(lift s)` THEN
@@ -1364,7 +1364,7 @@ let P2AL_GINV_DOT = prove
      ==> (matrix_inv(G y) ** u) dot (G y ** w) = u dot w`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM DOT_MATRIX_TRANSP_LMUL] THEN
   SUBGOAL_THEN `transp((G:real^N->real^N^N) y) = G y /\ invertible(G y)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   ASM_SIMP_TAC[MATRIX_VECTOR_MUL_ASSOC; MATRIX_INV; MATRIX_VECTOR_MUL_LID]);;
 
 let P2AL_DOT_LAMBDA = prove
@@ -1390,7 +1390,7 @@ let P2AL_ENERGY_CURVE = prove
          (atreal s)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((Gt:real->real^N->real^N^N)(tt - s pow 2))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `ta:real`; `tb:real`; `Gt:real->real^N->real^N^N`;
                  `tt:real`; `y:real^1->real^N`; `A:real^1->real^N`; `s:real`] P2A_EL_VECTOR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -1415,7 +1415,7 @@ let P2AL_ENERGY_CURVE = prove
   ABBREV_TAC `y0 = (y:real^1->real^N)(lift s)` THEN
   ABBREV_TAC `A0 = (A:real^1->real^N)(lift s)` THEN
   SUBGOAL_THEN `metric_field U (G:real^N->real^N^N) /\ (y0:real^N) IN U` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(A0:real^N) dot
     ((lambda k. inv(&2) * (A0 dot (mderiv (G:real^N->real^N^N) y0 (basis k) ** A0)) +
@@ -1429,7 +1429,7 @@ let P2AL_ENERGY_CURVE = prove
     ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
     MP_TAC(ISPECL [`G:real^N->real^N^N`; `y0:real^N`; `A0:real^N`; `A0:real^N`]
                   LRG_MDERIV_DOT_LINEAR) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[LRG_METRIC_FIELD_DIFF]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[LRG_METRIC_FIELD_DIFF]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPECL [`A0:real^N`; `1`] o MATCH_MP LINEAR_COMPONENTWISE_EXPANSION) THEN
     REWRITE_TAC[DIMINDEX_1; LE_REFL; GSYM drop; LIFT_DROP] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[P2AL_DOT_LAMBDA; REAL_ADD_LDISTRIB; SUM_ADD_NUMSEG; GSYM SUM_LMUL] THEN
@@ -1448,7 +1448,7 @@ let P2AL_ENERGY_CURVE = prove
     SUBGOAL_THEN `(A0:real^N) dot ((G:real^N->real^N^N) y0 ** christoffel G y0 A0 A0) =
                   (G y0 ** A0) dot christoffel G y0 A0 A0`
     SUBST1_TAC THENL
-     [REWRITE_TAC[GSYM DOT_MATRIX_TRANSP_LMUL] THEN ASM_MESON_TAC[metric_field];
+     [REWRITE_TAC[GSYM DOT_MATRIX_TRANSP_LMUL] THEN ASM_SMT_TAC[metric_field];
       DISCH_THEN SUBST1_TAC THEN
       MP_TAC(ISPECL [`A0:real^N`; `mderiv (G:real^N->real^N^N) y0 A0 ** (A0:real^N)`] DOT_SYM) THEN
       REAL_ARITH_TAC];
@@ -1497,7 +1497,7 @@ let P2AL_SCALAR_CURVE = prove
     EXISTS_TAC `interval(lift sa,lift sb) PCROSS (U:real^N->bool)` THEN
     REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_INTERVAL] THEN
-      ASM_MESON_TAC[p2a_lsmooth];
+      ASM_SMT_TAC[p2a_lsmooth];
       MP_TAC(ISPECL [`U:real^N->bool`; `sa:real`; `sb:real`;
                      `\s. (Gt:real->real^N->real^N^N)(tt - s pow 2)`] LRG_LSMOOTH_LSCALAR) THEN
       ASM_REWRITE_TAC[GSYM P2A_LSMOOTH_ALT];
@@ -1639,7 +1639,7 @@ let P2AL_GFUN_DERIV = prove
   DISCH_THEN(MP_TAC o SPEC `&(dimindex(:N))`) THEN
   DISCH_THEN(fun th -> EXISTS_TAC (rand(rator(concl th))) THEN REWRITE_TAC[th]) THEN
   SUBGOAL_THEN `metric_field U ((Gt:real->real^N->real^N^N)(tt - s pow 2))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   ABBREV_TAC `G = (Gt:real->real^N->real^N^N)(tt - s pow 2)` THEN
   ABBREV_TAC `y0 = (y:real^1->real^N)(lift s)` THEN
   ABBREV_TAC `A0 = (A:real^1->real^N)(lift s)` THEN
@@ -1809,7 +1809,7 @@ let P2AL_SQRTDET_CURVE = prove
            p2al_tg (Gt(tt - s pow 2)) (y(lift s)) A0)) (atreal s)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((Gt:real->real^N->real^N^N)(tt - s pow 2))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `ta:real`; `tb:real`; `Gt:real->real^N->real^N^N`;
                  `tt:real`; `y:real^1->real^N`; `A0:real^N`; `s:real`]
                 P2A_METRIC_CURVE_VDERIV) THEN
@@ -1818,7 +1818,7 @@ let P2AL_SQRTDET_CURVE = prove
   ABBREV_TAC `y0 = (y:real^1->real^N)(lift s)` THEN
   SUBGOAL_THEN `&0 < det((G:real^N->real^N^N) y0)` ASSUME_TAC THENL
    [MATCH_MP_TAC DET_POSITIVE_DEFINITE THEN MATCH_MP_TAC P2AL_METRIC_PD THEN
-    EXISTS_TAC `U:real^N->bool` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `U:real^N->bool` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\t. (Gt:real->real^N->real^N^N)(tt - t pow 2) ((y:real^1->real^N)(lift t))`;
                  `(&4 * s) %% ((lambda i j. lricci (G:real^N->real^N^N) y0 (basis i) (basis j))

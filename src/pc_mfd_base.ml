@@ -29,7 +29,7 @@ let SMOOTH_MANIFOLD_ATLAS_CHART = prove
         ==> open_in top U /\ open (IMAGE phi U) /\
             homeomorphic_map (subtopology top U,
                               subtopology euclidean (IMAGE phi U)) phi`,
-  REWRITE_TAC[smooth_manifold_atlas] THEN MESON_TAC[]);;
+  REWRITE_TAC[smooth_manifold_atlas] THEN SMT_TAC[]);;
 
 let SMOOTH_MANIFOLD_ATLAS_CHART_INJ = prove
  (`!top atlas (U:A->bool) (phi:A->real^N) x y.

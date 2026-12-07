@@ -78,7 +78,7 @@ let P2A_LGEOD_BACK_OPEN = prove
              !s. &0 <= s /\ s pow 2 <= b /\ abs(s - Tm) < e
                  ==> gamma1(s pow 2) = gamma2(s pow 2)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_Lgeod]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_Lgeod]; ALL_TAC] THEN
   SUBGOAL_THEN `Tm pow 2 <= b` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `Tu pow 2` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC;
@@ -266,7 +266,7 @@ let P2A_LGEOD_FROM_INIT_UNIQUE = prove
      (!tau. &0 <= tau /\ tau <= b ==> g1 tau = g2 tau)
      ==> Z = Z'`,
   REPEAT GEN_TAC THEN REWRITE_TAC[p2a_Lgeod_from] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_Lgeod]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_Lgeod]; ALL_TAC] THEN
   SUBGOAL_THEN `interval[vec 0,lift(sqrt b)] SUBSET {v:real^1 | &0 <= drop v /\ drop v pow 2 <= b}`
   ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; IN_INTERVAL_1; IN_ELIM_THM; DROP_VEC; LIFT_DROP] THEN
@@ -386,17 +386,17 @@ let P2A_INJ_GEN = prove
      [UNDISCH_TAC `p2a_min (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                               (real->A->real^N^N)) tt x b1 g2` THEN
       REWRITE_TAC[p2a_min] THEN DISCH_THEN(MATCH_MP_TAC o CONJUNCT2) THEN
-      ASM_MESON_TAC[p2a_min];
+      ASM_SMT_TAC[p2a_min];
       UNDISCH_TAC `p2a_min (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                               (real->A->real^N^N)) tt x b1 g1` THEN
       REWRITE_TAC[p2a_min] THEN DISCH_THEN(MATCH_MP_TAC o CONJUNCT2) THEN
-      ASM_MESON_TAC[p2a_min]];
+      ASM_SMT_TAC[p2a_min]];
     ALL_TAC] THEN
   (* the broken curve *)
   SUBGOAL_THEN `p2a_adm (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                           (real->A->real^N^N)) tt x b g1 /\
                 p2a_adm V tt x b1 g2`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `x:A`; `g1:real->A`; `g2:real->A`;
                  `\tau. if tau <= b1 then (g2:real->A) tau else g1 tau`; `b:real`; `b1:real`]
@@ -456,8 +456,8 @@ let P2A_INJ_GEN = prove
                  `b1:real`] P2A_LGEOD_BACK_UNIQUE) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[p2a_Lgeod_from];
-      ASM_MESON_TAC[p2a_Lgeod_from];
+     [ASM_SMT_TAC[p2a_Lgeod_from];
+      ASM_SMT_TAC[p2a_Lgeod_from];
       X_GEN_TAC `tau:real` THEN STRIP_TAC THEN
       TRANS_TAC EQ_TRANS `(gg:real->A) tau` THEN CONJ_TAC THENL
        [CONV_TAC SYM_CONV THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];

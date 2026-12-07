@@ -94,7 +94,7 @@ let P3H_MFD_COMPONENTS_FINITE = prove
     ALL_TAC] THEN
   REWRITE_TAC[IN_UNIONS] THEN DISCH_THEN(X_CHOOSE_THEN `d:A->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(c:A->bool) = d` (fun th -> ASM_MESON_TAC[th]) THEN
-  ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_OVERLAP; SUBSET; MEMBER_NOT_EMPTY;
+  ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_OVERLAP; SUBSET; MEMBER_NOT_EMPTY;
                 IN_INTER]);;
 
 (* ========================================================================= *)
@@ -543,7 +543,7 @@ let P3H_EVENT_COMPONENTS = prove
     X_GEN_TAC `C:A->bool` THEN
     ASM_CASES_TAC `(C:A->bool) IN connected_components_of Z` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `~((C:A->bool) = {})` MP_TAC THENL
-     [ASM_MESON_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]; ALL_TAC] THEN
+     [ASM_SMT_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `C:A->bool` o
       check (fun th -> can (find_term ((=) `DISJOINT:(A->bool)->(A->bool)->bool`))
                            (concl th) && is_forall(concl th))) THEN
@@ -617,7 +617,7 @@ let P3H_HIST_COMPONENTS_COUNT = prove
         ==> smooth_manifold_atlas (hs_top hs k) (hs_atlas hs k) /\
             compact_space (hs_top hs k)`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
   INDUCT_TAC THENL
    [DISCH_TAC THEN REWRITE_TAC[NSUM_CLAUSES_NUMSEG; ARITH_RULE `~(1 = 0)`] THEN
     CONJ_TAC THENL [ALL_TAC; ARITH_TAC] THEN

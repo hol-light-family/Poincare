@@ -457,7 +457,7 @@ let P3N_FIRST_DROP = prove
     GEN_REWRITE_TAC I [GSYM REAL_NOT_LT] THEN DISCH_TAC THEN
     SUBGOAL_THEN `t2 <= x /\ x IN real_interval[&0,b] /\ (f:real->real) x <= A / &2`
     STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `(x:real) IN St` THEN EXPAND_TAC "St" THEN REWRITE_TAC[IN_ELIM_THM];
       ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `x:real` o check (fun th -> is_forall(concl th) &&
@@ -554,7 +554,7 @@ let P3N_ENERGY_SIDE = prove
   SUBGOAL_THEN `(u:real->real) real_integrable_on real_interval[&0,t2]` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_INTEGRABLE_SUBINTERVAL THEN
     MAP_EVERY EXISTS_TAC [`&0`; `b:real`] THEN
-    CONJ_TAC THENL [REWRITE_TAC[real_integrable_on] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [REWRITE_TAC[real_integrable_on] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[SUBSET_REAL_INTERVAL] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -663,7 +663,7 @@ let P3N_PARAM_CURVE_DERIV = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(h':real^3->real^3) differentiable at ((psi:real^3->real^3) y0) /\
                 (psi:real^3->real^3) differentiable at y0` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN ASM_MESON_TAC[];
+   [CONJ_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `Dh = frechet_derivative (h':real^3->real^3) (at ((psi:real^3->real^3) y0))` THEN
   ABBREV_TAC `Dp = frechet_derivative (psi:real^3->real^3) (at (y0:real^3))` THEN
@@ -803,7 +803,7 @@ let P3N_PARAM_INV_CONT = prove
    [UNDISCH_TAC `(x:real^3) IN U` THEN EXPAND_TAC "U" THEN SIMP_TAC[IN_INTER]; ALL_TAC] THEN
   SUBGOAL_THEN `(beta:real->real^3) s = x` SUBST1_TAC THENL
    [SUBGOAL_THEN `(e':A->real^3) (Phi((beta:real->real^3) s)) = e'(Phi x)` MP_TAC THENL
-     [ASM_MESON_TAC[]; ASM_SIMP_TAC[]];
+     [ASM_SMT_TAC[]; ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   UNDISCH_TAC `(x:real^3) IN ball((beta:real->real^3) t0,e)` THEN
   REWRITE_TAC[IN_BALL] THEN MESON_TAC[DIST_SYM]);;
@@ -938,7 +938,7 @@ let P3N_1613_RBOUND = prove
   SUBGOAL_THEN `metric_field W ((G:real->real^3->real^3^3) s)` ASSUME_TAC THENL
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3)` THEN
     ASM_REWRITE_TAC[SUBSET_UNIV] THEN MATCH_MP_TAC P3N_RF_FIELD THEN EXISTS_TAC `&1` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[p3_std_flow; p3_partial_std];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[p3_std_flow; p3_partial_std];
     ALL_TAC] THEN
   SUBGOAL_THEN `metric_field W (p3n_cfl (hs:(A)rfs_history) Phi ts (inv(h pow 2)) s)`
   ASSUME_TAC THENL

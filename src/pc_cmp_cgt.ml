@@ -89,7 +89,7 @@ let CMPT_DECK_JAC = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP CMPW_SETUP) THEN
   SUBGOAL_THEN `(sigma:real^N->real^N) a IN ball(vec 0,rho)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cmp_deck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cmp_deck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x:A`; `E:real^N^N`; `K:real`; `rho:real`;
                  `W:real^N->bool`; `sigma:real^N->real^N`; `a:real^N`] CMPK_DECK_METRIC) THEN
@@ -244,7 +244,7 @@ let CMPT_DISJOINT = prove
     UNDISCH_TAC `cmp_deck (top,atlas) (g:A->real^N^N) x (E:real^N^N) rho
                    (ball(vec 0,R - l - &j * l)) (ITER j (tau:real^N->real^N))` THEN
     REWRITE_TAC[cmp_deck] THEN REPEAT STRIP_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `cmp_deck (top,atlas) (g:A->real^N^N) x (E:real^N^N) rho
                   (ball(vec 0,R - l - &k * l)) (ITER j (tau:real^N->real^N))`
@@ -373,7 +373,7 @@ let CMPT_COUNT = prove
       SUBGOAL_THEN `(a:real^N) IN ball(vec 0,R - l - &k * l) /\
                     (b:real^N) IN ball(vec 0,R - l - &k * l)` STRIP_ASSUME_TAC THENL
        [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `x:A`; `E:real^N^N`; `K:real`; `rho:real`;
@@ -389,7 +389,7 @@ let CMPT_COUNT = prove
       MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
       EXISTS_TAC `ball(vec 0:real^N,R - l - &k * l)` THEN
       REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[cmp_deck]; ASM SET_TAC[]];
+       [ASM_SMT_TAC[cmp_deck]; ASM SET_TAC[]];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN EXPAND_TAC "V1" THEN
     FIRST_X_ASSUM(fun th -> if is_eq(concl th) &&
@@ -429,7 +429,7 @@ let CMPT_COUNT = prove
                      `g:A->real^N^N`; `x:A`; `E:real^N^N`; `K:real`; `rho:real`; `R:real`;
                      `q:real^N`; `N:num`; `b1:real`; `r1:real`; `S:real^N->bool`;
                      `b:real^N`; `a:real^N`; `k:num`; `j:num`] CMPT_DISJOINT)] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\k. IMAGE (ITER k (tau:real^N->real^N)) S`; `{n:num | n < N}`]
     HAS_MEASURE_DISJOINT_UNIONS_IMAGE) THEN
@@ -883,12 +883,12 @@ let CMPT_CGT_GEN = prove
     ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   REWRITE_TAC[mfd_inj_ball] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x:A`] MFD_EXP_SMOOTH) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `mfd_tball (g:A->real^N^N) x i0 SUBSET mfd_exp_dom (top,atlas) g x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   MATCH_MP_TAC GEOS_INJECTIVE_PARAM THEN ASM_REWRITE_TAC[GEOI_TBALL_OPEN] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_MAP_FROM_SUBTOPOLOGY_MONO THEN
@@ -923,7 +923,7 @@ let CMPT_CGT_GEN = prove
                              `g:A->real^N^N`; `x:A`; `K':real`]) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`y:A`; `e1:real^N`; `e2:real^N`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(y:A) IN mfd_ball (top,atlas) (g:A->real^N^N) x r /\ y IN topspace top`
     STRIP_ASSUME_TAC THENL
@@ -931,7 +931,7 @@ let CMPT_CGT_GEN = prove
       REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
       CONJ_TAC THENL
        [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-        ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]];
+        ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `y:A`; `e1:real^N`; `e2:real^N`]
@@ -945,7 +945,7 @@ let CMPT_CGT_GEN = prove
   DISCH_TAC THEN MAP_EVERY X_GEN_TAC [`v1:real^N`; `h:real^N`] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `v1:real^N` o check (fun th -> is_forall(concl th) &&
     can (find_term ((=) `pi / sqrt K'`)) (concl th))) THEN
-  ANTS_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]]);;
+  ANTS_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* The headline CMP_T2_CGT (Cheeger-Gromov-Taylor, MT Thm 1.36 local form):  *)

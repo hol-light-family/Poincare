@@ -1253,7 +1253,7 @@ let MOI_S4D_TERMINAL = prove
      [UNDISCH_TAC `moi_s34_fbinv (tt:(real^N->bool)->bool) kk (h:real^N->real^3)
                      (f1:real^N->real^3) (car:(real^N->bool)->real^3->bool)
                      (g:(real^N->bool)->real^3->bool)` THEN
-      REWRITE_TAC[moi_s34_fbinv; moi_s34_fb1] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[moi_s34_fbinv; moi_s34_fb1] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`tt:(real^N->bool)->bool`; `kk:(real^N->bool)->bool`;
                    `f1:real^N->real^3`; `g:(real^N->bool)->real^3->bool`;
@@ -1539,7 +1539,7 @@ let MOI_S4D_SAN_SD_EDGE = prove
                 {moi_s34_vb tt kk u, moi_s34_vb tt kk w}`
   SUBST1_TAC THENL
    [POP_ASSUM MP_TAC THEN REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INSERT; NOT_IN_EMPTY] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     REWRITE_TAC[INTERS_2]]);;
 
 (* Fineness and the empty complex. *)
@@ -1685,7 +1685,7 @@ let MOI_S4D_TTH_CB = prove
    [ASM_SIMP_TAC[] THEN ASM_REWRITE_TAC[IN_INSERT];
     ASM_REWRITE_TAC[IN_INSERT] THEN
     ASM_CASES_TAC `s:real^N->bool = jj` THEN
-    ASM_REWRITE_TAC[INT_ARITH `~(&3:int = &2)`] THEN ASM_MESON_TAC[]]);;
+    ASM_REWRITE_TAC[INT_ARITH `~(&3:int = &2)`] THEN ASM_SMT_TAC[]]);;
 
 let MOI_S4D_TTH_FAM4 = prove
  (`!(nb:real^N->bool) s3 jj r.

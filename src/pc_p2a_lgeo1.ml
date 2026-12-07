@@ -310,7 +310,7 @@ let P2A_LGRADR_PULLBACK = prove
                  `h':real^N->real^N`; `y:real^N`] LRG_DIFFEO_JACOBIAN_INVERTIBLE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(U':real^N->bool) /\ open(U:real^N->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (\z. lift(lscalar (G:real^N->real^N^N) z))` ASSUME_TAC THENL
    [MATCH_MP_TAC LRG_LSCALAR_SMOOTH THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -454,7 +454,7 @@ let P2A_LACC_PULLBACK = prove
                  `h':real^N->real^N`; `y:real^N`] LRG_DIFFEO_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U':real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   REWRITE_TAC[p2a_lacc] THEN
   SUBGOAL_THEN
    `christoffel ((Gt:real->real^N->real^N^N)(tt - s pow 2)) y A A =
@@ -605,7 +605,7 @@ let P2A_FRECHET_ALONG_WITHIN = prove
           (\i. drop(lift(((v:real^1->real^N) r)$i)) %
                frechet_derivative (h:real^N->real^M) (at (y r)) (basis i))` THEN
   SUBGOAL_THEN `(y:real^1->real^N) continuous (at t within S)` MP_TAC THENL
-   [ASM_MESON_TAC[DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN; differentiable;
+   [ASM_SMT_TAC[DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN; differentiable;
                   has_vector_derivative]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPEC `(y:real^1->real^N) t` o
     GEN_REWRITE_RULE I [OPEN_CONTAINS_BALL]) THEN
@@ -637,7 +637,7 @@ let P2A_LSOL_TRANS = prove
            (at t within S)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U':real^N->bool) /\ smooth_map_on U' (h:real^N->real^N)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   CONJ_TAC THENL
    [MP_TAC(ISPECL [`Y:real^1->real^N`; `h:real^N->real^N`; `(V:real^1->real^N) t`;
                    `frechet_derivative (h:real^N->real^N) (at ((Y:real^1->real^N) t))`;
@@ -765,7 +765,7 @@ let P2A_FLOW_SFAMILY = prove
                      (\s. metric_local atlas c (g(tt - s pow 2)))`,
   REPEAT GEN_TAC THEN REWRITE_TAC[ricci_flow_on; p2a_lsmooth] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `s:real` THEN STRIP_TAC THEN
     SUBGOAL_THEN `riemannian_metric atlas ((g:real->A->real^N^N)(tt - s pow 2))` MP_TAC THENL
@@ -804,7 +804,7 @@ let P2A_UPTO_SFAMILY = prove
   REWRITE_TAC[ricci_flow_on] THEN STRIP_TAC THEN
   REWRITE_TAC[p2a_lsmooth] THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `s:real` THEN STRIP_TAC THEN
     SUBGOAL_THEN `riemannian_metric atlas ((g:real->A->real^N^N)(tt - s pow 2))` MP_TAC THENL

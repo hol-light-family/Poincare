@@ -353,7 +353,7 @@ let P3_STRONG_CANONV_IMP = prove
      p3_strong_canonv V C eps x t U ==> rfs_strong_canonical V C eps x t U`,
   REWRITE_TAC[FORALL_PAIR_THM] THEN
   REWRITE_TAC[p3_strong_canonv; rfs_strong_canonical; rfs_vtop; rfs_vatlas; rfs_vmetric] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 let P3_CANONV_AT_IMP = prove
  (`!(V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3))

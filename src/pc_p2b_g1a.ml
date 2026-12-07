@@ -312,7 +312,7 @@ let P2BX_SETUP_FACTS = prove
                                   rfs_pullback atlas (phi k o chart_inv (chart_at atlas' y))
                                     ((g:real->A->real^3^3)(--(tau k * t))) z)
                              (SND(chart_at atlas' y) y) < eta`
-  (fun th -> ASM_REWRITE_TAC[th] THEN ASM_MESON_TAC[]) THEN
+  (fun th -> ASM_REWRITE_TAC[th] THEN ASM_SMT_TAC[]) THEN
   MAP_EVERY X_GEN_TAC [`t1:real`; `t2:real`; `K:B->bool`; `m:num`; `eta:real`] THEN
   STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`&1 - t2`; `&1 - t1`; `K:B->bool`; `m:num`; `eta:real`] o
@@ -428,7 +428,7 @@ let P2BX_G1_C0 = prove
    [EXPAND_TAC "y" THEN MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:B) IN W (k:num)` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:B) IN topspace top'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top':B topology`; `atlas':((B->bool)#(B->real^3))->bool`; `y:B`]
                 CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -446,7 +446,7 @@ let P2BX_G1_C0 = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND(c':(B->bool)#(B->real^3))) (FST c'))
                  (metric_local atlas' c' ((g':real->B->real^3^3)(&1 - t)))`
-  MP_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   REWRITE_TAC[metric_field] THEN STRIP_TAC THEN
   SUBGOAL_THEN `SND(c':(B->bool)#(B->real^3)) y IN IMAGE (SND c') (FST c')` ASSUME_TAC THENL
    [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -532,7 +532,7 @@ let P2BX_PARAM_EMBED = prove
                  `c:(B->bool)#(B->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in top' (FST(c:(B->bool)#(B->real^N)) INTER W)` ASSUME_TAC THENL
-   [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_diffeo];
+   [MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_diffeo];
     ALL_TAC] THEN
   MATCH_MP_TAC MFD_PARAM_COMPOSE_DIFFEO THEN
   MAP_EVERY EXISTS_TAC [`top':B topology`; `atlas':((B->bool)#(B->real^N))->bool`;
@@ -587,7 +587,7 @@ let P2BX_PUSH_SEGMENT_DIST = prove
                  `&0`; `&1`] MFD_DIST_LE_LENGTH) THEN
   ASM_REWRITE_TAC[o_THM] THEN BETA_TAC THEN
   SUBGOAL_THEN `(p:real^N) IN s /\ q IN s` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[ENDS_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ENDS_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
   ASM_SIMP_TAC[MFDM_CHART_INV_ID; VECTOR_ARITH `p + &0 % (q - p) = p:real^N`;
                VECTOR_ARITH `p + &1 % (q - p) = q:real^N`] THEN
   MATCH_MP_TAC(REAL_ARITH `l <= c ==> d <= l ==> d <= c`) THEN
@@ -765,7 +765,7 @@ let P2BX_G1_SPATIAL = prove
       check (fun th -> can (find_term (fun t -> is_const t && fst(dest_const t) = "lck_dist2"))
                            (concl th))) THEN
     ASM_REWRITE_TAC[REAL_LE_REFL; REAL_LT_01; COMPACT_IN_SING] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN MESON_TAC[];
+    MATCH_MP_TAC MONO_EXISTS THEN SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `sqrt(&9 * Lam / (&8 * t1))` THEN EXISTS_TAC `k0 + k1:num` THEN
   CONJ_TAC THENL
@@ -805,7 +805,7 @@ let P2BX_G1_SPATIAL = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `segment[x:real^3,x'] SUBSET D` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONVEX_CONTAINS_SEGMENT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONVEX_CONTAINS_SEGMENT]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!z. z IN D
         ==> (phi:num->B->A) k (chart_inv (c:(B->bool)#(B->real^3)) z) IN topspace top`
@@ -1247,7 +1247,7 @@ let P2BX_G1_PIECE_BOUNDS = prove
       check (fun th -> can (find_term (fun t -> is_const t && fst(dest_const t) = "lck_dist2"))
                            (concl th))) THEN
     ASM_REWRITE_TAC[REAL_LE_REFL; REAL_LT_01; COMPACT_IN_SING] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN MESON_TAC[];
+    MATCH_MP_TAC MONO_EXISTS THEN SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `C = max C0 (&0)` THEN
   SUBGOAL_THEN `&0 <= C` ASSUME_TAC THENL [EXPAND_TAC "C" THEN REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1549,7 +1549,7 @@ let P2BX_UNION_EXTRACT = prove
       not (can (find_term ((=) `k1:num->num`)) (concl th)))) THEN
     EXISTS_TAC `n1:num` THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `n:num` THEN
-    ASM_MESON_TAC[MONOTONE_BIGGER];
+    ASM_SMT_TAC[MONOTONE_BIGGER];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `k2:num->num` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "K2"))) THEN
   EXISTS_TAC `\m:num. (k1:num->num) ((k2:num->num) m)` THEN BETA_TAC THEN CONJ_TAC THENL
@@ -1581,7 +1581,7 @@ let P2BX_UNION_EXTRACT = prove
     SUBGOAL_THEN `N1 <= (k2:num->num) m /\ N1 <= k2 n` (fun th -> REWRITE_TAC[th]) THEN
     CONJ_TAC THEN MATCH_MP_TAC LE_TRANS THENL
      [EXISTS_TAC `m:num`; EXISTS_TAC `n:num`] THEN
-    ASM_MESON_TAC[MONOTONE_BIGGER]]);;
+    ASM_SMT_TAC[MONOTONE_BIGGER]]);;
 
 (* Finite covers of compact sets by chart pieces. *)
 

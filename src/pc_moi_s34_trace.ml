@@ -167,7 +167,7 @@ let MOI_S4T_STEPS_INDUCT = prove
       SUBGOAL_THEN `(b:real) <= m` ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
       EXPAND_TAC "r'" THEN ASM_REWRITE_TAC[IN_DELETE] THEN CONJ_TAC THENL
        [UNDISCH_TAC `a:real < b` THEN UNDISCH_TAC `(b:real) <= m` THEN REAL_ARITH_TAC;
-        ASM_MESON_TAC[]]];
+        ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN `inf (r:real->bool) = inf r'` SUBST1_TAC THENL
    [MP_TAC(ISPEC `r:real->bool` INF_FINITE) THEN MP_TAC(ISPEC `r':real->bool` INF_FINITE) THEN
@@ -378,13 +378,13 @@ let MOI_S4T_SECTOR_MAP = prove
    [MATCH_MP_TAC CONTINUOUS_ON_CASES THEN ASM_SIMP_TAC[CLOSED_UNION] THEN
     REPEAT CONJ_TAC THENL
      [EXPAND_TAC "e1" THEN MATCH_MP_TAC MOI_S4T_CONTINUOUS_SECTOR THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       MATCH_MP_TAC CONTINUOUS_ON_CASES THEN ASM_REWRITE_TAC[] THEN
       REPEAT CONJ_TAC THENL
        [EXPAND_TAC "e2" THEN MATCH_MP_TAC MOI_S4T_CONTINUOUS_SECTOR THEN
-        ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+        ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
         EXPAND_TAC "e3" THEN MATCH_MP_TAC MOI_S4T_CONTINUOUS_SECTOR THEN
-        ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+        ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
         X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN
         USE_THEN "a23" MATCH_MP_TAC THEN ASM SET_TAC[]];
       X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN COND_CASES_TAC THENL
@@ -505,7 +505,7 @@ let MOI_S4T_CORE_WINDING = prove
   (LABEL_TAC "pc") THENL
    [GEN_TAC THEN STRIP_TAC THEN CONJ_TAC THENL
      [MATCH_MP_TAC PATH_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
       REWRITE_TAC[PATH_IMAGE_COMPOSE] THEN DISCH_TAC THEN
       SUBGOAL_THEN `Cx(&0) IN sphere(vec 0,&1)` MP_TAC THENL
        [ASM SET_TAC[];
@@ -779,7 +779,7 @@ let MOI_S4T_CARRIES_UNIT = prove
   SUBGOAL_THEN `path ((phi:real^N->complex) o (l:real^1->real^N)) /\
                 path ((phi:real^N->complex) o (g:real^1->real^N))` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC PATH_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPEC `(phi:real^N->complex) o (l:real^1->real^N)` MOI_S4T_CIRCLE_CLASS_ZPOW) THEN
   MP_TAC(ISPEC `(phi:real^N->complex) o (g:real^1->real^N)` MOI_S4T_CIRCLE_CLASS_ZPOW) THEN
@@ -943,7 +943,7 @@ let MOI_S4T_TRI_BALLS = prove
   SUBGOAL_THEN `moi_s34_vb tt kk (v1:real^N) SUBSET moi_s34_nb tt kk /\
                 moi_s34_vb tt kk v2 SUBSET moi_s34_nb tt kk /\
                 moi_s34_vb tt kk v3 SUBSET moi_s34_nb tt kk`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   FIRST_X_ASSUM(LABEL_TAC "img" o check (fun th ->
     is_forall(concl th) && length(fst(strip_forall(concl th))) = 2 &&
     moi_s4l_has "moi_s34_nb" th)) THEN
@@ -1130,7 +1130,7 @@ let MOI_S4T_TRI_TRACE = prove
     FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_S4L_GRAPH_TUBE o check (fun th ->
       concl th = `moi_s34_tube (tt:(real^N->bool)->bool) kk`)) THEN
     SUBGOAL_THEN `moi_s34_ft tt kk (s:real^N->bool) SUBSET moi_s34_nb tt kk` ASSUME_TAC THENL
-     [REWRITE_TAC[moi_s34_ft; UNIONS_SUBSET; FORALL_IN_GSPEC] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[moi_s34_ft; UNIONS_SUBSET; FORALL_IN_GSPEC] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`IMAGE (f1:real^N->real^3) (moi_s34_ft tt kk s)`;
                    `IMAGE (f1:real^N->real^3) (moi_s34_nb tt kk)`] SUBSET_INTERIOR) THEN
@@ -1196,7 +1196,7 @@ let MOI_S4T_TRI_SECTOR = prove
                               (u = v3 /\ w = v1) then &1 else &0` THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `~(v2:real^N = v1) /\ ~(v3:real^N = v1) /\ ~(v3:real^N = v2)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [GEN_TAC THEN REPEAT COND_CASES_TAC THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN REPEAT GEN_TAC THEN
@@ -1441,7 +1441,7 @@ let MOI_S4T_TIMES = prove
       REWRITE_TAC[pathstart; pathfinish; GSYM LIFT_NUM] THEN
       SUBGOAL_THEN `u = lift(&1)` SUBST_ALL_TAC THENL
        [ASM_REWRITE_TAC[GSYM DROP_EQ; LIFT_DROP]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       EXISTS_TAC `drop u` THEN ASM_REWRITE_TAC[LIFT_DROP] THEN
       CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[]]];
     ALL_TAC] THEN
@@ -1482,7 +1482,7 @@ let MOI_S4T_TRI_PAIR = prove
     UNDISCH_TAC `(w:real^N) IN {v1,v2,v3}` THEN UNDISCH_TAC `(u:real^N) IN {v1,v2,v3}` THEN
     REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN
     REPEAT(DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST1_TAC)) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SEGMENT_SYM];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SEGMENT_SYM];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_S4L_GRAPH_TUBE o check (fun th ->
@@ -1493,7 +1493,7 @@ let MOI_S4T_TRI_PAIR = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `moi_s34_vb tt kk (u:real^N) SUBSET moi_s34_nb tt kk /\
                 moi_s34_vb tt kk (w:real^N) SUBSET moi_s34_nb tt kk`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [CONV_TAC SYM_CONV THEN FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       is_forall(concl th) && length(fst(strip_forall(concl th))) = 2 &&
@@ -1611,7 +1611,7 @@ let MOI_S4T_GAP = prove
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[moi_s4t_gap; IN_ELIM_THM] o
     check (moi_s4l_has "moi_s4t_gap")) THEN
   SUBGOAL_THEN `path (l:real^1->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SIMPLE_PATH_IMP_PATH]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SIMPLE_PATH_IMP_PATH]; ALL_TAC] THEN
   SUBGOAL_THEN `interval[lift x,lift y] SUBSET interval[vec 0,vec 1] /\
                 interval(lift x,lift y) SUBSET interval[vec 0,vec 1] /\
                 lift x IN interval[vec 0,vec 1] /\ lift y IN interval[vec 0,vec 1] /\
@@ -1622,7 +1622,7 @@ let MOI_S4T_GAP = prove
     POP_ASSUM_LIST(K ALL_TAC) THEN REPEAT STRIP_TAC THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `(l:real^1->real^3) continuous_on interval[vec 0,vec 1]` ASSUME_TAC THENL
-   [ASM_MESON_TAC[path]; ALL_TAC] THEN
+   [ASM_SMT_TAC[path]; ALL_TAC] THEN
   (* the open arc misses the rims *)
   SUBGOAL_THEN
    `connected (IMAGE (l:real^1->real^3) (interval(lift x,lift y))) /\
@@ -1632,7 +1632,7 @@ let MOI_S4T_GAP = prove
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC CONNECTED_CONTINUOUS_IMAGE THEN REWRITE_TAC[CONNECTED_INTERVAL] THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
       MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `j:real^3->bool` THEN ASM_REWRITE_TAC[] THEN
       FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th ->
         is_eq(concl th) && rand(concl th) = `j:real^3->bool`)) THEN
@@ -2062,7 +2062,7 @@ let MOI_S4T_GAP_INCR = prove
    [REWRITE_TAC[SUBSET_INTERVAL_1; LIFT_DROP; DROP_VEC] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `(l:real^1->real^3) continuous_on interval[vec 0,vec 1]` ASSUME_TAC THENL
-   [ASM_MESON_TAC[path; SIMPLE_PATH_IMP_PATH]; ALL_TAC] THEN
+   [ASM_SMT_TAC[path; SIMPLE_PATH_IMP_PATH]; ALL_TAC] THEN
   MP_TAC(ISPECL [`q:real^1->complex`;
                  `\t. Cx(&2 * pi / &3) * ii *
                       (Cx(kc(u:real^N)) + Cx(drop((pp:real^N->real^3->real^1) u
@@ -2080,7 +2080,7 @@ let MOI_S4T_GAP_INCR = prove
       SUBGOAL_THEN `(\t. (pp:real^N->real^3->real^1) u ((l:real^1->real^3) t)) = pp u o l`
       SUBST1_TAC THENL [REWRITE_TAC[o_DEF]; ALL_TAC] THEN
       MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+       [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
         ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV]];
       X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(t:real^1) IN interval[vec 0,vec 1]` ASSUME_TAC THENL
@@ -2425,7 +2425,7 @@ let MOI_S4T_COMP_THREE = prove
     MATCH_MP_TAC MOI_S4T_CARRIES_UNIT THEN
     EXISTS_TAC `IMAGE (f1:real^N->real^3) (moi_s34_ft tt kk s)` THEN
     EXISTS_TAC `g:real^1->real^3` THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[SUBSET_TRANS];
+    ASM_SMT_TAC[SUBSET_TRANS];
     MP_TAC(ISPECL [`d:real^3->bool`; `phi:real^3->complex`; `l:real^1->real^3`]
       MOI_S4T_CONTRACTIBLE_WINDING) THEN
     ANTS_TAC THENL

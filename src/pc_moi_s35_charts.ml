@@ -525,7 +525,7 @@ let MOI_S5H_EXT3 = prove
   ANTS_TAC THENL
    [ASM_SIMP_TAC[COMPACT_IMP_CLOSED] THEN CONJ_TAC THENL
      [X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `(z:real^3) IN jp` (fun t -> ASM_MESON_TAC[t]) THEN
+      SUBGOAL_THEN `(z:real^3) IN jp` (fun t -> ASM_SMT_TAC[t]) THEN
       UNDISCH_TAC `(z:real^3) IN p INTER ((bx DIFF p) UNION jp)` THEN SET_TAC[];
       SUBGOAL_THEN `(p:real^3->bool) INTER ((bx DIFF p) UNION jp) = jp /\
                     (p':real^3->bool) INTER ((by DIFF p') UNION jp') = jp'`
@@ -662,7 +662,7 @@ let MOI_S5H_DISK_CENTRE = prove
    [EXPAND_TAC "c0" THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     FIRST_ASSUM(SUBST1_TAC o SYM o check (fun t ->
       concl t = `IMAGE (f1:real^N->real^3) j = relative_frontier moi_s35_mid`)) THEN
-    REWRITE_TAC[IN_IMAGE] THEN ASM_MESON_TAC[SUBSET];
+    REWRITE_TAC[IN_IMAGE] THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `(c0:real^3) IN relative_interior moi_s35_mid` ASSUME_TAC THENL
    [UNDISCH_TAC `~((c0:real^3) IN relative_frontier moi_s35_mid)` THEN
@@ -672,7 +672,7 @@ let MOI_S5H_DISK_CENTRE = prove
    [REWRITE_TAC[RELATIVE_FRONTIER_EQ_EMPTY] THEN DISCH_TAC THEN
     MP_TAC(ISPEC `moi_s35_mid` AFFINE_BOUNDED_EQ_TRIVIAL) THEN
     ASM_SIMP_TAC[POLYTOPE_IMP_BOUNDED] THEN
-    ASM_MESON_TAC[AFF_DIM_EMPTY; AFF_DIM_SING;
+    ASM_SMT_TAC[AFF_DIM_EMPTY; AFF_DIM_SING;
                   INT_ARITH `~(&2:int = -- &1) /\ ~(&2:int = &0)`];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_homeomorphism (relative_frontier moi_s35_mid,
@@ -690,7 +690,7 @@ let MOI_S5H_DISK_CENTRE = prove
            y IN segment[c0:real^3,x] ==> y = x)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN REPEAT STRIP_TAC THEN MATCH_MP_TAC MOI_CON_RF_SEGMENT THEN
-    ASM_MESON_TAC[POLYTOPE_IMP_CONVEX; MOI_S5H_MID_RELINT];
+    ASM_SMT_TAC[POLYTOPE_IMP_CONVEX; MOI_S5H_MID_RELINT];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`relative_frontier moi_s35_mid`; `relative_frontier moi_s35_mid`;
                  `vec 0:real^3`; `c0:real^3`; `\x:real^3. x`; `\x:real^3. x`]
@@ -733,8 +733,8 @@ let MOI_S5H_DISK_CENTRE = prove
     MATCH_MP_TAC(SET_RULE
      `(!x:real^N. x IN s ==> (g:real^3->real^N) ((f:real^N->real^3) x) = x)
       ==> IMAGE g (IMAGE f s) = s`) THEN
-    ASM_MESON_TAC[SUBSET];
-    REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[SUBSET];
+    REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 5. The base chart of an edge: the middle square onto the splitting disk  *)
@@ -812,7 +812,7 @@ let MOI_S5H_BASE = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `compact(du:real^N->bool) /\ compact(dv:real^N->bool)`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[MOI_CEL_CELL_COMPACT]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[MOI_CEL_CELL_COMPACT]; ALL_TAC] THEN
     ASM_SIMP_TAC[COMPACT_IMP_CLOSED] THEN
     SUBGOAL_THEN `IMAGE (fu:real^3->real^N) moi_s35_mid = IMAGE th moi_s35_mid`
     SUBST1_TAC THENL
@@ -1316,7 +1316,7 @@ let MOI_S5H_FAR_COMPACT = prove
        [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
         SUBGOAL_THEN `derived_dual_cell t l (y:real^N) INTER derived_dual_cell t l z = {}`
         MP_TAC THENL
-         [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+         [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
           ASM SET_TAC[]];
         ALL_TAC] THEN
       FIRST_X_ASSUM(DISJ_CASES_THEN SUBST_ALL_TAC o check (is_disj o concl)) THEN
@@ -1410,7 +1410,7 @@ let MOI_S5H_GRAPH_EDGE = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `v:real^N` THEN DISCH_TAC THEN
     USE_THEN "vtx" (MP_TAC o C MATCH_MP (ASSUME `{v:real^N} IN l`)) THEN
-    MESON_TAC[MOI_CEL_CELL_COMPACT];
+    SMT_TAC[MOI_CEL_CELL_COMPACT];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `closed(moi_s5h_far t l a (b:real^N)) /\
@@ -1457,7 +1457,7 @@ let MOI_S5H_GRAPH_EDGE = prove
       REWRITE_TAC[SUBSET; IN_UNION; IN_UNIONS; IN_ELIM_THM] THEN
       X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN DISJ2_TAC THEN
       EXISTS_TAC `derived_dual_cell t l a INTER derived_dual_cell t l (b:real^N)` THEN
-      ASM_REWRITE_TAC[] THEN EXISTS_TAC `b:real^N` THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN EXISTS_TAC `b:real^N` THEN ASM_SMT_TAC[];
       REWRITE_TAC[SUBSET; IN_UNION; IN_UNIONS; IN_ELIM_THM] THEN
       X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN DISJ2_TAC THEN
       EXISTS_TAC `derived_dual_cell t l b INTER derived_dual_cell t l (a:real^N)` THEN
@@ -1488,7 +1488,7 @@ let MOI_S5H_GRAPH_EDGE = prove
         SUBGOAL_THEN `(x:real^N) IN moi_s5h_far t l a b` MP_TAC THENL
          [MP_TAC(ISPECL [`t:(real^N->bool)->bool`; `l:(real^N->bool)->bool`; `a:real^N`;
                          `b:real^N`; `a:real^N`; `w:real^N`] MOI_S5H_FAR_SUB) THEN
-          ANTS_TAC THENL [ASM_MESON_TAC[MOI_S5H_ENDS_IN]; ASM SET_TAC[]];
+          ANTS_TAC THENL [ASM_SMT_TAC[MOI_S5H_ENDS_IN]; ASM SET_TAC[]];
           MP_TAC(ISPECL [`derived_dual_cell t l a INTER derived_dual_cell t l (b:real^N)`;
                          `moi_s5h_far t l a (b:real^N)`] MOI_S5H_NEAR_FAR) THEN
           SET_TAC[]]];
@@ -1499,7 +1499,7 @@ let MOI_S5H_GRAPH_EDGE = prove
         SUBGOAL_THEN `(x:real^N) IN moi_s5h_far t l a b` MP_TAC THENL
          [MP_TAC(ISPECL [`t:(real^N->bool)->bool`; `l:(real^N->bool)->bool`; `a:real^N`;
                          `b:real^N`; `b:real^N`; `w:real^N`] MOI_S5H_FAR_SUB) THEN
-          ANTS_TAC THENL [ASM_MESON_TAC[MOI_S5H_ENDS_IN]; ASM SET_TAC[]];
+          ANTS_TAC THENL [ASM_SMT_TAC[MOI_S5H_ENDS_IN]; ASM SET_TAC[]];
           MP_TAC(ISPECL [`derived_dual_cell t l a INTER derived_dual_cell t l (b:real^N)`;
                          `moi_s5h_far t l a (b:real^N)`] MOI_S5H_NEAR_FAR) THEN
           SET_TAC[]]];
@@ -1603,13 +1603,13 @@ let MOI_S5H_SLABS_DISJOINT = prove
     SUBGOAL_THEN
      `?u y. (u = a \/ u = b) /\ (y:real^N = c \/ y = d) /\
             x IN derived_dual_cell t l u /\ x IN derived_dual_cell t l y`
-    MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `u:real^N` (X_CHOOSE_THEN `y:real^N`
       (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC STRIP_ASSUME_TAC)))) THEN
     SUBGOAL_THEN `(x:real^N) IN moi_s5h_far t l a b` MP_TAC THENL
      [MP_TAC(ISPECL [`t:(real^N->bool)->bool`; `l:(real^N->bool)->bool`; `a:real^N`;
                      `b:real^N`; `u:real^N`; `y:real^N`] MOI_S5H_FAR_SUB) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; ASM SET_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[]; ASM SET_TAC[]];
       MP_TAC(ISPECL [`derived_dual_cell t l a INTER derived_dual_cell t l (b:real^N)`;
                      `moi_s5h_far t l a (b:real^N)`] MOI_S5H_NEAR_FAR) THEN
       ASM SET_TAC[]];

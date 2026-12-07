@@ -69,7 +69,7 @@ let MOI_FTH_CELL_POLY = prove
   DISCH_THEN(X_CHOOSE_THEN `k:real^N->bool` (X_CHOOSE_THEN `f:real^N->real^N`
     (X_CHOOSE_THEN `g:real^N->real^N` STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `s = IMAGE (f:real^N->real^N) k` SUBST1_TAC THENL
-   [ASM_MESON_TAC[homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[homeomorphism]; ALL_TAC] THEN
   FIRST_X_ASSUM(SUBST1_TAC o check (fun th -> is_eq(concl th) &&
     lhs(concl th) = `b:real^N->bool`)) THEN
   MP_TAC(ISPECL [`k:real^N->bool`; `&n:int`] MOI_CON_SIMPLEX_RF_FACTS) THEN
@@ -90,7 +90,7 @@ let MOI_FTH_CELL_POLY = prove
     MATCH_MP_TAC PL_MAP_ON_SUBSET THEN EXISTS_TAC `k:real^N->bool` THEN
     ASM_SIMP_TAC[LOCALLY_POLYHEDRAL_PL_POLYHEDRON];
     MATCH_MP_TAC IMAGE_SUBSET THEN ASM_REWRITE_TAC[];
-    MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN ASM_MESON_TAC[homeomorphism]]);;
+    MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN ASM_SMT_TAC[homeomorphism]]);;
 
 (* The boundary of a PL (n + 1)-cell is a PL n-sphere. *)
 let MOI_FTH_CELL_SPHERE = prove
@@ -143,7 +143,7 @@ let MOI_FTH_CELL_TRANSPORT = prove
                    `f:real^M->real^N`; `g:real^N->real^M`] PL_HOMEOMORPHISM_COMPOSE) THEN
     ASM_REWRITE_TAC[o_ASSOC];
     REWRITE_TAC[IMAGE_o] THEN AP_TERM_TAC THEN AP_TERM_TAC THEN
-    CONV_TAC SYM_CONV THEN ASM_MESON_TAC[pl_homeomorphism; homeomorphism]]);;
+    CONV_TAC SYM_CONV THEN ASM_SMT_TAC[pl_homeomorphism; homeomorphism]]);;
 
 (* The standard 3-simplex. *)
 let MOI_FTH_STD_SIMPLEX3 = prove
@@ -275,7 +275,7 @@ let MOI_FTH_NBRS = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [graph_in_complex]) THEN
   SUBGOAL_THEN `moi_bar_complex (t:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_BAR_LF_SIMPLICIAL_COMPLEX]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_BAR_LF_SIMPLICIAL_COMPLEX]; ALL_TAC] THEN
   SUBGOAL_THEN `(l:(real^N->bool)->bool) SUBSET t` ASSUME_TAC THENL
    [ASM_MESON_TAC[simplicial_subcomplex]; ALL_TAC] THEN
   SUBGOAL_THEN `{v:real^N} IN t` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -386,7 +386,7 @@ let MOI_FTH_DISKS_DISJOINT = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "LEV"))))) THEN
   SUBGOAL_THEN `!x:real^N. x IN UNIONS {s | s IN barycentric_subdivision t /\ v IN s}
                            ==> (k:real^N->real^N) ((h:real^N->real^N) x) = x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
   MP_TAC(ISPECL [`t:(real^N->bool)->bool`; `l:(real^N->bool)->bool`; `v:real^N`; `w:real^N`;
                  `h:real^N->real^N`; `k:real^N->real^N`] MOI_FTA_DISK_THETA) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
@@ -413,13 +413,13 @@ let MOI_FTH_DISKS_DISJOINT = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `f:real^N->real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(q':real^N->bool) SUBSET m` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `&1 / &2 <= (f:real^N->real) (h(x:real^N))` ASSUME_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o SPEC `(h:real^N->real^N) x` o check (fun th ->
       is_forall(concl th) && is_iff(snd(dest_forall(concl th))) &&
       not (can (find_term (fun u -> is_const u && fst(dest_const u) = "derived_frontier"))
                (concl th)))) THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   (* the face r = q INTER q' of m has no vertex on the graph *)
   SUBGOAL_THEN `q IN barycentric_subdivision t /\ q' IN barycentric_subdivision (t:(real^N->bool)->bool)`
@@ -430,9 +430,9 @@ let MOI_FTH_DISKS_DISJOINT = prove
       FIRST_ASSUM ACCEPT_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `(q INTER q':real^N->bool) face_of q /\ (q INTER q') face_of q'` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_bar_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_bar_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `(q INTER q':real^N->bool) face_of m` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FACE_OF_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FACE_OF_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `!a:real^N. a extreme_point_of (q INTER q') ==> f a = &0` ASSUME_TAC THENL
    [X_GEN_TAC `a:real^N` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(a:real^N) extreme_point_of m /\ a IN q /\ a IN q'` STRIP_ASSUME_TAC THENL
@@ -446,7 +446,7 @@ let MOI_FTH_DISKS_DISJOINT = prove
                    `m:real^N->bool`; `a:real^N`] MOI_FTA_MID_UNIQUE) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM SET_TAC[]; ALL_TAC] THEN
     STRIP_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       ALL_TAC] THEN
     (* a is the midpoint of [v,w'], a vertex of q, which already has the     *)
     (* midpoint of [v,w]                                                     *)
@@ -467,12 +467,12 @@ let MOI_FTH_DISKS_DISJOINT = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `(q:real^N->bool) SUBSET m1` MP_TAC THENL
-       [ASM_MESON_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
       ASM SET_TAC[];
       ALL_TAC] THEN
     STRIP_TAC THENL
-     [ASM_MESON_TAC[MIDPOINT_EQ_ENDPOINT];
-      ASM_MESON_TAC[MOI_FTA_MIDPOINT_INJ]];
+     [ASM_SMT_TAC[MIDPOINT_EQ_ENDPOINT];
+      ASM_SMT_TAC[MOI_FTA_MIDPOINT_INJ]];
     ALL_TAC] THEN
   (* so the level function vanishes on q INTER q', which contains h x *)
   SUBGOAL_THEN `(f:real^N->real) (h(x:real^N)) = &0` MP_TAC THENL
@@ -484,11 +484,11 @@ let MOI_FTH_DISKS_DISJOINT = prove
     (fun th -> REWRITE_TAC[GSYM th]) THENL
      [MATCH_MP_TAC KREIN_MILMAN_MINKOWSKI THEN
       SUBGOAL_THEN `?n. n simplex (q:real^N->bool)` (X_CHOOSE_TAC `nq:int`) THENL
-       [ASM_MESON_TAC[moi_bar_complex]; ALL_TAC] THEN
+       [ASM_SMT_TAC[moi_bar_complex]; ALL_TAC] THEN
       CONJ_TAC THENL
-       [ASM_MESON_TAC[FACE_OF_IMP_CONVEX];
+       [ASM_SMT_TAC[FACE_OF_IMP_CONVEX];
         MATCH_MP_TAC FACE_OF_IMP_COMPACT THEN EXISTS_TAC `q:real^N->bool` THEN
-        ASM_MESON_TAC[SIMPLEX_IMP_CONVEX; SIMPLEX_IMP_COMPACT]];
+        ASM_SMT_TAC[SIMPLEX_IMP_CONVEX; SIMPLEX_IMP_COMPACT]];
       ASM_REWRITE_TAC[IN_INTER]];
     UNDISCH_TAC `&1 / &2 <= (f:real^N->real) (h(x:real^N))` THEN REAL_ARITH_TAC]);;
 
@@ -879,7 +879,7 @@ let MOI_FTH_SPHERE_HOLES = prove
       MOI_FTH_USE "DD" [`i:num`; `j:num`] THEN
       MOI_FTH_USE "TD" [`i:num`] THEN MOI_FTH_USE "TD" [`j:num`] THEN
       REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; IN_IMAGE; NOT_IN_EMPTY] THEN
-      ASM_MESON_TAC[SUBSET]];
+      ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   ABBREV_TAC `Z = relative_frontier S3 DIFF
                   UNIONS {IMAGE (chi':real^N->real^3) ((D:num->real^N->bool) i) DIFF
@@ -910,7 +910,7 @@ let MOI_FTH_SPHERE_HOLES = prove
     X_GEN_TAC `i:num` THEN DISCH_TAC THEN
     MOI_FTH_USE "TD" [`i:num`] THEN STRIP_TAC THEN
     CONJ_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_DIFF; IN_IMAGE] THEN ASM_MESON_TAC[SUBSET];
+     [REWRITE_TAC[EXTENSION; IN_DIFF; IN_IMAGE] THEN ASM_SMT_TAC[SUBSET];
       ASM SET_TAC[]];
     ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`(chi:real^3->real^N) o (f0:real^2->real^3)`;

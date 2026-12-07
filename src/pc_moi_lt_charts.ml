@@ -231,7 +231,7 @@ let MOI_LCH_MANIFOLD_CHARTS = prove
     DISCH_THEN(X_CHOOSE_THEN `g:real^N->bool` STRIP_ASSUME_TAC) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC LOCALLY_POLYHEDRAL_INTER_OPEN THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC LOCALLY_POLYHEDRAL_LF_COMPLEX THEN
-    ASM_MESON_TAC[combinatorial_manifold_with_boundary];
+    ASM_SMT_TAC[combinatorial_manifold_with_boundary];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `homeomorphism (u:real^N->bool,IMAGE (p:real^N->real^3) u) (p,p')`
@@ -270,7 +270,7 @@ let MOI_LCH_MANIFOLD_CHARTS = prove
     EXPAND_TAC "u" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
     X_GEN_TAC `x:real^N` THEN STRIP_TAC THEN
     SUBGOAL_THEN `(p':real^3->real^N) (p x) = x` (SUBST1_TAC o SYM) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REMOVE_THEN "rad" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     USE_THEN "half" (MP_TAC o SPEC `x:real^N`) THEN ASM_SIMP_TAC[];
     (* the composed map is a PL homeomorphism *)

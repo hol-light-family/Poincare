@@ -695,7 +695,7 @@ let MOI_S3D_INV_BC = prove
     ASM_SIMP_TAC[];
     REWRITE_TAC[FRONTIER_EQ_EMPTY; DE_MORGAN_THM] THEN CONJ_TAC THENL
      [SUBGOAL_THEN `?s:real^3->bool. s IN l /\ aff_dim s = &1` MP_TAC THENL
-       [ASM_MESON_TAC[moi_s33_hd; moi_s33_tube]; ALL_TAC] THEN
+       [ASM_SMT_TAC[moi_s33_hd; moi_s33_tube]; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_THEN `s:real^3->bool` STRIP_ASSUME_TAC) THEN
       SUBGOAL_THEN `~(s:real^3->bool = {})` ASSUME_TAC THENL
        [DISCH_TAC THEN UNDISCH_TAC `aff_dim(s:real^3->bool) = &1` THEN
@@ -712,7 +712,7 @@ let MOI_S3D_INV_BC = prove
         UNDISCH_TAC `combinatorial_manifold_with_boundary 3 (x:(real^3->bool)->bool)` THEN
         REWRITE_TAC[combinatorial_manifold_with_boundary; lf_simplicial_complex] THEN
         DISCH_THEN(MP_TAC o SPEC `s:real^3->bool` o CONJUNCT1 o CONJUNCT1) THEN
-        ASM_MESON_TAC[SIMPLEX_IMP_COMPACT; COMPACT_IMP_BOUNDED];
+        ASM_SMT_TAC[SIMPLEX_IMP_COMPACT; COMPACT_IMP_BOUNDED];
         ASM_REWRITE_TAC[NOT_BOUNDED_UNIV]]]]);;
 
 let MOI_S3D_NOLTD_CONCL =
@@ -870,7 +870,7 @@ let MOI_S3D_INJ = prove
     `c:real^3->real^3->bool`; `x:(real^3->bool)->bool`]) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `moi_s33_tube t l (h:real^3->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s33_hd]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s33_hd]; ALL_TAC] THEN
   SUBGOAL_THEN `open (moi_s33_ww t l (h:real^3->real^3))` ASSUME_TAC THENL
    [REWRITE_TAC[moi_s33_ww] THEN MATCH_MP_TAC OPEN_DIFF THEN
     REWRITE_TAC[OPEN_INTERIOR] THEN MATCH_MP_TAC COMPACT_IMP_CLOSED THEN
@@ -880,7 +880,7 @@ let MOI_S3D_INJ = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `frontier (UNIONS x) SUBSET moi_s33_ww t l (h:real^3->real^3)`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S3D_BDX_SUBSET_W; moi_s33_inv]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S3D_BDX_SUBSET_W; moi_s33_inv]; ALL_TAC] THEN
   ONCE_REWRITE_TAC[TAUT `p <=> ~ ~p`] THEN DISCH_TAC THEN
   REMOVE_THEN "264" (MP_TAC o GEN_REWRITE_RULE I [MOISE_264_OPEN_STATEMENT]) THEN
   DISCH_THEN(MP_TAC o SPECL [`moi_s33_ww t l (h:real^3->real^3)`;
@@ -893,7 +893,7 @@ let MOI_S3D_INJ = prove
   REWRITE_TAC[NOT_FORALL_THM] THEN EXISTS_TAC `d:real^3->bool` THEN
   REWRITE_TAC[moi_s33_ltd] THEN
   MAP_EVERY EXISTS_TAC [`k:real^3->bool`; `f:real^3->real^3`; `g:real^3->real^3`] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 map (fun th -> length (hyp th)) [MOI_S3D_X_COMPACT; MOI_S3D_BDX_SUBSET_W; MOI_S3D_INJ];;
 
@@ -955,7 +955,7 @@ let MOI_S3D_CHI = prove
                        `c:real^3->real^3->bool`; `x:(real^3->bool)->bool`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `moi_s33_tube t l (h:real^3->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s33_hd]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s33_hd]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [moi_s33_tube]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [graph_in_complex]) THEN
   REMOVE_THEN "tf" (fun th -> MP_TAC(MATCH_MP (SPECL [`t:(real^3->bool)->bool`;
@@ -983,7 +983,7 @@ let MOI_S3D_CHI = prove
       then REWRITE_TAC[GSYM th] else NO_TAC) THEN
     USE_THEN "pc" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MOI_S3D_COMPLEX_CONVEX_CLOSED THEN
-    ASM_MESON_TAC[combinatorial_manifold];
+    ASM_SMT_TAC[combinatorial_manifold];
     ALL_TAC] THEN
   SUBGOAL_THEN `path_connected (moi_s33_ww t l (h:real^3->real^3))` ASSUME_TAC THENL
    [MP_TAC(ASSUME `homeomorphism
@@ -1022,12 +1022,12 @@ let MOI_S3D_CHI = prove
   USE_THEN "dnb" (MP_TAC o SPECL [`t:(real^3->bool)->bool`; `l:(real^3->bool)->bool`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `FINITE (derived_nbhd_complex t (l:(real^3->bool)->bool))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "bc" (MP_TAC o SPEC `derived_nbhd_complex t (l:(real^3->bool)->bool)`) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `UNIONS (boundary_complex (derived_nbhd_complex t (l:(real^3->bool)->bool))) =
                 derived_frontier t l` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "cnt" (MP_TAC o SPEC
     `boundary_complex (derived_nbhd_complex t (l:(real^3->bool)->bool))`) THEN
   ANTS_TAC THENL
@@ -1160,7 +1160,7 @@ let MOI_S3D_MAIN = prove
   SUBGOAL_THEN `FINITE {v:real^3 | {v} IN l}` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`\v:real^3. {v}`; `l:(real^3->bool)->bool`] FINITE_IMAGE_INJ) THEN
     REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-    CONJ_TAC THENL [SET_TAC[]; ASM_MESON_TAC[FINITE_SUBSET; simplicial_subcomplex]];
+    CONJ_TAC THENL [SET_TAC[]; ASM_SMT_TAC[FINITE_SUBSET; simplicial_subcomplex]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`{v:real^3 | {v} IN l}`; `r:real^3->real`] MOI_S3D_FINITE_POS_MIN) THEN
   ANTS_TAC THENL
@@ -1196,7 +1196,7 @@ let MOI_S3D_MAIN = prove
      [ASM_REWRITE_TAC[];
       USE_THEN "c1" ACCEPT_TAC;
       USE_THEN "c2" ACCEPT_TAC;
-      USE_THEN "c3" MP_TAC THEN MESON_TAC[];
+      USE_THEN "c3" MP_TAC THEN SMT_TAC[];
       USE_THEN "c4" ACCEPT_TAC;
       USE_THEN "c5" ACCEPT_TAC];
     ALL_TAC] THEN
@@ -1235,7 +1235,7 @@ let MOI_S3D_MAIN = prove
   SUBGOAL_THEN `moi_s33_pi1 (frontier (UNIONS x)) (moi_s33_ww t l (h:real^3->real^3))`
   ASSUME_TAC THENL
    [REWRITE_TAC[moi_s33_pi1] THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[MOI_S3D_BDX_SUBSET_W; moi_s33_inv];
+    ASM_SMT_TAC[MOI_S3D_BDX_SUBSET_W; moi_s33_inv];
     ALL_TAC] THEN
   USE_THEN "chi" (MP_TAC o SPECL [`t:(real^3->bool)->bool`; `l:(real^3->bool)->bool`;
     `h:real^3->real^3`; `e:(real^3->bool)->real^3->bool`; `c:real^3->real^3->bool`;
@@ -1294,9 +1294,9 @@ let MOI_S3D_MAIN = prove
     ALL_TAC] THEN
   X_GEN_TAC `w':real^3` THEN STRIP_TAC THEN
   SUBGOAL_THEN `{w':real^3} IN l` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S3D_EDGE_VERTEX]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S3D_EDGE_VERTEX]; ALL_TAC] THEN
   SUBGOAL_THEN `(h:real^3->real^3)(midpoint(v,w')) IN c v` ASSUME_TAC THENL
-   [SUBGOAL_THEN `~(v:real^3 = w')` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [SUBGOAL_THEN `~(v:real^3 = w')` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "c5" (fun th -> MP_TAC(MATCH_MP (SPECL [`v:real^3`; `w':real^3`] th)
       (CONJ (ASSUME `{v:real^3} IN l`) (CONJ (ASSUME `{w':real^3} IN l`)
             (ASSUME `~(v:real^3 = w')`))))) THEN

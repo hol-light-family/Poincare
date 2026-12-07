@@ -115,7 +115,7 @@ let P3H_OPEN_HIST = prove
   REWRITE_TAC[rfs_strong_canonical] THEN
   STRIP_TAC THENL
    [ALL_TAC;
-    USE_THEN "stat" MATCH_MP_TAC THEN EXISTS_TAC `U:A->bool` THEN ASM_MESON_TAC[];
+    USE_THEN "stat" MATCH_MP_TAC THEN EXISTS_TAC `U:A->bool` THEN ASM_SMT_TAC[];
     USE_THEN "stat" MATCH_MP_TAC THEN EXISTS_TAC `U:A->bool` THEN ASM_REWRITE_TAC[];
     USE_THEN "stat" MATCH_MP_TAC THEN EXISTS_TAC `U:A->bool` THEN ASM_REWRITE_TAC[]] THEN
   SUBGOAL_THEN `rfs_strong_neck (rfs_view (hs:(A)rfs_history)) eps x ts e` ASSUME_TAC THENL

@@ -30,10 +30,10 @@ let GEOH_LISOM_POINTS = prove
         mfd_local_isometry (top,atlas) g (top',atlas') g' W f /\ x IN W
         ==> x IN topspace top /\ f x IN topspace top'`,
   REPEAT GEN_TAC THEN REWRITE_TAC[mfd_local_isometry] THEN STRIP_TAC THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   UNDISCH_TAC `continuous_map (subtopology top W,top') (f:A->B)` THEN
   REWRITE_TAC[continuous_map; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN
-  DISCH_THEN(MATCH_MP_TAC o CONJUNCT1) THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]);;
+  DISCH_THEN(MATCH_MP_TAC o CONJUNCT1) THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]);;
 
 let GEOH_LISOM_DIFF = prove
  (`!top atlas (g:A->real^N^N) top' atlas' (g':B->real^N^N) W f x.
@@ -97,7 +97,7 @@ let GEOH_LISOM_TNORM = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC GEOI_DIFF_LINEAR THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `top':B topology`; `W:A->bool`] THEN
-    ASM_MESON_TAC[mfd_local_isometry];
+    ASM_SMT_TAC[mfd_local_isometry];
     ALL_TAC] THEN
   REWRITE_TAC[mfd_tnorm] THEN AP_TERM_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
@@ -181,7 +181,7 @@ let GEOH_LISOM_LOCAL = prove
      [REWRITE_TAC[OPEN_IN_SUBTOPOLOGY] THEN EXISTS_TAC `U:A->bool` THEN ASM SET_TAC[];
       REWRITE_TAC[SUBTOPOLOGY_SUBTOPOLOGY] THEN
       SUBGOAL_THEN `W INTER U:A->bool = U` SUBST1_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[mfd_local_isometry]];
+      ASM_SMT_TAC[mfd_local_isometry]];
     ALL_TAC] THEN
   REWRITE_TAC[mfd_local_isometry] THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC MFDD_SMOOTH_MAP_LOCAL THEN
@@ -246,7 +246,7 @@ let GEOH_INJ_BALL_FACTS = prove
   SUBGOAL_THEN `IMAGE (E:real^N->A) B SUBSET topspace top` ASSUME_TAC THENL
    [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[FUN_IN_IMAGE];
+   [ASM_SMT_TAC[FUN_IN_IMAGE];
     UNDISCH_TAC `continuous_map (subtopology euclidean B,subtopology top (IMAGE E B))
                                 (E:real^N->A)` THEN
     SIMP_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY];
@@ -307,14 +307,14 @@ let GEOH_LISOM_LOCAL_HOMEO = prove
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `IMAGE (E1:real^N->A) B1 SUBSET topspace top /\
                 IMAGE (E2:real^N->B) B2 SUBSET topspace top'`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   (* the differential *)
   ABBREV_TAC `D = mfd_differential (atlas:((A->bool)#(A->real^N))->bool)
                     (atlas':((B->bool)#(B->real^N))->bool) (f:A->B) x` THEN
   SUBGOAL_THEN `linear(D:real^N->real^N)` ASSUME_TAC THENL
    [EXPAND_TAC "D" THEN MATCH_MP_TAC GEOI_DIFF_LINEAR THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `top':B topology`; `topspace top:A->bool`] THEN
-    ASM_MESON_TAC[mfd_local_isometry; OPEN_IN_TOPSPACE];
+    ASM_SMT_TAC[mfd_local_isometry; OPEN_IN_TOPSPACE];
     ALL_TAC] THEN
   SUBGOAL_THEN `!v. mfd_tnorm (g':B->real^N^N) ((f:A->B) x) ((D:real^N->real^N) v) =
                     mfd_tnorm (g:A->real^N^N) x v`
@@ -345,7 +345,7 @@ let GEOH_LISOM_LOCAL_HOMEO = prove
     ASM_REWRITE_TAC[] THEN X_GEN_TAC `w:real^N` THEN
     SUBGOAL_THEN `mfd_tnorm (g':B->real^N^N) ((f:A->B) x) w =
                   mfd_tnorm (g:A->real^N^N) x ((Di:real^N->real^N) w)`
-    SUBST1_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[]];
+    SUBST1_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[]];
     ALL_TAC] THEN
   (* f commutes with the exponential maps *)
   SUBGOAL_THEN `!v. v IN B1 ==> (f:A->B) ((E1:real^N->A) v) = (E2:real^N->B) (D v)`
@@ -384,7 +384,7 @@ let GEOH_LISOM_LOCAL_HOMEO = prove
    [REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY; TOPSPACE_SUBTOPOLOGY] THEN CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_MAP_FROM_SUBTOPOLOGY_MONO THEN
       EXISTS_TAC `topspace top:A->bool` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[mfd_local_isometry]; ASM SET_TAC[]];
+      CONJ_TAC THENL [ASM_SMT_TAC[mfd_local_isometry]; ASM SET_TAC[]];
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTER] THEN
       X_GEN_TAC `z:A` THEN STRIP_TAC THEN
       UNDISCH_TAC `(z:A) IN IMAGE (E1:real^N->A) B1` THEN
@@ -606,7 +606,7 @@ let GEOH_KH_MAIN = prove
    [MATCH_MP_TAC GEOI_DIFF_LINEAR THEN
     MAP_EVERY EXISTS_TAC [`subtopology euclidean (sphere(vec 0:real^4,&1))`;
                           `top:A topology`; `sphere(vec 0:real^4,&1) DELETE --(basis 4)`] THEN
-    ASM_REWRITE_TAC[IN_DELETE] THEN ASM_MESON_TAC[mfd_local_isometry];
+    ASM_REWRITE_TAC[IN_DELETE] THEN ASM_SMT_TAC[mfd_local_isometry];
     ALL_TAC] THEN
   SUBGOAL_THEN `transp (L1:real^3^3) ** (g:A->real^3^3) p1 ** L1 = round3_metric (basis 1)`
   ASSUME_TAC THENL
@@ -703,7 +703,7 @@ let GEOH_KH_MAIN = prove
   ASM_CASES_TAC `x:real^4 = --(basis 4)` THENL
    [MAP_EVERY EXISTS_TAC [`sphere(vec 0:real^4,&1) DELETE --(basis 1)`; `F1:real^4->A`] THEN
     ASM_REWRITE_TAC[DELETE_SUBSET] THEN CONJ_TAC THENL
-     [ASM_REWRITE_TAC[IN_DELETE] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_REWRITE_TAC[IN_DELETE] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[IN_DELETE] THEN X_GEN_TAC `z:real^4` THEN STRIP_TAC THEN
     COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DELETE];

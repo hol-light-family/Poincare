@@ -259,7 +259,7 @@ let P2FL_QF_NEAR_END = prove
   FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [rfs_flow_upto]) THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((B->bool)#(B->real^3))->bool) /\
                 !t. a < t /\ t < b ==> riemannian_metric atlas ((g:real->B->real^3^3) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\t. exp(&4 * K * t) * ((v:real^3) dot ((g:real->B->real^3^3) t x ** v))`;
                  `\t. exp(&4 * K * t) *
                       ((v:real^3) dot ((--(&2) %% mfd_ricci_matrix atlas ((g:real->B->real^3^3) t) x)
@@ -355,7 +355,7 @@ let P2FL_DIST_NEAR_END = prove
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((B->bool)#(B->real^3))->bool) /\
                 riemannian_metric atlas ((g:real->B->real^3^3) s)`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
     ASM_CASES_TAC `s = b:real` THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->B->real^3^3)` THEN
     REWRITE_TAC[ricci_flow_on] THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
@@ -383,7 +383,7 @@ let P2FL_DIST_MONO = prove
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((B->bool)#(B->real^3))->bool) /\
                 riemannian_metric atlas ((g:real->B->real^3^3) s)`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
     ASM_CASES_TAC `s = b:real` THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->B->real^3^3)` THEN
     REWRITE_TAC[ricci_flow_on] THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN

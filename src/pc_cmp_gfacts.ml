@@ -124,7 +124,7 @@ let CMPG_CHART_JAC_NEAR = prove
   STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `J:real->bool`;
                  `FST(c0:(A->bool)#(A->real^N))`; `t:real`] GEOL_CURVE_NEAR) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `d:real` THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `s:real` THEN DISCH_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `s:real`) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -286,7 +286,7 @@ let CMPG_FIELD_DIFF_SCALAR = prove
              (chart_at atlas (gamma t)) (drop s)) (at (lift t)) + f' % Y t` THEN
   MATCH_MP_TAC CMPG_FIELD_REP_SCALAR_DERIV THEN
   MAP_EVERY EXISTS_TAC [`top:A topology`; `J:real->bool`] THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_field_diff]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_field_diff]);;
 
 (* The local metric in the preferred chart at a point. *)
 
@@ -334,7 +334,7 @@ let CMPG_COVD_SCALAR = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `gamma:real->A`; `J:real->bool`; `Y:real->real^N`; `f:real->real`;
                  `f':real`; `t:real`] CMPG_FIELD_REP_SCALAR_DERIV) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_field_diff]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_field_diff]; ALL_TAC] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[mfd_covd; MATCH_MP VECTOR_DERIVATIVE_AT th]) THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
    [MATCH_MP_TAC CMPG_C1_IN_TOPSPACE THEN
@@ -404,7 +404,7 @@ let CMPG_FIELD_DIFF_LIN = prove
                  (chart_at atlas (gamma t)) (drop s)) (at (lift t))` THEN
   MATCH_MP_TAC CMPG_FIELD_REP_LIN_DERIV THEN
   MAP_EVERY EXISTS_TAC [`top:A topology`; `J:real->bool`] THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_field_diff]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_field_diff]);;
 
 (* The covariant derivative along gamma is linear. *)
 
@@ -421,7 +421,7 @@ let CMPG_COVD_LIN = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `gamma:real->A`; `J:real->bool`; `Y1:real->real^N`; `Y2:real->real^N`;
                  `p:real`; `q:real`; `t:real`] CMPG_FIELD_REP_LIN_DERIV) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_field_diff]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_field_diff]; ALL_TAC] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[mfd_covd; MATCH_MP VECTOR_DERIVATIVE_AT th]) THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
    [MATCH_MP_TAC CMPG_C1_IN_TOPSPACE THEN
@@ -598,7 +598,7 @@ let MFD_JACOBI_TANGENTIAL = prove
   REWRITE_TAC[mfd_jacobi] THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `t:real` THEN DISCH_TAC THEN ASM_SIMP_TAC[VECTOR_ADD_LID] THEN
   MATCH_MP_TAC CMPG_RIEMANN_TANGENT THEN EXISTS_TAC `top:A topology` THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[GEOL_GEODESIC_IN_TOPSPACE]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[GEOL_GEODESIC_IN_TOPSPACE]);;
 
 (* MFD_JACOBI_LINEAR, as stated in pc_geo_iface.ml. *)
 
@@ -667,7 +667,7 @@ let MFD_JACOBI_LINEAR = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `t:real` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[GEOL_GEODESIC_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `(gamma:real->A) t`; `a:real`; `b:real`;
                  `(Y1:real->real^N) t`; `(Y2:real->real^N) t`;

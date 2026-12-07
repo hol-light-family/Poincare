@@ -87,7 +87,7 @@ let P2AW_LOCLIP_DERIV_BOUND = prove
    [REWRITE_TAC[SUBSET; IN_BALL; IN_ELIM_THM] THEN X_GEN_TAC `w:real^M` THEN DISCH_TAC THEN
     MAP_EVERY EXISTS_TAC [`x:real^M`; `w - x:real^M`] THEN
     ASM_REWRITE_TAC[IN_CBALL_0; VECTOR_ARITH `x + w - x:real^N = w`] THEN
-    ASM_MESON_TAC[NORM_SUB; dist; REAL_LT_IMP_LE];
+    ASM_SMT_TAC[NORM_SUB; dist; REAL_LT_IMP_LE];
     ALL_TAC] THEN
   REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]);;
 
@@ -278,7 +278,7 @@ let P2AW_FBAR_BOUND = prove
       (\z. lift(f z)) continuous_on s ==> ?B. &0 <= B /\ !z. z IN k ==> abs(f z) <= B`
   (LABEL_TAC "CB") THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC P2AW_CONT_BOUND THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
     ALL_TAC] THEN
   USE_THEN "CB" (MP_TAC o SPEC `rho:real^(N,1)finite_sum->real`) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN(X_CHOOSE_THEN `Br:real` STRIP_ASSUME_TAC)] THEN
@@ -400,7 +400,7 @@ let P2AW_LX_NBP = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
   SUBGOAL_THEN `open(p2bw_cdom (U:A->bool,phi:A->real^3) (b - a))` ASSUME_TAC THENL
    [MATCH_MP_TAC P2AW_CDOM_OPEN THEN REWRITE_TAC[FST; SND] THEN
-    ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
+    ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `b:real`;
                  `g:real->A->real^3^3`; `p:A`; `U:A->bool`; `phi:A->real^3`]
@@ -430,7 +430,7 @@ let P2AW_LX_NBP = prove
       MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_REWRITE_TAC[];
       SIMP_TAC[p2bw_cdom; IN_ELIM_THM];
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`p2bw_cdom (U:A->bool,phi:A->real^3) (b - a)`;
@@ -482,7 +482,7 @@ let P2AW_LX_NBP = prove
                   (p2a_lx (p2a_flow_view (top,atlas) (real_interval[a,b])
                              (g:real->A->real^3^3)) b p) w)) differentiable (at z)) /\
       ~((z:real^(3,1)finite_sum) IN Nb)`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `fstcart(z:real^(3,1)finite_sum) IN IMAGE (phi:A->real^3) U /\
                   &0 < drop(sndcart z) /\ drop(sndcart z) < b - a` STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `(z:real^(3,1)finite_sum) IN p2bw_cdom (U:A->bool,phi:A->real^3) (b - a)` THEN
@@ -605,7 +605,7 @@ let P2AW_LX_T2 = prove
      `(\w. lift(p2bw_cfun (U:A->bool,phi:A->real^3)
                  (p2a_lx (p2a_flow_view (top,atlas) (real_interval[a,b])
                             (g:real->A->real^3^3)) b p) w)) differentiable (at z)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[p2aw_fbar; GSYM LIFT_ADD; GSYM LIFT_CMUL; LIFT_EQ] THEN
     REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -712,7 +712,7 @@ let P2AW_LX_T1 = prove
       p2bw_cfun (U,phi)
         (p2a_lx (p2a_flow_view (top,atlas) (real_interval[a,b]) g) b p) z /
       (&2 * drop(sndcart z)) * p2bw_crho atlas (U,phi) b g z`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `&0 < drop(sndcart(z:real^(3,1)finite_sum))` ASSUME_TAC THENL
      [UNDISCH_TAC `(z:real^(3,1)finite_sum) IN p2bw_cdom (U:A->bool,phi:A->real^3) (b - a)` THEN
       SIMP_TAC[p2bw_cdom; IN_ELIM_THM];

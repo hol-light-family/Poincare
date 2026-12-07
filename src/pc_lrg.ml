@@ -512,7 +512,7 @@ let LRG_SMOOTH_MATRIX_INV = prove
   SUBGOAL_THEN
    `!i j. 1 <= i /\ i <= dimindex(:N) /\ 1 <= j /\ j <= dimindex(:N)
           ==> smooth_map_on s (\z. lift((A:real^M->real^N^N) z$i$j))`
-  MP_TAC THENL [ASM_MESON_TAC[LRG_SMOOTH_VECTORIZE]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_SMT_TAC[LRG_SMOOTH_VECTORIZE]; ALL_TAC] THEN
   ASM_SIMP_TAC[LRG_SMOOTH_VECTORIZE] THEN REWRITE_TAC[smooth_map_on] THEN
   REPEAT STRIP_TAC THEN
   MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_MATRIX_INV_ENTRY_OPEN THEN
@@ -778,7 +778,7 @@ let LRG_CHRISTOFFEL_DIFF = prove
         ==> (\z. christoffel G z u v) differentiable at y`,
   REPEAT STRIP_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
   EXISTS_TAC `U:real^N->bool` THEN
-  ASM_MESON_TAC[LRG_CHRISTOFFEL_SMOOTH; metric_field]);;
+  ASM_SMT_TAC[LRG_CHRISTOFFEL_SMOOTH; metric_field]);;
 
 (* Metric compatibility at a point, for constant vectors. *)
 
@@ -942,7 +942,7 @@ let METRIC_FIELD_PULLBACK = prove
       MATCH_MP_TAC LRG_METRIC_POS THEN EXISTS_TAC `U:real^N->bool` THEN
       ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
       UNDISCH_TAC `~(v:real^N = vec 0)` THEN REWRITE_TAC[] THEN
-      ASM_MESON_TAC[LINEAR_0]]]);;
+      ASM_SMT_TAC[LINEAR_0]]]);;
 
 let LRG_DD2_SYM = prove
  (`!s (h:real^N->real^N) y u v.

@@ -269,7 +269,7 @@ let P2BX_SLICE_PIECE = prove
     REWRITE_TAC[P2BX_IN_PCROSS; IN_INTERVAL_1; LIFT_DROP] THEN
     SUBGOAL_THEN `SND((c:num->(B->bool)#(B->real^3)) j)
                     (chart_inv (c j) (fstcart(z:real^(3,1)finite_sum))) = fstcart z`
-    (fun th -> ASM_MESON_TAC[th]) THEN
+    (fun th -> ASM_SMT_TAC[th]) THEN
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(\z. lift((G:real^(3,1)finite_sum->real) z)) continuous_on (:real^(3,1)finite_sum)`
@@ -738,7 +738,7 @@ let P2BX_GFUN_LINEAR = prove
   SUBGOAL_THEN `(\y. lift(p2bw_cfun ((c:num->(B->bool)#(B->real^3)) j) (tf1:real->B->real) y))
                 differentiable at z /\
                 (\y. lift(p2bw_cfun (c j) (tf2:real->B->real) y)) differentiable at z`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_SIMP_TAC[P2BX_WINT_LINEAR] THEN
   REWRITE_TAC[GSYM LIFT_CMUL; GSYM LIFT_SUB; LIFT_EQ; ETA_AX] THEN REAL_ARITH_TAC);;
 
@@ -1707,7 +1707,7 @@ let P2BX_CUT_TERM_LB = prove
       ALL_TAC] THEN
     SUBGOAL_THEN `(eta:real->real)(drop(sndcart(y:real^(3,1)finite_sum))) = &0 /\
                   (deta:real->real)(drop(sndcart y)) = &0` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[p2bw_cfun; p2bx_lowf; REAL_MUL_LZERO; REAL_NEG_0; REAL_MUL_RZERO;
                     REAL_SUB_REFL; REAL_SUB_RZERO];
     ALL_TAC] THEN
@@ -1747,7 +1747,7 @@ let P2BX_CUT_TERM_LB = prove
                             `top':B topology`; `xl:B`; `W:num->B->bool`; `phi:num->B->A`;
                             `sub:num->num`; `K:B->bool`; `b:real`; `k:num`;
                             `Ks:num->real^3->bool`] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_EQ_IMP_LE THEN AP_TERM_TAC THEN
   ASM_SIMP_TAC[INTEGRAL_SUB; INTEGRABLE_SUB; ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE] THEN
@@ -1872,7 +1872,7 @@ let P2BX_GFUN_CUT_LB = prove
     ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN DISCH_TAC THEN
   CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  CONJ_TAC THENL [REWRITE_TAC[integrable_on] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [REWRITE_TAC[integrable_on] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   FIRST_X_ASSUM(SUBST1_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN REWRITE_TAC[LIFT_DROP] THEN
   MATCH_MP_TAC SUM_LE_NUMSEG THEN X_GEN_TAC `j:num` THEN STRIP_TAC THEN BETA_TAC THEN
   SUBGOAL_THEN `(j:num) IN 1..k` ASSUME_TAC THENL [ASM_REWRITE_TAC[IN_NUMSEG]; ALL_TAC] THEN

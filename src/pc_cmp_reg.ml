@@ -128,7 +128,7 @@ let CMPRG_LRAD = prove
     DISCH_THEN(SUBST1_TAC o CONJUNCT2) THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_inj_ball (top,atlas) (g:A->real^N^N) q rho` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `?w0. mfd_tnorm (g:A->real^N^N) q w0 < rho /\
                      mfd_exp (top,atlas) g q w0 = (c:real->A) r2`
   STRIP_ASSUME_TAC THENL
@@ -165,7 +165,7 @@ let CMPRG_LRAD = prove
      [ASM_REAL_ARITH_TAC; ASM_REAL_ARITH_TAC; ASM_REAL_ARITH_TAC;
       X_GEN_TAC `t:real` THEN STRIP_TAC THEN
       SUBGOAL_THEN `mfd_tball (g:A->real^N^N) q rho SUBSET mfd_exp_dom (top,atlas) g q`
-      MP_TAC THENL [ASM_MESON_TAC[mfd_inj_ball]; ALL_TAC] THEN
+      MP_TAC THENL [ASM_SMT_TAC[mfd_inj_ball]; ALL_TAC] THEN
       REWRITE_TAC[SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
       REWRITE_TAC[mfd_tball; IN_ELIM_THM] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -359,7 +359,7 @@ let CMPRG_STEP = prove
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                             `g:A->real^N^N`; `p:A`; `rho:real`] THEN
       REPEAT CONJ_TAC THENL
-       [ASM_MESON_TAC[];
+       [ASM_SMT_TAC[];
         ASM_REWRITE_TAC[REAL_MUL_RID] THEN ASM_REAL_ARITH_TAC;
         ASM_REWRITE_TAC[REAL_MUL_RID] THEN ASM_REAL_ARITH_TAC;
         TRANS_TAC EQ_TRANS `(c:real->A) r1` THEN CONJ_TAC THENL
@@ -486,10 +486,10 @@ let CMPRG_CORE = prove
   SUBGOAL_THEN `~(S:real->bool = {}) /\ (!t. t IN S ==> t <= R)` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL [ASM SET_TAC[]; USE_THEN "S" (fun th -> SIMP_TAC[th])]; ALL_TAC] THEN
   MP_TAC(ISPEC `S:real->bool` SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `Tm = sup(S:real->bool)` THEN STRIP_TAC THEN
   SUBGOAL_THEN `r2 <= Tm /\ Tm <= R` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!t. &0 <= t /\ t < Tm
         ==> real_interval[&0,t] SUBSET
@@ -501,7 +501,7 @@ let CMPRG_CORE = prove
      [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
       DISCH_THEN(ASSUME_TAC o REWRITE_RULE[NOT_EXISTS_THM;
         TAUT `~(p /\ q) <=> p ==> ~q`; REAL_NOT_LT]) THEN
-      SUBGOAL_THEN `Tm <= t` MP_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+      SUBGOAL_THEN `Tm <= t` MP_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     USE_THEN "S" (MP_TAC o SPEC `t'':real`) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     CONJ_TAC THENL
@@ -519,7 +519,7 @@ let CMPRG_CORE = prove
      [USE_THEN "S" (fun th -> REWRITE_TAC[th]) THEN ASM_REWRITE_TAC[] THEN
       ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
-    SUBGOAL_THEN `t' <= Tm` MP_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+    SUBGOAL_THEN `t' <= Tm` MP_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
     FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
@@ -699,7 +699,7 @@ let CMPRG_SHORTEST = prove
      [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`t:real`; `s:real`]) THEN ASM_REWRITE_TAC[] THEN
     STRIP_TAC THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_SYM];
+     [ASM_SMT_TAC[MFD_JOINABLE_SYM];
       ONCE_REWRITE_TAC[REAL_ABS_SUB] THEN FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN
       MATCH_MP_TAC MFD_DIST_SYM THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -760,8 +760,8 @@ let CMPRG_SHORTEST = prove
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[REAL_LE_REFL; REAL_LT_IMP_LE];
-    ASM_MESON_TAC[REAL_LE_REFL; REAL_LT_IMP_LE];
+   [ASM_SMT_TAC[REAL_LE_REFL; REAL_LT_IMP_LE];
+    ASM_SMT_TAC[REAL_LE_REFL; REAL_LT_IMP_LE];
     ASM_REWRITE_TAC[REAL_MUL_RID] THEN ASM_REAL_ARITH_TAC;
     X_GEN_TAC `s:real` THEN STRIP_TAC THEN REWRITE_TAC[VECTOR_MUL_ASSOC] THEN
     SUBGOAL_THEN `&0 <= s * R /\ s * R <= R` STRIP_ASSUME_TAC THENL
@@ -770,5 +770,5 @@ let CMPRG_SHORTEST = prove
         MATCH_MP_TAC(REAL_ARITH `s * R <= &1 * R ==> s * R <= R`) THEN
         MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
-    ASM_SIMP_TAC[] THEN EXISTS_TAC `(tr:real->real)(s * R)` THEN ASM_MESON_TAC[]]);;
+    ASM_SIMP_TAC[] THEN EXISTS_TAC `(tr:real->real)(s * R)` THEN ASM_SMT_TAC[]]);;
 

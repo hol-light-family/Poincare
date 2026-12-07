@@ -808,7 +808,7 @@ let P2BU_STRONG_SLICE = prove
   REWRITE_TAC[FORALL_PAIR_THM] THEN
   REWRITE_TAC[rfs_strong_canonical; rfs_canonical_nbhd; rfs_vtop; rfs_vatlas; rfs_vmetric;
               rfs_strong_neck; rfs_evolving_neck] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 let P2BU_CANON_DB = prove
  (`!u:A->bool.
@@ -1711,7 +1711,7 @@ let P2BU_SEQ_REGION_ALL = prove
       MATCH_MP_TAC REAL_LT_MUL THEN ASM_REAL_ARITH_TAC];
     MP_TAC(SPEC `&4` REAL_EXP_POS_LT) THEN ASM_REAL_ARITH_TAC;
     X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    USE_THEN "N" (MP_TAC o C MATCH_MP (ASSUME `N <= n:num`)) THEN MESON_TAC[]]);;
+    USE_THEN "N" (MP_TAC o C MATCH_MP (ASSUME `N <= n:num`)) THEN SMT_TAC[]]);;
 
 (* Shi's derivative bounds at t n on the rescaled balls (MT Cor 11.4), from *)
 (* the region facts at radius 4 A and the compact closure of the 4A-ball.  *)
@@ -2481,7 +2481,7 @@ let P2BU_VBLOWUP_SUBSEQ = prove
     (LABEL_TAC "noncoll"))))))) THEN
   SUBGOAL_THEN `!n:num. n <= sub n` (LABEL_TAC "ge") THENL
    [MP_TAC(ISPEC `sub:num->num` MONOTONE_BIGGER) THEN REWRITE_TAC[GSYM p3_subseq] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[]; ASM_REWRITE_TAC[]; ASM_REWRITE_TAC[];
@@ -2831,7 +2831,7 @@ let P2BU_S9 = prove
     (CONJUNCTS_THEN2 (LABEL_TAC "upto") (LABEL_TAC "join")))))))))))) THEN
   SUBGOAL_THEN `!n:num. n <= sub2 n` (LABEL_TAC "ge") THENL
    [MP_TAC(ISPEC `sub2:num->num` MONOTONE_BIGGER) THEN REWRITE_TAC[GSYM p3_subseq] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* completeness on J *)
   SUBGOAL_THEN `!s. --dl < s /\ s <= &0 ==> mfd_complete (top',atlas') ((g:real->B->real^3^3) s)`
@@ -2963,7 +2963,7 @@ let P2BU_PB_LOCAL_FIELD = prove
            (metric_local atlas c (mfd_pullback_metric atlas atlas' f g'))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in top (W:A->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `open (IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c INTER W))` ASSUME_TAC THENL
    [MATCH_MP_TAC P2CA_CHART_IMAGE_OPEN_C THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
@@ -3040,12 +3040,12 @@ let P2BU_REV_CLOSE = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP MFD_DIFFEO_SYM) THEN
   SUBGOAL_THEN `open_in topL (W:B->bool) /\ open_in topA (W':A->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(psi:A->B) y' IN W /\ (phi:B->A) (psi y') = y'` STRIP_ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(psi:A->B) y' IN topspace topL /\ (y':A) IN topspace topA`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric atlasA (\z:A. Q %% (gA:A->real^N^N) z)` ASSUME_TAC THENL
    [MATCH_MP_TAC RIEMANNIAN_METRIC_CMUL THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   (* step 1: the scaling by c and the rfs_pullback form on the approximant side *)
@@ -3219,7 +3219,7 @@ let P2BU_COMPONENT_TRANSFER = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in topL (W:B->bool) /\ open_in topA (W':A->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (psi:A->B) U = {z | z IN topspace (subtopology topL K) /\
                                         (phi:B->A) z IN U}` ASSUME_TAC THENL
    [REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN
@@ -3235,7 +3235,7 @@ let P2BU_COMPONENT_TRANSFER = prove
    [MATCH_MP_TAC CONNECTED_IN_CONTINUOUS_MAP_IMAGE THEN
     EXISTS_TAC `subtopology topA (W':A->bool)` THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[CONNECTED_IN_CONNECTED_COMPONENTS_OF];
+    ASM_SMT_TAC[CONNECTED_IN_CONNECTED_COMPONENTS_OF];
     SUBGOAL_THEN `open_in topA (U:A->bool)` ASSUME_TAC THENL
      [MATCH_MP_TAC(ISPECL [`topA:A topology`; `atlasA:((A->bool)#(A->real^N))->bool`]
                      APX_COMPONENT_OPEN) THEN ASM_REWRITE_TAC[];
@@ -3243,7 +3243,7 @@ let P2BU_COMPONENT_TRANSFER = prove
     MP_TAC(ISPECL [`topA:A topology`; `atlasA:((A->bool)#(A->real^N))->bool`; `W':A->bool`;
                    `topL:B topology`; `atlasL:((B->bool)#(B->real^N))->bool`; `W:B->bool`;
                    `psi:A->B`; `phi:B->A`; `U:A->bool`] MFD_DIFFEO_RESTRICT) THEN
-    ASM_SIMP_TAC[MFD_DIFFEO_SYM] THEN MESON_TAC[mfd_diffeo];
+    ASM_SIMP_TAC[MFD_DIFFEO_SYM] THEN SMT_TAC[mfd_diffeo];
     MATCH_MP_TAC COMPACT_IN_IMP_CLOSED_IN THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `compact_in (subtopology topL K) (IMAGE (psi:A->B) U)` MP_TAC THENL
      [MATCH_MP_TAC CLOSED_IN_COMPACT_SPACE THEN ASM_SIMP_TAC[COMPACT_SPACE_SUBTOPOLOGY] THEN
@@ -3255,7 +3255,7 @@ let P2BU_COMPONENT_TRANSFER = prove
       ASM_MESON_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY];
       ASM_SIMP_TAC[COMPACT_IN_SUBTOPOLOGY]];
     ASM_REWRITE_TAC[IMAGE_EQ_EMPTY] THEN
-    ASM_MESON_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]]);;
+    ASM_SMT_TAC[NONEMPTY_CONNECTED_COMPONENTS_OF]]);;
 
 (* The hypotheses of SLICE_FIX for a canonical neighbourhood U of xA in the  *)
 (* approximant (metric Q gA) inside the image of phi, from limit-referenced *)
@@ -3404,7 +3404,7 @@ let P2BU_SLICE_BASE_IN = prove
   FIRST_ASSUM(MP_TAC o MATCH_MP OPEN_IN_SUBSET o CONJUNCT1 o CONJUNCT2 o
               GEN_REWRITE_RULE I [mfd_diffeo]) THEN
   MATCH_MP_TAC(SET_RULE `(z:A) IN s ==> s SUBSET t ==> z IN t`) THEN
-  REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `xl:B` THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `xl:B` THEN ASM_SMT_TAC[]);;
 
 (* MT Claim 11.6, general form: a slice limit at times t n with scales Q n,  *)
 (* approximants with (C,eps)-canonical neighbourhoods above 4 Q n at t n and *)
@@ -4070,7 +4070,7 @@ let P2BU_THM_11_1_CORE = prove
     (X_CHOOSE_THEN `xl:B` STRIP_ASSUME_TAC))))) THEN
   SUBGOAL_THEN `!n:num. n <= sub1 n` (LABEL_TAC "ge") THENL
    [MP_TAC(ISPEC `sub1:num->num` MONOTONE_BIGGER) THEN REWRITE_TAC[GSYM p3_subseq] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   USE_THEN "st2" (MP_TAC o SPECL [`C:real`; `eps:real`; `kappa:real`; `r0:real`; `mu:real`;
     `\n. (V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#

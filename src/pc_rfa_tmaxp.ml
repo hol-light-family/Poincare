@@ -27,7 +27,7 @@ let RFA_GQFORM_DERIV = prove
          (atreal t)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`; `y:real^N`;
                  `v:real^N`; `v:real^N`] LRG_LRICCI_DOT_FORM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
@@ -136,7 +136,7 @@ let RFA_BARRIER_REACTION = prove
                 lpcurv (G t0) y0 (\m. transp S ** basis 3))) (atreal t0)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^3->real^3^3) t0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(MATCH_MP LRG_METRIC_INVERTIBLE
     (CONJ (ASSUME `metric_field U ((G:real->real^3->real^3^3) t0)`)
           (ASSUME `(y0:real^3) IN U`))) THEN STRIP_TAC THEN
@@ -279,9 +279,9 @@ let RFA_SECMIN_BARRIER = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t < b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `(x0:A) IN topspace top` ASSUME_TAC THENL
    [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x0:A`;
@@ -370,7 +370,7 @@ let RFA_SECMIN_BARRIER = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `{y:real^3 | y IN IMAGE (SND(c:(A->bool)#(A->real^3))) (FST c INTER U) /\
                      ~(f1 - christoffel (metric_local atlas (c:(A->bool)#(A->real^3)) ((g:real->A->real^3^3) t0)) y0 (y - y0) f1 = vec 0)} SUBSET V` ASSUME_TAC THENL
-   [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(MATCH_MP LRG_METRIC_INVERTIBLE
     (CONJ (ASSUME `metric_field V (metric_local atlas (c:(A->bool)#(A->real^3)) ((g:real->A->real^3^3) t0))`) (ASSUME `(y0:real^3) IN V`))) THEN
   STRIP_TAC THEN
@@ -621,14 +621,14 @@ let RFA_SECMIN_LOWER_PRESERVED = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MAP_EVERY X_GEN_TAC [`t1:real`; `x1:A`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a <= t /\ t < b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [X_GEN_TAC `t:real` THEN STRIP_TAC THEN ASM_CASES_TAC `t:real = a` THENL
-     [ASM_MESON_TAC[ricci_flow_from];
+     [ASM_SMT_TAC[ricci_flow_from];
       UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` THEN
       REWRITE_TAC[ricci_flow_on] THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
       ASM_REAL_ARITH_TAC];
@@ -660,7 +660,7 @@ let RFA_SECMIN_LOWER_PRESERVED = prove
     MATCH_MP_TAC RFA_CMAP_RESTRICT_TU THEN EXISTS_TAC `b:real` THEN
     ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN
     MATCH_MP_TAC RFA_SECMIN_CONTINUOUS_GEN THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[ricci_flow_from];
+    ASM_SMT_TAC[ricci_flow_from];
     (* Lipschitz *)
     REPEAT STRIP_TAC THEN EXISTS_TAC `&2 * C` THEN REPEAT STRIP_TAC THEN
     REWRITE_TAC[GSYM REAL_SUB_LDISTRIB; GSYM REAL_MUL_ASSOC; REAL_ABS_MUL] THEN

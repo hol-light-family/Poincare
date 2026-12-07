@@ -553,7 +553,7 @@ let SOULT_PART2 = prove
                    ==> x = y`) (concl th))) THEN
           ASM_REWRITE_TAC[] THEN UNDISCH_TAC `(w:real^3) IN ball(vec 0,&1)` THEN
           REWRITE_TAC[IN_BALL_0] THEN REAL_ARITH_TAC;
-          ASM_MESON_TAC[]];
+          ASM_SMT_TAC[]];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `c:real^3->B`;
                      `p:B`; `(e:real^3->B)(&4 / &3 % basis 1)`] SOULT_BALL_SIDES) THEN
@@ -651,7 +651,7 @@ let SOULT_PART2 = prove
       ALL_TAC] THEN
     SUBGOAL_THEN `(e:real^3->B)(&4 / &3 % basis 1) IN IMAGE (c:real^3->B) (ball(vec 0,&1)) /\
                   (e:real^3->B)(rho % basis 1) IN IMAGE (c:real^3->B) (ball(vec 0,&1))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `~((p:B) IN IMAGE (c:real^3->B) (ball(vec 0,&1)))` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `c:real^3->B`;
                      `p:B`; `(e:real^3->B)(&4 / &3 % basis 1)`] SOULT_BALL_SIDES) THEN
@@ -993,7 +993,7 @@ let SOULT_LEVEL_SCHOENFLIES = prove
       ASM_REWRITE_TAC[] THEN
       UNDISCH_TAC `sphere(vec 0:real^3,lam) SUBSET rfs_neck_dom eps` THEN
       REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y y'. y IN rfs_neck_dom eps /\ y' IN rfs_neck_dom eps /\
@@ -1580,7 +1580,7 @@ let SOULT_SOUL_TOPOLOGY = prove
     MATCH_MP_TAC SOULT_PART2 THEN
     MAP_EVERY EXISTS_TAC [`eps:real`; `g:B->real^3^3`; `z:B`] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       X_GEN_TAC `u:B` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`u:B`; `inv(&2 * sqrt(&2) * eps)`] o check (fun th ->
         can (find_term ((=) `inv(&4 * eps)`)) (concl th))) THEN

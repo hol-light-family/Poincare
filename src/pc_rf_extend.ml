@@ -352,7 +352,7 @@ let PDE_RFF_FROM_ON = prove
   DISCH_THEN(X_CHOOSE_THEN `e:real`
     (X_CHOOSE_THEN `FF:real^(1,N)finite_sum->real^(N,N)finite_prod` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^N))->bool) /\ a < b0`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
    [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
   MP_TAC(ISPECL
@@ -413,7 +413,7 @@ let PDE_RFO_UNION2 = prove
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     X_GEN_TAC `cc:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
     SUBGOAL_THEN `open(IMAGE (SND(cc:(A->bool)#(A->real^N))) (FST cc))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
+     [ASM_SMT_TAC[RFB_ATLAS_IMAGE_OPEN]; ALL_TAC] THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN
     ASM_SIMP_TAC[OPEN_PCROSS; OPEN_INTERVAL] THEN
     REWRITE_TAC[FORALL_IN_PCROSS; FORALL_LIFT; IN_INTERVAL_1; LIFT_DROP] THEN
@@ -459,7 +459,7 @@ let PDE_RFF_CONCAT = prove
   MATCH_MP_TAC PDE_RFF_FROM_ON THEN EXISTS_TAC `b:real` THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC PDE_RFO_UNION2 THEN
   MAP_EVERY EXISTS_TAC [`b:real`; `s:real`] THEN
-  ASM_MESON_TAC[ricci_flow_from]);;
+  ASM_SMT_TAC[ricci_flow_from]);;
 
 (* ========================================================================= *)
 (* Finite chart covers of compact manifolds, and chart bounds                *)
@@ -566,7 +566,7 @@ let PDE_COVER_EXISTS = prove
   REWRITE_TAC[pde_cover; INTERIOR_CBALL; COMPACT_CBALL] THEN CONJ_TAC THENL
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[CHART_AT];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[CHART_AT];
     ALL_TAC] THEN
   GEN_REWRITE_TAC I [EXTENSION] THEN X_GEN_TAC `z:A` THEN
   REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN EQ_TAC THENL
@@ -583,7 +583,7 @@ let PDE_COVER_EXISTS = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `(p:num->A) m`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(fun th -> REWRITE_TAC[GSYM(CONJUNCT2(CONJUNCT2 th))]) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `u:A->bool`
       (CONJUNCTS_THEN2 (X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC) MP_TAC)) THEN
     ASM_REWRITE_TAC[] THEN
@@ -643,7 +643,7 @@ let PDE_CBOUND_EXISTS = prove
     SUBGOAL_THEN
      `metric_field (IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i)))
                    (metric_local atlas (cs i) (g:A->real^N^N))`
-    MP_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
     REWRITE_TAC[metric_field] THEN STRIP_TAC THEN
     SUBGOAL_THEN
      `!l. ?b. l IN pde_index_lists m (:N)
@@ -705,7 +705,7 @@ let PDE_CBOUND_EXISTS = prove
     ABBREV_TAC `q = v dot (metric_local atlas
                   ((cs:num->(A->bool)#(A->real^N)) i) (g:A->real^N^N) y ** v)` THEN
     SUBGOAL_THEN `norm(v:real^N) pow 2 <= (bi:num->real) i * q` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `&0 <= q` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`(bi:num->real) i`; `q:real`] (CONJUNCT1 REAL_LE_MUL_EQ)) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
@@ -754,7 +754,7 @@ let PDE_STE_UNIFORM_FROM_RDT = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `phi:real->A->A`
     (X_CHOOSE_THEN `g:real->A->real^N^N` STRIP_ASSUME_TAC)) THEN
-  EXISTS_TAC `g:real->A->real^N^N` THEN ASM_MESON_TAC[]);;
+  EXISTS_TAC `g:real->A->real^N^N` THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 
@@ -874,7 +874,7 @@ let PDE_EXTENSION_FROM = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^N))->bool) /\ a < b`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`]
                 PDE_COVER_EXISTS) THEN
   ASM_REWRITE_TAC[] THEN
@@ -982,7 +982,7 @@ let PDE_MAXIMAL_FROM = prove
     USE_THEN "uniq" (MP_TAC o SPECL
      [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `a:real`; `b:real`;
       `bc:real`; `gb:real->A->real^N^N`; `gc:real->A->real^N^N`]) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -994,7 +994,7 @@ let PDE_MAXIMAL_FROM = prove
   (LABEL_TAC "flowG") THENL
    [REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `a < b` ASSUME_TAC THENL
-     [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+     [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC PDE_RFF_CONG THEN EXISTS_TAC `gb:real->A->real^N^N` THEN
       ASM_REWRITE_TAC[] THEN USE_THEN "cons" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
@@ -1020,12 +1020,12 @@ let PDE_MAXIMAL_FROM = prove
    `!b. b IN S ==> ricci_flow_from (top,atlas) a b (G:real->A->real^N^N) /\
                    (!x. x IN topspace top ==> G a x = g0 x)`
   (LABEL_TAC "inS") THENL
-   [EXPAND_TAC "S" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
+   [EXPAND_TAC "S" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x. x IN topspace top ==> (G:real->A->real^N^N) a x = g0 x`
   ASSUME_TAC THENL
    [FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `G:real->A->real^N^N` THEN ASM_REWRITE_TAC[] THEN
   ASM_CASES_TAC `?B. !b. b IN S ==> b <= B` THENL
@@ -1040,20 +1040,20 @@ let PDE_MAXIMAL_FROM = prove
     ASM_SIMP_TAC[REAL_LE_REFL; REAL_LT_IMP_LE]] THEN
   FIRST_X_ASSUM(X_CHOOSE_TAC `B0:real`) THEN
   MP_TAC(ISPEC `S:real->bool` SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `T0 = sup(S:real->bool)` THEN STRIP_TAC THEN
   SUBGOAL_THEN `!b. b IN S ==> a < b` ASSUME_TAC THENL
    [EXPAND_TAC "S" THEN SIMP_TAC[IN_ELIM_THM]; ALL_TAC] THEN
   SUBGOAL_THEN `a < T0` ASSUME_TAC THENL
    [FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
     DISCH_THEN(X_CHOOSE_TAC `b1:real`) THEN
-    MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `b1:real` THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `b1:real` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!b'. a < b' /\ b' < T0 ==> ?b. b IN S /\ b' < b` ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC(MESON[] `(~p ==> F) ==> p`) THEN
     DISCH_TAC THEN
     SUBGOAL_THEN `T0 <= b'` MP_TAC THENL
-     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[REAL_NOT_LE; REAL_LT_IMP_LE];
+     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[REAL_NOT_LE; REAL_LT_IMP_LE];
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `ricci_flow_from (top,atlas) a T0 (G:real->A->real^N^N)` ASSUME_TAC THENL
@@ -1071,7 +1071,7 @@ let PDE_MAXIMAL_FROM = prove
   SUBGOAL_THEN
    `!t x. a <= t /\ t < T0 /\ x IN topspace top
           ==> mfd_rm_norm atlas ((G:real->A->real^N^N) t) x <= B`
-  ASSUME_TAC THENL [ASM_MESON_TAC[REAL_NOT_LT]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[REAL_NOT_LT]; ALL_TAC] THEN
   REMOVE_THEN "ext" (MP_TAC o SPECL
    [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `a:real`; `T0:real`;
     `G:real->A->real^N^N`; `B:real`]) THEN
@@ -1086,5 +1086,5 @@ let PDE_MAXIMAL_FROM = prove
     FIRST_X_ASSUM(MP_TAC o SPECL [`a:real`; `x:A`]) THEN
     ASM_SIMP_TAC[REAL_LE_REFL];
     ALL_TAC] THEN
-  SUBGOAL_THEN `b' <= T0` MP_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC]);;
+  SUBGOAL_THEN `b' <= T0` MP_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC]);;
 

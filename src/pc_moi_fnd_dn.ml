@@ -27,7 +27,7 @@ let MOI_FDN_LF_SIMPLEX = prove
      lf_simplicial_complex c /\ s IN c
      ==> (?n. n simplex s) /\ compact s /\ convex s /\ bounded s /\ closed s`,
   REWRITE_TAC[lf_simplicial_complex] THEN
-  MESON_TAC[SIMPLEX_IMP_COMPACT; SIMPLEX_IMP_CONVEX; COMPACT_IMP_BOUNDED;
+  SMT_TAC[SIMPLEX_IMP_COMPACT; SIMPLEX_IMP_CONVEX; COMPACT_IMP_BOUNDED;
             COMPACT_IMP_CLOSED]);;
 
 (* A face-closed subset of a complex satisfies the three complex axioms.     *)

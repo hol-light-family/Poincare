@@ -94,7 +94,7 @@ let RFU_KOT_ALG2 = prove
                                  `G2:real^N->real^N^N`; `y:real^N`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `rfu_cb 4 (lrm4 (G1:real^N->real^N^N)) y K` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfu_kbound]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfu_kbound]; ALL_TAC] THEN
   SUBGOAL_THEN
    `ltensor_field 5 U
       (\z u. lnabla 4 (G1:real^N->real^N^N) (rfu_q G1 G2) z u - rfu_x G1 G2 z u)`
@@ -317,13 +317,13 @@ let RFU_KZ_DF_BOUND = prove
     REWRITE_TAC[REAL_ABS_POS];
     ALL_TAC] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&1 <= K` ASSUME_TAC THENL [ASM_MESON_TAC[rfu_kbound]; ALL_TAC] THEN
+  SUBGOAL_THEN `&1 <= K` ASSUME_TAC THENL [ASM_SMT_TAC[rfu_kbound]; ALL_TAC] THEN
   SUBGOAL_THEN `abs K = K` SUBST1_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN
    `!i j. 1 <= i /\ i <= dimindex(:N) /\ 1 <= j /\ j <= dimindex(:N)
           ==> abs((G1:real^N->real^N^N) y$i$j) <= K /\
               abs(matrix_inv(G1 y)$i$j) <= K`
-  (LABEL_TAC "GB") THENL [ASM_MESON_TAC[rfu_kbound]; ALL_TAC] THEN
+  (LABEL_TAC "GB") THENL [ASM_SMT_TAC[rfu_kbound]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G1:real^N->real^N^N`; `G2:real^N->real^N^N`]
                 RFU_X_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -733,7 +733,7 @@ let RFU_EDOT_PULLBACK = prove
     SUBGOAL_THEN `a < s /\ s < b` STRIP_ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     BETA_TAC THEN CONV_TAC SYM_CONV THEN MATCH_MP_TAC RFU_DENS_PULLBACK THEN
     MAP_EVERY EXISTS_TAC [`U:real^N->bool`; `U':real^N->bool`; `h':real^N->real^N`] THEN
-    ASM_MESON_TAC[RFU_FLOW_METRIC];
+    ASM_SMT_TAC[RFU_FLOW_METRIC];
     MATCH_MP_TAC RFU_EDOT_DERIV THEN
     MAP_EVERY EXISTS_TAC [`U:real^N->bool`; `a:real`; `b:real`] THEN ASM_REWRITE_TAC[]]);;
 
@@ -775,7 +775,7 @@ let RFU_LDIVKZ_PULLBACK = prove
                  `h':real^N->real^N`; `z:real^N`] LRG_DIFFEO_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool) /\ open(U':real^N->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field U' (mpullback (h:real^N->real^N) G1) /\
                 metric_field U' (mpullback h G2)` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_PULLBACK THEN
@@ -803,7 +803,7 @@ let RFU_D1_COMPOSE = prove
                  `h':real^N->real^N`; `z:real^N`] LRG_DIFFEO_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\y. lift((f:real^N->real) y)) has_derivative
      frechet_derivative (\y. lift(f y)) (at ((h:real^N->real^N) z))) (at (h z))`
@@ -879,7 +879,7 @@ let RFU_KOT_NORM = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN
    `metric_field U ((G1:real->real^N->real^N^N) t) /\ metric_field U (G2 t) /\ open U`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[RFU_FLOW_METRIC]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[RFU_FLOW_METRIC]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G1:real->real^N->real^N^N) t`; `y:real^N`]
                 RFU_NORMALIZE) THEN
   ASM_REWRITE_TAC[] THEN
@@ -982,7 +982,7 @@ let RFU_KOT_NORM = prove
     SUBGOAL_THEN `(\z. lift(((f:real^N->real) o (h:real^N->real^N)) z)) = (\y. lift(f y)) o h`
     SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
     MATCH_MP_TAC DIFFERENTIABLE_CHAIN_AT THEN CONJ_TAC THENL
-     [REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[];
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
       EXISTS_TAC `U:real^N->bool` THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -1645,7 +1645,7 @@ let RFU_SFUN_MUL_SMOOTH = prove
   DISCH_THEN(X_CHOOSE_THEN `d:real` (X_CHOOSE_THEN `FF:real^(1,N)finite_sum->real^1`
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   EXISTS_TAC `d:real` THEN
   EXISTS_TAC `\z. lift(drop((FF:real^(1,N)finite_sum->real^1) z) *
                        (f:A->real)(chart_inv (c:(A->bool)#(A->real^N)) (sndcart z)))` THEN
@@ -2268,7 +2268,7 @@ let RFU_INTEGRAL_ZERO_IMP_ON = prove
      [UNDISCH_TAC `(y:real^N) IN IMAGE (SND(c:(A->bool)#(A->real^N))) W` THEN
       REWRITE_TAC[IN_IMAGE] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `(x:A) IN FST(c:(A->bool)#(A->real^N))` ASSUME_TAC THENL
-       [ASM SET_TAC[]; ASM_MESON_TAC[]];
+       [ASM SET_TAC[]; ASM_SMT_TAC[]];
       ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THENL
      [USE_THEN "fpos" MATCH_MP_TAC THEN ASM SET_TAC[];
@@ -2376,7 +2376,7 @@ let RFU_OPEN_SUBLEVEL_NBHD = prove
     REWRITE_TAC[IN_ELIM_THM; o_THM; GSYM drop; LIFT_DROP] THEN STRIP_TAC THEN
     CONJ_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) (SND c x) = x` (SUBST1_TAC o SYM) THENL
-     [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]]]);;
+     [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]]]);;
 
 let RFU_CV_EXP_ABS = prove
  (`!Cv r. Cv * exp(Cv * r) <= abs Cv * exp(abs Cv * r)`,

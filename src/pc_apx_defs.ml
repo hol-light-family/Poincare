@@ -1199,13 +1199,13 @@ let APX_EVENT_TOPOLOGY_FROM_PARTS = prove
     K * dl(hs_time hs k) <= dl1`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[rfs_params]) THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
+     [RULE_ASSUM_TAC(REWRITE_RULE[rfs_params]) THEN ASM_SMT_TAC[];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
    [`hs:(A)rfs_history`; `C:real`; `eps:real`; `rp:real->real`;
     `dl:real->real`; `kp:real->real`; `h:real->real`; `k:num`]) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `t':real` STRIP_ASSUME_TAC) THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
    [`hs_top (hs:(A)rfs_history) (k - 1)`; `hs_atlas (hs:(A)rfs_history) (k - 1)`;

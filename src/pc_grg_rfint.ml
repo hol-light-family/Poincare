@@ -129,7 +129,7 @@ let GRGT_HAS_REAL_DERIVATIVE_INTEGRAL_DOMINATED = prove
     (fun th -> REWRITE_TAC[th]) THENL
      [GEN_TAC THEN
       SUBGOAL_THEN `(y:num->real) n IN s` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       USE_THEN "qint" (MP_TAC o C MATCH_MP (ASSUME `(y:num->real) n IN s`)) THEN
       DISCH_THEN(SUBST1_TAC o CONJUNCT2) THEN
       REWRITE_TAC[DROP_CMUL; DROP_SUB; real_div] THEN REAL_ARITH_TAC;
@@ -144,13 +144,13 @@ let GRGT_HAS_REAL_DERIVATIVE_INTEGRAL_DOMINATED = prove
     REPEAT CONJ_TAC THENL
      [X_GEN_TAC `n:num` THEN
       SUBGOAL_THEN `(y:num->real) n IN s` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       USE_THEN "qint" (MP_TAC o C MATCH_MP (ASSUME `(y:num->real) n IN s`)) THEN
       SIMP_TAC[];
       MAP_EVERY X_GEN_TAC [`n:num`; `v:real^N`] THEN DISCH_TAC THEN
       REWRITE_TAC[NORM_LIFT; REAL_ABS_DIV] THEN
       SUBGOAL_THEN `&0 < abs((y:num->real) n - x)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[REAL_ABS_NZ; REAL_SUB_0]; ALL_TAC] THEN
+       [ASM_SMT_TAC[REAL_ABS_NZ; REAL_SUB_0]; ALL_TAC] THEN
       ASM_SIMP_TAC[REAL_LE_LDIV_EQ];
       X_GEN_TAC `v:real^N` THEN DISCH_TAC THEN
       USE_THEN "der" (MP_TAC o SPECL [`x:real`; `v:real^N`]) THEN
@@ -292,7 +292,7 @@ let GRGT_COMPACT_PARTITION = prove
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(c:num->(A->bool)#(A->real^N)) i`] MFDM_CHART) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MESON_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC
@@ -486,14 +486,14 @@ let GRGT_DENSITY_EVOLUTION_PREF = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))
                  (metric_local atlas c ((g:real->A->real^N^N) t))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN `SND(c:(A->bool)#(A->real^N)) x IN IMAGE (SND c) (FST c)`
   ASSUME_TAC THENL [ASM_SIMP_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
   SUBGOAL_THEN
    `metric_local atlas (c:(A->bool)#(A->real^N)) ((g:real->A->real^N^N) t)
                  (SND c x) = g t x`
   ASSUME_TAC THENL
-   [EXPAND_TAC "c" THEN MATCH_MP_TAC METRIC_LOCAL_AT THEN ASM_MESON_TAC[];
+   [EXPAND_TAC "c" THEN MATCH_MP_TAC METRIC_LOCAL_AT THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `((\s. det((g:real->A->real^N^N) s x)) has_real_derivative
@@ -563,7 +563,7 @@ let GRGT_CHART_DENSITY_EVOLUTION = prove
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `FST(c:(A->bool)#(A->real^N)) SUBSET topspace top` MP_TAC THENL
      [ASM_SIMP_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   REWRITE_TAC[mfd_density; metric_local; GRGV_DET_PULLBACK_SQRT] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -676,7 +676,7 @@ let GRGT_PSI_EXISTS = prove
   SUBGOAL_THEN `smooth_map_on Om (DF:real^(1,N)finite_sum->real^1)` ASSUME_TAC THENL
    [EXPAND_TAC "DF" THEN REWRITE_TAC[smooth_map_on] THEN X_GEN_TAC `n:num` THEN
     MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_DET_OPEN THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[smooth_map_on];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[smooth_map_on];
     ALL_TAC] THEN
   ABBREV_TAC
    `W = {z | z IN Om /\
@@ -857,7 +857,7 @@ let GRGT_PSI_TIME_DERIV = prove
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `FST(c:(A->bool)#(A->real^N)) SUBSET topspace top` MP_TAC THENL
      [ASM_SIMP_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `((\s. drop((P:real^(1,N)finite_sum->real^1) (pastecart (lift s) y)))
@@ -1063,7 +1063,7 @@ let GRGT_PIECE_INTEGRAL = prove
         FIRST_X_ASSUM(MP_TAC o C MATCH_MP (ASSUME `(s:real) IN S`)) THEN
         ASM SET_TAC[]];
       DISCH_THEN(MATCH_MP_TAC o SPEC `x:real`) THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [(* absolute integrability for s in [a,b) *)

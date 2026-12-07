@@ -316,7 +316,7 @@ let CMPM_LOCAL_PIECE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `continuous_map (subtopology euclideanreal (real_interval[a,b]),top)
                   (gamma:real->A)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. t IN real_interval[a,b] ==> (gamma:real->A) t IN topspace top`
   (LABEL_TAC "intop") THENL
    [MP_TAC(ISPECL [`subtopology euclideanreal (real_interval[a,b])`; `top:A topology`;
@@ -619,13 +619,13 @@ let MFD_MINIMIZING_IMP_GEODESIC = prove
    [REPEAT CONJ_TAC THENL
      [ASM_REWRITE_TAC[];
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       MATCH_MP_TAC CMPM_UNIONS_REALINTERVAL THEN
       EXISTS_TAC `real_interval[a,b]` THEN
       REWRITE_TAC[IS_REALINTERVAL_INTERVAL] THEN CONJ_TAC THENL
        [REWRITE_TAC[SUBSET; IN_UNIONS] THEN USE_THEN "cover" (fun th -> MESON_TAC[th]);
         EXPAND_TAC "fam" THEN REWRITE_TAC[IN_ELIM_THM] THEN MESON_TAC[]];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_TAC THEN
   MAP_EVERY EXISTS_TAC [`UNIONS fam:real->bool`; `G:real->A`] THEN

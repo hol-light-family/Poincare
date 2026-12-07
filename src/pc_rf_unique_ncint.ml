@@ -120,7 +120,7 @@ let RFU_COMPACT_IN_PARTITION = prove
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(c:num->(A->bool)#(A->real^N)) i`] MFDM_CHART) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MESON_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC
@@ -265,7 +265,7 @@ let RFU_INTEGRAL_RF_DERIV_ON = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
      (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "DE")))))) THEN
   SUBGOAL_THEN `(S:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[compact_in]; ALL_TAC] THEN
+   [ASM_SMT_TAC[compact_in]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP GRGT_RF_METRIC) THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `S:A->bool`]
                 RFU_COMPACT_IN_PARTITION) THEN
@@ -538,7 +538,7 @@ let RFU_PARTITION_OF_UNITY_ON = prove
      [REWRITE_TAC[mfd_smooth; o_DEF] THEN X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN
       DISCH_TAC THEN
       SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-       [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+       [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
       SUBGOAL_THEN
        `!i. i IN 1..k
             ==> smooth_map_on (IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))
@@ -590,7 +590,7 @@ let RFU_PARTITION_OF_UNITY_ON = prove
     ALL_TAC] THEN
   EXISTS_TAC `j:num` THEN
   SUBGOAL_THEN `1 <= j /\ j <= k` (fun th -> REWRITE_TAC[th]) THENL
-   [ASM_MESON_TAC[IN_NUMSEG]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_NUMSEG]; ALL_TAC] THEN
   USE_THEN "BV" (MP_TAC o C MATCH_MP (ASSUME `j IN 1..k`) o SPECL [`j:num`; `x:A`]) THEN
   USE_THEN "W" (MP_TAC o last o CONJUNCTS o C MATCH_MP (ASSUME `j IN 1..k`)) THEN
   DISCH_THEN(fun th -> UNDISCH_TAC `(x:A) IN (w:num->A->bool) j` THEN
@@ -625,7 +625,7 @@ let RFU_DIV_SUPPORTED_ZERO_ON = prove
   FIRST_X_ASSUM(LABEL_TAC "ZL" o check (fun th -> is_forall(concl th) &&
                                            free_in `L:A->bool` (concl th))) THEN
   SUBGOAL_THEN `(S:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[compact_in]; ALL_TAC] THEN
+   [ASM_SMT_TAC[compact_in]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `U:A->bool`; `phi:A->real^N`] CHART_INV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -697,7 +697,7 @@ let RFU_DIV_SUPPORTED_ZERO_ON = prove
       SUBGOAL_THEN
        `chart_inv (U,phi) y IN (U:A->bool) /\
         (phi:A->real^N)(chart_inv (U,phi) y) = y`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `Z:A->real^N`; `U:A->bool`; `phi:A->real^N`;
                      `chart_inv (U:A->bool,phi:A->real^N) y`] GRGT_MFD_DIV_CHART) THEN
@@ -736,7 +736,7 @@ let RFU_DIV_SUPPORTED_ZERO_ON = prove
       SUBGOAL_THEN
        `chart_inv (U,phi) y IN (U:A->bool) /\
         (phi:A->real^N)(chart_inv (U,phi) y) = y`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       USE_THEN "ZK" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
       ALL_TAC] THEN
     STRIP_TAC THEN CONJ_TAC THENL
@@ -797,7 +797,7 @@ let RFU_DIV_SUPPORTED_ZERO_ON = prove
     SUBGOAL_THEN
      `chart_inv (U,phi) y IN (U:A->bool) /\
       (phi:A->real^N)(chart_inv (U,phi) y) = y`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `~(chart_inv (U:A->bool,phi:A->real^N) y IN S)` ASSUME_TAC THENL
      [DISCH_TAC THEN
       UNDISCH_TAC `~((y:real^N) IN IMAGE (phi:A->real^N) ((S:A->bool) INTER U))` THEN
@@ -939,7 +939,7 @@ let RFU_DIVERGENCE_ON = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND(c0:(A->bool)#(A->real^N))) (FST c0))
                  (metric_local atlas c0 (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN `SND(c0:(A->bool)#(A->real^N)) x IN IMAGE (SND c0) (FST c0)`
   ASSUME_TAC THENL [ASM_SIMP_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
   CONV_TAC SYM_CONV THEN
@@ -967,7 +967,7 @@ let RFU_DIVERGENCE_ON = prove
     REWRITE_TAC[VSUM_RMUL] THEN
     SUBGOAL_THEN `chart_inv (c0:(A->bool)#(A->real^N)) y IN topspace top` ASSUME_TAC THENL
      [SUBGOAL_THEN `chart_inv (c0:(A->bool)#(A->real^N)) y IN FST c0` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `FST(c0:(A->bool)#(A->real^N)) SUBSET topspace top` MP_TAC THENL
        [ASM_SIMP_TAC[OPEN_IN_SUBSET]; SET_TAC[]];
       ALL_TAC] THEN

@@ -111,7 +111,7 @@ let P2GF_LIM_EXISTS = prove
     SUBGOAL_THEN `?i. &0 < (r:num->real) i /\ (y0:real^N) IN ball((c:num->real^N) i,r i)`
     STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `p2cm_ctx V a b (Gs:num->real->real^N->real^N^N) FF ee c r sub H` THEN
-      REWRITE_TAC[p2cm_ctx] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[p2cm_ctx] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`V:real^N->bool`; `a:real`; `b:real`; `Gs:num->real->real^N->real^N^N`;
                    `FF:num->real^(1,N)finite_sum->real^(N,N)finite_prod`;
@@ -830,7 +830,7 @@ let P2GF_S_NEAR = prove
     EXISTS_TAC `i:num` THEN X_GEN_TAC `j:num` THEN DISCH_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `ball(vec 0:real^3,(rho:num->real) i / &6)` THEN
     CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
       MATCH_MP_TAC P2GF_S_SMOOTH THEN
       MAP_EVERY EXISTS_TAC [`U:num->A->bool`; `z:num->A`; `K:num->real`; `N0:num->num`;
                             `B:num->num->real`; `D:num#num->real^(3,3)finite_sum->real^1`;
@@ -1546,7 +1546,7 @@ let P2GF_GF_CHART = prove
   SUBGOAL_THEN `p2cg_tr (rho:num->real) D c c' (y:real^3) IN p2cg_om rho D c' (NUMPAIR i q) /\
                 p2cg_tr rho D c' (NUMPAIR i q) (p2cg_tr rho D c c' y) =
                 p2cg_tr rho D c (NUMPAIR i q) y`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`;
                  `U:num->A->bool`; `z:num->A`; `rho:num->real`; `K:num->real`; `N0:num->num`;
                  `B:num->num->real`; `P:num->num`; `yc:num->num->num->A`; `sq:num->num`;
@@ -1719,7 +1719,7 @@ let P2GF_G0_CHART = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN `(Gl:num->real^3->real^3^3) c y =
                 mpullback (p2cg_tr (rho:num->real) D c (NUMPAIR i q)) (Gl (NUMPAIR i q)) y`
-  SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[mpullback] THEN
   MP_TAC(ISPECL [`V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`;
                  `U:num->A->bool`; `z:num->A`; `rho:num->real`; `K:num->real`; `N0:num->num`;
@@ -2075,7 +2075,7 @@ let P2GF_RV_VFAM = prove
   REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "rv") STRIP_ASSUME_TAC) THEN
   USE_THEN "rv" (STRIP_ASSUME_TAC o REWRITE_RULE[p2gf_rvhyp]) THEN
   SUBGOAL_THEN `(W:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?Ob. open_in top (Ob:A->bool) /\ W SUBSET Ob /\
          rfs_vatlas (p2gf_Vl top atlas g Om (Gf:real->A->real^3^3)) b =
@@ -2632,12 +2632,12 @@ let P2GF_RV_DIFFEO = prove
   USE_THEN "rv" (STRIP_ASSUME_TAC o REWRITE_RULE[p2gf_rvhyp]) THEN
   SUBGOAL_THEN `(W:A->bool) SUBSET Os /\ W SUBSET Ob` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_CASES_TAC `s < &0` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_CASES_TAC `s < &0` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `s = &0` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET];
-      ASM_CASES_TAC `b < &0` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      ASM_SMT_TAC[OPEN_IN_SUBSET];
+      ASM_CASES_TAC `b < &0` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `b = &0` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET]];
+      ASM_SMT_TAC[OPEN_IN_SUBSET]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `Os:A->bool`;
                  `top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `Ob:A->bool`;
@@ -3013,7 +3013,7 @@ let P2GF_RVHYP_G = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `i:num` (X_CHOOSE_THEN `q:num`
     STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `(kp:num->real^3->real^3) j y = kp (NUMPAIR i q) w` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(w:real^3) IN p2cg_dm rho (NUMPAIR i q)` ASSUME_TAC THENL
    [UNDISCH_TAC `(w:real^3) IN p2gf_dom rho d` THEN
     MATCH_MP_TAC(SET_RULE `s SUBSET t ==> (w:real^3) IN s ==> w IN t`) THEN
@@ -3048,7 +3048,7 @@ let P2GF_RVHYP_G = prove
                  `D:num#num->real^(3,3)finite_sum->real^1`; `Gl:num->real^3->real^3^3`;
                  `kp:num->real^3->real^3`; `CG:real->real`; `t:num->num`; `r:num->num`;
                  `d:num`] P2GF_DICH_ADM) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_TAC `G:real->real^3->real^3^3`) THEN
   MP_TAC(ISPECL [`V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`;
                  `U:num->A->bool`; `z:num->A`; `rho:num->real`; `K:num->real`; `N0:num->num`;
@@ -3057,7 +3057,7 @@ let P2GF_RVHYP_G = prove
                  `kp:num->real^3->real^3`; `CG:real->real`; `t:num->num`; `r:num->num`;
                  `d:num`; `i:num`; `q:num`; `G:real->real^3->real^3^3`; `j:num`; `y:real^3`]
                 P2GF_PIECE_FLOW) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e:real` (X_CHOOSE_THEN `O:real^3->bool`
     (X_CHOOSE_THEN `Fx:real^(1,3)finite_sum->real^(3,3)finite_prod` STRIP_ASSUME_TAC))) THEN
   MAP_EVERY EXISTS_TAC [`p2gf_bt d`; `e:real`; `O:real^3->bool`;
@@ -3087,7 +3087,7 @@ let P2GF_RVHYP_G = prove
      [REWRITE_TAC[p2gf_okp] THEN REPEAT CONJ_TAC THENL
        [ASM_REWRITE_TAC[];
         MAP_EVERY EXISTS_TAC [`i:num`; `q:num`] THEN ASM_REWRITE_TAC[];
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[IN_IMAGE] THEN
@@ -3876,7 +3876,7 @@ let P2GF_TRANSFER_NEG = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(v:real^3) IN (Om:num->num->real^3->bool) c a /\
                 (Tr:num->num->real^3->real^3) c a v = w`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `SND(p2cl_chart (Dm:num->real^3->bool) (kp:num->real^3->real^3) c) (kp a w) = v`
   SUBST1_TAC THENL
    [FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> concl th = `(kp:num->real^3->real^3) c v = kp a w`)) THEN
@@ -4036,7 +4036,7 @@ let P2GF_TRANSFER_ZERO = prove
   DISCH_THEN(X_CHOOSE_THEN `c:num` STRIP_ASSUME_TAC) THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(Tr:num->num->real^3->real^3) a c w IN (Om:num->num->real^3->bool) c a /\
-                Tr c a (Tr a c w) = w` STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+                Tr c a (Tr a c w) = w` STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `O = {y | y IN (Om:num->num->real^3->bool) c a /\
                        (Tr:num->num->real^3->real^3) c a y IN ball(w,s0)}` THEN
   SUBGOAL_THEN `open (O:real^3->bool)` ASSUME_TAC THENL
@@ -4436,8 +4436,8 @@ let P2GF_LCK_UNIFORM_FLOW = prove
     MP_TAC(ISPECL (p2gf_fstd @ [`X:real^3->bool`; `a:real`; `Kb:real`; `N1:num`; `y:real^3`;
                                `b:real`; `m:num`; `eta:real`]) P2GF_LOCAL_LCK_FLOW) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM SET_TAC[]; ALL_TAC] THEN
-    REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN MESON_TAC[];
-    MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN MESON_TAC[]]);;
+    REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN SMT_TAC[];
+    MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN SMT_TAC[]]);;
 
 (* The flow part. *)
 

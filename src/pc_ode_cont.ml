@@ -195,7 +195,7 @@ let ODE_FLOW_STABILITY = prove
      [MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `D:real^(1,N)finite_sum->bool` THEN
       ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       MAP_EVERY X_GEN_TAC [`t:real^1`; `x:real^N`; `y:real^N`] THEN
       MP_TAC(SPECL [`t:real^1`; `x:real^N`; `y:real^N`] (ASSUME
        `!t y y'. fstcart((P:real^(1,N)finite_sum->real^(1,N)finite_sum)
@@ -420,7 +420,7 @@ let ODE_FLOW_LOCAL_CONTINUITY = prove
   SUBGOAL_THEN
    `(u:real^1->real^N) continuous (at s0) /\ u continuous (at t1)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPEC `s0:real^1` o GEN_REWRITE_RULE I [OPEN_CONTAINS_BALL]) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `e1:real` STRIP_ASSUME_TAC) THEN
   FIRST_ASSUM(MP_TAC o SPEC `t1:real^1` o GEN_REWRITE_RULE I [OPEN_CONTAINS_BALL]) THEN
@@ -506,7 +506,7 @@ let ODE_FLOW_LOCAL_CONTINUITY = prove
     ASSUME_TAC THENL [EXPAND_TAC "s0" THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
      `fstcart(z:real^(1,N)finite_sum) IN interval[a,b] /\ t IN interval[a,b]`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
      `norm(sndcart(z:real^(1,N)finite_sum) - (u:real^1->real^N)(fstcart z)) <=
       dist(sndcart z,sndcart(z0:real^(1,N)finite_sum)) +
@@ -562,7 +562,7 @@ let ODE_FLOW_LOCAL_CONTINUITY = prove
     FIRST_X_ASSUM(MP_TAC o SPECL [`fstcart(w:real^(1,(1,N)finite_sum)finite_sum)`;
                                   `sndcart(w:real^(1,(1,N)finite_sum)finite_sum)`]) THEN
     REWRITE_TAC[PASTECART_FST_SND] THEN ANTS_TAC THENL
-     [ASM_MESON_TAC[DIST_SYM]; SIMP_TAC[]];
+     [ASM_SMT_TAC[DIST_SYM]; SIMP_TAC[]];
     ALL_TAC] THEN
   REWRITE_TAC[continuous_at; FSTCART_PASTECART; SNDCART_PASTECART] THEN
   X_GEN_TAC `eps:real` THEN DISCH_TAC THEN

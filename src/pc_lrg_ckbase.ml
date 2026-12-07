@@ -580,7 +580,7 @@ let GEOB_LBILIN_ON_NABLA_ITER = prove
     ALL_TAC] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p:num`; `U:real^N->bool`; `G:real^N->real^N^N`;
                  `tf:real^N->(num->real^N)->real`] LRG_LNABLA_ITER_FIELD) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(LABEL_TAC "itf") THEN
@@ -1305,7 +1305,7 @@ let GEOB_F_TERM = prove
          sum(0..SUC j) (\l. ltnorm2 (m + l) G1 (lnabla_iter m l G1 X) y)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(s:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:real^N->bool`; `G0:real^N->real^N^N`; `G1:real^N->real^N^N`]
          GEOB_KT_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1489,7 +1489,7 @@ let GEOB_F_DERIV = prove
                        `y:real^N`; `X:real^N->(num->real^N)->real`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `open(s:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:real^N->bool`; `G0:real^N->real^N^N`; `G1:real^N->real^N^N`]
          GEOB_KT_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN

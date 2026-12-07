@@ -186,7 +186,7 @@ let MOI_S4M_OUTSIDE_UNIFORM = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
   SUBGOAL_THEN `(q:real^3) IN path_image((g:real^3->real^1->real^3) q) /\
                 (z0:real^3) IN path_image(g q)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
   MATCH_MP_TAC MOI_S4M_CONNECTED_OUTSIDE THEN
   MAP_EVERY EXISTS_TAC
    [`segment[p:real^3,q] UNION path_image((g:real^3->real^1->real^3) q)`;
@@ -289,7 +289,7 @@ let MOI_S4M_ST_OPEN_STAR = prove
    [MATCH_MP_TAC MOI_FTA_FACE_RI THEN EXISTS_TAC `x:real^N` THEN
     ASM_REWRITE_TAC[IN_INTER] THEN
     FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [lf_simplicial_complex]) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ASM SET_TAC[]]);;
 
 let MOI_S4M_OPEN_STAR_VERTEX = prove
@@ -366,7 +366,7 @@ let MOI_S4M_SIMPLEX_IN_STS = prove
    [ASM_MESON_TAC[EXTREME_POINT_OF_FACE; MOI_S4M_EXTREME_IN]; ALL_TAC] THEN
   SUBGOAL_THEN `{v:real^N} IN t` ASSUME_TAC THENL
    [FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [lf_simplicial_complex]) THEN
-    ASM_MESON_TAC[FACE_OF_SING];
+    ASM_SMT_TAC[FACE_OF_SING];
     ALL_TAC] THEN
   REWRITE_TAC[IN_UNIONS; IN_ELIM_THM; LEFT_AND_EXISTS_THM] THEN
   EXISTS_TAC `moi_s4m_st t (v:real^N)` THEN EXISTS_TAC `v:real^N` THEN
@@ -380,7 +380,7 @@ let MOI_S4M_SIMPLEX_IN_STS = prove
       EXISTS_TAC `{u:real^N->bool | u face_of r}` THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
       FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [lf_simplicial_complex]) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       X_GEN_TAC `s:real^N->bool` THEN DISCH_TAC THEN DISJ1_TAC THEN
       REWRITE_TAC[SING_SUBSET] THEN ASM SET_TAC[]];
     MATCH_MP_TAC(SET_RULE `!s t (x:real^N). x IN s /\ s SUBSET t ==> x IN t`) THEN
@@ -429,7 +429,7 @@ let MOI_S4M_HULL_FACTS = prove
   CONJ_TAC THENL [SIMP_TAC[HULL_INC]; ALL_TAC] THEN
   X_GEN_TAC `s:real^N->bool` THEN STRIP_TAC THEN MATCH_MP_TAC HULL_MINIMAL THEN
   CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-  ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]);;
+  ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]);;
 
 let MOI_S4M_STS_INTER_SUB = prove
  (`!(t:(real^N->bool)->bool) G g.
@@ -486,7 +486,7 @@ let MOI_S4M_STS_INTER_SUB = prove
     SUBGOAL_THEN `g1:(real^N->bool)->bool = g0` SUBST_ALL_TAC THENL
      [MATCH_MP_TAC MOI_BAR_CHAIN_RI_UNIQUE THEN
       MAP_EVERY EXISTS_TAC [`t:(real^N->bool)->bool`; `x:real^N`] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MOI_BAR_CHAIN_SUBSET];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MOI_BAR_CHAIN_SUBSET];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`t:(real^N->bool)->bool`; `f:(real^N->bool)->bool`;
                    `v:real^N`] MOI_FTA_CHAIN_VERTEX_ALL) THEN

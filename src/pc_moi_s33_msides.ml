@@ -33,7 +33,7 @@ let MOI_S3MS_HD_FACTS = prove
   ASM_REWRITE_TAC[] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [graph_in_complex]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [simplicial_subcomplex]) THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[FINITE_SUBSET]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[FINITE_SUBSET]);;
 
 let MOI_S3MS_EDGE_ENDS = prove
  (`!(l:(real^3->bool)->bool) u v.
@@ -275,7 +275,7 @@ let MOI_S3MS_VDATA = prove
   (LABEL_TAC "trc") THENL
    [UNDISCH_TAC `moi_s33_inv t l h e x` THEN
     REWRITE_TAC[moi_s33_inv; moi_s33_traces] THEN STRIP_TAC THEN
-    REPEAT STRIP_TAC THEN ASM_MESON_TAC[];
+    REPEAT STRIP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   UNDISCH_TAC `moi_s33_holed l e c x` THEN REWRITE_TAC[moi_s33_holed] THEN
   DISCH_THEN(MP_TAC o SPEC `v:real^3`) THEN ASM_REWRITE_TAC[] THEN
@@ -311,7 +311,7 @@ let MOI_S3MS_VDATA = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
     SUBGOAL_THEN `~(v = (nb:num->real^3) i) /\ segment[v,nb i] IN l` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC MOI_FTH_CELL_SPHERE THEN
       EXISTS_TAC `derived_dual_cell t l v INTER derived_dual_cell t l ((nb:num->real^3) i)` THEN
@@ -321,17 +321,17 @@ let MOI_S3MS_VDATA = prove
     MAP_EVERY X_GEN_TAC [`i:num`; `i':num`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `~(v = (nb:num->real^3) i) /\ segment[v,nb i] IN l /\
                   ~(v = nb i') /\ segment[v,nb i'] IN l /\ ~(nb i = nb i')`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     CONJ_TAC THENL
      [USE_THEN "triple" (MP_TAC o SPECL [`t:(real^3->bool)->bool`; `l:(real^3->bool)->bool`;
         `v:real^3`; `(nb:num->real^3) i`; `(nb:num->real^3) i'`]) THEN
       ANTS_TAC THENL
-       [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MOI_S3MS_EDGE_ENDS]; SET_TAC[]];
+       [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MOI_S3MS_EDGE_ENDS]; SET_TAC[]];
       USE_THEN "edis" (MP_TAC o SPECL [`segment[v:real^3,(nb:num->real^3) i]`;
                                        `segment[v:real^3,(nb:num->real^3) i']`]) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[AFF_DIM_SEGMENT] THEN MATCH_MP_TAC MOI_S3MS_SEG_NE THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         SET_TAC[]]]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -494,7 +494,7 @@ let MOI_S3MS_PCS = prove
                                     (c:real^3->real^3->bool) v INTER frontier (UNIONS x))
                                    (f,g)`
   (LABEL_TAC "hol") THENL
-   [UNDISCH_TAC `moi_s33_holed l e c x` THEN REWRITE_TAC[moi_s33_holed] THEN MESON_TAC[];
+   [UNDISCH_TAC `moi_s33_holed l e c x` THEN REWRITE_TAC[moi_s33_holed] THEN SMT_TAC[];
     ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP MOI_S3MS_HD_C) THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "edis") (CONJUNCTS_THEN2 (LABEL_TAC "cclo")
@@ -567,7 +567,7 @@ let MOI_S3MS_PCS = prove
         USE_THEN "tcov" ACCEPT_TAC;
         X_GEN_TAC `w:real^3` THEN STRIP_TAC THEN
         SUBGOAL_THEN `~(u:real^3 = w) /\ ~(v = w)` STRIP_ASSUME_TAC THENL
-         [ASM_MESON_TAC[]; ALL_TAC] THEN
+         [ASM_SMT_TAC[]; ALL_TAC] THEN
         SUBGOAL_THEN `(c:real^3->real^3->bool) u INTER c v = e(segment[u,v])` ASSUME_TAC THENL
          [USE_THEN "cint" (MP_TAC o SPECL [`u:real^3`; `v:real^3`]) THEN
           ANTS_TAC THENL [ASM_REWRITE_TAC[]; ASM_REWRITE_TAC[]];
@@ -578,7 +578,7 @@ let MOI_S3MS_PCS = prove
           ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN SUBST1_TAC] THEN
           COND_CASES_TAC THEN REWRITE_TAC[DISJOINT_EMPTY] THEN
           USE_THEN "edis" MATCH_MP_TAC THEN ASM_REWRITE_TAC[AFF_DIM_SEGMENT] THEN
-          MATCH_MP_TAC MOI_S3MS_SEG_NE THEN ASM_MESON_TAC[];
+          MATCH_MP_TAC MOI_S3MS_SEG_NE THEN ASM_SMT_TAC[];
           ALL_TAC] THEN
         UNDISCH_TAC `DISJOINT ((e:(real^3->bool)->real^3->bool)(segment[u,v]))
                               ((c:real^3->real^3->bool) u INTER c w)` THEN

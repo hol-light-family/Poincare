@@ -149,7 +149,7 @@ let MOI_S3CI_CYC3_INC = prove
              moi_s3ci_cyc3 x y z
              ==> moi_s3ci_cyc3 (g x) (g y) (g z)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[moi_s3ci_cyc3] THEN STRIP_TAC THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let MOI_S3CI_CYC3_DEC = prove
  (`!g x y z. g(&0) = &0 /\
@@ -163,7 +163,7 @@ let MOI_S3CI_CYC3_DEC = prove
   FIRST_X_ASSUM(MP_TAC o check (fun th -> can (find_term ((=) `moi_s3ci_cyc3`)) (concl th))) THEN
   ASM_REWRITE_TAC[moi_s3ci_cyc3] THEN
   (REPEAT STRIP_TAC THEN TRY ASM_REAL_ARITH_TAC) THEN
-  ASM_MESON_TAC[REAL_LT_TRANS; REAL_LET_TRANS; REAL_LT_IMP_LE; REAL_LE_REFL;
+  ASM_SMT_TAC[REAL_LT_TRANS; REAL_LET_TRANS; REAL_LT_IMP_LE; REAL_LE_REFL;
                 REAL_ARITH `&0 <= u /\ ~(u = &0) ==> &0 < u`]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -452,7 +452,7 @@ let MOI_S3CI_DICHOT = prove
       ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `moi_s3ci_ad c (drop(x:real^1)) = moi_s3ci_ad c (drop(y:real^1))` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `(x:real^1) IN interval(vec 0,vec 1)` THEN
     UNDISCH_TAC `(y:real^1) IN interval(vec 0,vec 1)` THEN
     REWRITE_TAC[IN_INTERVAL_1; DROP_VEC; GSYM DROP_EQ] THEN REPEAT STRIP_TAC THEN
@@ -622,7 +622,7 @@ let MOI_S3CI_INVERSE = prove
     REPEAT CONJ_TAC THEN DISCH_TAC THENL
      [UNDISCH_TAC `~(a:real^2 = b)`; UNDISCH_TAC `~(b:real^2 = c)`;
       UNDISCH_TAC `~(a:real^2 = c)`] THEN
-    REWRITE_TAC[] THEN ASM_MESON_TAC[MOI_S3CI_TAU_INJ];
+    REWRITE_TAC[] THEN ASM_SMT_TAC[MOI_S3CI_TAU_INJ];
     ALL_TAC] THEN
   REWRITE_TAC[moi_s3ci_cycpres; moi_s3ci_cycrev] THEN CONJ_TAC THEN
   (DISCH_THEN(LABEL_TAC "q") THEN
@@ -1169,7 +1169,7 @@ let MOI_S3CI_ANN_FIX = prove
    [EXPAND_TAC "K" THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
        [MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+        ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
         ASM_REWRITE_TAC[IMAGE_o]];
       ASM_REWRITE_TAC[IMAGE_o];
       REWRITE_TAC[o_THM] THEN REPEAT STRIP_TAC THEN
@@ -1179,10 +1179,10 @@ let MOI_S3CI_ANN_FIX = prove
       STRIP_ASSUME_TAC THENL
        [ASM SET_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(h:real^2->real^2) ((b:real^2->real^2) x) = h (b y)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(b:real^2->real^2) x = b y` ASSUME_TAC THENL
-       [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
-      ASM_MESON_TAC[]];
+       [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(SPEC `K:real^2->real^2` MOI_S3CI_DICHOT) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(DISJ_CASES_THEN2 ACCEPT_TAC ASSUME_TAC) THEN
@@ -1197,7 +1197,7 @@ let MOI_S3CI_ANN_FIX = prove
    [ASM_REWRITE_TAC[PATH_IMAGE_COMPOSE; PATHSTART_COMPOSE; PATHFINISH_COMPOSE] THEN
     CONJ_TAC THENL [MATCH_MP_TAC PATH_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC SIMPLE_PATH_CONTINUOUS_IMAGE THEN
-    ASM_REWRITE_TAC[MOI_S3CI_STL_SIMPLE] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[MOI_S3CI_STL_SIMPLE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `ell = (b:real^2->real^2) o std_triangle_loop` THEN STRIP_TAC THEN
   SUBGOAL_THEN `homotopic_loops C1 ((h:real^2->real^2) o (ell:real^1->real^2)) (reversepath ell)`
@@ -1208,7 +1208,7 @@ let MOI_S3CI_ANN_FIX = prove
       REWRITE_TAC[PATH_IMAGE_COMPOSE; PATHSTART_COMPOSE; PATHFINISH_COMPOSE] THEN
       ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
        [MATCH_MP_TAC PATH_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+        ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
         ASM_REWRITE_TAC[SUBSET_REFL];
         X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN
         EXPAND_TAC "ell" THEN EXPAND_TAC "K" THEN REWRITE_TAC[o_THM] THEN
@@ -1248,7 +1248,7 @@ let MOI_S3CI_ANN_FIX = prove
     SUBGOAL_THEN `homotopic_loops M (ell:real^1->real^2) ((\x:real^2. &2 % x) o ell)`
     ASSUME_TAC THENL
      [MATCH_MP_TAC HOMOTOPIC_LOOPS_LINEAR THEN ASM_REWRITE_TAC[o_THM] THEN
-      REPEAT STRIP_TAC THEN ASM_MESON_TAC[];
+      REPEAT STRIP_TAC THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MATCH_MP_TAC HOMOTOPIC_LOOPS_TRANS THEN
     EXISTS_TAC `(h:real^2->real^2) o (\x:real^2. &2 % x) o (ell:real^1->real^2)` THEN
@@ -1267,7 +1267,7 @@ let MOI_S3CI_ANN_FIX = prove
         CONV_TAC SYM_CONV THEN FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
           is_forall(concl th) && can (find_term ((=) `C2:real^2->bool`)) (concl th) &&
           not (can (find_term ((=) `C1:real^2->bool`)) (concl th)))) THEN
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       ONCE_REWRITE_TAC[HOMOTOPIC_LOOPS_SYM] THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1283,7 +1283,7 @@ let MOI_S3CI_ANN_FIX = prove
   MP_TAC(ISPECL [`ell:real^1->real^2`; `vec 0:real^2`] WINDING_NUMBER_REVERSEPATH) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   SUBGOAL_THEN `winding_number(ell:real^1->real^2,vec 0) = --winding_number(ell,vec 0)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPEC `ell:real^1->real^2` MOI_S3CI_SQ_WN) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(DISJ_CASES_THEN ASSUME_TAC) THEN
@@ -1481,7 +1481,7 @@ let MOI_S3CI_CONJ = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(SPECL [`(q:real^2->real^2) o (h:real^2->real^2)`; `h':real^2->real^2`] MOI_S3CI_COMPOSE) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  DISCH_THEN(DISJ_CASES_TAC) THEN CONJ_TAC THEN DISCH_TAC THEN ASM_MESON_TAC[]);;
+  DISCH_THEN(DISJ_CASES_TAC) THEN CONJ_TAC THEN DISCH_TAC THEN ASM_SMT_TAC[]);;
 
 let MOI_S3CI_T1_REV = prove
  (`!b1':real^2->real^2.
@@ -1542,12 +1542,12 @@ let MOI_S3CI_T1_REV = prove
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_REAL_ARITH_TAC;
       REPEAT STRIP_TAC THEN REPEAT COND_CASES_TAC THEN ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[MOI_S3CI_TAU_FACTS];
-      ASM_MESON_TAC[MOI_S3CI_TAU_FACTS];
-      ASM_MESON_TAC[MOI_S3CI_TAU_FACTS];
-      ASM_MESON_TAC[MOI_S3CI_TAU_FACTS];
-      ASM_MESON_TAC[MOI_S3CI_TAU_FACTS];
-      ASM_MESON_TAC[MOI_S3CI_TAU_FACTS]];
+      ASM_SMT_TAC[MOI_S3CI_TAU_FACTS];
+      ASM_SMT_TAC[MOI_S3CI_TAU_FACTS];
+      ASM_SMT_TAC[MOI_S3CI_TAU_FACTS];
+      ASM_SMT_TAC[MOI_S3CI_TAU_FACTS];
+      ASM_SMT_TAC[MOI_S3CI_TAU_FACTS];
+      ASM_SMT_TAC[MOI_S3CI_TAU_FACTS]];
     REWRITE_TAC[]]);;
 
 let MOI_S3CI_SQ_LOCPOLY = prove
@@ -1663,7 +1663,7 @@ let MOI_S3CI_COLLAR_DEF = prove
     EXISTS_TAC `IMAGE (f:real^2->real^N) C1` THEN CONJ_TAC THENL
      [MATCH_MP_TAC PL_HOMEOMORPHISM_COMPOSE THEN
       EXISTS_TAC `IMAGE (f:real^2->real^N) C1` THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[PL_HOMEOMORPHISM_SYM]];
+      ASM_SMT_TAC[PL_HOMEOMORPHISM_SYM]];
     ALL_TAC] THEN
   (* the square model dichotomy *)
   MP_TAC(ISPECL [`(g:real^N->real^2) o (phi:real^N->real^N) o (f:real^2->real^N)`;
@@ -1701,7 +1701,7 @@ let MOI_S3CI_COLLAR_DEF = prove
     REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC PL_HOMEOMORPHISM_COMPOSE THEN EXISTS_TAC `M:real^2->bool` THEN
       CONJ_TAC THENL
-       [ASM_MESON_TAC[PL_HOMEOMORPHISM_SYM];
+       [ASM_SMT_TAC[PL_HOMEOMORPHISM_SYM];
         MATCH_MP_TAC PL_HOMEOMORPHISM_COMPOSE THEN EXISTS_TAC `M:real^2->bool` THEN
         ASM_REWRITE_TAC[]];
       REWRITE_TAC[FORALL_IN_IMAGE; o_THM] THEN X_GEN_TAC `y:real^2` THEN DISCH_TAC THEN
@@ -1725,8 +1725,8 @@ let MOI_S3CI_COLLAR_DEF = prove
     ASSUME_TAC THENL
      [MATCH_MP_TAC HOMEOMORPHISM_COMPOSE THEN EXISTS_TAC `IMAGE (f:real^2->real^N) C1` THEN
       CONJ_TAC THENL
-       [ASM_MESON_TAC[pl_homeomorphism];
-        ASM_MESON_TAC[pl_homeomorphism; HOMEOMORPHISM_SYM]];
+       [ASM_SMT_TAC[pl_homeomorphism];
+        ASM_SMT_TAC[pl_homeomorphism; HOMEOMORPHISM_SYM]];
       ALL_TAC] THEN
     SUBGOAL_THEN `IMAGE (H:real^2->real^2) C1 = C1` ASSUME_TAC THENL
      [SUBGOAL_THEN `IMAGE (H:real^2->real^2) C1 =
@@ -1739,7 +1739,7 @@ let MOI_S3CI_COLLAR_DEF = prove
     MP_TAC(ISPECL [`H:real^2->real^2`; `H':real^2->real^2`;
                    `(g:real^N->real^2) o (p:real^2->real^N)`;
                    `(p':real^N->real^2) o (f:real^2->real^N)`] MOI_S3CI_ANN_FIX) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[pl_homeomorphism]; DISCH_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[pl_homeomorphism]; DISCH_TAC] THEN
     MP_TAC(ISPECL [`(g:real^N->real^2) o (p:real^2->real^N)`;
                    `(p':real^N->real^2) o (f:real^2->real^N)`] MOI_S3CI_SWAP_REV) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN

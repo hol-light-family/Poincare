@@ -305,7 +305,7 @@ let RFS_STRONG_CANONICAL_TRUNC = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `&0 < mfd_scalar ((AT:real->((A->bool)#(A->real^3))->bool) t)
                                 ((G:real->A->real^3^3) t) x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `s:real` THEN STRIP_TAC THEN
     SUBGOAL_THEN `s < tau` (fun th -> REWRITE_TAC[th]) THENL
@@ -375,7 +375,7 @@ let RFS_STRONG_NECK_TRUNC = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `&0 < mfd_scalar ((AT:real->((A->bool)#(A->real^3))->bool) t)
                                 ((G:real->A->real^3^3) t) x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `s:real` THEN STRIP_TAC THEN
     SUBGOAL_THEN `s < tau` (fun th -> REWRITE_TAC[th]) THENL
@@ -470,7 +470,7 @@ let P3_TRANSFER = prove
   UNDISCH_TAC `p3_canonv_assumption (rfs_view (hs:(A)rfs_history)) C eps (p3_stepf rs)` THEN
   UNDISCH_TAC `p3_noncoll_all (rfs_view (hs:(A)rfs_history)) (p3_stepf ks) eps` THEN
   REWRITE_TAC[rfs_view] THEN
-  MESON_TAC[RFS_CANON_TRUNC; RFS_NONCOLL_TRUNC; P3_CANONV_TRUNC; P3_NONCOLL_ALL_TRUNC]);;
+  SMT_TAC[RFS_CANON_TRUNC; RFS_NONCOLL_TRUNC; P3_CANONV_TRUNC; P3_NONCOLL_ALL_TRUNC]);;
 
 let P3_UPGRADE = prove
  (`!(u:A->bool) C eps hf md g0 A0 i rsi ksi dsi rs ks dd dseq dfun.
@@ -722,9 +722,9 @@ let P3_SEQ_RECURSION = prove
    [MATCH_MP_TAC P3_DIAG_OK THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
     MATCH_MP_TAC P3_DIAG_OK THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
     MATCH_MP_TAC P3_DIAG_OK THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `i:num` THEN DISCH_TAC THEN
   SUBGOAL_THEN `?n. i = SUC n` (X_CHOOSE_THEN `n:num` SUBST_ALL_TAC) THENL
@@ -836,7 +836,7 @@ let P3_ADVANCE = prove
     ALL_TAC] THEN
   SUBGOAL_THEN
    `p3_struct (C,eps,hf,md,g0,A0) (p3_stepf rs,p3_stepf dd) (hs:(A)rfs_history)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p3_inv]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p3_inv]; ALL_TAC] THEN
   USE_THEN "flow" (MP_TAC o SPECL [`C:real`; `eps:real`; `hf:real->real->real`;
      `md:real->real`; `g0:real^3->real^3^3`; `A0:real`; `p3_stepf rs`; `p3_stepf dd`;
      `hs:(A)rfs_history`; `p3_T (SUC i)`] o
@@ -1015,7 +1015,7 @@ let P3_KEY_STEP = prove
           (CONJUNCTS_THEN2 (LABEL_TAC "l1712") (LABEL_TAC "rs0"))))))))))) THEN
   X_GEN_TAC `hs:(A)rfs_history` THEN STRIP_TAC THEN
   SUBGOAL_THEN `(!j. &0 < (rs:num->real) j) /\ (!j. &0 < (dd:num->real) j)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p3_seq_ok]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p3_seq_ok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\j. (hf:real->real->real) ((dd:num->real) j * (rs:num->real) j) (dd j)`;
                  `SUC i`] P3_FINITE_MIN) THEN
   REWRITE_TAC[] THEN ANTS_TAC THENL
@@ -1217,7 +1217,7 @@ let P3_THM_15_9_FROM_PARTS_FR = prove
   SUBGOAL_THEN
    `(!t. &0 <= t ==> p3_stepf dd t <= d11) /\ (!t. &0 <= t ==> p3_stepf dd t <= d1712)`
   STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[p3_stepf] THEN ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+   [REWRITE_TAC[p3_stepf] THEN ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!i. 1 <= i ==> p3_step_closed (u:A->bool) (C,eps,hf,md,g0,A0) (rs,ks,dd) i`
   (LABEL_TAC "closed") THENL
@@ -1274,7 +1274,7 @@ let P3_THM_15_9_FROM_PARTS_FR = prove
       ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ARITH_TAC; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_THEN `h2:(A)rfs_history` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `h2:(A)rfs_history` THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[RFS_EXTENDS_TRANS]];
+      ASM_SMT_TAC[RFS_EXTENDS_TRANS]];
     ALL_TAC] THEN
   X_GEN_TAC `Tb:real` THEN
   MP_TAC(SPEC `Tb:real` P3_T_EXISTS) THEN DISCH_THEN(X_CHOOSE_TAC `m:num`) THEN
@@ -1292,13 +1292,13 @@ let P3_EXTRA_EXTENDS_SAME = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[p3_extra; rfs_extends] THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THEN X_GEN_TAC `k:num` THEN STRIP_TAC THENL
    [SUBGOAL_THEN `hs_top (hs':(A+num#num#real^3)rfs_history) k = hs_top hs k`
-    SUBST1_TAC THENL [ASM_MESON_TAC[]; ASM_SIMP_TAC[]];
+    SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_SIMP_TAC[]];
     SUBGOAL_THEN
      `hs_top (hs':(A+num#num#real^3)rfs_history) k = hs_top hs k /\
       hs_top hs' (k - 1) = hs_top hs (k - 1) /\
       hs_time hs' k = hs_time hs k /\ hs_event hs' k = hs_event hs k`
     STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[ARITH_RULE `k - 1 <= k`; LE_TRANS]; ASM_SIMP_TAC[]]]);;
+     [ASM_SMT_TAC[ARITH_RULE `k - 1 <= k`; LE_TRANS]; ASM_SIMP_TAC[]]]);;
 
 (* MT Thm 15.9 on the history carrier with the extra invariant:             *)
 (* the instance FR = p3_extra of the generic assembly.                       *)

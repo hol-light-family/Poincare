@@ -673,7 +673,7 @@ let P3S_PINCH_NECK = prove
   ABBREV_TAC `Ann = {y:real^3 | exp(--(inv dl) / sqrt(&2)) < norm y /\
                                 norm y < exp(&1 / sqrt(&2))}` THEN
   SUBGOAL_THEN `open(W:real^3->bool) /\ open(Ann:real^3->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:real^3) IN W` ASSUME_TAC THENL
    [EXPAND_TAC "W" THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^3. y IN Ann ==> ~(y = vec 0) /\ --(inv dl) < p3s_sy y /\ p3s_sy y < &1`

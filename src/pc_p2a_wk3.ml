@@ -583,7 +583,7 @@ let P2AW_CFAM_TAYLOR = prove
     REWRITE_TAC[FORALL_LIFT; IN_INTERVAL_1; LIFT_DROP] THEN X_GEN_TAC `s:real` THEN
     STRIP_TAC THEN MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
     MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE THEN
-    EXISTS_TAC `(A:real^1->real^N)(lift s)` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `(A:real^1->real^N)(lift s)` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!s. s1 <= s /\ s <= sb
@@ -593,7 +593,7 @@ let P2AW_CFAM_TAYLOR = prove
    [REPEAT STRIP_TAC THEN
     FIRST_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET] o check (fun th ->
       concl th = `K0 SUBSET interval(lift ta,lift tb) PCROSS (U:real^N->bool)`)) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `ta:real`; `tb:real`; `Gt:real->real^N->real^N^N`; `tt:real`;
                  `y:real^1->real^N`; `A:real^1->real^N`; `s1:real`; `sb:real`; `w:real^N`;
@@ -1592,7 +1592,7 @@ let P2AW_TOUCH_ARITH = prove
     SUBGOAL_THEN `nh / (st * D) = inv(st * D) * nh` ASSUME_TAC THENL
      [REWRITE_TAC[real_div; REAL_MUL_SYM]; ALL_TAC] THEN
     MATCH_MP_TAC(REAL_ARITH `a <= x * nh /\ nw <= nh ==> a + nw <= (x + &1) * nh`) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(abs cfk / D / (&2 * tau * st) + C * (inv(st * D) + &1) pow 2) * nh pow 2 =
                 abs cfk / D / (&2 * tau * st) * nh pow 2 +
@@ -1641,8 +1641,8 @@ let P2AW_FLOW_MIN_WINDOW = prove
    [ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]; ALL_TAC] THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt tau /\ sqrt tau pow 2 = tau` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPECL [`sqrt tau`; `U:A->bool`] o MATCH_MP P2A_ADM_SCONT) THEN
@@ -1732,7 +1732,7 @@ let P2AW_FLOW_MIN_END = prove
   DISCH_THEN(X_CHOOSE_THEN `s0:real` (X_CHOOSE_THEN `A:real^1->real^3` STRIP_ASSUME_TAC)) THEN
   MAP_EVERY EXISTS_TAC [`s0:real`; `A:real^1->real^3`] THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC P2AW_VDERIV_END_SET THEN EXISTS_TAC `s0:real` THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[p2a_min; p2a_adm]);;
+  ASM_SMT_TAC[p2a_min; p2a_adm]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The first order comparison bound at one point.  For an L-geodesic Y with  *)
@@ -1976,8 +1976,8 @@ let P2AW_FLOW_PT_KBAR = prove
   FIRST_ASSUM(X_CHOOSE_TAC `m:real` o MATCH_MP P2AW_CBFLOW_SCAL_LOWER) THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt tau /\ sqrt tau pow 2 = tau` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) tau IN U` ASSUME_TAC THENL
@@ -1988,7 +1988,7 @@ let P2AW_FLOW_PT_KBAR = prove
   SUBGOAL_THEN `p2a_region (p2a_flow_view (top,atlas) (real_interval[a,b])
                               (g:real->A->real^3^3)) U a b` ASSUME_TAC THENL
    [MATCH_MP_TAC P2AW_CBFLOW_REGION THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-    ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
+    ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3)`;
                  `U:A->bool`; `a:real`; `b:real`; `U:A->bool`; `phi:A->real^3`]
@@ -2089,8 +2089,8 @@ let P2AW_FLOW_PT_TOUCH = prove
   STRIP_ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt tau /\ sqrt tau pow 2 = tau` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `b:real`;

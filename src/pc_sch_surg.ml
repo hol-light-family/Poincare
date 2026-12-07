@@ -304,7 +304,7 @@ let SCH5S_TOP = prove
            (!u. u IN D0 /\ sch_crit g u ==> ?t. sch_crit g2 t /\ g2 t = g u)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `sch_neck (g:real^3->real^3) g'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[sch5b_pancake]; ALL_TAC] THEN
+   [ASM_SMT_TAC[sch5b_pancake]; ALL_TAC] THEN
   MP_TAC(ISPECL [`sch_flip3 o (g:real^3->real^3) o sch_flip3`; `sch_flip3 o (g':real^3->real^3) o sch_flip3`;
                  `--a:real`; `lam:real`; `c:real^2->real^2`; `c':real^2->real^2`;
                  `sch_flip3 o (Theta:real^3->real^3) o sch_flip3`;
@@ -412,7 +412,7 @@ let SCH5S_TOP = prove
        [EXISTS_TAC `{t | sch_crit (g1:real^3->real^3) t}`;
         EXISTS_TAC `{t | sch_crit (g:real^3->real^3) t}`] THEN
       REWRITE_TAC[sch_saddles; SUBSET; IN_ELIM_THM] THEN SIMP_TAC[] THEN
-      ASM_MESON_TAC[sch_morse];
+      ASM_SMT_TAC[sch_morse];
       ALL_TAC] THEN
     USE_THEN "CA" (fun th -> ASM_SIMP_TAC[th]) THEN
     USE_THEN "BCARD" SUBST1_TAC THEN ASM_REWRITE_TAC[] THEN
@@ -506,7 +506,7 @@ let SCH5S_SHRINK = prove
   SUBGOAL_THEN `!t. sch_crit (g1:real^3->real^3) t ==> ((g1 o sch5_radial k) t = g1 t)`
   ASSUME_TAC THENL [ASM_MESON_TAC[sch_crit]; ALL_TAC] THEN
   EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THEN
-  REPEAT STRIP_TAC THEN ASM_MESON_TAC[]);;
+  REPEAT STRIP_TAC THEN ASM_SMT_TAC[]);;
 
 let SCH5S_SHRINK_CAP = prove
  (`!(Theta:real^3->real^3) e k x.
@@ -990,7 +990,7 @@ let SCH5S_DISCS_DISJ = prove
       ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV; ALL_TAC] THEN
       DISCH_THEN(fun th -> REWRITE_TAC[CONJUNCT1 th]) THEN ASM_REWRITE_TAC[] THEN
       CONV_TAC REAL_RAT_REDUCE_CONV;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     USE_THEN "BB" (MP_TAC o SPEC `vector[&1; &0; --(&9 / &8)]:real^3`) THEN
     REWRITE_TAC[sch5v_slab; IN_ELIM_THM; VECTOR_3] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
     SIMP_TAC[];
@@ -1454,7 +1454,7 @@ let SCH5S_SLAB_CONFIG = prove
       ASM_SIMP_TAC[SCH5_SPHERE_IN_ANNULUS] THEN
       UNDISCH_TAC `(x:real^3) = (g:real^3->real^3) u` THEN
       UNDISCH_TAC `(x:real^3) = (g:real^3->real^3) v` THEN
-      MESON_TAC[];
+      SMT_TAC[];
       ALL_TAC] THEN
     UNDISCH_TAC `DISJOINT (Db:real^3->bool) Dt` THEN UNDISCH_TAC `(v:real^3) IN Db` THEN
     UNDISCH_TAC `(v:real^3) IN Dt` THEN SET_TAC[];
@@ -1990,7 +1990,7 @@ let SCH5S_CRIT_EXCL = prove
       SUBGOAL_THEN `(u:real^3) = u'` (fun th -> ASM_REWRITE_TAC[th]) THEN
       MATCH_MP_TAC SCH5S_NECK_INJ THEN
       MAP_EVERY EXISTS_TAC [`g:real^3->real^3`; `g':real^3->real^3`] THEN
-      ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]]];
+      ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(?t. sch_crit (g2:real^3->real^3) t /\ g2 t = (g:real^3->real^3) u) ==> u IN Dt0`
   ASSUME_TAC THENL
@@ -2005,7 +2005,7 @@ let SCH5S_CRIT_EXCL = prove
       SUBGOAL_THEN `(u:real^3) = u'` (fun th -> ASM_REWRITE_TAC[th]) THEN
       MATCH_MP_TAC SCH5S_NECK_INJ THEN
       MAP_EVERY EXISTS_TAC [`g:real^3->real^3`; `g':real^3->real^3`] THEN
-      ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]]];
+      ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   MP_TAC(ISPECL (sch5b_bvars8 @ [`Db:real^3->bool`; `Db0:real^3->bool`; `Dt:real^3->bool`;
                                  `Dt0:real^3->bool`; `u:real^3`]) SCH5S_CRIT_DISCS) THEN
@@ -2080,7 +2080,7 @@ let SCH5S_CUT_PRE = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "SIDES")))))) THEN
   SUBGOAL_THEN `(!t. sch_crit (g:real^3->real^3) t ==> ~((g t)$3 = a + lam / &2)) /\
                 (!t. sch_crit g t ==> ~((g t)$3 = a - lam / &2))` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL sch5b_bvars8 SCH5S_BOTTOM2) THEN ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `g1:real^3->real^3` (X_CHOOSE_THEN `g1':real^3->real^3`
     (X_CHOOSE_THEN `e1:real` (X_CHOOSE_THEN `Db:real^3->bool` (X_CHOOSE_THEN `Db0:real^3->bool`
@@ -2557,7 +2557,7 @@ let SCH5_SURG_CONSTRUCT = prove
      [EXISTS_TAC `{t | sch_crit (g1:real^3->real^3) t}`;
       EXISTS_TAC `{t | sch_crit (g2:real^3->real^3) t}`] THEN
     REWRITE_TAC[sch_saddles; SUBSET; IN_ELIM_THM] THEN SIMP_TAC[] THEN
-    ASM_MESON_TAC[sch_morse];
+    ASM_SMT_TAC[sch_morse];
     ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`g1:real^3->real^3`; `g1':real^3->real^3`; `g2:real^3->real^3`;
                         `g2':real^3->real^3`; `Theta:real^3->real^3`] THEN

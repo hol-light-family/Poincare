@@ -68,7 +68,7 @@ let P2BX_SCALAR_CHART_SMOOTH = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -81,7 +81,7 @@ let P2BX_SCALAR_CHART_SMOOTH = prove
   ASSUME_TAC THENL
    [UNDISCH_TAC `lricci_flow (IMAGE (SND c) (FST c)) a b
                   (\t. metric_local atlas (c:(A->bool)#(A->real^N)) ((g:real->A->real^N^N) t))` THEN
-    REWRITE_TAC[lricci_flow; lrg_lsmooth] THEN MESON_TAC[];
+    REWRITE_TAC[lricci_flow; lrg_lsmooth] THEN SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
   EXISTS_TAC `\z. lift(lscalar
@@ -119,7 +119,7 @@ let P2B_FLOW_CHART = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN

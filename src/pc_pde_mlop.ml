@@ -946,15 +946,15 @@ let PDE_ML_TRHESS_CHART = prove
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
       EXISTS_TAC `IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[riemannian_metric];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[riemannian_metric];
       MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
       EXISTS_TAC `IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_tensor2_smooth];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_tensor2_smooth];
       MP_TAC(ISPECL [`IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)`;
                      `metric_local atlas (c0:(A->bool)#(A->real^N)) k`;
                      `SND (c0:(A->bool)#(A->real^N)) x`] LRG_METRIC_INVERTIBLE) THEN
       ANTS_TAC THENL
-       [CONJ_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+       [CONJ_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
         REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `x:A` THEN ASM_REWRITE_TAC[];
         SIMP_TAC[]]];
     DISCH_THEN SUBST1_TAC] THEN
@@ -1038,7 +1038,7 @@ let PDE_ML_SOL_CHART_DERIV = prove
     ASM_REWRITE_TAC[] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_AT_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_AT_C]; ALL_TAC] THEN
   SUBGOAL_THEN
    `pde_ltrhess (metric_local atlas c ((k:real->A->real^N^N) t)) (metric_local atlas c h)
                 (metric_local atlas c ((v:real->A->real^N^N) t)) z =
@@ -1146,7 +1146,7 @@ let PDE_ML_SOL_CHART_LOP = prove
       SUBGOAL_THEN `mfd_tensor2_smooth atlas ((v:real->A->real^N^N) t)` MP_TAC THENL
        [MATCH_MP_TAC PDE_ML_TFAM_SLICE THEN
         MAP_EVERY EXISTS_TAC [`top:A topology`; `a:real`; `b:real`] THEN
-        ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN ASM_MESON_TAC[pde_mlin_sol];
+        ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN ASM_SMT_TAC[pde_mlin_sol];
         REWRITE_TAC[mfd_tensor2_smooth] THEN ASM_MESON_TAC[]];
       ASM_MESON_TAC[riemannian_metric]];
     DISCH_THEN SUBST1_TAC] THEN
@@ -1301,7 +1301,7 @@ let PDE_ML_SOL_FROM_CHART = prove
     (\s. (transp (Ji:real^N^N) ** metric_local atlas (c:(A->bool)#(A->real^N)) (v s) z ** Ji)$i$j)`
   SUBST1_TAC THENL
    [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN REWRITE_TAC[] THEN
-    AP_THM_TAC THEN AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN ASM_MESON_TAC[];
+    AP_THM_TAC THEN AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\r. metric_local atlas (c:(A->bool)#(A->real^N)) ((v:real->A->real^N^N) r) z`;
                  `metric_local atlas (c:(A->bool)#(A->real^N))

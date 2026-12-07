@@ -1534,7 +1534,7 @@ let SCH6_PD_NORTH_SPHERE = prove
      [MP_TAC SCH6_BOX_FACTS THEN ASM SET_TAC[]; ALL_TAC] THEN
     REMOVE_THEN "CH" (MP_TAC o SPEC `y:real^3`) THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(Theta:real^3->real^3) y IN S2` (fun th -> REWRITE_TAC[th]) THENL
-     [ASM_MESON_TAC[]; STRIP_TAC] THEN
+     [ASM_SMT_TAC[]; STRIP_TAC] THEN
     MP_TAC(SPECL [`e0:real`; `y:real^3`] SCH6_F_ONTO) THEN ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN UNDISCH_TAC `(y:real^3) IN sch6_cbox` THEN
       REWRITE_TAC[sch6_cbox; IN_ELIM_THM] THEN REAL_ARITH_TAC;
@@ -2318,7 +2318,7 @@ let SCH6_SUBLEVEL_NBHD = prove
   SUBGOAL_THEN `&0 < (u:real^3->real) y0` ASSUME_TAC THENL
    [REWRITE_TAC[GSYM REAL_NOT_LE] THEN DISCH_TAC THEN
     UNDISCH_TAC `(y0:real^3) IN C` THEN EXPAND_TAC "C" THEN REWRITE_TAC[IN_ELIM_THM] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `min c ((u:real^3->real) y0 / &2)` THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2857,7 +2857,7 @@ let SCH6_INV_INSIDE = prove
         MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `N:real^3->bool` THEN CONJ_TAC THENL
          [UNDISCH_TAC `diffeomorphism_on N (IMAGE (Theta:real^3->real^3) N) Theta Theta'` THEN
           SIMP_TAC[diffeomorphism_on; SMOOTH_MAP_ON_CONTINUOUS_ON];
-          REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[]];
+          REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[]];
         REWRITE_TAC[EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_IMAGE; IN_ELIM_THM] THEN
         X_GEN_TAC `p:real^3` THEN
         DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `w:real^3` STRIP_ASSUME_TAC) MP_TAC) THEN
@@ -3022,7 +3022,7 @@ let SCH6_GLUE_FROM_COLLAR3 = prove
         rhs(concl th) = `IMAGE sch_flip3 (S2:real^3->bool)`));
       FIRST_ASSUM(SUBST1_TAC o SYM o check (fun th -> is_eq(concl th) &&
         rhs(concl th) = `IMAGE sch_flip3 (S1:real^3->bool)`))] THEN
-    FIRST_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+    FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `Thf':real^3->real^3` (X_CHOOSE_THEN `Nf:real^3->bool`
     (X_CHOOSE_THEN `E1f:real^3->bool` (X_CHOOSE_THEN `E2f:real^3->bool` ASSUME_TAC)))) THEN

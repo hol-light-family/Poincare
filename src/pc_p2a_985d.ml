@@ -133,7 +133,7 @@ let P2A985D_POINT_CURV_REV = prove
                 metric_field s0 (Lp:real^3->real^3^3)`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `open (IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+     [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     SUBGOAL_THEN `open (s0:real^3->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "s0" THEN MATCH_MP_TAC OPEN_INTER THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `metric_field s0 (Lp:real^3->real^3^3)` ASSUME_TAC THENL
@@ -251,7 +251,7 @@ X_GEN_TAC `alpha:real` THEN DISCH_TAC THEN
         can (find_term (fun t -> is_const t && fst(dest_const t) = "riemannian_metric"))
             (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_vtop")) (concl th))) THEN
-      ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
@@ -804,7 +804,7 @@ let P2A985D_LOWER = prove
                    (D * inv(sqrt(mfd_scalar (atk n) (gk n (&0)) (pk n))))` THEN
     REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(xk:num->B) n IN topspace ((tpk:num->B topology) n)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     SUBGOAL_THEN
      `&0 < mfd_scalar (atk n) ((gk:num->real->B->real^3^3) n (&0)) ((pk:num->B) n) /\
       &0 < mfd_scalar (atk n) (gk n (&0)) ((xk:num->B) n)`

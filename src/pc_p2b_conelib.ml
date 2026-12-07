@@ -303,7 +303,7 @@ let P2BK_NECK_HALVES = prove
   SUBGOAL_THEN `sphere(vec 0:real^3,&1) SUBSET rfs_neck_dom eps` ASSUME_TAC THENL
    [MATCH_MP_TAC APX_UNIT_SPHERE_NECK_DOM THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `sphere(vec 0:real^3,&1) SUBSET annulus a b` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `annulus a (&1) SUBSET rfs_neck_dom eps /\
                 annulus (&1) b SUBSET rfs_neck_dom eps`
   STRIP_ASSUME_TAC THENL
@@ -341,8 +341,8 @@ let P2BK_NECK_HALVES = prove
         FIRST_X_ASSUM(fun th -> MP_TAC(SPEC `z:real^3` th) THEN MP_TAC(SPEC `y:real^3` th)) THEN
         ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN DISCH_TAC THEN
         ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN DISCH_TAC THEN
-        SUBGOAL_THEN `y:real^3 = z` (fun th -> ASM_MESON_TAC[th; REAL_LT_REFL]) THEN
-        ASM_MESON_TAC[]])];
+        SUBGOAL_THEN `y:real^3 = z` (fun th -> ASM_SMT_TAC[th; REAL_LT_REFL]) THEN
+        ASM_SMT_TAC[]])];
     MATCH_MP_TAC APX_PARAM_CONNECTED_IMAGE THEN
     MAP_EVERY EXISTS_TAC [`atlas:((B->bool)#(B->real^3))->bool`; `rfs_neck_dom eps`] THEN
     ASM_REWRITE_TAC[APX_CONNECTED_ANNULUS3];
@@ -522,7 +522,7 @@ let P2BK_CROSS_GAIN = prove
     UNDISCH_TAC `~((q:B) IN IMAGE (e:real^3->B) (rfs_neck_dom eps))` THEN
     REWRITE_TAC[] THEN
     SUBGOAL_THEN `(q:B) = e(u1:real^3)` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[]; MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `gamma:real->B`; `&0`; `t1:real`; `&1`] MFD_LENGTH_COMBINE) THEN
@@ -546,7 +546,7 @@ let P2BK_CROSS_GAIN = prove
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> concl th = `(gamma:real->B)(&0) = p`)) THEN
       MATCH_MP_TAC MFD_C1_CURVE_JOINABLE THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[MFD_JOINABLE_SYM]];
+      ASM_SMT_TAC[MFD_JOINABLE_SYM]];
     DISCH_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `(e:real^3->B) u0`; `(e:real^3->B) u1`] MFD_DIST_SYM) THEN

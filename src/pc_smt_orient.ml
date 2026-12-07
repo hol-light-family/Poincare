@@ -57,7 +57,7 @@ let SMT_ZCOVER_FST_GRAPH = prove
 let SMT_ZCOCYCLE_SUBSET = prove
  (`!(top:A topology) (U:C->A->bool) P k i.
         smt_zcocycle top U P k ==> U i SUBSET topspace top`,
-  REWRITE_TAC[smt_zcocycle] THEN MESON_TAC[OPEN_IN_SUBSET]);;
+  REWRITE_TAC[smt_zcocycle] THEN SMT_TAC[OPEN_IN_SUBSET]);;
 
 let SMT_ZCOVER_AGREE = prove
  (`!(top:A topology) (U:C->A->bool) P k i j e e' y.
@@ -189,7 +189,7 @@ let SMT_ZCOVER_FST_CONTINUOUS = prove
                 (P:C->C->A->bool) (k x) (k x) x`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `smt_zcocycle (top:A topology) (U:C->A->bool) P k` THEN
-    REWRITE_TAC[smt_zcocycle] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[smt_zcocycle] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `IMAGE (\y:A. y,((P:C->C->A->bool) ((k:A->C) x) (k y) y <=> b))
                     (U(k x) INTER u)` THEN
@@ -276,7 +276,7 @@ let SMT_ZCOVER_COVERING_MAP = prove
   SUBGOAL_THEN `open_in top (U((k:A->C) y0):A->bool) /\ y0 IN U(k y0)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `smt_zcocycle (top:A topology) (U:C->A->bool) P k` THEN
-    REWRITE_TAC[smt_zcocycle] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[smt_zcocycle] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `U:C->A->bool`; `P:C->C->A->bool`; `k:A->C`;
                  `(k:A->C) y0`] SMT_ZCOCYCLE_SUBSET) THEN
@@ -315,7 +315,7 @@ let SMT_ZCOVER_COVERING_MAP = prove
     ASM_CASES_TAC `(y:A) IN U((k:A->C) y0)` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(y:A) IN topspace top` (fun th -> REWRITE_TAC[th]) THENL
      [ASM SET_TAC[]; CONV_TAC TAUT];
-    ASM_MESON_TAC[DISJOINT_SYM]]);;
+    ASM_SMT_TAC[DISJOINT_SYM]]);;
 
 (* A Z/2 cocycle on a simply connected, locally path connected space is a   *)
 (* coboundary.                                                               *)
@@ -864,7 +864,7 @@ let SMT_ORIENTABLE = prove
        [MAP_EVERY EXISTS_TAC [`W:A->bool`; `chi:A->real^N`; `\y:real^N. y`] THEN
         ASM_REWRITE_TAC[SUBSET_REFL; LINEAR_ID] THEN
         CONJ_TAC THENL
-         [ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
+         [ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
           REWRITE_TAC[FUN_EQ_THM; o_THM]];
         USE_THEN "mem" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
       X_GEN_TAC `x:A` THEN DISCH_TAC THEN
@@ -911,7 +911,7 @@ let SMT_ORIENTABLE = prove
   SUBGOAL_THEN `(x:A) IN U1 /\ x IN U2` STRIP_ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART; OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART; OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`]
     CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN

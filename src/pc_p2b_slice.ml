@@ -886,7 +886,7 @@ let P2BS_ROUND_SECT_Q = prove
                   ==> abs(mfd_sectional atlas g x u v / q - &1) <= &24 * eps`,
   REPEAT GEN_TAC THEN REWRITE_TAC[rfs_mclose] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`]
                 CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1012,7 +1012,7 @@ let P2BS_ROUND_UNIF = prove
                  (\x. q %% (g:A->real^3^3) x)` THEN
   REWRITE_TAC[rfs_mclose] THEN DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `R = mfd_scalar atlas (g:A->real^3^3) x` THEN
   SUBGOAL_THEN `&0 < R /\ R / q <= &8` STRIP_ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -1050,7 +1050,7 @@ let P2BS_ROUND_UNIF = prove
                   (metric_local atlas (chart_at atlas (x:A)) (g1:A->real^3^3))
                   (metric_local atlas (chart_at atlas x) (\x. q %% (g:A->real^3^3) x))
                   (SND(chart_at atlas x) x)` THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
     MATCH_MP_TAC APX_LCK_DIST2_POS THEN
     EXISTS_TAC `IMAGE (SND (chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A)))
                       (FST (chart_at atlas x))` THEN
@@ -1132,7 +1132,7 @@ let P2BS_ROUND_UNIF = prove
     EXISTS_TAC `IMAGE (SND (chart_at (atlas:((A->bool)#(A->real^3))->bool) (y:A)))
                       (FST (chart_at atlas y))` THEN
     SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `y:A`] CHART_AT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     ASM_SIMP_TAC[FUN_IN_IMAGE; METRIC_LOCAL_CMUL] THEN REPEAT CONJ_TAC THENL

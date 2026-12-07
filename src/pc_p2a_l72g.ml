@@ -2031,7 +2031,7 @@ let P2AJ_BOX_PIECE_LIMIT = prove
                     DIST_SYM) THEN
       MESON_TAC[];
       REWRITE_TAC[IN_ELIM_THM; IN_CBALL] THEN STRIP_TAC] THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[DIST_SYM]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[DIST_SYM]; ALL_TAC] THEN
     REWRITE_TAC[LIM_SEQUENTIALLY] THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`(V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))`; `W:A->bool`; `a':real`; `b':real`; `U:A->bool`; `phi:A->real^N`;
                    `tt - s pow 2`; `(gamma:real->A)(s pow 2)`;
@@ -2484,7 +2484,7 @@ let P2AJ_SEG_DIST = prove
   MP_TAC(ISPECL [`(V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))`; `W:A->bool`; `a':real`; `b':real`; `t:real`] P2A_REGION_SLICE) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(U INTER W:A->bool,phi:A->real^N) IN (restrict_atlas (p2a_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N)) b') (W:A->bool))` ASSUME_TAC THENL
-   [REWRITE_TAC[IN_RESTRICT_ATLAS] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[IN_RESTRICT_ATLAS] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   (* the segment curve in the region manifold *)
   MP_TAC(ISPECL [`(subtopology (p2a_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N)) b') (W:A->bool))`; `(restrict_atlas (p2a_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N)) b') (W:A->bool))`; `U INTER W:A->bool`; `phi:A->real^N`; `z1:real^N`; `z2:real^N`]
                 GRGD_CHART_SEGMENT) THEN

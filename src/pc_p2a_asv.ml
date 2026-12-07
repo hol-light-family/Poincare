@@ -40,7 +40,7 @@ let P2AV9_UPTO_VEC_CONT = prove
          continuous_on interval[lift s,lift b]`,
   REPEAT GEN_TAC THEN REWRITE_TAC[p2a_flow_upto] THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `chart_at (atlas:((A->bool)#(A->real^N))->bool) (x:A)` o
@@ -130,7 +130,7 @@ let P2AV9_UPTO_DENSITY_MONO = prove
   FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [p2a_flow_upto]) THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^N))->bool) /\
                 !t. a < t /\ t < b ==> riemannian_metric atlas ((g:real->A->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\t. sqrt(det((g:real->A->real^N^N) t x))`;
                  `\t. --(mfd_scalar atlas ((g:real->A->real^N^N) t) x) * sqrt(det(g t x))`;
                  `s:real`; `b:real`] REAL_MVT) THEN
@@ -434,7 +434,7 @@ let P2AV9_KSOL_BALL_BACK = prove
    [MAP_EVERY EXPAND_TAC ["S"; "S'"] THEN REWRITE_TAC[SUBSET; mfd_ball; IN_ELIM_THM] THEN
     X_GEN_TAC `y:B` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     USE_THEN "d1" (MP_TAC o SPECL [`p:B`; `y:B`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
     USE_THEN "dT" (MP_TAC o SPECL [`p:B`; `y:B`]) THEN
@@ -612,7 +612,7 @@ let P2AV9_BACK_LOWER = prove
                 mfd_ball (top,atlas) (g(--tb)) q R` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; mfd_ball; IN_ELIM_THM] THEN X_GEN_TAC `y:B` THEN STRIP_TAC THEN
     SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     SUBGOAL_THEN `mfd_joinable (top,atlas:((B->bool)#(B->real^3))->bool) (q:B) y /\
                   mfd_joinable (top,atlas) q p`
     STRIP_ASSUME_TAC THENL

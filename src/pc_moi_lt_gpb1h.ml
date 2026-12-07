@@ -118,7 +118,7 @@ let MOI_LGB1H_CONT = prove
     MAP_EVERY X_GEN_TAC [`t:real^1`; `s:real^1`] THEN STRIP_TAC THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `std_triangle_loop s IN (std_triangle:real^2->bool)` MP_TAC THENL
-     [ASM_MESON_TAC[SUBSET];
+     [ASM_SMT_TAC[SUBSET];
       UNDISCH_TAC `(M:real^2->bool) UNION M' = std_triangle` THEN SET_TAC[]]] THEN
   MATCH_MP_TAC CONTINUOUS_ON_CASES THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC MOI_LGB1H_CLOSED_PRE THEN ASM_REWRITE_TAC[];
@@ -160,7 +160,7 @@ let MOI_LGB1H_CONT = prove
     SUBGOAL_THEN
      `(A:real^2->real^3)(std_triangle_loop(sndcart(z:real^(1,1)finite_sum))) =
       (h:real^N->real^3)((g:real^2->real^N)(std_triangle_loop(sndcart z)))`
-    SUBST1_TAC THENL [ASM_MESON_TAC[IN_INTER]; ALL_TAC] THEN
+    SUBST1_TAC THENL [ASM_SMT_TAC[IN_INTER]; ALL_TAC] THEN
     REWRITE_TAC[VECTOR_ARITH `(&1 - t) % a + t % a:real^3 = a`] THEN
     ASM_MESON_TAC[]]);;
 

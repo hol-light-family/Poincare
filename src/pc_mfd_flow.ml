@@ -220,7 +220,7 @@ let MFL_VDERIV_CHAIN_WITHIN = prove
         ==> ((\r. psi(u r)) has_vector_derivative D u') (at t within s)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[has_vector_derivative] THEN STRIP_TAC THEN
   SUBGOAL_THEN `linear(D:real^M->real^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   MP_TAC(ISPECL [`u:real^1->real^M`; `psi:real^M->real^N`;
                  `\x:real^1. drop x % (u':real^M)`; `D:real^M->real^N`; `t:real^1`;
                  `s:real^1->bool`] DIFF_CHAIN_WITHIN) THEN
@@ -354,7 +354,7 @@ let MFL_CURVE_TO_CHART = prove
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(t:real^1) IN J /\ (gamma:real^1->A) t IN FST (c:(A->bool)#(A->real^N))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   ASM_SIMP_TAC[PASTECART_IN_PCROSS; FUN_IN_IMAGE; MFL_FIELD_PASTECART]);;
 
 let MFL_CURVE_FROM_CHART = prove
@@ -441,9 +441,9 @@ let MFL_CURVE_AGREE_LOCAL = prove
   SUBGOAL_THEN `is_interval(L:real^1->bool) /\
                 continuous_map (subtopology euclidean L,top) (g1:real^1->A) /\
                 continuous_map (subtopology euclidean L,top) (g2:real^1->A)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[mfl_curve]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[mfl_curve]; ALL_TAC] THEN
   SUBGOAL_THEN `(g1:real^1->A) z IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFL_CURVE_IN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFL_CURVE_IN]; ALL_TAC] THEN
   SUBGOAL_THEN `?c:(A->bool)#(A->real^N). c IN atlas /\ (g1:real^1->A) z IN FST c`
   STRIP_ASSUME_TAC THENL
    [EXISTS_TAC `chart_at (atlas:((A->bool)#(A->real^N))->bool) ((g1:real^1->A) z)` THEN
@@ -469,7 +469,7 @@ let MFL_CURVE_AGREE_LOCAL = prove
     DISCH_THEN(X_CHOOSE_THEN `G:real^1->bool` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(z:real^1) IN G` ASSUME_TAC THENL
      [FIRST_X_ASSUM(MP_TAC o SPEC `z:real^1` o GEN_REWRITE_RULE I [EXTENSION]) THEN
-      REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o SPEC `z:real^1` o GEN_REWRITE_RULE I [OPEN_CONTAINS_BALL]) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `d:real` THEN
@@ -520,7 +520,7 @@ let MFL_CURVE_AGREE_LOCAL = prove
   ASM_REWRITE_TAC[IN_INTER; CENTRE_IN_BALL; INTER_IDEMPOT] THEN
   DISCH_TAC THEN X_GEN_TAC `r:real^1` THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `r:real^1`) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_TAC THEN ASM_MESON_TAC[]);;
+  DISCH_TAC THEN ASM_SMT_TAC[]);;
 
 let MFL_CURVE_UNIQUE = prove
  (`!top (atlas:((A->bool)#(A->real^N))->bool) X J K L g1 g2 t0.
@@ -533,7 +533,7 @@ let MFL_CURVE_UNIQUE = prove
   SUBGOAL_THEN `is_interval(L:real^1->bool) /\
                 continuous_map (subtopology euclidean L,top) (g1:real^1->A) /\
                 continuous_map (subtopology euclidean L,top) (g2:real^1->A)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[mfl_curve]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[mfl_curve]; ALL_TAC] THEN
   SUBGOAL_THEN
    `{t | t IN L /\ (g1:real^1->A) t = g2 t} = topspace(subtopology euclidean L)`
   MP_TAC THENL
@@ -560,7 +560,7 @@ let MFL_CURVE_UNIQUE = prove
     X_GEN_TAC `z:real^1` THEN STRIP_TAC THEN
     SUBGOAL_THEN `(g1:real^1->A) z IN topspace top /\ (g2:real^1->A) z IN topspace top /\
                   ~(g1 z = g2 z)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFL_CURVE_IN]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFL_CURVE_IN]; ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o SPECL [`(g1:real^1->A) z`; `(g2:real^1->A) z`] o
       GEN_REWRITE_RULE I [hausdorff_space]) THEN
     ASM_REWRITE_TAC[] THEN
@@ -590,7 +590,7 @@ let MFL_CURVE_UNIQUE2 = prove
                         `t0:real^1`] THEN
   ASM_REWRITE_TAC[IN_INTER] THEN
   SUBGOAL_THEN `is_interval((L1:real^1->bool) INTER L2)` ASSUME_TAC THENL
-   [MATCH_MP_TAC IS_INTERVAL_INTER THEN ASM_MESON_TAC[mfl_curve]; ALL_TAC] THEN
+   [MATCH_MP_TAC IS_INTERVAL_INTER THEN ASM_SMT_TAC[mfl_curve]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC MFL_CURVE_SUBSET THEN EXISTS_TAC `L1:real^1->bool` THEN
     ASM_REWRITE_TAC[INTER_SUBSET];
@@ -637,7 +637,7 @@ let MFL_CURVE_GLUE = prove
   SUBGOAL_THEN `is_interval(L1:real^1->bool) /\ is_interval(L2:real^1->bool) /\
                 continuous_map (subtopology euclidean L1,top) (g:real^1->A) /\
                 continuous_map (subtopology euclidean L2,top) (g:real^1->A)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[mfl_curve]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[mfl_curve]; ALL_TAC] THEN
   SUBGOAL_THEN `~((L1:real^1->bool) INTER L2 = {})` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[mfl_curve] THEN REPEAT CONJ_TAC THENL
@@ -657,12 +657,12 @@ let MFL_CURVE_GLUE = prove
      [MATCH_MP_TAC ODE_HAS_VECTOR_DERIVATIVE_INTERVAL_UNION THEN
       ASM_REWRITE_TAC[] THEN
       CONJ_TAC THENL [ALL_TAC; DISCH_TAC] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[mfl_curve]) THEN ASM_MESON_TAC[];
+      RULE_ASSUM_TAC(REWRITE_RULE[mfl_curve]) THEN ASM_SMT_TAC[];
       ONCE_REWRITE_TAC[UNION_COMM] THEN
       MATCH_MP_TAC ODE_HAS_VECTOR_DERIVATIVE_INTERVAL_UNION THEN
       ONCE_REWRITE_TAC[INTER_COMM] THEN ASM_REWRITE_TAC[] THEN
       CONJ_TAC THENL [ALL_TAC; DISCH_TAC] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[mfl_curve]) THEN ASM_MESON_TAC[]]]);;
+      RULE_ASSUM_TAC(REWRITE_RULE[mfl_curve]) THEN ASM_SMT_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Chart flows give integral curves; a uniform time step on a compact time   *)
@@ -796,7 +796,7 @@ let MFL_UNIFORM = prove
       FINITE_SUBSET_IMAGE) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
     X_GEN_TAC `Fs:A->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `e = inf ((e0:real) INSERT IMAGE (E:A->real) Fs)` THEN
   SUBGOAL_THEN `&0 < e /\ e <= e0 /\ !x:A. x IN Fs ==> e <= E x` STRIP_ASSUME_TAC THENL
@@ -818,7 +818,7 @@ let MFL_UNIFORM = prove
   X_GEN_TAC `x1:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `?x:A. x IN Fs /\ (x1:A) IN (Ob:A->A->bool) x` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `K SUBSET UNIONS (IMAGE (Ob:A->A->bool) Fs)` THEN
-    REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   USE_THEN "data" (MP_TAC o SPEC `x:A`) THEN
   ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
@@ -880,7 +880,7 @@ let MFL_LOCAL_EXISTS = prove
                   ((J:real^1->bool) PCROSS IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c))
                   (pastecart t1 (SND c (x1:A)))` THEN
     ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; IN_CBALL] THEN
-    ASM_MESON_TAC[DIST_SYM];
+    ASM_SMT_TAC[DIST_SYM];
     EXISTS_TAC `\t:real^1. (x1:A)` THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC MFL_CURVE_CONST THEN
     MAP_EVERY EXISTS_TAC [`J:real^1->bool`; `K:A->bool`] THEN
@@ -971,7 +971,7 @@ let MFL_EXISTS_SEGMENT = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `segment[s:real^1,t] SUBSET J` ASSUME_TAC THENL
    [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN
-    ASM_MESON_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
+    ASM_SMT_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `X:real->A->real^N`; `J:real^1->bool`; `K:A->bool`;
@@ -1035,7 +1035,7 @@ let MFL_FLOW_CURVE = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `segment[s:real^1,t] SUBSET L` ASSUME_TAC THENL
    [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN
-    ASM_MESON_TAC[mfl_curve; IS_INTERVAL_CONVEX_1];
+    ASM_SMT_TAC[mfl_curve; IS_INTERVAL_CONVEX_1];
     ALL_TAC] THEN
   SUBGOAL_THEN `segment[s:real^1,t] SUBSET J /\
                 mfl_curve top (atlas:((A->bool)#(A->real^N))->bool) (X:real->A->real^N)
@@ -1072,7 +1072,7 @@ let MFL_FLOW_EXISTS = prove
   FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN MATCH_MP_TAC MFL_FLOW_CURVE THEN
   MAP_EVERY EXISTS_TAC [`J:real^1->bool`; `K:A->bool`; `segment[s:real^1,t]`] THEN
   ASM_REWRITE_TAC[ENDS_IN_SEGMENT] THEN MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN
-  ASM_MESON_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1]);;
+  ASM_SMT_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1]);;
 
 let MFL_FLOW_IN = prove
  (`!top (atlas:((A->bool)#(A->real^N))->bool) X J K s t x.
@@ -1106,7 +1106,7 @@ let MFL_FLOW_OFFK = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `segment[s:real^1,t] SUBSET J` ASSUME_TAC THENL
    [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN
-    ASM_MESON_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
+    ASM_SMT_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `X:real->A->real^N`; `J:real^1->bool`; `K:A->bool`;
@@ -1128,7 +1128,7 @@ let MFL_FLOW_COCYCLE = prove
   SUBGOAL_THEN `segment[s:real^1,r] SUBSET J /\ segment[r:real^1,t] SUBSET J`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN
-    ASM_MESON_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
+    ASM_SMT_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `X:real->A->real^N`; `J:real^1->bool`; `K:A->bool`;
@@ -1203,7 +1203,7 @@ let MFL_FLOW_DERIV = prove
    [X_GEN_TAC `r:real^1` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(r:real^1) IN cball(t,e) /\ t IN cball(t,e)` STRIP_ASSUME_TAC THENL
      [ASM_SIMP_TAC[CENTRE_IN_CBALL; REAL_LT_IMP_LE] THEN
-      ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET];
+      ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `X:real->A->real^N`; `J:real^1->bool`; `K:A->bool`;
@@ -1428,7 +1428,7 @@ let MFL_JSMOOTH_IMP_PSMOOTH = prove
                  `t:real^1`] MFL_SMOOTH_SLICE) THEN
   ASM_REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART] THEN STRIP_TAC THEN
   EXISTS_TAC `{y:real^N | pastecart (t:real^1) y IN W}` THEN
-  ASM_REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* One propagation step.  If the flow from s is smooth in charts at time t1, *)
@@ -1955,7 +1955,7 @@ let MFL_JSMOOTH_ALL = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `segment[s:real^1,t] SUBSET J` ASSUME_TAC THENL
    [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN
-    ASM_MESON_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
+    ASM_SMT_TAC[mfl_hyp; IS_INTERVAL_CONVEX_1];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `X:real->A->real^N`; `J:real^1->bool`; `K:A->bool`;
@@ -2030,8 +2030,8 @@ let MFL_JOINT_SMOOTH = prove
     ASM_MESON_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-   [ONCE_REWRITE_TAC[OPEN_SUBOPEN] THEN ASM_MESON_TAC[];
-    DISCH_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN ASM_MESON_TAC[]]);;
+   [ONCE_REWRITE_TAC[OPEN_SUBOPEN] THEN ASM_SMT_TAC[];
+    DISCH_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN ASM_SMT_TAC[]]);;
 
 (* Continuity of the flow maps.                                              *)
 
@@ -2066,7 +2066,7 @@ let MFL_FLOW_CONTINUOUS = prove
      [`chart_at (atlas:((A->bool)#(A->real^N))->bool) (x0:A)`;
       `chart_at (atlas:((A->bool)#(A->real^N))->bool)
                 (mfl_flow top atlas (X:real->A->real^N) s t (x0:A))`] THEN
-    ASM_MESON_TAC[CHART_AT];
+    ASM_SMT_TAC[CHART_AT];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
@@ -2100,7 +2100,7 @@ let MFL_FLOW_CONTINUOUS = prove
     REWRITE_TAC[IN_ELIM_THM] THEN ASM_SIMP_TAC[] THEN
     MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_INTER];
     REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `p:A` THEN STRIP_TAC THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[MFL_CHART_IN_TOPSPACE]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[MFL_CHART_IN_TOPSPACE]; ALL_TAC] THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) (SND c (p:A)) = p` ASSUME_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `SND (c:(A->bool)#(A->real^N)) (p:A) IN G` THEN

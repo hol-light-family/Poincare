@@ -402,7 +402,7 @@ let MOI_S30_FINITE_FAMILY = prove
    `!e:real^N->bool. e IN ff
         ==> closed_in (subtopology euclidean x) e /\
             DISJOINT e h /\ DISJOINT e k`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!e1 e2:real^N->bool. e1 IN ff /\ e2 IN ff /\ ~(e1 = e2)
         ==> DISJOINT e1 e2`
@@ -410,12 +410,12 @@ let MOI_S30_FINITE_FAMILY = prove
   SUBGOAL_THEN
    `closed_in (subtopology euclidean x) (e0:real^N->bool) /\
     DISJOINT e0 h /\ DISJOINT e0 k`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `closed_in (subtopology euclidean x) (UNIONS ff:real^N->bool)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC CLOSED_IN_UNIONS THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!e:real^N->bool. e IN ff ==> DISJOINT e0 e` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `DISJOINT (e0:real^N->bool) (UNIONS ff) /\
     DISJOINT (UNIONS ff) h /\ DISJOINT (UNIONS ff) k`
@@ -426,10 +426,10 @@ let MOI_S30_FINITE_FAMILY = prove
         ==> DISJOINT a (UNIONS ff)`) THEN ASM_MESON_TAC[];
       MATCH_MP_TAC(SET_RULE
        `(!e. e IN ff ==> DISJOINT e (a:real^N->bool))
-        ==> DISJOINT (UNIONS ff) a`) THEN ASM_MESON_TAC[];
+        ==> DISJOINT (UNIONS ff) a`) THEN ASM_SMT_TAC[];
       MATCH_MP_TAC(SET_RULE
        `(!e. e IN ff ==> DISJOINT e (a:real^N->bool))
-        ==> DISJOINT (UNIONS ff) a`) THEN ASM_MESON_TAC[]];
+        ==> DISJOINT (UNIONS ff) a`) THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`x:real^N->bool`; `e0:real^N->bool`; `UNIONS ff:real^N->bool`;
                  `h:real^N->bool`; `k:real^N->bool`] MOI_S30_301_GEN) THEN

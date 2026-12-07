@@ -461,7 +461,7 @@ let P3E_FLOW_EXTENSION_ROUTE = prove
                        `dl:real->real`; `hs:(A)rfs_history`; `Tb:real`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `rfs_history_ok (hs:(A)rfs_history) /\ rfs_pinched (rfs_view hs)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p3_struct]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p3_struct]; ALL_TAC] THEN
   SUBGOAL_THEN
    `hausdorff_space (hs_top (hs:(A)rfs_history) (hs_count hs)) /\
     smooth_manifold_atlas (hs_top hs (hs_count hs)) (hs_atlas hs (hs_count hs)) /\

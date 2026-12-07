@@ -67,7 +67,7 @@ let MOI_SMOOTH_ATLAS_TRANSPORT = prove
      `open_in top (U:A->bool) /\ open (IMAGE (phi:A->real^N) U) /\
       homeomorphic_map (subtopology top U,subtopology euclidean (IMAGE phi U))
                        phi`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `IMAGE ((phi:A->real^N) o (s:B->A)) (IMAGE (t:A->B) U) =
                   IMAGE phi U` SUBST1_TAC THENL
      [ASM_SIMP_TAC[IMAGE_o]; ALL_TAC] THEN
@@ -75,29 +75,29 @@ let MOI_SMOOTH_ATLAS_TRANSPORT = prove
      [MP_TAC(ISPECL [`t:A->B`; `top:A topology`; `top':B topology`;
                      `U:A->bool`] HOMEOMORPHIC_MAP_OPENNESS) THEN
       ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_MESON_TAC[HOMEOMORPHIC_MAPS_IMP_MAP];
+      ASM_SMT_TAC[HOMEOMORPHIC_MAPS_IMP_MAP];
       ALL_TAC] THEN
     MATCH_MP_TAC HOMEOMORPHIC_MAP_COMPOSE THEN
     EXISTS_TAC `subtopology top (U:A->bool)` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC HOMEOMORPHIC_MAP_SUBTOPOLOGIES THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[HOMEOMORPHIC_MAPS_IMP_MAP; HOMEOMORPHIC_MAPS_SYM];
+     [ASM_SMT_TAC[HOMEOMORPHIC_MAPS_IMP_MAP; HOMEOMORPHIC_MAPS_SYM];
       ALL_TAC] THEN
     FIRST_ASSUM(ASSUME_TAC o MATCH_MP OPEN_IN_SUBSET) THEN
     SUBGOAL_THEN `IMAGE (t:A->B) U SUBSET topspace top'` ASSUME_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE; IMAGE_SUBSET;
+     [ASM_SMT_TAC[CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE; IMAGE_SUBSET;
                     SUBSET_TRANS];
       ALL_TAC] THEN
     ASM_SIMP_TAC[SET_RULE `!s t:B->bool. s SUBSET t ==> t INTER s = s`];
     X_GEN_TAC `y:B` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(s:B->A) y IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE; SUBSET; IN_IMAGE];
+     [ASM_SMT_TAC[CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE; SUBSET; IN_IMAGE];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `?(U:A->bool) (phi:A->real^N). (U,phi) IN atlas /\ (s:B->A) y IN U`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MAP_EVERY EXISTS_TAC [`IMAGE (t:A->B) U`; `(phi:A->real^N) o (s:B->A)`] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `(s:B->A) y` THEN ASM_MESON_TAC[];
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `(s:B->A) y` THEN ASM_SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`V1:B->bool`; `psi1:B->real^N`;
                          `V2:B->bool`; `psi2:B->real^N`] THEN
     DISCH_THEN(CONJUNCTS_THEN2
@@ -110,10 +110,10 @@ let MOI_SMOOTH_ATLAS_TRANSPORT = prove
         smooth_map_on (IMAGE (phi1:A->real^N) (U1 INTER U2)) g /\
         !x. x IN U1 INTER U2 ==> g(phi1 x) = (phi2:A->real^N) x`
     (X_CHOOSE_THEN `g:real^N->real^N` STRIP_ASSUME_TAC) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     EXISTS_TAC `g:real^N->real^N` THEN
     SUBGOAL_THEN `(U1:A->bool) SUBSET topspace top /\ U2 SUBSET topspace top`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN
      `IMAGE ((phi1:A->real^N) o (s:B->A))
             (IMAGE (t:A->B) U1 INTER IMAGE t U2) =
@@ -176,7 +176,7 @@ let MOI_MOISE_TRIANGULATION_FROM_PARTS = prove
   REPEAT GEN_TAC THEN
   REWRITE_TAC[MOISE_PL_ATLAS_STATEMENT; PL_TRIANGULATION_STATEMENT;
               MOISE_TRIANGULATION_STATEMENT] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 (* The whole chain closes: the Moise interface follows from the two cores    *)
 (* (MOISE_352_COMPLEX, COMBINATORIAL_SMOOTHING), the triangulation           *)
@@ -196,7 +196,7 @@ let MOI_MOISE_SMOOTHING_FROM_CHAIN = prove
   GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`u:A->bool`; `(:7)`] MOI_MOISE_SMOOTHING_FROM_PARTS) THEN
   REWRITE_TAC[DIMINDEX_CONV `dimindex(:7)`; LE_REFL] THEN
-  DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[]);;
+  DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Sanity theorems for the PL notions (non-vacuity).                         *)

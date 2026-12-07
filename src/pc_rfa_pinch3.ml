@@ -128,9 +128,9 @@ let RFA_PN3_BARRIER = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t < b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`;
                  `b:real`; `g:real->A->real^3^3`; `topspace(top:A topology)`;
                  `t0:real`; `x0:A`] RFA_SECMIN_BARRIER_HI) THEN
@@ -386,7 +386,7 @@ let RFA_PN3_CONTINUOUS = prove
    [CONJ_TAC THENL
      [MATCH_MP_TAC RFA_MFD_SCALAR_CONTINUOUS_GEN;
       MATCH_MP_TAC RFA_SECMIN_CONTINUOUS_GEN] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[ricci_flow_from];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[ricci_flow_from];
     ALL_TAC] THEN
   MATCH_MP_TAC CONTINUOUS_MAP_REAL_SUB THEN ASM_REWRITE_TAC[] THEN
   REWRITE_TAC[real_div; REAL_MUL_ASSOC] THEN
@@ -710,12 +710,12 @@ let RFA_PN3_SCAL_LOCCONST = prove
       ALL_TAC] THEN
     MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
     REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; EXTENSION; IN_ELIM_THM; IN_INTER] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     REWRITE_TAC[IN_ELIM_THM; CENTRE_IN_BALL] THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `x':A` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x':A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x':A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REWRITE_TAC[mfd_scalar] THEN
@@ -889,7 +889,7 @@ let RFA_PN3_SCHUR_CHART = prove
      ==> !y. y IN U ==> frechet_derivative (\x. lift(lscalar G x)) (at y) = (\v. vec 0)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(U:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (\z. lift(lscalar (G:real^3->real^3^3) z))` ASSUME_TAC THENL
    [ASM_SIMP_TAC[LRG_LSCALAR_SMOOTH]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on U (\z. lift(lscalar (G:real^3->real^3^3) z / &3))`
@@ -950,7 +950,7 @@ let RFA_PN3_SCHUR_CHART = prove
   MP_TAC(ISPECL [`U:real^3->bool`; `G:real^3->real^3^3`; `y:real^3`] LRG_METRIC_INV_FACTOR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `S:real^3^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `invertible((G:real^3->real^3^3) y)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   (* the trace in the G-orthonormal frame transp S ** basis s *)
   MP_TAC(BETA_RULE(ISPECL
     [`(G:real^3->real^3^3) y`; `S:real^3^3`;

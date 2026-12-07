@@ -985,7 +985,7 @@ let P2BT_CUT_ABSTRACT = prove
   CONJ_TAC THENL
    [X_GEN_TAC `A:real` THEN DISCH_TAC THEN
     USE_THEN "prof" (X_CHOOSE_TAC `K:real` o C MATCH_MP (ASSUME `A:real < A1`)) THEN
-    EXISTS_TAC `K:real` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `K:real` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`j:num`; `M:real`] THEN
   X_CHOOSE_TAC `m:num` (SPEC `M:real` REAL_ARCH_SIMPLE) THEN
@@ -1357,7 +1357,7 @@ let P2BT_CUT = prove
                          (real->A->real^3^3)) n)
                   ((gamma:num->real->A) n) ((s0:num->real) n) ((s1:num->real) n)
                   ((EN:num->real->real^3->A) n)`
-  (LABEL_TAC "one") THENL [ASM_MESON_TAC[p2bt_approx]; ALL_TAC] THEN
+  (LABEL_TAC "one") THENL [ASM_SMT_TAC[p2bt_approx]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2BT_C_POWERS) THEN
   MP_TAC(ISPECL
    [`\n s. mfd_scalar (rfs_vatlas ((V:num->(real->A topology)#
@@ -1932,9 +1932,9 @@ let P2BT_REQ_R0R3 = prove
                      (real->A->real^3^3)) n)
               ((gamma:num->real->A) n) ((s0:num->real) n) ((s1:num->real) n)
               ((EN:num->real->real^3->A) n)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p2bt_approx]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p2bt_approx]; ALL_TAC] THEN
   SUBGOAL_THEN `&4 / &5 * inv(sqrt(&32 * C pow 2)) * inv eps <= A1` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bt_cut]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bt_cut]; ALL_TAC] THEN
   USE_THEN "zb" (MP_TAC o SPECL
     [`eps:real`; `C:real`; `A:real`; `n:num`;
      `(V0:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#

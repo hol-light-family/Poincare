@@ -278,7 +278,7 @@ let P2BX2_UPTO_ENTRY_CONT = prove
      ==> ?f. f real_continuous atreal (&0) /\ !t. t <= &0 ==> f t = g t x$i$j`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:B topology) (atlas:((B->bool)#(B->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `x:B`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `a:real`; `&0`;
@@ -386,7 +386,7 @@ let P2BX2_MODEL_EXTEND = prove
   SUBGOAL_THEN `smooth_manifold_atlas (top:B topology) (atlas:((B->bool)#(B->real^3))->bool)`
   ASSUME_TAC THENL
    [USE_THEN "upto" (MP_TAC o SPEC `--(&1)`) THEN
-    REWRITE_TAC[REAL_ARITH `--(&1) < &0`; rfs_flow_upto; ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[REAL_ARITH `--(&1) < &0`; rfs_flow_upto; ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   USE_THEN "loc" (MP_TAC o C MATCH_MP (ASSUME `~(y:real^3 = vec 0)`)) THEN
   DISCH_THEN(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC) THEN
@@ -609,7 +609,7 @@ let P2BX2_SIGMA_LOCAL = prove
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[]] THEN
   CONJ_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `(h:real^3->real^3) y` THEN
   ASM_SIMP_TAC[CENTRE_IN_BALL; IN_DELETE; IN_UNIV]);;
 
@@ -753,7 +753,7 @@ let P2BX2_MODEL_AT_ZERO = prove
   SUBGOAL_THEN `smooth_manifold_atlas (top:B topology) (atlas:((B->bool)#(B->real^3))->bool) /\
                 riemannian_metric atlas ((g:real->B->real^3^3) (&0))` STRIP_ASSUME_TAC THENL
    [USE_THEN "upto" (MP_TAC o SPEC `--(&1)`) THEN
-    REWRITE_TAC[REAL_ARITH `--(&1) < &0`; rfs_flow_upto; ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[REAL_ARITH `--(&1) < &0`; rfs_flow_upto; ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   USE_THEN "mod" (MP_TAC o REWRITE_RULE[p2b_cyl_model] o
                   C MATCH_MP (REAL_ARITH `--(&1) < &0`)) THEN
@@ -874,7 +874,7 @@ let P2BX2_LIMIT_LORIENT = prove
      ==> p2b_lorient top' atlas'`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `!k. &0 < (Q:num->real) k` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
   SUBGOAL_THEN `p2b_ksep (top':B topology) atlas'` MP_TAC THENL
    [MATCH_MP_TAC P2B_KSEP_LIMIT_DIRECT THEN
     MAP_EVERY EXISTS_TAC [`\k:num. top:B topology`;
@@ -939,7 +939,7 @@ let P2BX2_CYL_BODY = prove
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [UNDISCH_TAC `p2b_ancflow0 kappa (top,atlas) (g:real->B->real^3^3) b` THEN
       SIMP_TAC[p2b_ancflow0];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `p2b_lorient (top':B topology) atlas'` ASSUME_TAC THENL
    [MATCH_MP_TAC P2BX2_LIMIT_LORIENT THEN

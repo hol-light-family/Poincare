@@ -342,7 +342,7 @@ let GEOD_RADIAL_CURVE = prove
                  `c:real->real^N`; `a:real`; `b:real`] MFD_PARAM_C1_CURVE_LENGTH) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
   ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+  SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   ASM_CASES_TAC `a:real = b` THENL
    [FIRST_X_ASSUM SUBST_ALL_TAC THEN
     REWRITE_TAC[mfd_length; REAL_INTEGRAL_REFL; REAL_SUB_REFL; REAL_LE_REFL];
@@ -371,7 +371,7 @@ let GEOD_RADIAL_CURVE = prove
   MP_TAC(ISPECL [`mfd_tball (g:A->real^N^N) x r`; `c:real->real^N`;
                  `a:real`; `b:real`; `t:real`] GEOD_OPEN_C1_HAS_VD) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[GRGD_PARAM_FACTS]; STRIP_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[GRGD_PARAM_FACTS]; STRIP_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x:A`; `r:real`; `c:real->real^N`;
                  `a:real`; `b:real`; `t:real`] GEOD_RADIAL_POINTWISE) THEN
@@ -572,15 +572,15 @@ let GEOD_LIFT_ENDPOINTS = prove
   SUBGOAL_THEN
    `!v w. v IN mfd_tball (g:A->real^N^N) x r /\ w IN mfd_tball g x r /\
           mfd_exp (top,atlas) g x v = mfd_exp (top,atlas) g x w ==> v = w`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `mfd_tball (g:A->real^N^N) x r`;
                  `mfd_exp (top,atlas) (g:A->real^N^N) x`; `gamma:real->A`;
                  `&0`; `b:real`] MFD_PARAM_C1_CURVE_LIFT) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `c:real->real^N` STRIP_ASSUME_TAC) THEN
-  SUBGOAL_THEN `&0 <= b` ASSUME_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= b` ASSUME_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   SUBGOAL_THEN `(c:real->real^N)(&0) = vec 0 /\ c b = w` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[REAL_LE_REFL];
+   [CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[REAL_LE_REFL];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x:A`; `r:real`; `c:real->real^N`; `&0`; `b:real`]
@@ -591,7 +591,7 @@ let GEOD_LIFT_ENDPOINTS = prove
     mfd_length atlas g (mfd_exp (top,atlas) g x o (c:real->real^N)) (&0) b`
   SUBST1_TAC THENL
    [MATCH_MP_TAC MFD_LENGTH_EQ THEN REWRITE_TAC[IN_REAL_INTERVAL; o_THM] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ASM_REAL_ARITH_TAC]);;
 
 (* A C^1 curve from x leaving exp_x(tball s) has length at least s. *)
@@ -629,7 +629,7 @@ let GEOD_EXIT_LOWER = prove
     GRGD_FIRST_TIME) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve];
+     [ASM_SMT_TAC[mfd_c1_curve];
       REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `vec 0:real^N` THEN
       ASM_REWRITE_TAC[mfd_tball; IN_ELIM_THM];
       ASM_MESON_TAC[]];
@@ -641,7 +641,7 @@ let GEOD_EXIT_LOWER = prove
     GRGD_CLOSED_LEFT_CURVE) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve];
+     [ASM_SMT_TAC[mfd_c1_curve];
       MATCH_MP_TAC GEOD_EXP_IMAGE_CLOSED THEN EXISTS_TAC `r:real` THEN
       ASM_REWRITE_TAC[];
       X_GEN_TAC `u:real` THEN STRIP_TAC THEN
@@ -815,7 +815,7 @@ let MFD_EXP_DIST = prove
     ASM_REWRITE_TAC[];
     REWRITE_TAC[mfd_dist] THEN MATCH_MP_TAC REAL_LE_INF THEN CONJ_TAC THENL
      [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN
-      ASM_MESON_TAC[mfd_joinable];
+      ASM_SMT_TAC[mfd_joinable];
       REWRITE_TAC[GRGD_IN_LENGTHS] THEN X_GEN_TAC `L:real` THEN
       DISCH_THEN(X_CHOOSE_THEN `gamma:real->A` STRIP_ASSUME_TAC) THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC GEOD_LENGTH_LOWER THEN
@@ -852,8 +852,8 @@ let MFD_EXP_BALL = prove
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN
-      ASM_MESON_TAC[mfd_joinable];
-      EXISTS_TAC `&0` THEN ASM_MESON_TAC[GRGD_LENGTHS_POS_LE];
+      ASM_SMT_TAC[mfd_joinable];
+      EXISTS_TAC `&0` THEN ASM_SMT_TAC[GRGD_LENGTHS_POS_LE];
       ASM_REWRITE_TAC[GSYM mfd_dist]];
     ALL_TAC] THEN
   REWRITE_TAC[GRGD_IN_LENGTHS] THEN
@@ -1158,9 +1158,9 @@ let GEOD_EQ_LIFT = prove
   STRIP_ASSUME_TAC THENL
    [ASM_REWRITE_TAC[mfd_tball; IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[IN_REAL_INTERVAL];
-    ASM_MESON_TAC[REAL_POS; REAL_LE_REFL];
-    ASM_MESON_TAC[REAL_POS; REAL_LE_REFL]]);;
+   [ASM_SMT_TAC[IN_REAL_INTERVAL];
+    ASM_SMT_TAC[REAL_POS; REAL_LE_REFL];
+    ASM_SMT_TAC[REAL_POS; REAL_LE_REFL]]);;
 
 (* Along such a lift, the length from 0 to t is |c t|_x. *)
 
@@ -1737,7 +1737,7 @@ let MFD_GEODESIC_LOCALLY_MINIMIZING = prove
   SUBGOAL_THEN `abs(a - t0) < e1 /\ abs(b - t0) < e1` STRIP_ASSUME_TAC THENL
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `a IN J /\ b IN J /\ (gamma:real->A) a IN W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `y = (gamma:real->A) a` THEN
   ABBREV_TAC `w = mfd_vel (atlas:((A->bool)#(A->real^N))->bool) (gamma:real->A) a` THEN
   SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
@@ -1753,7 +1753,7 @@ let MFD_GEODESIC_LOCALLY_MINIMIZING = prove
                  `g:A->real^N^N`; `\t. (gamma:real->A)(t + a)`; `{t | t + a IN J}`;
                  `y:A`; `w:real^N`] MFD_GEO_MAXIMAL_UNIQUE) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[IN_ELIM_THM; REAL_ADD_LID] THEN ASM_MESON_TAC[REAL_ADD_LID];
+   [ASM_REWRITE_TAC[IN_ELIM_THM; REAL_ADD_LID] THEN ASM_SMT_TAC[REAL_ADD_LID];
     ALL_TAC] THEN
   REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `b - a IN mfd_geo_maxint (top,atlas) (g:A->real^N^N) y w /\

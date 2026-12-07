@@ -751,7 +751,7 @@ let MOI_FPS_SQ_PL_SPHERE = prove
     SUBGOAL_THEN `abs r = r /\ abs r' = r'` STRIP_ASSUME_TAC THENL
      [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     MP_TAC(SPECL [`r:real`; `r':real`; `infnorm(u:real^2)`] REAL_EQ_MUL_RCANCEL) THEN
-    ASM_SIMP_TAC[REAL_LT_IMP_NZ] THEN ASM_MESON_TAC[]]);;
+    ASM_SIMP_TAC[REAL_LT_IMP_NZ] THEN ASM_SMT_TAC[]]);;
 
 let MOI_FPS_DISC_SQUARE = prove
  (`?a a'. homeomorphism (cball(vec 0:real^2,&1),interval[--vec 1:real^2,vec 1]) (a,a') /\
@@ -962,7 +962,7 @@ let PL_SOLID_TORUS_BASIC = prove
     ASSUME_TAC THENL
      [MATCH_MP_TAC HOMEOMORPHISM_COMPOSE THEN
       EXISTS_TAC `moi_fps_sq PCROSS interval[--vec 1:real^2,vec 1]` THEN
-      ASM_MESON_TAC[pl_homeomorphism];
+      ASM_SMT_TAC[pl_homeomorphism];
       ALL_TAC] THEN
     CONJ_TAC THENL
      [REWRITE_TAC[solid_torus] THEN ONCE_REWRITE_TAC[HOMEOMORPHIC_SYM] THEN
@@ -1009,9 +1009,9 @@ let PL_SOLID_TORUS_BASIC = prove
       CONJ_TAC THENL [SIMP_TAC[COMPACT_IMP_CLOSED; MOI_FPS_M_COMPACT]; ALL_TAC] THEN
       MATCH_MP_TAC COMPACT_IMP_CLOSED THEN
       SUBGOAL_THEN `s = IMAGE (f:real^(2,1)finite_sum->real^3) moi_fps_m` SUBST1_TAC THENL
-       [ASM_MESON_TAC[homeomorphism]; ALL_TAC] THEN
+       [ASM_SMT_TAC[homeomorphism]; ALL_TAC] THEN
       MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN REWRITE_TAC[MOI_FPS_M_COMPACT] THEN
-      ASM_MESON_TAC[homeomorphism];
+      ASM_SMT_TAC[homeomorphism];
       ALL_TAC] THEN
     REWRITE_TAC[pl_torus_model; GSYM moi_fps_sq] THEN
     MATCH_MP_TAC MOI_FPS_PLH_RESTRICT THEN

@@ -243,7 +243,7 @@ let P2BW_LOCUNIF_COMPOSE = prove
   DISCH_THEN(X_CHOOSE_THEN `mm:num->num` (X_CHOOSE_THEN `zz:num->real^(N,1)finite_sum`
     (LABEL_TAC "bad"))) THEN
   SUBGOAL_THEN `!n. (zz:num->real^(N,1)finite_sum) n IN k` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(REWRITE_RULE[compact] (ASSUME `compact(k:real^(N,1)finite_sum->bool)`)) THEN
   DISCH_THEN(MP_TAC o SPEC `zz:num->real^(N,1)finite_sum`) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `zs:real^(N,1)finite_sum` (X_CHOOSE_THEN `r:num->num`
@@ -1957,7 +1957,7 @@ let P2BW_LOCLIP_AE_ON = prove
   MAP_EVERY EXISTS_TAC [`\y. lift((ug:real^M->real) y)`; `r:real`] THEN
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `w:real^M` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(w:real^M) IN kk` ASSUME_TAC THENL
-   [FIRST_X_ASSUM(MP_TAC o SPEC `w:real^M`) THEN ASM_MESON_TAC[DIST_SYM; SUBSET];
+   [FIRST_X_ASSUM(MP_TAC o SPEC `w:real^M`) THEN ASM_SMT_TAC[DIST_SYM; SUBSET];
     ALL_TAC] THEN
   ASM_SIMP_TAC[]);;
 
@@ -1980,12 +1980,12 @@ let P2BW_PSI_FACTS = prove
   SUBGOAL_THEN `!z. (\y. lift((phi:real^M->real) y)) differentiable at z` ASSUME_TAC THENL
    [GEN_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `(:real^M)` THEN REWRITE_TAC[OPEN_UNIV; IN_UNIV] THEN
-    ASM_MESON_TAC[wan_test];
+    ASM_SMT_TAC[wan_test];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC P2BW_LOCLIP_MUL THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MP_TAC(ISPECL [`phi:real^M->real`; `k:real^M->bool`] WAN_SMOOTH_SUPPORT_LIPSCHITZ) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[wan_test]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[wan_test]; ALL_TAC] THEN
       REWRITE_TAC[wan_loclip] THEN MESON_TAC[];
       UNDISCH_TAC `wan_loclip om (l:real^M->real)` THEN
       UNDISCH_TAC `wan_loclip om (l0:real^M->real)` THEN REWRITE_TAC[wan_loclip] THEN
@@ -2109,7 +2109,7 @@ let P2BW_LEBM_TEST_INT = prove
   FIRST_ASSUM(MP_TAC o MATCH_MP WAN_TEST_SUPPORT) THEN
   DISCH_THEN(X_CHOOSE_THEN `k:real^M->bool` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`phi:real^M->real`; `k:real^M->bool`] WAN_SMOOTH_SUPPORT_LIPSCHITZ) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[wan_test]; DISCH_THEN(X_CHOOSE_TAC `B:real`)] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[wan_test]; DISCH_THEN(X_CHOOSE_TAC `B:real`)] THEN
   SUBGOAL_THEN `!x y. abs((phi:real^M->real) x - phi y) <= abs B * norm(x - y)` ASSUME_TAC THENL
    [REPEAT GEN_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `B * norm(x - y:real^M)` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[NORM_POS_LE] THEN
@@ -2221,7 +2221,7 @@ let P2BW_CLAIM922_STEP = prove
         can (find_term (fun t -> is_const t && fst(dest_const t) = "frechet_derivative")) (concl th) &&
         can (find_term (fun t -> t = `ep:real`)) (concl th))) THEN
       UNDISCH_TAC `~((z:real^(N,1)finite_sum) IN S)` THEN EXPAND_TAC "S" THEN
-      REWRITE_TAC[IN_UNION; IN_ELIM_THM; DE_MORGAN_THM] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[IN_UNION; IN_ELIM_THM; DE_MORGAN_THM] THEN ASM_SMT_TAC[];
       SUBGOAL_THEN
        `!f:real^(N,1)finite_sum->real.
           (!x. ~(x IN k) ==> f x = &0)
@@ -2674,7 +2674,7 @@ let P2BW_BIL_TEST_ZERO = prove
     MP_TAC(ISPECL [`phi:real^(N,1)finite_sum->real`; `k:real^(N,1)finite_sum->bool`;
                    `pastecart (basis j:real^N) (vec 0:real^1)`; `x:real^(N,1)finite_sum`]
                   WAN_TEST_DERIV_ZERO) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[wan_test]; SIMP_TAC[DROP_VEC]];
+    ANTS_TAC THENL [ASM_SMT_TAC[wan_test]; SIMP_TAC[DROP_VEC]];
     ASM_REWRITE_TAC[p2bw_bil; REAL_MUL_RZERO; SUM_0]]);;
 
 let P2BW_CLAIM922_GLOBAL = prove
@@ -3265,7 +3265,7 @@ let P2BW_ENERGY_LOCAL = prove
                         ((A0:real^(N,1)finite_sum->real^N^N) z)) continuous_on om` THEN
     UNDISCH_TAC `!m. p2bw_coeff om ((A:num->real^(N,1)finite_sum->real^N^N) m) (rho m) /\
                      (\z. lift((R:num->real^(N,1)finite_sum->real) m z)) continuous_on om` THEN
-    REWRITE_TAC[p2bw_coeff; CONTINUOUS_ON_VECTORIZE_COMPONENTWISE] THEN MESON_TAC[];
+    REWRITE_TAC[p2bw_coeff; CONTINUOUS_ON_VECTORIZE_COMPONENTWISE] THEN SMT_TAC[];
     ALL_TAC] THEN
   (* localization *)
   MP_TAC(ISPECL [`om:real^(N,1)finite_sum->bool`; `l:num->real^(N,1)finite_sum->real`;
@@ -3286,7 +3286,7 @@ let P2BW_ENERGY_LOCAL = prove
     (!x. x IN {x + y:real^(N,1)finite_sum | x IN k /\ y IN ball(vec 0,d)}
          ==> (lg0:real^(N,1)finite_sum->real) x = l0 x)`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET];
+   [CONJ_TAC THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   (* phi is globally Lipschitz *)
   MP_TAC(ISPECL [`phi:real^(N,1)finite_sum->real`; `k:real^(N,1)finite_sum->bool`]
@@ -3331,7 +3331,7 @@ let P2BW_ENERGY_LOCAL = prove
       ASM_SIMP_TAC[WAN_LOCLIP_CONTINUOUS_ON; ETA_AX];
       EXISTS_TAC `(:real^(N,1)finite_sum)` THEN REWRITE_TAC[SUBSET_UNIV] THEN
       MATCH_MP_TAC WAN_LOCLIP_CONTINUOUS_ON THEN REWRITE_TAC[OPEN_UNIV; wan_loclip] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       EXISTS_TAC `om:real^(N,1)finite_sum->bool` THEN ASM_SIMP_TAC[];
       EXISTS_TAC `om:real^(N,1)finite_sum->bool` THEN ASM_SIMP_TAC[];
       EXISTS_TAC `om:real^(N,1)finite_sum->bool` THEN ASM_SIMP_TAC[P2BW_CONT_TAU_INV];
@@ -3345,7 +3345,7 @@ let P2BW_ENERGY_LOCAL = prove
    [ASM_REWRITE_TAC[] THEN
     MP_TAC(REWRITE_RULE[p2bw_locunif]
       (ASSUME `p2bw_locunif om (l:num->real^(N,1)finite_sum->real) l0`)) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `ep:num->real` STRIP_ASSUME_TAC)] THEN
   (* bounds on k *)
   MP_TAC(ISPECL [`A:num->real^(N,1)finite_sum->real^N^N`; `A0:real^(N,1)finite_sum->real^N^N`;
@@ -3364,7 +3364,7 @@ let P2BW_ENERGY_LOCAL = prove
    [ASM_REWRITE_TAC[] THEN
     MP_TAC(REWRITE_RULE[p2bw_locunif]
       (ASSUME `p2bw_locunif om (R:num->real^(N,1)finite_sum->real) R0`)) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `BR:real` STRIP_ASSUME_TAC)] THEN
   MP_TAC(ISPECL [`rho:num->real^(N,1)finite_sum->real`; `rho0:real^(N,1)finite_sum->real`;
                  `k:real^(N,1)finite_sum->bool`] P2BW_UNIF_BOUNDED) THEN
@@ -3372,7 +3372,7 @@ let P2BW_ENERGY_LOCAL = prove
    [ASM_REWRITE_TAC[] THEN
     MP_TAC(REWRITE_RULE[p2bw_locunif]
       (ASSUME `p2bw_locunif om (rho:num->real^(N,1)finite_sum->real) rho0`)) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `Brho:real` STRIP_ASSUME_TAC)] THEN
   MP_TAC(ISPECL [`l:num->real^(N,1)finite_sum->real`; `l0:real^(N,1)finite_sum->real`;
                  `k:real^(N,1)finite_sum->bool`] P2BW_UNIF_BOUNDED) THEN
@@ -3380,7 +3380,7 @@ let P2BW_ENERGY_LOCAL = prove
    [ASM_REWRITE_TAC[] THEN
     MP_TAC(REWRITE_RULE[p2bw_locunif]
       (ASSUME `p2bw_locunif om (l:num->real^(N,1)finite_sum->real) l0`)) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `Bl:real` STRIP_ASSUME_TAC)] THEN
   MP_TAC(ISPECL [`\x:real^(N,1)finite_sum. inv(drop(sndcart x))`;
                  `k:real^(N,1)finite_sum->bool`] P2BW_CONT_BOUND) THEN
@@ -3836,7 +3836,7 @@ let P2BW_DERIV_PIECES = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `p2bw_coeff om (A0:real^(N,1)finite_sum->real^N^N) rho0` THEN
     UNDISCH_TAC `!m. p2bw_coeff om ((A:num->real^(N,1)finite_sum->real^N^N) m) (rho m)` THEN
-    REWRITE_TAC[p2bw_coeff; CONTINUOUS_ON_VECTORIZE_COMPONENTWISE] THEN MESON_TAC[];
+    REWRITE_TAC[p2bw_coeff; CONTINUOUS_ON_VECTORIZE_COMPONENTWISE] THEN SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`om:real^(N,1)finite_sum->bool`; `l:num->real^(N,1)finite_sum->real`;
                  `l0:real^(N,1)finite_sum->real`; `k:real^(N,1)finite_sum->bool`] P2BW_LOCALIZE) THEN
@@ -3856,7 +3856,7 @@ let P2BW_DERIV_PIECES = prove
     (!x. x IN {x + y:real^(N,1)finite_sum | x IN k /\ y IN ball(vec 0,d)}
          ==> (lg0:real^(N,1)finite_sum->real) x = l0 x)`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET];
+   [CONJ_TAC THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`phi:real^(N,1)finite_sum->real`; `k:real^(N,1)finite_sum->bool`]
                 WAN_SMOOTH_SUPPORT_LIPSCHITZ) THEN
@@ -3913,7 +3913,7 @@ let P2BW_DERIV_PIECES = prove
    [ASM_REWRITE_TAC[] THEN
     MP_TAC(REWRITE_RULE[p2bw_locunif]
       (ASSUME `p2bw_locunif om (rho:num->real^(N,1)finite_sum->real) rho0`)) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `Brho:real` STRIP_ASSUME_TAC)] THEN
   MP_TAC(ISPECL [`phi:real^(N,1)finite_sum->real`; `k:real^(N,1)finite_sum->bool`]
                 P2BW_CONT_BOUND) THEN
@@ -4253,7 +4253,7 @@ let P2BW_T1_LIMIT = prove
     UNDISCH_TAC `!m. p2bw_coeff om ((A:num->real^(N,1)finite_sum->real^N^N) m) (rho m) /\
                      (\z. lift((R:num->real^(N,1)finite_sum->real) m z)) continuous_on om` THEN
     REWRITE_TAC[p2bw_coeff] THEN REWRITE_TAC[CONTINUOUS_ON_VECTORIZE_COMPONENTWISE] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`om:real^(N,1)finite_sum->bool`; `A:num->real^(N,1)finite_sum->real^N^N`;
                  `rho:num->real^(N,1)finite_sum->real`; `l:num->real^(N,1)finite_sum->real`;
@@ -4518,7 +4518,7 @@ let P2BW_TID_LIMIT = prove
     UNDISCH_TAC `!m. p2bw_coeff om ((A:num->real^(N,1)finite_sum->real^N^N) m) (rho m) /\
                      (\z. lift((R:num->real^(N,1)finite_sum->real) m z)) continuous_on om` THEN
     REWRITE_TAC[p2bw_coeff] THEN REWRITE_TAC[CONTINUOUS_ON_VECTORIZE_COMPONENTWISE] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(!m. (\z. lift((l:num->real^(N,1)finite_sum->real) m z)) continuous_on om) /\
@@ -5009,7 +5009,7 @@ let P2BW_LIMIT = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `p2bw_coeff om (A0:real^(N,1)finite_sum->real^N^N) rho0` THEN
     REWRITE_TAC[p2bw_coeff] THEN REWRITE_TAC[CONTINUOUS_ON_VECTORIZE_COMPONENTWISE] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `p2bw_t1 om (A0:real^(N,1)finite_sum->real^N^N) rho0 R0 l0` ASSUME_TAC THENL
    [MATCH_MP_TAC P2BW_T1_LIMIT THEN
@@ -5175,7 +5175,7 @@ let P2BW_LDIV_RAISE = prove
    [GEN_REWRITE_TAC RAND_CONV [SUM_SWAP_NUMSEG] THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `i:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `a:num` THEN STRIP_TAC THEN BETA_TAC THEN
-    AP_THM_TAC THEN AP_TERM_TAC THEN ASM_MESON_TAC[LRG_MATRIX_INV_SYM];
+    AP_THM_TAC THEN AP_TERM_TAC THEN ASM_SMT_TAC[LRG_MATRIX_INV_SYM];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `sum(1..dimindex(:N)) (\i. sum(1..dimindex(:N)) (\c. sum(1..dimindex(:N)) (\d.
@@ -5192,7 +5192,7 @@ let P2BW_LDIV_RAISE = prove
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `d:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `c:num` THEN STRIP_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `matrix_inv((G:real^N->real^N^N) y)$d$i = matrix_inv(G y)$i$d`
-    SUBST1_TAC THENL [ASM_MESON_TAC[LRG_MATRIX_INV_SYM]; REAL_ARITH_TAC];
+    SUBST1_TAC THENL [ASM_SMT_TAC[LRG_MATRIX_INV_SYM]; REAL_ARITH_TAC];
     ALL_TAC] THEN
   REWRITE_TAC[REAL_SUB_LDISTRIB; SUM_SUB_NUMSEG] THEN REAL_ARITH_TAC);;
 
@@ -5244,7 +5244,7 @@ let P2BW_LLAP_DIV = prove
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `i:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `j:num` THEN STRIP_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `matrix_inv((G:real^N->real^N^N) x)$j$i = matrix_inv(G x)$i$j` SUBST1_TAC THENL
-     [ASM_MESON_TAC[LRG_MATRIX_INV_SYM]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LRG_MATRIX_INV_SYM]; ALL_TAC] THEN
     AP_TERM_TAC THEN BINOP_TAC THENL
      [MP_TAC(ISPECL [`w:real^N->real^N`; `x:real^N`; `basis i:real^N`; `j:num`]
                     P2BW_FRECHET_COMPONENT) THEN
@@ -5970,7 +5970,7 @@ let P2BW_REG_E1_INT = prove
      [EXISTS_TAC `om:real^(N,1)finite_sum->bool` THEN ASM_REWRITE_TAC[];
       EXISTS_TAC `om:real^(N,1)finite_sum->bool` THEN ASM_REWRITE_TAC[];
       EXISTS_TAC `(:real^(N,1)finite_sum)` THEN REWRITE_TAC[OPEN_UNIV; IN_UNIV] THEN
-      ASM_MESON_TAC[wan_test]];
+      ASM_SMT_TAC[wan_test]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!z i j. z IN om /\ 1 <= i /\ i <= dimindex(:N) /\ 1 <= j /\ j <= dimindex(:N)
@@ -6185,7 +6185,7 @@ let P2BW_REG = prove
   SUBGOAL_THEN `!z. z IN om ==> &0 < sqrt(det((G:real^(N,1)finite_sum->real^N^N) z))`
   (LABEL_TAC "SQ") THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC SQRT_POS_LT THEN MATCH_MP_TAC DET_POSITIVE_DEFINITE THEN
-    REWRITE_TAC[positive_definite; symmetric_matrix] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[positive_definite; symmetric_matrix] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* the first equation in divergence form *)
   SUBGOAL_THEN

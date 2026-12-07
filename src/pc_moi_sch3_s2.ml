@@ -343,7 +343,7 @@ let MOI_SS2_OUTSIDE_INTER_CONNECTED = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC CONNECTED_COMPONENT_MAXIMAL THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
-  ASM_MESON_TAC[CONNECTED_COMPONENT_TRANS; CONNECTED_COMPONENT_SYM;
+  ASM_SMT_TAC[CONNECTED_COMPONENT_TRANS; CONNECTED_COMPONENT_SYM;
                 SUBSET; IN]);;
 
 (* The planar package for a PL circle J inside a triangle k of real^2:     *)
@@ -779,7 +779,7 @@ let MOI_SS2_COORDS2 = prove
               VECTOR_MUL_COMPONENT] THEN
   SIMP_TAC[BASIS_COMPONENT; DIMINDEX_3; ARITH] THEN
   REWRITE_TAC[REAL_MUL_RZERO; REAL_MUL_RID; REAL_ADD_RID; REAL_ADD_LID] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 let MOI_SS2_COORDS3 = prove
  (`!(P:real->real->real->bool) z:real^3.
@@ -1219,7 +1219,7 @@ let MOI_SS2_STD_CORNER = prove
     SUBGOAL_THEN `&0 <= u * (x:real^3)$1 /\ u * x$1 <= x$1 /\
                   &0 <= u * x$2 /\ u * x$2 <= x$2 /\
                   &0 <= u * x$3 /\ u * x$3 <= x$3` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(x:real^3)$1 = &0 \/ x$2 = &0 \/ x$3 = &0` MP_TAC THENL
      [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[REAL_MUL_RZERO] THEN ASM_REAL_ARITH_TAC;
@@ -1328,14 +1328,14 @@ let MOI_SS2_SIDES_STD = prove
                 closed k /\ convex k /\ compact k`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `compact (k:real^2->bool) /\ convex k` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SIMPLEX_IMP_POLYTOPE; POLYTOPE_IMP_COMPACT;
+     [ASM_SMT_TAC[SIMPLEX_IMP_POLYTOPE; POLYTOPE_IMP_COMPACT;
                     SIMPLEX_IMP_CONVEX];
       ALL_TAC] THEN
     SUBGOAL_THEN `relative_interior k = interior (k:real^2->bool)` ASSUME_TAC
     THENL
      [MATCH_MP_TAC RELATIVE_INTERIOR_INTERIOR THEN
       REWRITE_TAC[GSYM AFF_DIM_EQ_FULL; DIMINDEX_2] THEN
-      ASM_MESON_TAC[AFF_DIM_SIMPLEX];
+      ASM_SMT_TAC[AFF_DIM_SIMPLEX];
       ALL_TAC] THEN
     ASM_SIMP_TAC[COMPACT_IMP_CLOSED; relative_frontier; CLOSURE_CLOSED] THEN
     MP_TAC(ISPEC `k:real^2->bool` INTERIOR_SUBSET) THEN SET_TAC[];
@@ -2025,7 +2025,7 @@ let MOI_SS2_SWAP = prove
     REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN
     DISCH_THEN(X_CHOOSE_TAC `x:real^3`) THEN
     EXISTS_TAC `segment[vec 0:real^3,x]` THEN
-    REWRITE_TAC[ENDS_IN_SEGMENT] THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[ENDS_IN_SEGMENT] THEN ASM_SMT_TAC[]]);;
 
 (* The two sides of a PL circle in the boundary of a 3-simplex, seen from  *)
 (* a point q of the relative interior of a facet off the circle.           *)

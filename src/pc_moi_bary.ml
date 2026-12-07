@@ -743,12 +743,12 @@ let MOI_BAR_CHAIN_RI_UNIQUE = prove
       ASM_MESON_TAC[CLOSURE_SUBSET; SUBSET];
       ASM_MESON_TAC[CLOSURE_SUBSET; SUBSET];
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ASM_SIMP_TAC[REAL_LT_IMP_LE];
       ASM_REWRITE_TAC[];
       ASM_SIMP_TAC[REAL_LT_IMP_LE];
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     DISCH_THEN(CONJUNCTS_THEN2 SUBST_ALL_TAC SUBST_ALL_TAC)] THEN
   SUBGOAL_THEN
    `(f:(real^N->bool)->bool) DELETE UNIONS f = g DELETE UNIONS g`
@@ -756,7 +756,7 @@ let MOI_BAR_CHAIN_RI_UNIQUE = prove
    [FIRST_X_ASSUM(MP_TAC o SPEC `(f:(real^N->bool)->bool) DELETE UNIONS f`) THEN
     ANTS_TAC THENL
      [SUBGOAL_THEN `FINITE(f:(real^N->bool)->bool)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[moi_bar_chain]; ALL_TAC] THEN
+       [ASM_SMT_TAC[moi_bar_chain]; ALL_TAC] THEN
       ASM_SIMP_TAC[CARD_DELETE] THEN
       MATCH_MP_TAC(ARITH_RULE `~(n = 0) ==> n - 1 < n`) THEN
       ASM_SIMP_TAC[CARD_EQ_0];
@@ -768,7 +768,7 @@ let MOI_BAR_CHAIN_RI_UNIQUE = prove
     ALL_TAC] THEN
   MATCH_MP_TAC(SET_RULE
    `!m:real^N->bool. m IN f /\ m IN g /\ f DELETE m = g DELETE m ==> f = g`) THEN
-  EXISTS_TAC `UNIONS f:real^N->bool` THEN ASM_MESON_TAC[]);;
+  EXISTS_TAC `UNIONS f:real^N->bool` THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The barycentric subdivision is a complex: faces of chain hulls, and       *)
@@ -1128,7 +1128,7 @@ let MOI_BAR_SIMPLEX_COVERED = prove
   MP_TAC(ISPECL [`s:real^N->bool`; `y:real^N`]
     RELATIVE_BOUNDARY_POINT_IN_PROPER_FACE) THEN
   ANTS_TAC THENL
-   [ASM_MESON_TAC[SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `u:real^N->bool` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`n:int`; `s:real^N->bool`; `u:real^N->bool`]
     SIMPLEX_FACE_OF_SIMPLEX) THEN
@@ -1138,7 +1138,7 @@ let MOI_BAR_SIMPLEX_COVERED = prove
    [SUBGOAL_THEN `aff_dim(u:real^N->bool) < aff_dim(s:real^N->bool)`
     MP_TAC THENL
      [MATCH_MP_TAC FACE_OF_AFF_DIM_LT THEN
-      ASM_MESON_TAC[SIMPLEX_IMP_CONVEX];
+      ASM_SMT_TAC[SIMPLEX_IMP_CONVEX];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`u:real^N->bool`; `m:int`] AFF_DIM_SIMPLEX) THEN
     MP_TAC(ISPECL [`s:real^N->bool`; `n:int`] AFF_DIM_SIMPLEX) THEN

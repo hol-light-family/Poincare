@@ -57,7 +57,7 @@ let MOI_S5W_C_SUB_MM = prove
 let MOI_S5W_EXT_EQ = prove
  (`!g h:real^2->real^2.
      moi_s5w_ext g /\ (!x. x IN (relative_frontier(interval[--vector[&1;&1]:real^2,vector[&1;&1]])) ==> g x = h x) ==> moi_s5w_ext h`,
-  REWRITE_TAC[moi_s5w_ext] THEN MESON_TAC[]);;
+  REWRITE_TAC[moi_s5w_ext] THEN SMT_TAC[]);;
 
 let MOI_S5W_EXT_ID = prove
  (`moi_s5w_ext (\x:real^2. x)`,
@@ -1139,7 +1139,7 @@ let MOI_S5W_ARC_SIDE = prove
     ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(g':real^2->real^2) ((g:real^2->real^2) x) = x /\
                   g' (g (vector[&1;&1]:real^2)) = (vector[&1;&1]:real^2) /\ g' (g (vector[-- &1;-- &1]:real^2)) = (vector[-- &1;-- &1]:real^2)` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN STRIP_TAC THEN
     FIRST_X_ASSUM(SUBST_ALL_TAC o check (fun th -> is_eq(concl th) &&
       lhs(concl th) = `(g:real^2->real^2) x`)) THEN
@@ -1154,7 +1154,7 @@ let MOI_S5W_ARC_SIDE = prove
        [MATCH_MP_TAC CONNECTED_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[] THEN
         MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `(relative_frontier(interval[--vector[&1;&1]:real^2,vector[&1;&1]]))` THEN
         ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[pl_homeomorphism; homeomorphism];
+        ASM_SMT_TAC[pl_homeomorphism; homeomorphism];
         REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_UNION; IN_ELIM_THM] THEN
         X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
         USE_THEN "ne" (MP_TAC o C MATCH_MP (ASSUME `(x:real^2) IN d`)) THEN
@@ -1195,7 +1195,7 @@ let MOI_S5W_SIDES = prove
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC(REAL_ARITH `~(a:real = b) ==> a < b \/ b < a`) THEN DISCH_TAC THEN
     MP_TAC(SPEC `(g':real^2->real^2) y` MOI_S5W_DIAG) THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THEN ASM_MESON_TAC[];
+    DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`g:real^2->real^2`; `g':real^2->real^2`; `{x:real^2 | x IN (relative_frontier(interval[--vector[&1;&1]:real^2,vector[&1;&1]])) /\ x$1 < x$2}`] MOI_S5W_ARC_SIDE) THEN
   MP_TAC(ISPECL [`g:real^2->real^2`; `g':real^2->real^2`; `{x:real^2 | x IN (relative_frontier(interval[--vector[&1;&1]:real^2,vector[&1;&1]])) /\ x$2 < x$1}`] MOI_S5W_ARC_SIDE) THEN
@@ -1502,7 +1502,7 @@ let MOI_S5W_DICHOTOMY_EXT = prove
     MP_TAC(ASSUME `(g':real^2->real^2) ((g:real^2->real^2) (vector[&1;&1]:real^2)) = (vector[&1;&1]:real^2)`) THEN
     MP_TAC(ASSUME `(h1:real^2->real^2) ((g:real^2->real^2) (vector[&1;&1]:real^2)) = (vector[&1;&1]:real^2)`) THEN
     MP_TAC(ASSUME `~((vector[-- &1;-- &1]:real^2) = (vector[&1;&1]:real^2))`) THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(SPEC `(h1:real^2->real^2) ((g:real^2->real^2) (vector[-- &1;-- &1]:real^2))` MOI_S5W_TO_K3) THEN
   ASM_REWRITE_TAC[moi_s5w_move] THEN
@@ -1519,7 +1519,7 @@ let MOI_S5W_DICHOTOMY_EXT = prove
     USE_THEN "h1p" (MP_TAC o SPECL [`(g:real^2->real^2) x`; `(g:real^2->real^2) x`]) THEN
     USE_THEN "h3p" (MP_TAC o SPECL [`(h1:real^2->real^2) ((g:real^2->real^2) x)`;
                                     `(h1:real^2->real^2) ((g:real^2->real^2) x)`]) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_homeomorphism ((relative_frontier(interval[--vector[&1;&1]:real^2,vector[&1;&1]])),(relative_frontier(interval[--vector[&1;&1]:real^2,vector[&1;&1]])))
                  ((h3:real^2->real^2) o ((h1:real^2->real^2) o (g:real^2->real^2)),

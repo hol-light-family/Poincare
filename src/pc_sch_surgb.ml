@@ -380,7 +380,7 @@ let SCH5B_BETA_FACTS = prove
       (CONJ (ASSUME `(y':real^3) IN sch5v_slab(&3 / &2)`)
             (ASSUME `(y':real^3)$1 pow 2 + y'$2 pow 2 = &1`)))) THEN
     SUBGOAL_THEN `(Theta:real^3->real^3) y = Theta y'` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o AP_TERM `Theta':real^3->real^3`) THEN ASM_SIMP_TAC[];
     X_GEN_TAC `t:real^3` THEN REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC)) THEN
@@ -552,7 +552,7 @@ let SCH5B_FBT_VALUES = prove
   REWRITE_TAC[sch5b_fb; sch5b_fbi] THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(g':real^3->real^3)((g:real^3->real^3)(sch5b_sti Ri z)) = sch5b_sti Ri z`
   (fun th -> ASM_REWRITE_TAC[th]) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let SCH5B_FB_IMAGE = prove
  (`!(g:real^3->real^3) g' a lam (c:real^2->real^2) c' (Theta:real^3->real^3) Theta' R Ri.
@@ -852,7 +852,7 @@ let SCH5B_BB_FACTS = prove
     MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
      [ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
       MATCH_MP_TAC LINEAR_CONTINUOUS_ON THEN
-      ASM_MESON_TAC[sch5b_rot; ORTHOGONAL_TRANSFORMATION_LINEAR]];
+      ASM_SMT_TAC[sch5b_rot; ORTHOGONAL_TRANSFORMATION_LINEAR]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [SUBGOAL_THEN `(\y. sch5b_st R ((g':real^3->real^3)((Theta:real^3->real^3) y))) =
@@ -875,7 +875,7 @@ let SCH5B_BB_FACTS = prove
           (CONJ (ASSUME `(y':real^3)$1 pow 2 + y'$2 pow 2 = &1`)
                 (ASSUME `~(y' = vector[&1; &0; &4 / &3]:real^3)`))))) THEN
   REPEAT STRIP_TAC THEN USE_THEN "B2" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let SCH5B_J_FACTS = prove
  (`!(g:real^3->real^3) g' a lam (c:real^2->real^2) c' (Theta:real^3->real^3) Theta' R Ri.
@@ -954,7 +954,7 @@ let SCH5B_J_FACTS = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `sch5b_st R ((g':real^3->real^3)((Theta:real^3->real^3) y)) =
                 sch5b_st R (g'(Theta y'))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `y:real^3 = y'` MP_TAC THENL
    [USE_THEN "INJ" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o AP_TERM `\y:real^3. y$3`) THEN REWRITE_TAC[] THEN
@@ -997,7 +997,7 @@ let SCH5B_BAND_UNBOUNDED = prove
        [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
       MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN
       ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON] THEN MATCH_MP_TAC LINEAR_CONTINUOUS_ON THEN
-      ASM_MESON_TAC[sch5b_rot; ORTHOGONAL_TRANSFORMATION_LINEAR];
+      ASM_SMT_TAC[sch5b_rot; ORTHOGONAL_TRANSFORMATION_LINEAR];
       ASM_SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]];
     ALL_TAC] THEN
   SUBGOAL_THEN `((R:real^3->real^3)((g':real^3->real^3)
@@ -1223,7 +1223,7 @@ let SCH5B_CB_SIDES = prove
           REAL_ARITH_TAC;
           UNDISCH_TAC `(y:real^2) IN sphere(vec 0,&1)` THEN REWRITE_TAC[IN_BALL_0; IN_SPHERE_0] THEN
           REAL_ARITH_TAC;
-          ASM_MESON_TAC[]];
+          ASM_SMT_TAC[]];
         DISCH_THEN SUBST_ALL_TAC THEN
         MAP_EVERY UNDISCH_TAC [`(y:real^2) IN ball(vec 0,&1)`; `(y:real^2) IN sphere(vec 0,&1)`] THEN
         REWRITE_TAC[IN_BALL_0; IN_SPHERE_0] THEN REAL_ARITH_TAC];
@@ -1871,7 +1871,7 @@ let SCH5B_DISC_BOUNDARY = prove
     (CONJ (ASSUME `(x:real^3) IN sphere(vec 0,&1)`)
           (ASSUME `~(x = (g':real^3->real^3)((Theta:real^3->real^3)
                      (vector[&1; &0; &4 / &3])))`)))) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The surgered sphere map s1 (0-homogeneous): Theta o collar                *)
@@ -3229,7 +3229,7 @@ let SCH5B_S1_LOCAL_EQ = prove
       MAP_EVERY X_GEN_TAC [`x:real^3`; `y:real^3`] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(x:real^3) IN annulus (&1 / &2) (&2) /\ (y:real^3) IN annulus (&1 / &2) (&2)`
       STRIP_ASSUME_TAC THENL [ASM_SIMP_TAC[SCH5_SPHERE_IN_ANNULUS]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       MATCH_MP_TAC SCH5B_ODISC_OPEN THEN
       MAP_EVERY EXISTS_TAC [`g:real^3->real^3`; `g':real^3->real^3`; `a:real`; `lam:real`;
                             `c:real^2->real^2`; `c':real^2->real^2`; `Theta:real^3->real^3`;
@@ -3326,8 +3326,8 @@ let SCH5B_CAP_HEIGHT_DERIV = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [UNDISCH_TAC `--(&9 / &20) < (t:real^3)$3` THEN REAL_ARITH_TAC;
-      REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[];
-      REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[];
+      REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     X_GEN_TAC `x:real^3` THEN STRIP_TAC THEN REWRITE_TAC[LIFT_EQ] THEN
     MP_TAC(SPEC `t:real^3` SCH5C_SPHERE_IN_CONE) THEN
@@ -3469,7 +3469,7 @@ let SCH5B_POLE_EQUIV = prove
       USE_THEN "SC" (fun th -> MP_TAC(MP (SPEC `y:real^3` th)
         (ASSUME `(y:real^3) IN sch5v_slab(&3 / &2)`))) THEN
       MATCH_MP_TAC(TAUT `p /\ ~q ==> (p <=> q) ==> r`) THEN CONJ_TAC THENL
-       [REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `sch5b_pp Ri cb t` THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `sch5b_pp Ri cb t` THEN ASM_SMT_TAC[];
         UNDISCH_TAC `(y:real^3)$1 pow 2 + y$2 pow 2 < &1 / &16` THEN REAL_ARITH_TAC];
       ALL_TAC] THEN
     USE_THEN "C1" (fun th -> MP_TAC(MP th (MP (REAL_ARITH
@@ -3725,7 +3725,7 @@ let SCH5B_G1_SOUTH = prove
     REPEAT GEN_TAC THEN EQ_TAC THEN DISCH_TAC THEN MATCH_MP_TAC SCH5_HCHART_LOCAL THENL
      [EXISTS_TAC `IMAGE (sch5b_s1 g Ri cb Theta e0) (sphere(vec 0,&1))`;
       EXISTS_TAC `IMAGE (g:real^3->real^3) (sphere(vec 0,&1))`] THEN
-    EXISTS_TAC `r:real` THEN ASM_MESON_TAC[]]);;
+    EXISTS_TAC `r:real` THEN ASM_SMT_TAC[]]);;
 
 let SCH5B_G1_POLE = prove
  (`!(g:real^3->real^3) g' a lam (c:real^2->real^2) c' (Theta:real^3->real^3) Theta' R Ri
@@ -3770,7 +3770,7 @@ let SCH5B_G1_POLE = prove
     ALL_TAC] THEN
   X_GEN_TAC `t:real^3` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(t:real^3) IN sphere(vec 0,&1)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[sch_crit]; ALL_TAC] THEN
+   [ASM_SMT_TAC[sch_crit]; ALL_TAC] THEN
   ASM_CASES_TAC `(t:real^3)$3 < --(&1 / &4)` THENL
    [DISJ2_TAC THEN ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL (sch5b_gvars @ [`t:real^3`]) SCH5B_G1_SOUTH) THEN
@@ -3846,7 +3846,7 @@ let SCH5B_G1_MORSE = prove
       CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> can (term_match []
         `!t t':real^3. sch_crit g t /\ sch_crit g t' /\ (g t)$3 = (g t')$3 ==> t = t'`) (concl th))) THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]];
     X_GEN_TAC `t:real^3` THEN DISCH_TAC THEN
     USE_THEN "CC" (fun th -> MP_TAC(MATCH_MP th (ASSUME `sch_crit (g1:real^3->real^3) t`))) THEN
     DISCH_THEN(DISJ_CASES_THEN2 SUBST_ALL_TAC STRIP_ASSUME_TAC) THENL
@@ -3906,7 +3906,7 @@ let SCH5B_G1_SADDLES = prove
       STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[sch_saddles; IN_ELIM_THM]; ALL_TAC] THEN
       USE_THEN "CC" (fun th -> MP_TAC(MATCH_MP th (ASSUME `sch_crit (g1:real^3->real^3) t`))) THEN
       DISCH_THEN(DISJ_CASES_THEN2 SUBST_ALL_TAC STRIP_ASSUME_TAC) THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN
       MP_TAC(ISPECL (sch5b_gvars @ [`t:real^3`]) SCH5B_G1_SOUTH) THEN ASM_REWRITE_TAC[] THEN
       STRIP_TAC THEN REWRITE_TAC[sch_saddles; IN_ELIM_THM] THEN ASM_MESON_TAC[];
@@ -3935,7 +3935,7 @@ let SCH5B_G1_SADDLES = prove
       REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN
       DISCH_THEN(X_CHOOSE_THEN `t:real^3` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `t:real^3` THEN ASM_REWRITE_TAC[] THEN
-      USE_THEN "SD" (fun th -> REWRITE_TAC[th]) THEN ASM_MESON_TAC[]];
+      USE_THEN "SD" (fun th -> REWRITE_TAC[th]) THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> is_eq(concl th) &&
@@ -4039,7 +4039,7 @@ let SCH5B_S1_IMAGE = prove
     DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`e0:real`; `t:real^3`] SCH_CAP_COLLAR_SPHERE) THEN
     ANTS_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[IN_SPHERE_0]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[IN_SPHERE_0]; ALL_TAC] THEN
       UNDISCH_TAC `~((t:real^3)$3 <= --(&1 / &4))` THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
     ASM_CASES_TAC `&0 <= (t:real^3)$3` THENL

@@ -652,7 +652,7 @@ let P2BC_CURVE_MEETS_FRONTIER = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP P2BC_CURVE_IMAGE_CONNECTED) THEN DISCH_TAC THEN
   SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `IMAGE (gamma:real->A) (real_interval[a,b])`;
                  `S:A->bool`] CONNECTED_IN_INTER_FRONTIER_OF) THEN
   ANTS_TAC THENL
@@ -689,7 +689,7 @@ let P2BC_CORE_EXIT = prove
     can (find_term ((=) `sphere(vec 0:real^3,&1)`)) (concl th)) o
     REWRITE_RULE[IN_IMAGE]) THEN
   DISCH_THEN(X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC) THEN
-  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:real^3) IN rfs_neck_dom eps` ASSUME_TAC THENL
    [MP_TAC(SPEC `eps:real` APX_UNIT_SPHERE_NECK_DOM) THEN ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `apx_sval(y:real^3) = &0` ASSUME_TAC THENL
@@ -781,7 +781,7 @@ let P2BC_SC_CURVES_STAY = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `s:real` THEN STRIP_TAC THEN
   ONCE_REWRITE_TAC[TAUT `p <=> ~ ~p`] THEN DISCH_TAC THEN
   SUBGOAL_THEN `&0 < eps /\ &0 < mfd_scalar atlas (g:A->real^3^3) (z:A)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `L = sqrt(&1 - eps) * inv(sqrt(mfd_scalar atlas (g:A->real^3^3) (z:A))) * inv eps` THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `g:A->real^3^3`; `eps:real`; `z:A`; `e:real^3->A`; `Yc:A->bool`;
@@ -842,7 +842,7 @@ let P2BC_SC_CBALL_IN = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[SUBSET; mfd_cball; IN_ELIM_THM] THEN
   X_GEN_TAC `q:A` THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < eps /\ &0 < mfd_scalar atlas (g:A->real^3^3) (z:A)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `L = sqrt(&1 - eps) * inv(sqrt(mfd_scalar atlas (g:A->real^3^3) (z:A))) * inv eps` THEN
   SUBGOAL_THEN `&0 < L` ASSUME_TAC THENL
    [EXPAND_TAC "L" THEN MATCH_MP_TAC REAL_LT_MUL THEN CONJ_TAC THENL
@@ -940,12 +940,12 @@ let P2BC_SRC_CURVES_STAY = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [mfd_diffeo]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `&0 < eps /\ &0 < mfd_scalar atlas (g:A->real^3^3) (z:A)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `(y0:A) IN U` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `U:A->bool`] GRGD_FIRST_TIME) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve];
+     [ASM_SMT_TAC[mfd_c1_curve];
       EXISTS_TAC `s0:real` THEN ASM_REWRITE_TAC[IN_REAL_INTERVAL]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `t1:real` STRIP_ASSUME_TAC) THEN
@@ -965,7 +965,7 @@ let P2BC_SRC_CURVES_STAY = prove
    [MP_TAC(SPEC `eps:real` APX_UNIT_SPHERE_NECK_DOM) THEN ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `t < t1` ASSUME_TAC THENL
    [REWRITE_TAC[REAL_LT_LE] THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-    UNDISCH_TAC `~((gamma:real->A) t1 IN U)` THEN ASM_MESON_TAC[];
+    UNDISCH_TAC `~((gamma:real->A) t1 IN U)` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `g:A->real^3^3`; `gamma:real->A`; `&0`; `t:real`; `&1`]
@@ -1297,7 +1297,7 @@ let P2BC_BALL_RIGHT_CONT = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(gamma:real->A) (&0) = y0` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     CONJ_TAC THENL
-     [MATCH_MP_TAC MFD_C1_CURVE_JOINABLE THEN ASM_MESON_TAC[];
+     [MATCH_MP_TAC MFD_C1_CURVE_JOINABLE THEN ASM_SMT_TAC[];
       FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> is_eq(concl th) &&
         rhs(concl th) = `r0 - h`)) THEN
       MATCH_MP_TAC MFD_DIST_LE_LENGTH THEN ASM_REWRITE_TAC[]];
@@ -1311,7 +1311,7 @@ let P2BC_BALL_RIGHT_CONT = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(gamma:real->A) (&1) = p` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     CONJ_TAC THENL
-     [MATCH_MP_TAC MFD_C1_CURVE_JOINABLE THEN ASM_MESON_TAC[];
+     [MATCH_MP_TAC MFD_C1_CURVE_JOINABLE THEN ASM_SMT_TAC[];
       MATCH_MP_TAC MFD_DIST_LE_LENGTH THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) t IN K` ASSUME_TAC THENL
@@ -1596,7 +1596,7 @@ let P2BC_C7_TARGET_BALL = prove
      [CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       REWRITE_TAC[REAL_SUB_REFL] THEN
       SUBGOAL_THEN `&0 < eps /\ &0 < mfd_scalar atlas' (g':B->real^3^3) z'`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LT_MUL THEN CONJ_TAC THENL
        [MATCH_MP_TAC SQRT_POS_LT THEN ASM_REAL_ARITH_TAC;
         MATCH_MP_TAC REAL_LT_MUL THEN ASM_SIMP_TAC[REAL_LT_INV_EQ; SQRT_POS_LT]];
@@ -2410,7 +2410,7 @@ let P2BC_CLAUSE7 = prove
   ABBREV_TAC `L = sqrt(&1 - eps) * inv(sqrt(mfd_scalar atlas (g:A->real^3^3) z)) * inv eps` THEN
   SUBGOAL_THEN `&0 < L` ASSUME_TAC THENL
    [SUBGOAL_THEN `&0 < eps /\ &0 < mfd_scalar atlas (g:A->real^3^3) z` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
     EXPAND_TAC "L" THEN MATCH_MP_TAC REAL_LT_MUL THEN CONJ_TAC THENL
      [MATCH_MP_TAC SQRT_POS_LT THEN ASM_REAL_ARITH_TAC;
       MATCH_MP_TAC REAL_LT_MUL THEN ASM_SIMP_TAC[REAL_LT_INV_EQ; SQRT_POS_LT]];
@@ -2666,7 +2666,7 @@ let P2BC_NECK_TRANSFER = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `dz:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "NK"))) THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:A->real^3^3) z` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `Fc = (&1 + R0 / mfd_scalar atlas (g:A->real^3^3) z) pow (rfs_kreg dz)` THEN
   SUBGOAL_THEN `&1 <= Fc` ASSUME_TAC THENL
    [EXPAND_TAC "Fc" THEN MATCH_MP_TAC REAL_POW_LE_1 THEN
@@ -2739,7 +2739,7 @@ let P2BC_TWISTED_TRANSFER = prove
     SUBGOAL_THEN `(p:real^3->A) y IN U /\ p w IN U` STRIP_ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(psi:A->B) (p(y:real^3)) = psi (p w) <=> p y = p w` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
       can (find_term ((=) `rfs_twist`)) (concl th))) THEN
     ASM_REWRITE_TAC[];
@@ -2783,7 +2783,7 @@ let P2BC_CHART_BALL = prove
    [REWRITE_TAC[mfd_ball_chart] THEN MATCH_MP_TAC MFD_PARAM_COMPOSE_DIFFEO THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                           `U:A->bool`; `IMAGE (psi:A->B) U`; `psi':B->A`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_ball_chart];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_ball_chart];
     MATCH_MP_TAC IMAGE_SUBSET THEN ASM_REWRITE_TAC[];
     MATCH_MP_TAC P2BC_IMAGE_DIFF_INJ THEN EXISTS_TAC `psi':B->A` THEN
     EXISTS_TAC `U:A->bool` THEN ASM_REWRITE_TAC[SUBSET_REFL] THEN

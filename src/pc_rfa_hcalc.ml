@@ -161,7 +161,7 @@ let RFA_RCACT_FIELD = prove
             ==> (tf:real^N->(num->real^N)->real) y u = tf y u') /\
     (!i u. 1 <= i /\ i <= k
            ==> linear (\v. lift(tf y (\j. if j = i then v else u j))))`
-  MP_TAC THENL [ASM_MESON_TAC[ltensor_field]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_SMT_TAC[ltensor_field]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "ag") (LABEL_TAC "li")) THEN
   CONJ_TAC THENL
    [MAP_EVERY X_GEN_TAC [`u:num->real^N`; `u':num->real^N`] THEN
@@ -403,7 +403,7 @@ let RFA_HEAT_LINCOMB = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool) /\
                 !t. a < t /\ t < b ==> metric_field U ((G:real->real^N->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `U:real^N->bool`; `a:real`; `b:real`;
                  `G:real->real^N->real^N^N`;
                  `T1:real->real^N->(num->real^N)->real`;
@@ -520,7 +520,7 @@ let RFA_HEAT_TMUL = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool) /\
                 !t. a < t /\ t < b ==> metric_field U ((G:real->real^N->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `U:real^N->bool`; `a:real`; `b:real`;
                  `G:real->real^N->real^N^N`;
                  `Tf:real->real^N->(num->real^N)->real`;
@@ -583,7 +583,7 @@ let RFA_LMETRIC2_DT = prove
           --(&2) * lric2 (G t) y u) (atreal t)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   REWRITE_TAC[lmetric2; lric2] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`; `y:real^N`;
                  `(u:num->real^N) 1`; `(u:num->real^N) 2`] LRG_LRICCI_DOT_FORM) THEN
@@ -630,7 +630,7 @@ let RFA_RCACT_LMETRIC2 = prove
   DISCH_THEN(LABEL_TAC "e21" o SYM) THEN DISCH_THEN(LABEL_TAC "e12" o SYM) THEN
   REWRITE_TAC[rfa_rcact; SUM_2; lmetric2; ARITH] THEN
   SUBGOAL_THEN `lricci (G:real^N->real^N^N) y (u 2) (u 1) = lricci G y (u 1) (u 2)`
-  (LABEL_TAC "sy") THENL [ASM_MESON_TAC[LRICCI_SYM]; ALL_TAC] THEN
+  (LABEL_TAC "sy") THENL [ASM_SMT_TAC[LRICCI_SYM]; ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `x = r /\ y = r ==> x + y = &2 * r`) THEN CONJ_TAC THENL
    [USE_THEN "e12" (fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th]) THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `p:num` THEN STRIP_TAC THEN BETA_TAC THEN
@@ -642,7 +642,7 @@ let RFA_RCACT_LMETRIC2 = prove
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `q:num` THEN STRIP_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `(u:num->real^N) 1 dot ((G:real^N->real^N^N) y ** basis p) =
                   basis p dot (G y ** u 1)`
-    SUBST1_TAC THENL [ASM_MESON_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
+    SUBST1_TAC THENL [ASM_SMT_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
     REAL_ARITH_TAC]);;
 
 let RFA_LMETRIC2_JOINT = prove
@@ -655,7 +655,7 @@ let RFA_LMETRIC2_JOINT = prove
      smooth_map_on (interval(lift a,lift b) PCROSS U)
       (\z. (vectorize:real^N^N->real^(N,N)finite_prod)
            (G (drop(fstcart z)) (sndcart z)))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(\z. lift(lmetric2 ((G:real->real^N->real^N^N) (drop(fstcart z))) (sndcart z) u)) =
     (\m:real^(N,N)finite_prod. lift((u:num->real^N) 1 dot (matrify m ** u 2))) o
@@ -676,13 +676,13 @@ let RFA_HEAT_METRIC = prove
    [REPEAT STRIP_TAC THENL
      [MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`]
              LRG_LMETRIC2_FIELD) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[lricci_flow]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[lricci_flow]; SIMP_TAC[]];
       REWRITE_TAC[SMOOTH_MAP_ON_CONST]];
     GEN_TAC THEN MATCH_MP_TAC RFA_LMETRIC2_JOINT THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`; `y:real^N`;
                  `u:num->real^N`] RFA_LTLAP2_METRIC) THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`; `y:real^N`;
@@ -856,7 +856,7 @@ let RFA_LTLAP_LTPROD = prove
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `a:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `b:num` THEN STRIP_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `matrix_inv((G:real^N->real^N^N) y)$b$a = matrix_inv(G y)$a$b`
-    SUBST1_TAC THENL [ASM_MESON_TAC[LRG_MATRIX_INV_SYM]; REFL_TAC];
+    SUBST1_TAC THENL [ASM_SMT_TAC[LRG_MATRIX_INV_SYM]; REFL_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!a b. matrix_inv((G:real^N->real^N^N) y)$a$b *
@@ -961,7 +961,7 @@ let RFA_XGRAD_FIELD = prove
                                   (\j. if j = i then v else w j))))`
   MP_TAC THENL
    [REMOVE_THEN "fa" MP_TAC THEN REMOVE_THEN "fb" MP_TAC THEN
-    REWRITE_TAC[ltensor_field] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[ltensor_field] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "ag") (CONJUNCTS_THEN2 (LABEL_TAC "la")
     (CONJUNCTS_THEN2 (LABEL_TAC "bg") (LABEL_TAC "lb")))) THEN
@@ -1031,9 +1031,9 @@ let RFA_TENSOR_FIELD_SUB = prove
         ltensor_field k U f /\ ltensor_field k U g
         ==> ltensor_field k U (\y u. f y u - g y u)`,
   REWRITE_TAC[ltensor_field] THEN REPEAT STRIP_TAC THENL
-   [BINOP_TAC THEN ASM_MESON_TAC[];
+   [BINOP_TAC THEN ASM_SMT_TAC[];
     REWRITE_TAC[LIFT_SUB] THEN MATCH_MP_TAC LINEAR_COMPOSE_SUB THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let RFA_TENSOR_FIELD_LIN3 = prove
  (`!k U (f1:real^N->(num->real^N)->real) f2 f3 c.
@@ -1062,7 +1062,7 @@ let RFA_HEAT_LTPROD = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool) /\
                 !t. a < t /\ t < b ==> metric_field U ((G:real->real^N->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p:num`; `U:real^N->bool`; `a:real`; `b:real`;
                  `G:real->real^N->real^N^N`; `A:real->real^N->(num->real^N)->real`;
                  `HA:real->real^N->(num->real^N)->real`] RFA_HEAT_SLICE) THEN
@@ -1345,7 +1345,7 @@ let RFA_HEAT_LTCONTR = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool) /\
                 !t. a < t /\ t < b ==> metric_field U ((G:real->real^N->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k + 2`; `U:real^N->bool`; `a:real`; `b:real`;
                  `G:real->real^N->real^N^N`; `Tf:real->real^N->(num->real^N)->real`;
                  `Hf:real->real^N->(num->real^N)->real`] RFA_HEAT_SLICE) THEN
@@ -1407,7 +1407,7 @@ let RFA_HEAT_LTCONTR = prove
     MATCH_MP_TAC HAS_REAL_DERIVATIVE_SUM THEN REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN
     X_GEN_TAC `j:num` THEN STRIP_TAC THEN BETA_TAC THEN
     MATCH_MP_TAC HAS_REAL_DERIVATIVE_MUL_ATREAL THEN CONJ_TAC THENL
-     [MATCH_MP_TAC RFA_GINV_DT THEN ASM_MESON_TAC[];
+     [MATCH_MP_TAC RFA_GINV_DT THEN ASM_SMT_TAC[];
       USE_THEN "dt" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1482,7 +1482,7 @@ let RFA_HRIC_FIELD = prove
            ==> linear (\v. lift(lrm4 (G:real^N->real^N^N) y
                                   (\j. if j = i then v else w j))))`
   MP_TAC THENL [REMOVE_THEN "mf" MP_TAC THEN REWRITE_TAC[ltensor_field] THEN
-                ASM_MESON_TAC[]; ALL_TAC] THEN
+                ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "ag") (LABEL_TAC "li")) THEN
   CONJ_TAC THENL
    [MAP_EVERY X_GEN_TAC [`u:num->real^N`; `u':num->real^N`] THEN
@@ -1559,7 +1559,7 @@ let RFA_HEAT_RIC = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool) /\
                 !t. a < t /\ t < b ==> metric_field U ((G:real->real^N->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   REWRITE_TAC[rfa_heat] THEN REPEAT CONJ_TAC THENL
    [REPEAT GEN_TAC THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`] LRG_LRIC2_FIELD) THEN
@@ -1629,7 +1629,7 @@ let RFA_LNABLA_CPROD = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_X_ASSUM(ASSUME_TAC o SYM o check (fun th -> concl th = `(p:num) + q = K + 2`)) THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ABBREV_TAC
    `sg = \m. if 1 <= m /\ m <= p then (if m = i0 then 1 else (al:num->num) m + 2)
              else if p < m /\ m <= p + q then (if m - p = j0 then 2 else (be:num->num)(m - p) + 2)
@@ -1893,7 +1893,7 @@ let RFA_LNABLA_RCACT = prove
            tf y (\m. if m = i then basis p else u m))))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRG_LRIC2_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN
@@ -2070,7 +2070,7 @@ let RFA_LNABLA_RACT = prove
                                  else w m)))))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `rfa_ract k (G:real^N->real^N^N) sf tf =
     (\z w. sum(1..k) (\i. sum(1..dimindex(:N)) (\a. sum(1..dimindex(:N)) (\b.
@@ -2806,7 +2806,7 @@ let RFA_RMCOMM_LIN_TAC =
         GEN_TAC THEN MATCH_MP_TAC RFA_TF_AGREE THEN
         MAP_EVERY EXISTS_TAC [`k + 1`; `U:real^N->bool`] THEN
         ASM_REWRITE_TAC[] THEN X_GEN_TAC `m:num` THEN STRIP_TAC THEN RFA_HC_TUPLE_TAC];
-      SUBGOAL_THEN `~(j:num = i)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBGOAL_THEN `~(j:num = i)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC RFA_LINEAR_LIFT_MUL_R THEN CONJ_TAC THENL
        [BETA_TAC THEN REWRITE_TAC[];
@@ -2909,7 +2909,7 @@ let RFA_HEAT_LNABLA_ALG = prove
          (lnabla k G hf y u + rfa_rmcomm k G tf y u)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `U:real^N->bool`; `G:real^N->real^N^N`;
                  `tf:real^N->(num->real^N)->real`] RFA_LTLAP_FIELD) THEN
   MP_TAC(ISPECL [`k:num`; `U:real^N->bool`; `G:real^N->real^N^N`;

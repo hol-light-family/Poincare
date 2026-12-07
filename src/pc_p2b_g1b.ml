@@ -266,12 +266,12 @@ let P2BX_W3_SOURCE = prove
   DISCH_THEN(MP_TAC o SPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                              `a:real`; `&0`; `g:real->A->real^3^3`;
                              `c0:(A->bool)#(A->real^3)`]) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN STRIP_TAC THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN STRIP_TAC THEN
   USE_THEN "W3" (MP_TAC o SPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                                  `a:real`; `&0`; `g:real->A->real^3^3`; `p:A`;
                                  `c0:(A->bool)#(A->real^3)`] o
                  REWRITE_RULE[P2B_REQ_P2A_WEAK_STATEMENT]) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[GSYM P2A_FLOW_VIEW_3; P2BX_CA_FORM] THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [FIRST_ASSUM(MP_TAC o MATCH_MP SMOOTH_MAP_ON_CONTINUOUS_ON o check (fun th ->
@@ -494,7 +494,7 @@ let P2BX_MEMBER_LOCAL = prove
   EXISTS_TAC `N0:real^(3,1)finite_sum->bool` THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2BX_WTR_REG) THEN
   SUBGOAL_THEN `open(N0:real^(3,1)finite_sum->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bx_wtr]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bx_wtr]; ALL_TAC] THEN
   REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THENL
    [MATCH_MP_TAC P2BX_T1_TRANSFER; MATCH_MP_TAC P2BX_T2_TRANSFER;
     MATCH_MP_TAC P2BX_TID_TRANSFER] THEN

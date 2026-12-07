@@ -45,7 +45,7 @@ let STDS_UNIQUE_ROUTE = prove
                        `G:real->real^3->real^3^3`; `G':real->real^3->real^3^3`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `&0 < te /\ &0 < te'` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[STDS_PARTIAL_POS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[STDS_PARTIAL_POS]; ALL_TAC] THEN
   USE_THEN "BG" (MP_TAC o SPECL [`g0:real^3->real^3^3`; `A0:real`]) THEN
   ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "RMD")
@@ -861,7 +861,7 @@ let STDS_DIST_CONT = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`euclidean:(real^3)topology`; `open_set_atlas (:real^3)`;
                  `g0:real^3->real^3^3`; `vec 0:real^3`] MFD_DIST_CONTINUOUS_RIGHT) THEN
-  ANTS_TAC THENL [REWRITE_TAC[P2C_EUCLID_FACTS] THEN ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+  ANTS_TAC THENL [REWRITE_TAC[P2C_EUCLID_FACTS] THEN ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   REWRITE_TAC[CONTINUOUS_MAP_EQ_LIFT; CONTINUOUS_MAP_EUCLIDEAN_EUCLIDEAN] THEN
   MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
   REWRITE_TAC[FUN_EQ_THM; o_THM; p3_std_dist]);;
@@ -1350,8 +1350,8 @@ let STDS_HOMEO_MAP = prove
      ==> homeomorphic_map (subtopology euclidean s,subtopology euclidean t) f /\
          IMAGE f s = t`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[HOMEOMORPHIC_MAPS_EUCLIDEAN_SUBTOPOLOGY; HOMEOMORPHIC_MAPS_MAP];
-    ASM_MESON_TAC[homeomorphism]]);;
+   [ASM_SMT_TAC[HOMEOMORPHIC_MAPS_EUCLIDEAN_SUBTOPOLOGY; HOMEOMORPHIC_MAPS_MAP];
+    ASM_SMT_TAC[homeomorphism]]);;
 
 let STDS_CDOM_SUBSET = prove
  (`!A0 R. stds_cdom_n A0 R SUBSET sphere(vec 0:real^4,&1) /\
@@ -1999,7 +1999,7 @@ let STDS_PARTIAL_FROM_BOUND = prove
                     ==> riemannian_metric (open_set_atlas (:real^3)) ((g:real->real^3->real^3^3) t)`
   (LABEL_TAC "RM") THENL
    [X_GEN_TAC `t:real` THEN STRIP_TAC THEN ASM_CASES_TAC `t = &0` THENL
-     [ASM_MESON_TAC[ricci_flow_from];
+     [ASM_SMT_TAC[ricci_flow_from];
       UNDISCH_TAC `ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) te
                      (g:real->real^3->real^3^3)` THEN
       REWRITE_TAC[ricci_flow_from; ricci_flow_on] THEN STRIP_TAC THEN
@@ -2020,7 +2020,7 @@ let STDS_PARTIAL_FROM_BOUND = prove
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN
   SUBGOAL_THEN `riemannian_metric (open_set_atlas (:real^3)) g0 /\
                 mfd_complete (euclidean,open_set_atlas (:real^3)) g0`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   MATCH_MP_TAC P2CO_COMPLETE_TRANSFER THEN
   MAP_EVERY EXISTS_TAC [`g0:real^3->real^3^3`; `exp(&2 * (Cr * M) * t)`] THEN
   ASM_REWRITE_TAC[P2C_EUCLID_FACTS; REAL_EXP_POS_LT; IN_UNIV] THEN
@@ -2115,7 +2115,7 @@ let STDS_SLICE_LIMIT = prove
   REWRITE_TAC[p2c_slice_limit_with; STDS_VIEW_PARTS; REAL_LE_REFL] THEN
   ASM_REWRITE_TAC[P2C_EUCLID_FACTS; IN_UNIV; REAL_LT_01] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[p3_std_initial];
+   [ASM_SMT_TAC[p3_std_initial];
     REWRITE_TAC[stds_phi; STDS_K_0];
     X_GEN_TAC `k:num` THEN EXISTS_TAC `\p. stds_kinv g0 A0 (A0 + &k + &3) (stereo3_n p)` THEN
     MATCH_MP_TAC STDS_PHI_DIFFEO THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -2333,7 +2333,7 @@ let STDS_PARTIAL_EXISTS_ROUTE = prove
   USE_THEN "pde" (MP_TAC o MATCH_MP STDS_DOUBLE_FLOWS) THEN
   DISCH_THEN(X_CHOOSE_THEN `c:real` (X_CHOOSE_THEN `C:real`
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "fl"))))) THEN
-  SUBGOAL_THEN `&0 < A0` ASSUME_TAC THENL [ASM_MESON_TAC[P3S_A0_POS]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < A0` ASSUME_TAC THENL [ASM_SMT_TAC[P3S_A0_POS]; ALL_TAC] THEN
   SUBGOAL_THEN `!n. A0 < A0 + &n + &3` ASSUME_TAC THENL
    [GEN_TAC THEN MP_TAC(SPEC `n:num` REAL_POS) THEN REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN

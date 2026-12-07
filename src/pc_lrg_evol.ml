@@ -196,9 +196,9 @@ let LRICCI_FLOW_RESCALE = prove
       SIMP_TAC[LINEAR_COMPOSE_CMUL; LINEAR_FSTCART; LINEAR_SNDCART]];
     REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `a < t / q /\ t / q < b` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) (t / q))`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) (t / q)`;
                    `q:real`; `y:real^N`; `basis i:real^N`; `basis j:real^N`]
            LRICCI_SCALE) THEN
@@ -572,7 +572,7 @@ let LDENSITY_EVOLUTION = prove
   SUBGOAL_THEN `&0 < det((G:real->real^N->real^N^N) t y)` ASSUME_TAC THENL
    [MATCH_MP_TAC DET_POSITIVE_DEFINITE THEN
     REWRITE_TAC[positive_definite; symmetric_matrix] THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `((\s. det((G:real->real^N->real^N^N) s y)) has_real_derivative
@@ -1342,9 +1342,9 @@ let LCHRISTOFFEL_EVOLUTION = prove
       REWRITE_TAC[LIFT_CMUL; LIFT_ADD; LIFT_SUB] THEN
       MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_CMUL THEN
       MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_ADD THEN CONJ_TAC THENL
-       [MATCH_MP_TAC LRG_FLOW_MDOT_DT THEN ASM_MESON_TAC[];
+       [MATCH_MP_TAC LRG_FLOW_MDOT_DT THEN ASM_SMT_TAC[];
         MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_SUB THEN CONJ_TAC THEN
-        MATCH_MP_TAC LRG_FLOW_MDOT_DT THEN ASM_MESON_TAC[]]];
+        MATCH_MP_TAC LRG_FLOW_MDOT_DT THEN ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(G t y ** w)$k = basis k dot ((G:real->real^N->real^N^N) t y ** w)`
@@ -1600,7 +1600,7 @@ let LRG_HAS_DERIVATIVE_MATRIX_INV = prove
                (--(matrix_inv((A:real^M->real^N^N) y) **
                    matrify((Ad:real^M->real^(N,N)finite_prod) h) **
                    matrix_inv(A y))))`
-  (fun th -> ASM_MESON_TAC[th]) THEN
+  (fun th -> ASM_SMT_TAC[th]) THEN
   REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `d:real^M` THEN
   GEN_REWRITE_TAC LAND_CONV [GSYM VECTORIZE_MATRIFY] THEN AP_TERM_TAC THEN
   MATCH_MP_TAC LRG_MATRIX_SOLVE_LEFT THEN ASM_REWRITE_TAC[] THEN

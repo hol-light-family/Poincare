@@ -115,7 +115,7 @@ let P2BX0_LNABLA_PAR_SLOT = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 (LABEL_TAC "par") (LABEL_TAC "zero"))))))))) THEN
   SUBGOAL_THEN `open (U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ABBREV_TAC `L = \z (w:real^N). lift((Tf:real^N->(num->real^N)->real) z
                                        (\m. if m = i then w else u m))` THEN
   SUBGOAL_THEN `!z. z IN U ==> linear ((L:real^N->real^N->real^1) z)` ASSUME_TAC THENL

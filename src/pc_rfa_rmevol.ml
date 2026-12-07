@@ -30,7 +30,7 @@ let RFA_LRM4_DT = prove
                      else u 2))) (atreal t)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   REWRITE_TAC[lrm4; HAS_REAL_VECTOR_DERIVATIVE_AT; o_DEF] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `a:real`; `b:real`; `G:real->real^N->real^N^N`;
                  `t:real`; `y:real^N`] LRG_FLOW_VDERIV) THEN
@@ -402,7 +402,7 @@ let RFA_N2_AGREE = prove
         ==> lnabla 2 (G:real^N->real^N^N) (lric2 G) z w = lnabla 2 G (lric2 G) z w'`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRG_N2_FIELD) THEN
-  ASM_REWRITE_TAC[ltensor_field] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[ltensor_field] THEN ASM_SMT_TAC[]);;
 
 let RFA_N3_FIELD = prove
  (`!U (G:real^N->real^N^N).
@@ -420,7 +420,7 @@ let RFA_N3_AGREE = prove
         ==> lnabla 3 (G:real^N->real^N^N) (lnabla 2 G (lric2 G)) z w = lnabla 3 G (lnabla 2 G (lric2 G)) z w'`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] RFA_N3_FIELD) THEN
-  ASM_REWRITE_TAC[ltensor_field] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[ltensor_field] THEN ASM_SMT_TAC[]);;
 
 let RFA_N5_AGREE = prove
  (`!U (G:real^N->real^N^N) z w w'.
@@ -428,7 +428,7 @@ let RFA_N5_AGREE = prove
         ==> lnabla 4 (G:real^N->real^N^N) (lrm4 G) z w = lnabla 4 G (lrm4 G) z w'`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] RFA_N5_FIELD) THEN
-  ASM_REWRITE_TAC[ltensor_field] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[ltensor_field] THEN ASM_SMT_TAC[]);;
 
 let RFA_N6_FIELD = prove
  (`!U (G:real^N->real^N^N).
@@ -447,7 +447,7 @@ let RFA_N6_AGREE = prove
         ==> lnabla_iter 4 2 (G:real^N->real^N^N) (lrm4 G) z w = lnabla_iter 4 2 G (lrm4 G) z w'`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] RFA_N6_FIELD) THEN
-  ASM_REWRITE_TAC[ltensor_field] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[ltensor_field] THEN ASM_SMT_TAC[]);;
 
 let RFA_CYC3_PERMUTES = prove
  (`(\m. if m = 1 then 2 else if m = 2 then 3 else if m = 3 then 1 else m)
@@ -701,7 +701,7 @@ let RFA_LRM4_EVOL_EXACT = prove
              ltlap 4 (G t) (lrm4 (G t)) y (\m. if m = 1 then x1:real^N else if m = 2 then x2 else if m = 3 then x3 else x4) + (--(&2) * lricci (G t) y x3 (lriemann (G t) y x1 x2 x4) + (rfa_n3 (G t) y x4 x3 x1 x2 - rfa_n3 (G t) y x4 x3 x2 x1) + (rfa_n3 (G t) y x1 x4 x2 x3 - rfa_n3 (G t) y x1 x4 x3 x2) + (rfa_n3 (G t) y x2 x4 x3 x1 - rfa_n3 (G t) y x2 x4 x1 x3) + (rfa_n3 (G t) y x1 x3 x4 x2 - rfa_n3 (G t) y x1 x3 x2 x4) + (rfa_n3 (G t) y x2 x3 x1 x4 - rfa_n3 (G t) y x2 x3 x4 x1) + sum(1..dimindex(:N)) (\a. sum(1..dimindex(:N)) (\b. matrix_inv(G t y)$a$b * (lnabla_iter 4 2 (G t) (lrm4 (G t)) y (\m. if m = 1 then x1 else if m = 2 then x2 else if m = 3 then x4 else if m = 4 then basis a else if m = 5 then x3 else basis b) - lnabla_iter 4 2 (G t) (lrm4 (G t)) y (\m. if m = 1 then x1 else if m = 2 then x2 else if m = 3 then x4 else if m = 4 then basis a else if m = 5 then basis b else x3)))) + sum(1..dimindex(:N)) (\a. sum(1..dimindex(:N)) (\b. matrix_inv(G t y)$a$b * (lnabla_iter 4 2 (G t) (lrm4 (G t)) y (\m. if m = 1 then x1 else if m = 2 then x2 else if m = 3 then basis a else if m = 4 then x3 else if m = 5 then x4 else basis b) - lnabla_iter 4 2 (G t) (lrm4 (G t)) y (\m. if m = 1 then x1 else if m = 2 then x2 else if m = 3 then basis a else if m = 4 then x3 else if m = 5 then basis b else x4)))))) (atreal t)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `a:real`; `b:real`; `G:real->real^N->real^N^N`;
                  `t:real`; `y:real^N`; `(\m. if m = 1 then x1:real^N else if m = 2 then x2 else if m = 3 then x3 else x4)`] RFA_LRM4_DT_N3) THEN
   ASM_REWRITE_TAC[ARITH] THEN
@@ -983,7 +983,7 @@ let RFA_LRM4_EVOLUTION = prove
   EXISTS_TAC `B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->(real^N->(num->real^N)->real)->real^N->(num->real^N)->real` THEN ASM_REWRITE_TAC[] THEN
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   SUBGOAL_THEN `(\s. lrm4 ((G:real->real^N->real^N^N) s) y u) =
                 (\s. lrm4 (G s) y (\m. if m = 1 then (u:num->real^N) 1 else if m = 2 then u 2 else if m = 3 then u 3 else u 4))` SUBST1_TAC THENL
    [REWRITE_TAC[FUN_EQ_THM; lrm4; ARITH]; ALL_TAC] THEN

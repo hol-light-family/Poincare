@@ -775,7 +775,7 @@ let P2AP_METRIC_COMPARE = prove
    `smooth_manifold_atlas (subtopology (rfs_vtop V b) W)
       (restrict_atlas (rfs_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                     (real->A->real^3^3)) b) W)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(y:A) IN topspace(subtopology (rfs_vtop (V:(real->A topology)#
                         (real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) b) W)`
@@ -1241,7 +1241,7 @@ let P2AP_GRAD_AT = prove
       EXISTS_TAC `tt - r pow 2` THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
       MATCH_MP_TAC P2CF_RFO_UPTO THEN
       MAP_EVERY EXISTS_TAC [`tt - r pow 2`; `tt:real`] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[rfs_flow_upto]; ASM_REAL_ARITH_TAC]];
+      CONJ_TAC THENL [ASM_SMT_TAC[rfs_flow_upto]; ASM_REAL_ARITH_TAC]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`subtopology (rfs_vtop (V:(real->A topology)#
                     (real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) tt) W`;

@@ -56,7 +56,7 @@ let RFA_UPTO_BOX = prove
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [X_GEN_TAC `t:real` THEN STRIP_TAC THEN ASM_CASES_TAC `t:real = b` THEN
@@ -67,7 +67,7 @@ let RFA_UPTO_BOX = prove
     ALL_TAC] THEN
   ABBREV_TAC `V = IMAGE (SND(c:(A->bool)#(A->real^3))) (FST c)` THEN
   SUBGOAL_THEN `open(V:real^3->bool)` ASSUME_TAC THENL
-   [EXPAND_TAC "V" THEN ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [EXPAND_TAC "V" THEN ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b
                     ==> metric_field V (metric_local atlas (c:(A->bool)#(A->real^3))
                                           ((g:real->A->real^3^3) t))`
@@ -113,7 +113,7 @@ let RFA_UPTO_BOX = prove
                              ((g:real->A->real^3^3) t) w) =
                     metric_local atlas c (g t) w`
       SUBST1_TAC THENL
-       [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+       [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
       REWRITE_TAC[CART_EQ; MATRIX_ADD_COMPONENT; MATRIX_CMUL_COMPONENT] THEN
       REPEAT STRIP_TAC THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -418,7 +418,7 @@ let RFA_SPREAD_B_END = prove
   (* the limit t -> b *)
   X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(z:real^N) IN cball(y,R)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
   MP_TAC(BETA_RULE(ISPECL
    [`\w:real^(1,N)finite_sum. (v:real->real^N->real) (drop(fstcart w)) (sndcart w) -
                               rfa_sbump dl lam t1 (rho pow 2) V k (y:real^N)
@@ -537,9 +537,9 @@ let RFA_SECMIN_SPREAD_END = prove
              ==> &0 < mfd_sec_min atlas (g b) x`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `c:(A->bool)#(A->real^3)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN
@@ -549,7 +549,7 @@ let RFA_SECMIN_SPREAD_END = prove
    [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `y0 = SND(c:(A->bool)#(A->real^3)) z0` THEN
   SUBGOAL_THEN `(y0:real^3) IN ball(y1,d)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CENTRE_IN_CBALL; REAL_LT_IMP_LE; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CENTRE_IN_CBALL; REAL_LT_IMP_LE; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `b:real`;
                  `g:real->A->real^3^3`; `c:(A->bool)#(A->real^3)`; `d:real`;
                  `Gb:real->real^3->real^3^3`; `y1:real^3`] RFA_SECMIN_BOX_CONT) THEN
@@ -673,9 +673,9 @@ let RFA_SECMIN_LOCAL_END = prove
                        ==> &0 < mfd_sec_min atlas (g b) z'`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`]
          CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -716,7 +716,7 @@ let RFA_SECMIN_LOCAL_END = prove
     MATCH_MP_TAC HOMEOMORPHIC_IMP_CONTINUOUS_MAP THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[IN_ELIM_THM; CENTRE_IN_BALL] THEN ASM_REWRITE_TAC[] THEN
     ASM_REAL_ARITH_TAC;
-    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[SUBSET];
+    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   REWRITE_TAC[IN_ELIM_THM; IN_BALL] THEN
   MAP_EVERY X_GEN_TAC [`z:A`; `z':A`; `t1:real`] THEN STRIP_TAC THEN
@@ -771,9 +771,9 @@ let RFA_SCALAR_SPREAD_END = prove
              ==> &0 < mfd_scalar atlas (g b) x`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_flow_upto (top,atlas) a b (g:real->A->real^3^3)` THEN
@@ -808,7 +808,7 @@ let RFA_SCALAR_SPREAD_END = prove
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   ABBREV_TAC `y0 = SND(c:(A->bool)#(A->real^3)) z0` THEN
   SUBGOAL_THEN `(y0:real^3) IN ball(y1,d)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CENTRE_IN_CBALL; REAL_LT_IMP_LE; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CENTRE_IN_CBALL; REAL_LT_IMP_LE; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_scalar atlas ((g:real->A->real^3^3) t1) z0 =
                 lscalar ((Gb:real->real^3->real^3^3) t1) y0`
   ASSUME_TAC THENL
@@ -974,9 +974,9 @@ let RFA_SECMIN_ZERO_UPTO = prove
      ==> !t x. a < t /\ t <= b /\ x IN topspace top ==> mfd_sec_min atlas (g t) x = &0`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\ a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   (* before b *)
   SUBGOAL_THEN
    `!t x. a < t /\ t < b /\ x IN topspace top
@@ -1028,7 +1028,7 @@ let RFA_SECMIN_ZERO_UPTO = prove
          RFA_SECMIN_BOX_CONT) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
   SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^3)) (SND c x) = x` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?s. b - d / &2 <= s /\ s < b /\
         &0 < mfd_sec_min (atlas:((A->bool)#(A->real^3))->bool) ((g:real->A->real^3^3) s) x`
@@ -1063,9 +1063,9 @@ let RFA_SCALAR_ZERO_UPTO = prove
      ==> !t x. a < t /\ t <= b /\ x IN topspace top ==> mfd_scalar atlas (g t) x = &0`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\ a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_flow_upto (top,atlas) a b (g:real->A->real^3^3)` THEN
@@ -1407,7 +1407,7 @@ let RFA_PARALLEL_CHART_END = prove
            y = vec 0`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:real^3) IN IMAGE (SND(c:(A->bool)#(A->real^3))) (FST c)` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `b:real`;
@@ -1451,7 +1451,7 @@ let RFA_PARALLEL_CHART_END = prove
       REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `?r. &0 < r /\ ball(y:real^3,r) SUBSET N` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
   ABBREV_TAC `d = min d1 (min e r)` THEN
   SUBGOAL_THEN `&0 < d /\ d <= d1 /\ d <= e /\ d <= r` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "d" THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1571,7 +1571,7 @@ let RFA_SPLIT_AT_END = prove
   X_GEN_TAC `x:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 riemannian_metric atlas ((g:real->A->real^3^3) b) /\ a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!x. x IN topspace top
                     ==> mfd_sec_min (atlas:((A->bool)#(A->real^3))->bool)
                                     ((g:real->A->real^3^3) b) x = &0`
@@ -1624,7 +1624,7 @@ let RFA_SPLIT_AT_END = prove
      [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN
       MP_TAC(ISPECL [`V:real^3->bool`; `G:real^3->real^3^3`] RFA_LPCURV_FIELD) THEN
       ASM_SIMP_TAC[];
-      ASM_MESON_TAC[metric_field]];
+      ASM_SMT_TAC[metric_field]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(N0:real^3->bool) SUBSET V /\ (y1:real^3) IN N0 /\
                 (!y. y IN N0 ==> &0 < lpcurv (G:real^3->real^3^3) y (\m. b0))`
@@ -1647,7 +1647,7 @@ let RFA_SPLIT_AT_END = prove
       X_GEN_TAC `w:real^3` THEN DISCH_TAC THEN DISCH_TAC THEN
       MP_TAC(ISPECL [`V:real^3->bool`; `G:real^3->real^3^3`; `w:real^3`; `b0:real^3`;
                      `b0:real^3`] RFA_PFIELD_DOT) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       UNDISCH_TAC `(Yf:real^3->real^3) w = vec 0` THEN EXPAND_TAC "Yf" THEN
       REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[DOT_LZERO; COND_ID] THEN
       MATCH_MP_TAC(REAL_ARITH `&0 < x ==> ~(&0 = x)`) THEN ASM_SIMP_TAC[]];
@@ -1714,7 +1714,7 @@ let RFA_DICHOTOMY_AT_END = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 riemannian_metric atlas ((g:real->A->real^3^3) b) /\ a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t x. a < t /\ t <= b /\ x IN topspace top
                       ==> &0 <= mfd_sec_min (atlas:((A->bool)#(A->real^3))->bool)
                                             ((g:real->A->real^3^3) t) x`
@@ -1770,10 +1770,10 @@ let RFA_SPLIT_PT_END = prove
                         ==> mfd_sectional atlas (g t) x u v = &0)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_flow_upto]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_flow_upto (top,atlas) a b (g:real->A->real^3^3)` THEN
@@ -1849,7 +1849,7 @@ let RFA_P2B_REQ_SMP_SPLIT_PT = prove
                  `g:real->A->real^3^3`; `p:A`; `t1:real`] RFA_SPLIT_PT_INTERIOR) THEN
   ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[rfs_flow_upto];
+   [ASM_SMT_TAC[rfs_flow_upto];
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     ASM_REAL_ARITH_TAC;
     ASM_REAL_ARITH_TAC]);;

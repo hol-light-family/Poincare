@@ -89,7 +89,7 @@ let METRIC_LOCAL_TRANS = prove
    `chart_inv (U:A->bool,phi:A->real^N) (phi x) = x /\
     chart_inv (V:A->bool,psi:A->real^N) (psi x) = x`
   STRIP_ASSUME_TAC THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTER]) THEN ASM_MESON_TAC[CHART_INV];
+   [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTER]) THEN ASM_SMT_TAC[CHART_INV];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `chart_trans (U:A->bool,phi:A->real^N) (V,psi) (phi x) = psi x`

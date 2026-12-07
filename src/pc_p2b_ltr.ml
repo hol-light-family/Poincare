@@ -516,7 +516,7 @@ let P2BL_CAP_CLOSURE_COMPACT = prove
   REWRITE_TAC[rfs_sup_lt; IN_ELIM_THM] THEN
   DISCH_THEN(X_CHOOSE_THEN `dd:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   MATCH_MP_TAC (INST_TYPE [`:3`,`:N`] P2BL_BOUNDED_CLOSURE_COMPACT) THEN
   MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`; `x:A`;
                         `dd:real`] THEN
@@ -524,7 +524,7 @@ let P2BL_CAP_CLOSURE_COMPACT = prove
   X_GEN_TAC `y:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `mfd_joinable_in (top,atlas:((A->bool)#(A->real^3))->bool) U (x:A) y` ASSUME_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_IMP]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_IMP]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `mfd_dist_in (top,atlas) (g:A->real^3^3) U x y` THEN CONJ_TAC THENL
    [MATCH_MP_TAC MFD_DIST_LE_DIST_IN THEN ASM_REWRITE_TAC[] THEN
@@ -545,7 +545,7 @@ let P2BL_COMPONENT_IMAGE = prove
     EXISTS_TAC `subtopology top (U:A->bool)` THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY; SUBSET_REFL] THEN
     ASM_MESON_TAC[CONNECTED_IN_CONNECTED_COMPONENTS_OF];
-    ASM_MESON_TAC[mfd_diffeo];
+    ASM_SMT_TAC[mfd_diffeo];
     MATCH_MP_TAC COMPACT_IN_IMP_CLOSED_IN THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC IMAGE_COMPACT_IN THEN EXISTS_TAC `subtopology top (U:A->bool)` THEN
     ASM_REWRITE_TAC[COMPACT_IN_SUBTOPOLOGY; SUBSET_REFL];
@@ -818,7 +818,7 @@ let P2BL_CAP_LIMIT = prove
       MAP_EVERY EXISTS_TAC [`atlas:((B->bool)#(B->real^3))->bool`; `(g:real->B->real^3^3) (&0)`;
                             `C:real`; `eps:real`; `Y:B->bool`; `xl:B`] THEN
       ASM_REWRITE_TAC[];
-      MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_MESON_TAC[OPEN_IN_SUBSET]];
+      MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_SMT_TAC[OPEN_IN_SUBSET]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `phi:num->B->A` (X_CHOOSE_THEN `k0:num` STRIP_ASSUME_TAC)) THEN
   EXISTS_TAC `k0:num` THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
@@ -1058,7 +1058,7 @@ let P2BL_NECK_LIMIT = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2BL_KVIEW_NECK0) THEN
   ABBREV_TAC `R = mfd_scalar atlas ((g:real->B->real^3^3) (&0)) xl` THEN
   SUBGOAL_THEN `&0 < R` ASSUME_TAC THENL
-   [EXPAND_TAC "R" THEN ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [EXPAND_TAC "R" THEN ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric atlas ((g:real->B->real^3^3) (&0))` ASSUME_TAC THENL
    [ASM_SIMP_TAC[REAL_LE_REFL]; ALL_TAC] THEN
   SUBGOAL_THEN `open_in top (IMAGE (e:real^3->B) (rfs_neck_dom eps))` ASSUME_TAC THENL
@@ -1093,7 +1093,7 @@ let P2BL_NECK_LIMIT = prove
                              `--(a / R)`; `delta:real`; `R:real`]) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_MESON_TAC[OPEN_IN_SUBSET];
+     [MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_SMT_TAC[OPEN_IN_SUBSET];
       REAL_ARITH_TAC;
       REWRITE_TAC[REAL_NEG_LE0] THEN MATCH_MP_TAC REAL_LE_DIV THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -1958,7 +1958,7 @@ let P2BL_CYL_TRANSFER = prove
   REPEAT GEN_TAC THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "base") STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `open(t:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field t (cylinder_flow s1)` ASSUME_TAC THENL
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3) DELETE vec 0` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RFB_CYL_METRIC_FIELD THEN ASM_REAL_ARITH_TAC;
@@ -2026,7 +2026,7 @@ let P2BL_NECK_ENDPOINT = prove
   ABBREV_TAC `R = mfd_scalar atlas ((g:real->B->real^3^3) (&0)) x` THEN
   ABBREV_TAC `k = rfs_kreg eps` THEN
   SUBGOAL_THEN `&0 < R` ASSUME_TAC THENL
-   [EXPAND_TAC "R" THEN ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [EXPAND_TAC "R" THEN ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `G = \s z. R %% rfs_pullback atlas (e:real^3->B) ((g:real->B->real^3^3) (s / R)) z` THEN
   SUBGOAL_THEN `!s. s <= &0 ==> metric_field (rfs_neck_dom eps) ((G:real->real^3->real^3^3) s)`
   ASSUME_TAC THENL
@@ -2210,7 +2210,7 @@ let P2B_KSOL_NECK_EXTEND_Q = prove
   ABBREV_TAC `R = mfd_scalar atlas ((g:real->B->real^3^3) (&0)) x` THEN
   ABBREV_TAC `k = rfs_kreg eps` THEN
   SUBGOAL_THEN `&0 < R` ASSUME_TAC THENL
-   [EXPAND_TAC "R" THEN ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [EXPAND_TAC "R" THEN ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `!s. s <= &0 ==> s / R <= &0 /\ riemannian_metric atlas ((g:real->B->real^3^3) (s / R))`
   (LABEL_TAC "sc") THENL
    [X_GEN_TAC `s:real` THEN DISCH_TAC THEN

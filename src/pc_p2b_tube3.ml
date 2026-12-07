@@ -1076,7 +1076,7 @@ let P2BT_NECK_FIT_ONE = prove
   (* step 7: q is near gamma tau *)
   SUBGOAL_THEN `mfd_joinable (top:A topology,atlas:((A->bool)#(A->real^3))->bool)
                 ((gamma:real->A) tau) ((EN:real->real^3->A) sig y)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_joinable (top,atlas) ((gamma:real->A) tau) q /\
                 mfd_dist (top,atlas) (g:A->real^3^3) (gamma tau) q < &633 / &1000 * hT * inv eps`
   STRIP_ASSUME_TAC THENL
@@ -1200,7 +1200,7 @@ let P2BT_NECK_FIT_ONE = prove
    [ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                    `(gamma:real->A) tau'`; `q:A`] MFD_DIST_SYM) THEN
@@ -1269,7 +1269,7 @@ let P2BT_LCK_FLIP = prove
       MATCH_MP_TAC LCK_DIST2_LOCAL THEN EXISTS_TAC `s:real^3->bool` THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `c = chart_at (atlas:((B->bool)#(B->real^3))->bool) (y:B)` THEN
   SUBGOAL_THEN `(c:(B->bool)#(B->real^3)) IN atlas /\ (y:B) IN FST c` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "c" THEN MATCH_MP_TAC CHART_AT THEN EXISTS_TAC `top:B topology` THEN
@@ -2055,7 +2055,7 @@ let P2BT_LIM_CLOSE_CONVERT = prove
                      (SND(chart_at atlas y) y)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open_in top (W:B->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
    [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `c = chart_at (atlas:((B->bool)#(B->real^3))->bool) (y:B)` THEN

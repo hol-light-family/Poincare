@@ -1421,7 +1421,7 @@ let WAN_GWEAK_MOLL_CEQ = prove
   SUBGOAL_THEN
    `!j. 1 <= j /\ j <= dimindex(:N)
         ==> wan_lloc (:real^(N,1)finite_sum) ((K:num->real^(N,1)finite_sum->real^1) j)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[wan_wpd]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[wan_wpd]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(!i j. 1 <= i /\ i <= dimindex(:N) /\ 1 <= j /\ j <= dimindex(:N)
            ==> wan_lloc (:real^(N,1)finite_sum)
@@ -2710,7 +2710,7 @@ let WAN_PSTEP_GLIM = prove
            (w k i)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `wan_lloc (:real^(N,1)finite_sum) ((g:num->real^(N,1)finite_sum->real^1) i)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[wan_wpd]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[wan_wpd]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!j. 1 <= j /\ j <= dimindex(:N)
         ==> smooth_map_on (:real^(N,1)finite_sum) (\z. lift((a:real^(N,1)finite_sum->real^N^N) z$i$j)) /\
@@ -2826,8 +2826,8 @@ let WAN_COEFF_FACTS = prove
                    ==> wan_cc (\z. (b:real^(N,1)finite_sum->real^N) z$i)`))
       (ASSUME `1 <= i /\ i <= dimindex(:N)`))) THEN
     SIMP_TAC[];
-    ASM_MESON_TAC[WAN_CC_FACTS];
-    ASM_MESON_TAC[WAN_CC_FACTS];
+    ASM_SMT_TAC[WAN_CC_FACTS];
+    ASM_SMT_TAC[WAN_CC_FACTS];
     MP_TAC(ISPECL [`\i z. (b:real^(N,1)finite_sum->real^N) z$i`; `1..dimindex(:N)`]
                   WAN_FINITE_BOUND) THEN
     REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN ANTS_TAC THENL
@@ -3091,7 +3091,7 @@ let WAN_PSTEP = prove
         (ASSUME `!i. 1 <= i /\ i <= dimindex(:N)
                      ==> wan_cc (\z. (b:real^(N,1)finite_sum->real^N) z$i)`))
         (CONJ (ASSUME `1 <= i`) (ASSUME `i <= dimindex(:N)`))))) THEN
-    REWRITE_TAC[ETA_AX] THEN MESON_TAC[];
+    REWRITE_TAC[ETA_AX] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(\x. lift(wan_dpart k (c:real^(N,1)finite_sum->real) x))
@@ -3252,7 +3252,7 @@ let WAN_PSTEP = prove
     USE_THEN "LH" (fun th -> MP_TAC(MP (SPEC `j:num` th)
       (CONJ (ASSUME `1 <= j`) (ASSUME `j <= dimindex(:N)`)))) THEN
     DISCH_TAC THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[WAN_L2C_MEM];
+     [ASM_SMT_TAC[WAN_L2C_MEM];
       MATCH_MP_TAC WAN_WPD_LIMIT THEN
       EXISTS_TAC `D:num->real^(N,1)finite_sum->real^1` THEN
       ASM_REWRITE_TAC[] THEN USE_THEN "seq" (fun th -> REWRITE_TAC[th]);
@@ -3477,7 +3477,7 @@ let WAN_WPD_RESTRICT = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC WAN_FUNDAMENTAL_LEMMA THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC WAN_LLOC_SUBSET THEN EXISTS_TAC `(:real^M)` THEN
-      REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[wan_wpd];
+      REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[wan_wpd];
       ALL_TAC] THEN
     X_GEN_TAC `phi:real^M->real` THEN DISCH_TAC THEN
     FIRST_ASSUM(X_CHOOSE_THEN `kp:real^M->bool` STRIP_ASSUME_TAC o
@@ -3500,7 +3500,7 @@ let WAN_WPD_RESTRICT = prove
       SUBGOAL_THEN `wan_dpart l phi (x:real^M) = &0` (fun th -> REWRITE_TAC[th; VECTOR_MUL_LZERO]) THEN
       MATCH_MP_TAC WAN_TEST_DPART_ZERO THEN EXISTS_TAC `kp:real^M->bool` THEN
       ASM_REWRITE_TAC[] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[wan_test]; ASM SET_TAC[]];
+      CONJ_TAC THENL [ASM_SMT_TAC[wan_test]; ASM SET_TAC[]];
       REWRITE_TAC[INTEGRAL_0] THEN
       MATCH_ACCEPT_TAC(VECTOR_ARITH `vec 0 = --(x:real^N) ==> x = vec 0`)];
     ALL_TAC] THEN
@@ -3595,7 +3595,7 @@ let WAN_PSTEP_HD = prove
   DISCH_TAC THEN ASM_REWRITE_TAC[] THEN X_GEN_TAC `k:num` THEN STRIP_TAC THEN
   MATCH_MP_TAC WAN_PSTEP THEN
   MAP_EVERY EXISTS_TAC [`lam:real`; `g:num->real^(N,1)finite_sum->real^1`] THEN
-  ASM_SIMP_TAC[] THEN REPEAT STRIP_TAC THEN ASM_MESON_TAC[WAN_HD_LSPACE]);;
+  ASM_SIMP_TAC[] THEN REPEAT STRIP_TAC THEN ASM_SMT_TAC[WAN_HD_LSPACE]);;
 
 let WAN_PSTEP_BOOT = prove
  (`!lam (a:real^(N,1)finite_sum->real^N^N) (b:real^(N,1)finite_sum->real^N)
@@ -3698,15 +3698,15 @@ let WAN_PSTEP_BOOT = prove
   REPEAT CONJ_TAC THENL
    [X_GEN_TAC `z:real^(N,1)finite_sum` THEN DISCH_TAC THEN
     SUBGOAL_THEN `~((z:real^(N,1)finite_sum) IN k0)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[];
     REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `~((z:real^(N,1)finite_sum) IN k0)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[VECTOR_MUL_RZERO; VSUM_0; VECTOR_ADD_RID];
     REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `~((z:real^(N,1)finite_sum) IN k0)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[VECTOR_MUL_RZERO; VSUM_0; VECTOR_ADD_RID; VECTOR_ADD_LID; COND_ID] THEN
     USE_THEN "wd" (MP_TAC o SPECL [`k:num`; `i:num`]) THEN ASM_SIMP_TAC[];
     MATCH_MP_TAC WAN_HD_ADD THEN CONJ_TAC THENL

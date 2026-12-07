@@ -203,7 +203,7 @@ let MSY_CUT_REFLECT = prove
       ALL_TAC] THEN
     ASM_CASES_TAC `i:num = i0` THEN ASM_CASES_TAC `j:num = i0` THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN TRY DISCH_TAC THEN
-    REPEAT CONJ_TAC THEN ASM_MESON_TAC[];
+    REPEAT CONJ_TAC THEN ASM_SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`i:num`; `x:real^3`] THEN STRIP_TAC THEN REWRITE_TAC[] THEN
     COND_CASES_TAC THEN REWRITE_TAC[] THENL
      [FIRST_X_ASSUM SUBST_ALL_TAC THEN
@@ -306,7 +306,7 @@ let MSY_CUT_BASIC = prove
         MAP_EVERY X_GEN_TAC [`j:num`; `u:real^3`] THEN STRIP_TAC THEN
         ASM_CASES_TAC `j:num = i` THENL
          [FIRST_X_ASSUM SUBST_ALL_TAC THEN
-          SUBGOAL_THEN `(y:real^3) = u` (fun th -> ASM_MESON_TAC[th]) THEN
+          SUBGOAL_THEN `(y:real^3) = u` (fun th -> ASM_SMT_TAC[th]) THEN
           FIRST_X_ASSUM(MP_TAC o AP_TERM `e':A->real^3`) THEN
           SUBGOAL_THEN `(u:real^3) IN annulus (&1 / &2) (&2)` ASSUME_TAC THENL
            [ASM_REWRITE_TAC[annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC; ASM_SIMP_TAC[]];
@@ -497,11 +497,11 @@ let MSY_ZC = prove
         (X_CHOOSE_THEN `p:A` STRIP_ASSUME_TAC)) THEN
       SUBGOAL_THEN `(z:B) IN topspace topZ DIFF mfd_cut_cores J cp cm` ASSUME_TAC THENL
        [UNDISCH_TAC `IMAGE (ff:A->B) D SUBSET topspace topZ DIFF mfd_cut_cores J cp cm` THEN
-        REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `(y:real^3) IN annulus (&1) (&2)` ASSUME_TAC THENL
        [USE_THEN "oncollar" MATCH_MP_TAC THEN
-        EXISTS_TAC `(cp:num->real^3->B) j` THEN ASM_MESON_TAC[];
+        EXISTS_TAC `(cp:num->real^3->B) j` THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `(e:num->real^3->A) j y = p` ASSUME_TAC THENL
        [USE_THEN "ffinv" (MP_TAC o SPEC `(e:num->real^3->A) j y`) THEN
@@ -513,7 +513,7 @@ let MSY_ZC = prove
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN SUBST1_TAC] THEN
         USE_THEN "ffinv" (MP_TAC o SPEC `p:A`) THEN
         ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ALL_TAC] THEN
       ASM_CASES_TAC `j:num = i0` THENL
        [FIRST_X_ASSUM SUBST_ALL_TAC THEN
@@ -549,11 +549,11 @@ let MSY_ZC = prove
         (X_CHOOSE_THEN `p:A` STRIP_ASSUME_TAC)) THEN
       SUBGOAL_THEN `(z:B) IN topspace topZ DIFF mfd_cut_cores J cp cm` ASSUME_TAC THENL
        [UNDISCH_TAC `IMAGE (ff:A->B) D SUBSET topspace topZ DIFF mfd_cut_cores J cp cm` THEN
-        REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `(y:real^3) IN annulus (&1) (&2)` ASSUME_TAC THENL
        [USE_THEN "oncollar" MATCH_MP_TAC THEN
-        EXISTS_TAC `(cm:num->real^3->B) j` THEN ASM_MESON_TAC[];
+        EXISTS_TAC `(cm:num->real^3->B) j` THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       USE_THEN "inv" (fun th -> STRIP_ASSUME_TAC(MATCH_MP th
         (ASSUME `(y:real^3) IN annulus (&1) (&2)`))) THEN
@@ -568,7 +568,7 @@ let MSY_ZC = prove
         ASM_REWRITE_TAC[] THEN
         USE_THEN "ffinv" (MP_TAC o SPEC `p:A`) THEN
         ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `j:num` o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `D:A->bool`)) (concl th) &&
@@ -598,7 +598,7 @@ let MSY_ZC = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `connected_in topZ (Zc:B->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "Zc" THEN MATCH_MP_TAC CONNECTED_IN_UNION THEN
-    ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open_in topZ (Zc:B->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "Zc" THEN MATCH_MP_TAC OPEN_IN_UNION THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1012,7 +1012,7 @@ let MSY_NEW_DIFFEO = prove
      [UNDISCH_TAC `~((p:A) IN IMAGE (b:real^3->A) (ball(vec 0,&2)))` THEN
       ASM_REWRITE_TAC[] THEN DISJ2_TAC THEN DISJ1_TAC THEN
       MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_SPHERE_0];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     UNDISCH_TAC `~((p:A) IN IMAGE (b:real^3->A) (ball(vec 0,&2)))` THEN
     UNDISCH_TAC `IMAGE (b:real^3->A) (cball(vec 0,&1)) SUBSET IMAGE b (ball(vec 0,&2))` THEN
     SET_TAC[]];
@@ -1036,7 +1036,7 @@ let MSY_NEW_DIFFEO = prove
                            `(e:num->real^3->A) i x IN D`; `(D:A->bool) SUBSET Xo`] THEN
     EXPAND_TAC "Xo" THEN SET_TAC[];
     USE_THEN "ndisj" (MP_TAC o SPECL [`i0:num`; `i:num`]) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN
     DISCH_THEN(MP_TAC o SPEC `(e:num->real^3->A) i x`) THEN REWRITE_TAC[] THEN
     CONJ_TAC THENL
@@ -1081,7 +1081,7 @@ let MSY_NEW_DIFFEO = prove
       (CONJUNCTS_THEN2 STRIP_ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC)))) THEN
     SUBGOAL_THEN `(y:real^3) IN ball(vec 0,&2)` ASSUME_TAC THENL
      [REWRITE_TAC[IN_BALL_0] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    SUBGOAL_THEN `~(i0:num = j)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `~(i0:num = j)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "bdisj" (MP_TAC o SPECL [`i0:num`; `j:num`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
@@ -1296,7 +1296,7 @@ let MSY_NEW_CUT = prove
                         (J DELETE i0) e cp cm ff' gg'`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(Zc:B->bool) SUBSET topspace topZ` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CLOSED_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CLOSED_IN_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`topX:A topology`; `atlasX:((A->bool)#(A->real^3))->bool`;
                  `topZ:B topology`; `atlasZ:((B->bool)#(B->real^3))->bool`;
                  `J:num->bool`; `e:num->real^3->A`; `cp:num->real^3->B`;
@@ -1675,7 +1675,7 @@ let MSY_SYSTEM = prove
       mfd_cut_cap topX atlasX topZ atlasZ J e cp cm ff gg /\
       rfs_components_s3 topZ atlasZ
       ==> rfs_components_s3 topX atlasX`
-  (fun th -> MESON_TAC[th]) THEN
+  (fun th -> SMT_TAC[th]) THEN
   MATCH_MP_TAC num_WF THEN X_GEN_TAC `n:num` THEN DISCH_THEN(LABEL_TAC "ih") THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `FINITE(J:num->bool)` ASSUME_TAC THENL

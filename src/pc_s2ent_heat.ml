@@ -223,7 +223,7 @@ let S2E_CURVE_BOUND = prove
     ALL_TAC] THEN
   X_GEN_TAC `t:real` THEN DISCH_TAC THEN BETA_TAC THEN
   SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_C1_CURVE_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(gamma:real->A) t`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -559,7 +559,7 @@ let S2E_ST_LGINNER_SMOOTH = prove
                                    (\z. drop(PP(pastecart (fstcart p) z))) (sndcart p)))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(W:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
   EXISTS_TAC `\p. lift(sum(1..dimindex(:N)) (\i. drop(vsum(1..dimindex(:N)) (\j.
                  lift(matrix_inv((G:real^N->real^N^N)(sndcart p))$i$j *
@@ -2246,7 +2246,7 @@ let S2E_MFD_SMOOTH_SUB = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[mfd_smooth; o_DEF; LIFT_SUB] THEN STRIP_TAC THEN
   X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_SUB_OPEN THEN ASM_SIMP_TAC[] THEN
-  ASM_MESON_TAC[MFDM_CHART]);;
+  ASM_SMT_TAC[MFDM_CHART]);;
 
 (* One step: with an approximate potential u, |Lap u - (R - r)| <= e,      *)
 (*   int (R - r)^2 <= int |grad R|^2 / R + e^2 vol.                          *)

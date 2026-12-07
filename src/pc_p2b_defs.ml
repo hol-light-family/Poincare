@@ -1474,7 +1474,7 @@ let P2B_COR_9_95_FROM_PARTS = prove
   SUBGOAL_THEN `(xl:B) IN topspace top` ASSUME_TAC THENL
    [UNDISCH_TAC `p3_flow_limit (\n. rfs_view ((hs:num->(A)rfs_history) n)) x t Q
                    (top:B topology,atlas) g xl (&1)` THEN
-    REWRITE_TAC[p3_flow_limit] THEN MESON_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[p3_flow_limit] THEN SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `p2b_ksep (top:B topology) atlas` ASSUME_TAC THENL
    [REWRITE_TAC[p2b_ksep] THEN CONJ_TAC THENL
      [REMOVE_THEN "sep" MATCH_MP_TAC THEN
@@ -1494,8 +1494,8 @@ let P2B_COR_9_95_FROM_PARTS = prove
   ASSUME_TAC THENL
    [REMOVE_THEN "mono" MATCH_MP_TAC THEN EXISTS_TAC `C94:real` THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[P2B_KVIEW_SLICE0] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[P2B_KSOL_SLICE0]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[P2B_KSOL_SLICE0]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[P2B_KSOL_SLICE0]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[P2B_KSOL_SLICE0]; ALL_TAC] THEN
     REMOVE_THEN "c94" MATCH_MP_TAC THEN EXISTS_TAC `kappa:real` THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
@@ -1565,7 +1565,7 @@ let P2B_COR_9_95_VIEW_FROM_PARTS = prove
    [UNDISCH_TAC `p3_flow_limit (V:num->(real->A topology)#
                      (real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) x t Q
                    (top:B topology,atlas) g xl (&1)` THEN
-    REWRITE_TAC[p3_flow_limit] THEN MESON_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[p3_flow_limit] THEN SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `p2b_ksep (top:B topology) atlas` ASSUME_TAC THENL
    [REWRITE_TAC[p2b_ksep] THEN CONJ_TAC THENL
      [REMOVE_THEN "sep" MATCH_MP_TAC THEN

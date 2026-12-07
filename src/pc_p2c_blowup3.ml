@@ -36,7 +36,7 @@ let P2BU_UPTO_SCALAR_LE_LEFT = prove
      ==> mfd_scalar atlas (g b) x <= c0`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `c = chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A)` THEN STRIP_TAC THEN
@@ -394,7 +394,7 @@ let P2BU_FLOW_FROM_RBU_ALL = prove
     (CONJUNCTS_THEN2 (LABEL_TAC "upto") (LABEL_TAC "join")))))))))))) THEN
   SUBGOAL_THEN `!n:num. n <= sub2 n` (LABEL_TAC "ge") THENL
    [MP_TAC(ISPEC `sub2:num->num` MONOTONE_BIGGER) THEN REWRITE_TAC[GSYM p3_subseq] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top':B topology) (atlas':((B->bool)#(B->real^3))->bool)`
   ASSUME_TAC THENL

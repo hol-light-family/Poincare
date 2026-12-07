@@ -186,7 +186,7 @@ let RFA_STD_FORWARD_R = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `s < &1` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric (open_set_atlas (:real^3)) (g0:real^3->real^3^3)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   ABBREV_TAC `V = rfs_flow_view (euclidean,open_set_atlas (:real^3))
                                 {s | &0 <= s /\ s < &1} (G:real->real^3->real^3^3)` THEN
   SUBGOAL_THEN `p2c_regular_view (V:(real->(real^3)topology)#
@@ -320,7 +320,7 @@ let RFA_STD_NONNEG = prove
   ASM_CASES_TAC `t = &0` THENL
    [MP_TAC(ISPECL [`g0:real^3->real^3^3`; `G:real->real^3->real^3^3`] RFA_STD_BASICS) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[p3_std_initial];
+    ASM_SMT_TAC[p3_std_initial];
     ALL_TAC] THEN
   UNDISCH_TAC `P2_THM_12_5_STATEMENT` THEN REWRITE_TAC[P2_THM_12_5_STATEMENT] THEN
   DISCH_THEN(MP_TAC o SPECL [`g0:real^3->real^3^3`; `A0:real`]) THEN
@@ -437,7 +437,7 @@ let RFA_STD_SHORT_RMD = prove
       REWRITE_TAC[P2CN_OPEN_UNIV_CONV] THEN
       SUBGOAL_THEN `j = 0 \/ j = 1 \/ j = 2` MP_TAC THENL
        [ASM_ARITH_TAC; ALL_TAC] THEN
-      STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_LE_TRANS]];
+      STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_LE_TRANS]];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPECL [`l:num`; `t:real`; `z:real^3`]) THEN
   REWRITE_TAC[P2CN_OPEN_UNIV_CONV] THEN ANTS_TAC THENL
@@ -648,7 +648,7 @@ let RFA_STD_LATE_RMD = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_UNIV; REAL_ARITH `t - (t - Dt) = Dt`] THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC P2CF_RFO_UPTO THEN MAP_EVERY EXISTS_TAC [`&0`; `&1`] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_from]; ASM_REAL_ARITH_TAC];
+      CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_from]; ASM_REAL_ARITH_TAC];
       MATCH_MP_TAC CMPZ_COMPLETE_CLOSURE_COMPACT THEN ASM_REWRITE_TAC[IN_UNIV] THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `t:real` o check (fun th -> is_forall(concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "mfd_complete")) (concl th)))

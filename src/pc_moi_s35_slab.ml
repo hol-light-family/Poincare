@@ -353,9 +353,9 @@ let MOI_S5S_TRAP_INJ = prove
   REWRITE_TAC[PASTECART_INJ] THEN
   MP_TAC(ISPECL [`p1:real^3`; `w:real^3`; `alpha:real`; `x:real^3`] MOI_S5S_MU_SEG) THEN
   MP_TAC(ISPECL [`p1:real^3`; `w:real^3`; `alpha:real`; `x':real^3`] MOI_S5S_MU_SEG) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "x'e"))) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "xe"))) THEN
   SUBGOAL_THEN `moi_s5s_mu p1 w alpha (x:real^3) = moi_s5s_mu p1 w alpha x'`
   ASSUME_TAC THENL
@@ -1595,7 +1595,7 @@ let MOI_S5S_PIECE_TRI = prove
       USE_THEN "slice" (fun th -> REWRITE_TAC[GSYM th]) THEN REWRITE_TAC[IN_ELIM_THM];
       ALL_TAC] THEN
     MATCH_MP_TAC MOI_S5S_F_EQ THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [REWRITE_TAC[IN_UNIONS] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [REWRITE_TAC[IN_UNIONS] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[moi_s5s_cand] THEN DISJ1_TAC THEN EXISTS_TAC `t:real^3->bool` THEN
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -1667,7 +1667,7 @@ let MOI_S5S_PIECE_TRI = prove
     USE_THEN "feq" (fun th -> REWRITE_TAC[MATCH_MP th
       (REWRITE_RULE[GSYM PASTECART_IN_PCROSS] (CONJ
         (ASSUME `(x:real^3) IN segment[moi_s5s_pt bp b1 c,moi_s5s_pt bp b2 c]`)
-        (MESON[ENDS_IN_INTERVAL; INTERVAL_NE_EMPTY_1; DROP_VEC; REAL_POS]
+        (SMT[ENDS_IN_INTERVAL; INTERVAL_NE_EMPTY_1; DROP_VEC; REAL_POS]
           `vec 0 IN interval[vec 0:real^1,vec 1]`)))]) THEN
     USE_THEN "bot" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
@@ -1782,7 +1782,7 @@ let MOI_S5S_PIECE_EDGE = prove
       ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     USE_THEN "feq" (fun th -> REWRITE_TAC[MATCH_MP th
-      (MESON[ENDS_IN_INTERVAL; INTERVAL_NE_EMPTY_1; DROP_VEC; REAL_POS]
+      (SMT[ENDS_IN_INTERVAL; INTERVAL_NE_EMPTY_1; DROP_VEC; REAL_POS]
         `vec 0 IN interval[vec 0:real^1,vec 1]`)]) THEN
     REWRITE_TAC[DROP_VEC; REAL_MUL_LZERO; REAL_ADD_RID]]);;
 
@@ -1887,7 +1887,7 @@ let MOI_S5S_INF_INJ = prove
     MP_TAC(ISPECL [`k:(real^3->bool)->bool`; `c:real`; `d:real`; `t':real^3->bool`;
                    `y:real^3`] MOI_S5S_CLASSIFY) THEN
     ANTS_TAC THENL
-     [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET];
+     [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET];
       ALL_TAC] THEN
     STRIP_TAC THENL [ASM_MESON_TAC[MOI_S5S_SEG_DIM]; ALL_TAC] THEN
     MP_TAC(ISPECL [`k:(real^3->bool)->bool`; `c:real`; `d:real`; `t':real^3->bool`]
@@ -1902,16 +1902,16 @@ let MOI_S5S_INF_INJ = prove
                    `FST(SND(moi_s5s_dat k c d (t':real^3->bool)))`;
                    `SND(SND(moi_s5s_dat k c d (t':real^3->bool)))`] MOI_S5S_TRI_TRAP) THEN
     ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(MATCH_MP_TAC o el 4 o CONJUNCTS) THEN ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+    DISCH_THEN(MATCH_MP_TAC o el 4 o CONJUNCTS) THEN ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     MP_TAC(ISPECL [`k:(real^3->bool)->bool`; `segment[a:real^3,b]`;
                    `segment[a':real^3,b']`; `y:real^3`] MOI_S5S_RELINT_UNIQ) THEN
     ASM_REWRITE_TAC[SEGMENT_EQ] THEN
     REWRITE_TAC[SET_RULE `{a:real^3,b} = {c,d} <=> a = c /\ b = d \/ a = d /\ b = c`] THEN
     ONCE_REWRITE_TAC[PASTECART_EQ] THEN ASM_REWRITE_TAC[] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC MOI_S5S_PT_SYM THEN ASM_MESON_TAC[]]);;
+    MATCH_MP_TAC MOI_S5S_PT_SYM THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The main theorem SLAB_PRODUCT.                                             *)

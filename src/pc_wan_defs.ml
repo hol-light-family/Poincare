@@ -782,11 +782,11 @@ let WAN_ELL_SEMI_IMP_P2B_WREG = prove
    [`G:real^3->real^3^3`; `V:real^3->real`; `Fr:real^3->real->real`;
     `(s:real^3->bool) PCROSS (:real^1)`] THEN
   SUBGOAL_THEN `open(s:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ASM_REWRITE_TAC[DIMINDEX_3; LE_REFL] THEN
   ASM_SIMP_TAC[OPEN_PCROSS; OPEN_UNIV; PASTECART_IN_PCROSS; IN_UNIV] THEN
   REWRITE_TAC[wan_loclip] THEN REPEAT STRIP_TAC THEN
-  EXISTS_TAC `L:real` THEN ASM_MESON_TAC[SUBSET]);;
+  EXISTS_TAC `L:real` THEN ASM_SMT_TAC[SUBSET]);;
 
 let WAN_TEST_BUMP = prove
  (`!(s:real^N->bool) x0.
@@ -843,7 +843,7 @@ let WAN_HVD_FRECHET_COMPOSE = prove
         ==> ((g o f) has_vector_derivative g' f') (at x)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[has_vector_derivative] THEN STRIP_TAC THEN
   SUBGOAL_THEN `linear(g':real^M->real^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   MP_TAC(ISPECL [`f:real^1->real^M`; `g:real^M->real^N`;
                  `\h:real^1. drop h % (f':real^M)`; `g':real^M->real^N`;
                  `x:real^1`] DIFF_CHAIN_AT) THEN
@@ -1097,7 +1097,7 @@ let WAN_NT_INTEGRAL_PARTIAL = prove
         MAP_EVERY EXISTS_TAC [`(\y:real^M. vec 0:real^N)`; `e:real`] THEN
         ASM_REWRITE_TAC[HAS_DERIVATIVE_CONST] THEN X_GEN_TAC `y:real^M` THEN
         DISCH_TAC THEN CONV_TAC SYM_CONV THEN REWRITE_TAC[] THEN
-        ASM_MESON_TAC[DIST_SYM]];
+        ASM_SMT_TAC[DIST_SYM]];
       REWRITE_TAC[COND_RATOR] THEN
       MATCH_MP_TAC WAN_NT_ZERO_EXTENSION_CONTINUOUS THEN
       EXISTS_TAC `k:real^M->bool` THEN ASM_SIMP_TAC[]];
@@ -1248,7 +1248,7 @@ let WAN_TEST_IBP = prove
   STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[FUN_EQ_THM] THEN CONJ_TAC THEN X_GEN_TAC `x:real^N` THEN
     COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN CONV_TAC SYM_CONV THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `(a:real^N->real^1) integrable_on s /\ (b:real^N->real^1) integrable_on s /\
                 integral s a = integral (:real^N) a /\ integral s b = integral (:real^N) b`
@@ -1406,7 +1406,7 @@ let WAN_PWEAK_TEETH = prove
    `smooth_map_on (:real^(N,1)finite_sum) (\x. lift(phi x)) /\
     ?k. compact k /\ k SUBSET interval(vec 0:real^(N,1)finite_sum,vec 1) /\
         !x. ~(x IN k) ==> phi x = &0`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[wan_test]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[wan_test]; ALL_TAC] THEN
   SUBGOAL_THEN `wan_test (:real^(N,1)finite_sum) phi` ASSUME_TAC THENL
    [REWRITE_TAC[wan_test] THEN ASM_REWRITE_TAC[] THEN
     EXISTS_TAC `k:real^(N,1)finite_sum->bool` THEN ASM_REWRITE_TAC[SUBSET_UNIV];
@@ -1460,5 +1460,5 @@ let WAN_PWEAK_TEETH = prove
   SUBGOAL_THEN `(inv(&2) % vec 1:real^(N,1)finite_sum) IN interval[vec 0,vec 1]` ASSUME_TAC THENL
    [REWRITE_TAC[IN_INTERVAL; VECTOR_MUL_COMPONENT; VEC_COMPONENT] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
-  ASM_MESON_TAC[REAL_ARITH `~(&1 = &0)`]);;
+  ASM_SMT_TAC[REAL_ARITH `~(&1 = &0)`]);;
 

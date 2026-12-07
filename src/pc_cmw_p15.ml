@@ -369,7 +369,7 @@ let CMW_P4_SWEEPOUT_EQ = prove
         (!y t. y IN sphere(vec 0,&1) /\ t IN real_interval[&0,&1] ==> s1 y t = s2 y t) /\
         p4_sweepout (top,atlas:((A->bool)#(A->real^N))->bool) s1
         ==> p4_sweepout (top,atlas) s2`
-  (fun th -> MESON_TAC[th]) THEN
+  (fun th -> SMT_TAC[th]) THEN
   REPEAT GEN_TAC THEN REWRITE_TAC[p4_sweepout] THEN STRIP_TAC THEN REPEAT CONJ_TAC THENL
    [SUBGOAL_THEN `(\(y,t). (s2:real^3->real->A) y t) = (\p. s2 (FST p) (SND p))`
     SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; FORALL_PAIR_THM]; ALL_TAC] THEN
@@ -383,7 +383,7 @@ let CMW_P4_SWEEPOUT_EQ = prove
     SUBGOAL_THEN `&0 IN real_interval[&0,&1] /\ &1 IN real_interval[&0,&1]`
     STRIP_ASSUME_TAC THENL
      [REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
     SUBGOAL_THEN
      `!x:real^(3,1)finite_sum.
@@ -402,7 +402,7 @@ let CMW_P4_SWEEPOUT_EQ = prove
       {x | ~(fstcart x = vec 0) /\ drop(sndcart x) IN real_interval[&0,&1] /\
            s1 (inv(norm(fstcart x)) % fstcart x) (drop(sndcart x)) IN FST c}`
     SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC P4_C1_EQ_WITHIN THEN
     EXISTS_TAC `\x:real^(3,1)finite_sum.
                   SND (c:(A->bool)#(A->real^N))
@@ -527,7 +527,7 @@ let CMW_P15_W0 = prove
   USE_THEN "emb" (STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_emb]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_target]) THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `f:A->real^K`;
                  `sigma:real^3->real->A`; `U:A->bool`] CMW_EMB_SELF) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "self") ASSUME_TAC) THEN
@@ -546,12 +546,12 @@ let CMW_P15_W0 = prove
                      `sigma:real^3->real->A`;
                      `\y t. mfd_emb_inv top (f:A->real^K) (f((sigma:real^3->real->A) y t))`]
                     CMW_P4_SWEEPOUT_EQ) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; ASM_MESON_TAC[]]];
+      ANTS_TAC THENL [ASM_SMT_TAC[]; ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
     UNDISCH_TAC `p4_sweepout (top,atlas:((A->bool)#(A->real^3))->bool) sigma` THEN
-    REWRITE_TAC[p4_sweepout] THEN MESON_TAC[];
+    REWRITE_TAC[p4_sweepout] THEN SMT_TAC[];
     X_GEN_TAC `t:real` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                    `f:A->real^K`; `G:real^K->real^K^K`; `d:real`; `g:A->real^3^3`;
@@ -561,7 +561,7 @@ let CMW_P15_W0 = prove
      [REPEAT STRIP_TAC THEN MATCH_MP_TAC FUN_IN_IMAGE THEN ASM SET_TAC[];
       ALL_TAC] THEN
     DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT1 o CONJUNCT2) THEN
-    MATCH_MP_TAC CMW_P4_AREA_SPHERE_EQ THEN ASM_MESON_TAC[]]);;
+    MATCH_MP_TAC CMW_P4_AREA_SPHERE_EQ THEN ASM_SMT_TAC[]]);;
 
 
 (* ========================================================================= *)
@@ -1202,7 +1202,7 @@ let CMW_S2_CHANGE = prove
    [MAP_EVERY X_GEN_TAC [`z1:real^3`; `z2:real^3`] THEN
     USE_THEN "ins" (fun th -> REWRITE_TAC[th]) THEN STRIP_TAC THEN
     SUBGOAL_THEN `norm(z1:real^3) = norm(z2:real^3)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(h:real^3->real^3)(inv(norm z1) % z1) = h(inv(norm z2) % z2)`
     ASSUME_TAC THENL
      [UNDISCH_TAC `norm(z1:real^3) % wan_rext (h:real^3->real^3) z1 =
@@ -1235,7 +1235,7 @@ let CMW_S2_CHANGE = prove
         GEN_REWRITE_RULE I [EXISTS_UNIQUE_THM]) THEN
       EXISTS_TAC `norm(w:real^3) % y:real^3` THEN
       SUBGOAL_THEN `norm(y:real^3) = &1` ASSUME_TAC THENL
-       [ASM_MESON_TAC[IN_SPHERE_0]; ALL_TAC] THEN
+       [ASM_SMT_TAC[IN_SPHERE_0]; ALL_TAC] THEN
       SUBGOAL_THEN `&0 < norm(w:real^3)` ASSUME_TAC THENL
        [ASM_REWRITE_TAC[NORM_POS_LT]; ALL_TAC] THEN
       SUBGOAL_THEN `norm(norm(w:real^3) % y:real^3) = norm w` ASSUME_TAC THENL
@@ -3521,7 +3521,7 @@ let CMW_P15 = prove
   UNDISCH_TAC `cm_emb (top,atlas:((A->bool)#(A->real^3))->bool) g (f:A->real^K) G d` THEN
   DISCH_THEN(fun th -> ASSUME_TAC th THEN STRIP_ASSUME_TAC(REWRITE_RULE[cm_emb] th)) THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `S = IMAGE (f:A->real^K) (topspace top)` THEN
   SUBGOAL_THEN `IMAGE (f:A->real^K) U SUBSET S` ASSUME_TAC THENL
    [EXPAND_TAC "S" THEN ASM SET_TAC[]; ALL_TAC] THEN

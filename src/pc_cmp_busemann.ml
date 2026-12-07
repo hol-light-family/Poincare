@@ -476,7 +476,7 @@ let CMPB_SEMICONVEX = prove
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `p:A` THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   SUBGOAL_THEN `!s. mfd_tnorm (g:A->real^N^N) ((sigma:real->A) s) (mfd_vel atlas sigma s) = &1`
   ASSUME_TAC THENL
@@ -508,15 +508,15 @@ let CMPB_SEMICONVEX = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(gamma:real->A)(&0)`; `(sigma:real->A) a`; `(sigma:real->A) s`]
       MFD_DIST_TRIANGLE) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; DISCH_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; DISCH_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(gamma:real->A)(&0)`; `(sigma:real->A) s`; `(gamma:real->A) Tm`]
       MFD_DIST_TRIANGLE) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[MFD_JOINABLE_SYM];
+       [ASM_SMT_TAC[MFD_JOINABLE_SYM];
         MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `(gamma:real->A)(&0)` THEN
-        ASM_MESON_TAC[MFD_JOINABLE_SYM]];
+        ASM_SMT_TAC[MFD_JOINABLE_SYM]];
       DISCH_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(gamma:real->A)(&0)`; `(sigma:real->A) a`] MFD_DIST_SYM) THEN
@@ -825,7 +825,7 @@ let CMPB_DIR_SUBSEQ = prove
   MAP_EVERY X_GEN_TAC [`r:real`; `d:real`] THEN DISCH_TAC THEN
   ABBREV_TAC `y0 = mfd_exp (top,atlas) (g:A->real^N^N) x (r % ((E:real^N^N) ** (l:real^N)))` THEN
   SUBGOAL_THEN `(y0:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `h = \w. mfd_dist (top,atlas) (g:A->real^N^N) (y0:A)
                         (mfd_exp (top,atlas) g x (r % ((E:real^N^N) ** (w:real^N))))` THEN
   SUBGOAL_THEN `continuous_map (euclidean,euclideanreal) (h:real^N->real)` ASSUME_TAC THENL
@@ -901,7 +901,7 @@ let CMPB_ASYM_LIMIT = prove
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool)
                   ((sigma:real->A) r) ((gamma:real->A)(&0))` ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `x:A` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `x:A`; `(sigma:real->A) r`] CMPB_LIPSCHITZ) THEN
@@ -953,7 +953,7 @@ let CMPB_ASYM_LIMIT = prove
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool)
                   ((sigma:real->A) r) (y:A)` ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `(gamma:real->A)(&0)` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `y:A`] CMPB_SUP) THEN
@@ -1001,7 +1001,7 @@ let CMPB_ASYMPTOTE = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(gamma:real->A)(&0)`; `x:A`;
                    `(gamma:real->A)(&n + D0 + &1)`] MFD_DIST_TRIANGLE) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(gamma:real->A)(&0)`; `x:A`] MFD_DIST_SYM) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
@@ -1153,7 +1153,7 @@ let CMPB_OPPOSITE_SUM = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `(gamma1:real->A) T1`; `x:A`; `(gamma2:real->A) T2`]
     MFD_DIST_TRIANGLE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `(gamma1:real->A) T1`; `x:A`] MFD_DIST_SYM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN

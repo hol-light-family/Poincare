@@ -601,10 +601,10 @@ let P3E_NFAM_GLUE = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MFD_PARAM_RESTRICT THEN
     EXISTS_TAC `D2:real^3->bool` THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[diffeomorphism_on];
+    ASM_SMT_TAC[diffeomorphism_on];
     DISCH_THEN(SUBST1_TAC o SYM)] THEN
   MATCH_MP_TAC P2CV_RFS_PULLBACK_LOCAL THEN EXISTS_TAC `D:real^3->bool` THEN
-  ASM_REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[diffeomorphism_on]);;
+  ASM_REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[diffeomorphism_on]);;
 
 let P3E_NFAM_JETS = prove
  (`!(P:real->real^3->real^3^3) FF D t0 dd ep.
@@ -765,10 +765,10 @@ let P3E_GDATA_FROM_HISTORY = prove
    [MAP_EVERY EXPAND_TAC ["D"; "D'"] THEN
     MP_TAC(SPEC `beta * eps` P3E_UNIT_SPHERE_NECK_DOM) THEN
     MP_TAC(SPEC `beta * eps / &2` P3E_UNIT_SPHERE_NECK_DOM) THEN
-    ASM_REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(psi:real^3->real^3) yx = z` ASSUME_TAC THENL
-   [USE_THEN "UNQ" MATCH_MP_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [USE_THEN "UNQ" MATCH_MP_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   (* the coordinate flow of P *)
   MP_TAC(ISPECL [`hs:(A)rfs_history`; `beta * eps`; `x:A`; `t:real`; `t0:real`;
                  `e:real^3->A`] P3E_EVNECK_COORD) THEN

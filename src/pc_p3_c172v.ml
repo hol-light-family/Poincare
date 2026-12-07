@@ -458,7 +458,7 @@ let P3H_STATIC_PERSIST3 = prove
                    `Y:A->bool`] APX_CAP_CORE) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `open_in top (U:A->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_cap]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_cap]; ALL_TAC] THEN
     USE_THEN "cap" (MP_TAC o SPECL [`C:real`; `eps:real`; `top:A topology`;
       `atlas:((A->bool)#(A->real^3))->bool`; `(g:real->A->real^3^3) ts`; `x:A`;
       `U:A->bool`; `Y:A->bool`]) THEN
@@ -476,7 +476,7 @@ let P3H_STATIC_PERSIST3 = prove
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `eta:real` STRIP_ASSUME_TAC) THEN
     MAP_EVERY EXISTS_TAC [`Y:A->bool`; `eta:real`] THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[P2B_CAP_CORE_SUBSET]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[P2B_CAP_CORE_SUBSET]; ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`s:real`; `y:A`] THEN STRIP_TAC THEN
     EXISTS_TAC `Y:A->bool` THEN ASM_REWRITE_TAC[] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -488,10 +488,10 @@ let P3H_STATIC_PERSIST3 = prove
     SUBGOAL_THEN `open_in top (U:A->bool)` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `U:A->bool`]
                     P3H_MFD_COMPONENT_OPEN) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[rfs_c_component]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[rfs_c_component]; SIMP_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `(U:A->bool) IN connected_components_of top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_c_component]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_c_component]; ALL_TAC] THEN
     USE_THEN "ccomp" (MP_TAC o SPECL [`C:real`; `top:A topology`;
       `atlas:((A->bool)#(A->real^3))->bool`; `(g:real->A->real^3^3) ts`; `x:A`;
       `U:A->bool`]) THEN
@@ -518,10 +518,10 @@ let P3H_STATIC_PERSIST3 = prove
     SUBGOAL_THEN `open_in top (U:A->bool)` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `U:A->bool`]
                     P3H_MFD_COMPONENT_OPEN) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[rfs_round_component]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[rfs_round_component]; SIMP_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `(U:A->bool) IN connected_components_of top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_round_component]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_round_component]; ALL_TAC] THEN
     USE_THEN "round" (MP_TAC o SPECL [`eps:real`; `top:A topology`;
       `atlas:((A->bool)#(A->real^3))->bool`; `(g:real->A->real^3^3) ts`; `x:A`;
       `U:A->bool`]) THEN
@@ -753,7 +753,7 @@ let P3H_GOOD_BOX_V = prove
   DISCH_THEN(MP_TAC o SPEC `IMAGE (N:A->A->bool) (topspace(hs_top (hs:(A)rfs_history) k))` o
              CONJUNCT2) THEN
   ANTS_TAC THENL
-   [REWRITE_TAC[FORALL_IN_IMAGE; SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[FORALL_IN_IMAGE; SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[GSYM CONJ_ASSOC] THEN ONCE_REWRITE_TAC[TAUT `a /\ b /\ c <=> (a /\ b) /\ c`] THEN
   REWRITE_TAC[FINITE_SUBSET_IMAGE] THEN
@@ -774,7 +774,7 @@ let P3H_GOOD_BOX_V = prove
     REWRITE_TAC[IN_INSERT; IN_IMAGE] THEN STRIP_TAC THENL
      [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     SUBGOAL_THEN `(x:A) IN topspace(hs_top (hs:(A)rfs_history) k)` ASSUME_TAC THENL
-     [ASM SET_TAC[]; ASM_MESON_TAC[]];
+     [ASM SET_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   EXISTS_TAC `dd:real` THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN REWRITE_TAC[p3h_badv; NOT_EXISTS_THM] THEN
@@ -832,16 +832,16 @@ let P3H_FIRST_BAD_TIME_V = prove
   ABBREV_TAC `B = {t | p3h_badv (hs:(A)rfs_history) C eps rp t}` THEN
   SUBGOAL_THEN `~(B:real->bool = {}) /\ (!t. t IN B ==> T0 <= t)` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "B" THEN REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_MESON_TAC[REAL_NOT_LT]];
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_SMT_TAC[REAL_NOT_LT]];
     ALL_TAC] THEN
   MP_TAC(ISPEC `B:real->bool` INF) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `ts = inf (B:real->bool)` THEN STRIP_TAC THEN
   SUBGOAL_THEN `T0 <= ts /\ ts < rfs_horizon (hs:(A)rfs_history)` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC `t0:real` THEN CONJ_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN EXPAND_TAC "B" THEN ASM_REWRITE_TAC[IN_ELIM_THM];
-      ASM_MESON_TAC[P3H_BADV_LIVE]];
+      ASM_SMT_TAC[P3H_BADV_LIVE]];
     ALL_TAC] THEN
   SUBGOAL_THEN `p3_canonv_assumption (rfs_trunc (rfs_view (hs:(A)rfs_history)) ts)
                   C eps rp` ASSUME_TAC THENL
@@ -1068,7 +1068,7 @@ let P3H_LEMMA_17_2_FROM_D_V = prove
     can (find_term (fun t -> is_const t && fst(dest_const t) = "p3_step_hyp")) (concl th) &&
     not (is_forall (concl th)))) THEN STRIP_TAC THEN
   SUBGOAL_THEN `rfs_history_ok (hs:(A)rfs_history)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_struct]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_struct]; ALL_TAC] THEN
   SUBGOAL_THEN `p2c_regular_view (rfs_view (hs:(A)rfs_history))` ASSUME_TAC THENL
    [USE_THEN "reg" (MP_TAC o REWRITE_RULE[P2C_HISTORY_REGULAR_STATEMENT]) THEN
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];

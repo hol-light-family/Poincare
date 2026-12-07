@@ -113,11 +113,11 @@ let P3X_EVENT_RETAINED = prove
     MATCH_MP_TAC MFD_DIFFEO_SYM THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo];
+   [ASM_SMT_TAC[mfd_diffeo];
     MATCH_MP_TAC SUBSET_TRANS THEN
     EXISTS_TAC `topspace (subtopology (ev_ztop ev) Z) INTER topspace topX:A->bool` THEN
     ASM_REWRITE_TAC[SUBSET_INTER] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     UNDISCH_TAC
      `mfd_diffeo (subtopology (ev_ztop ev) Z) (restrict_atlas (ev_zatlas ev) Z) W
                  topX (atlasX:((A->bool)#(A->real^3))->bool) W (\x:A. x) (\x. x)` THEN
@@ -224,7 +224,7 @@ let P3X_EXPOSED_POINT = prove
    [REWRITE_TAC[ARITH_RULE `1 <= k <=> ~(k = 0)`] THEN DISCH_TAC THEN
     UNDISCH_TAC `hs_time (hs:(A)rfs_history) k = T1` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `hs_time (hs:(A)rfs_history) 0 = &0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ASM_REAL_ARITH_TAC];
+     [ASM_SMT_TAC[rfs_history_ok]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`k:num`] THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
@@ -233,11 +233,11 @@ let P3X_EXPOSED_POINT = prove
    `rfs_event_ok (hs_top hs (k - 1),hs_atlas hs (k - 1)) (hs_metric hs (k - 1))
                  (hs_time hs k) (hs_top hs k,hs_atlas hs k) (hs_metric hs k)
                  (hs_event (hs:(A)rfs_history) k)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
   SUBGOAL_THEN `k - 1 <= hs_count (hs:(A)rfs_history) /\ (k - 1) + 1 = k` STRIP_ASSUME_TAC
   THENL [ASM_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (hs_top hs (k - 1)) (hs_atlas (hs:(A)rfs_history) (k - 1))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
   SUBGOAL_THEN `(W:A->bool) SUBSET topspace(hs_top (hs:(A)rfs_history) (k - 1))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC P3X_CAPFREE_RETAINED THEN
@@ -261,7 +261,7 @@ let P3X_EXPOSED_POINT = prove
   USE_THEN "contra" (MP_TAC o SPEC `hs_time (hs:(A)rfs_history) (k - 1)`) THEN
   REWRITE_TAC[] THEN CONJ_TAC THENL
    [SUBGOAL_THEN `hs_time (hs:(A)rfs_history) (k - 1) < hs_time hs ((k - 1) + 1)` MP_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   X_GEN_TAC `s:real` THEN STRIP_TAC THEN ASM_CASES_TAC `s:real = T1` THENL
    [FIRST_X_ASSUM SUBST_ALL_TAC THEN

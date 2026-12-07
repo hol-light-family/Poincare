@@ -1025,7 +1025,7 @@ let STDCAP_NONCOLL_BALL = prove
   DISCH_THEN(X_CHOOSE_THEN `v:real^3` STRIP_ASSUME_TAC) THEN
   MP_TAC(SPECL [`g:real^3->real^3^3`; `y:real^3`; `r:real`; `v:real^3`; `rho1:real`]
                STDCAP_BALL_CROSS) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[IN_BALL_0]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[IN_BALL_0]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `w:real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `?y1. y1 IN sphere(vec 0,&1) /\ (e':real^3->real^3) y1 = w`
   STRIP_ASSUME_TAC THENL
@@ -1035,11 +1035,11 @@ let STDCAP_NONCOLL_BALL = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(y1:real^3) IN rfs_neck_dom eps /\ apx_sval y1 = &0` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[APX_UNIT_SPHERE_NECK_DOM; SUBSET];
-      MATCH_MP_TAC APX_SVAL_UNIT THEN ASM_MESON_TAC[IN_SPHERE_0]];
+     [ASM_SMT_TAC[APX_UNIT_SPHERE_NECK_DOM; SUBSET];
+      MATCH_MP_TAC APX_SVAL_UNIT THEN ASM_SMT_TAC[IN_SPHERE_0]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < mfd_scalar (open_set_atlas (:real^3)) g z'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `h = inv(sqrt(mfd_scalar (open_set_atlas (:real^3)) g z'))` THEN
   SUBGOAL_THEN `&0 < h` ASSUME_TAC THENL
    [EXPAND_TAC "h" THEN MATCH_MP_TAC REAL_LT_INV THEN ASM_SIMP_TAC[SQRT_POS_LT];
@@ -1086,13 +1086,13 @@ let STDCAP_NONCOLL_BALL = prove
     STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `(w:real^3) IN S` THEN UNDISCH_TAC `(u:real^3) IN S` THEN
       EXPAND_TAC "S" THEN REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN REPEAT STRIP_TAC THENL
-       [ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS; STDCAP_OSA_FACTS];
+       [ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS; STDCAP_OSA_FACTS];
         MATCH_MP_TAC REAL_LET_TRANS THEN
         EXISTS_TAC `mfd_dist (euclidean,open_set_atlas (:real^3)) g w y +
                     mfd_dist (euclidean,open_set_atlas (:real^3)) g y u` THEN
         CONJ_TAC THENL
          [MATCH_MP_TAC MFD_DIST_TRIANGLE THEN
-          ASM_MESON_TAC[MFD_JOINABLE_SYM; STDCAP_OSA_FACTS];
+          ASM_SMT_TAC[MFD_JOINABLE_SYM; STDCAP_OSA_FACTS];
           MP_TAC(ISPECL [`euclidean:(real^3)topology`; `open_set_atlas (:real^3)`;
                          `g:real^3->real^3^3`; `w:real^3`; `y:real^3`] MFD_DIST_SYM) THEN
           REWRITE_TAC[STDCAP_OSA_FACTS] THEN DISCH_THEN SUBST1_TAC THEN
@@ -1338,7 +1338,7 @@ let STDCAP_E_SMOOTH = prove
     ASM_REWRITE_TAC[annulus; IN_ELIM_THM];
     MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `{x:real^3 | ~(x = vec 0)}` THEN
     CONJ_TAC THENL [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-    MATCH_MP_TAC SMOOTH_MAP_ON_RADIAL_EXT THEN ASM_MESON_TAC[sphere_diffeo];
+    MATCH_MP_TAC SMOOTH_MAP_ON_RADIAL_EXT THEN ASM_SMT_TAC[sphere_diffeo];
     UNDISCH_TAC `rfs_neck (euclidean,open_set_atlas (:real^3)) g eps z' e'` THEN
     REWRITE_TAC[rfs_neck; mfd_param; MFD_DIFFEO_EUCLIDEAN; diffeomorphism_on] THEN
     MESON_TAC[]]);;

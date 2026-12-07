@@ -139,7 +139,7 @@ let MTR_SMOOTH_ATLAS = prove
     SUBGOAL_THEN
      `open_in top (U:A->bool) /\ open (IMAGE (phi:A->real^N) U) /\
       homeomorphic_map (subtopology top U,subtopology euclidean (IMAGE phi U)) phi`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(U:A->bool) SUBSET topspace top /\
                   IMAGE (f':B->A) (IMAGE (f:A->B) U) = U` STRIP_ASSUME_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
@@ -157,9 +157,9 @@ let MTR_SMOOTH_ATLAS = prove
     SUBGOAL_THEN `(f':B->A) y IN topspace top` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `?(U:A->bool) (phi:A->real^N). (U,phi) IN atlas /\ (f':B->A) y IN U`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MAP_EVERY EXISTS_TAC [`IMAGE (f:A->B) U`; `(phi:A->real^N) o (f':B->A)`] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `(f':B->A) y` THEN ASM_SIMP_TAC[];
     MAP_EVERY X_GEN_TAC [`V1:B->bool`; `psi1:B->real^N`;
                          `V2:B->bool`; `psi2:B->real^N`] THEN
@@ -173,10 +173,10 @@ let MTR_SMOOTH_ATLAS = prove
         smooth_map_on (IMAGE (phi1:A->real^N) (U1 INTER U2)) g /\
         !x. x IN U1 INTER U2 ==> g(phi1 x) = (phi2:A->real^N) x`
     (X_CHOOSE_THEN `g:real^N->real^N` STRIP_ASSUME_TAC) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     EXISTS_TAC `g:real^N->real^N` THEN
     SUBGOAL_THEN `(U1:A->bool) SUBSET topspace top /\ U2 SUBSET topspace top`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN
      `IMAGE ((phi1:A->real^N) o (f':B->A)) (IMAGE (f:A->B) U1 INTER IMAGE f U2) =
       IMAGE phi1 (U1 INTER U2)`
@@ -270,7 +270,7 @@ let MTR_DIFFEO = prove
                    `IMAGE (f:A->B) U`; `(phi:A->real^N) o (f':B->A)`] CHART_INV) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN EXPAND_TAC "atlas'" THEN REWRITE_TAC[MTR_ATLAS_IN] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `(f:A->B) x` o CONJUNCT1) THEN
     ASM_SIMP_TAC[FUN_IN_IMAGE; o_THM; SUBSET]]);;
@@ -370,14 +370,14 @@ let MTR_ISOMETRY_SECTIONAL_SET = prove
   SUBGOAL_THEN `?K:real^N->real^N. (!v. K((D:real^N->real^N) v) = v) /\ (!w. D(K w) = w)`
   STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(D:real^N->real^N)(vec 0) = vec 0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[LINEAR_0]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LINEAR_0]; ALL_TAC] THEN
   SUBGOAL_THEN `!w1 w2:real^N. (D:real^N->real^N) w1 = D w2 ==> w1 = w2` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!u v:real^N. ~collinear {vec 0,u,v} ==> ~collinear {vec 0,(D:real^N->real^N) u,D v}`
   ASSUME_TAC THENL
    [REPEAT GEN_TAC THEN
     MP_TAC(ISPECL [`D:real^N->real^N`; `{vec 0:real^N,u,v}`] COLLINEAR_LINEAR_IMAGE_EQ) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[IMAGE_CLAUSES] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!u v:real^N. ~collinear {vec 0,u,v} ==> ~collinear {vec 0,(K:real^N->real^N) u,K v}`
@@ -442,12 +442,12 @@ let MTR_ISOMETRY_BALL = prove
     FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `(f':B->A) y`]) THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(f:A->B) ((f':B->A) y) = y` SUBST1_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[];
+    STRIP_TAC THEN ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(z:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `z:A`]) THEN ASM_REWRITE_TAC[] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[]]);;
+    STRIP_TAC THEN ASM_SMT_TAC[]]);;
 
 let MTR_ISOMETRY_NORMALIZED = prove
  (`!(top:A topology) atlas (g:A->real^3^3) (top':B topology) atlas' g' f f'.
@@ -530,7 +530,7 @@ let MTR_ORIENTED_ATLAS = prove
               V1 = IMAGE (f:A->B) U1 /\ psi1 = phi1 o (f':B->A)`
   (X_CHOOSE_THEN `U1:A->bool` (X_CHOOSE_THEN `phi1:A->real^N`
      (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN SUBST_ALL_TAC)))) THENL
-   [ASM_MESON_TAC[MTR_ATLAS_IN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MTR_ATLAS_IN]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?U2 phi2. (U2,phi2) IN (O:((A->bool)#(A->real^N))->bool) /\
               V2 = IMAGE (f:A->B) U2 /\ psi2 = phi2 o (f':B->A)`

@@ -1002,7 +1002,7 @@ let APXT_AFFINE_NO_CAP = prove
   SUBGOAL_THEN `(v1:real^3) IN rfs_neck_dom eps /\ (v2:real^3) IN rfs_neck_dom eps /\
                 apx_sval v1 = &0 /\ apx_sval v2 = &0` STRIP_ASSUME_TAC THENL
    [MP_TAC(SPEC `eps:real` APX_UNIT_SPHERE_NECK_DOM) THEN ASM_REWRITE_TAC[] THEN
-    ASM_SIMP_TAC[APX_SVAL_UNIT] THEN REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN ASM_MESON_TAC[];
+    ASM_SIMP_TAC[APX_SVAL_UNIT] THEN REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* distance bounds in the neck *)
   SUBGOAL_THEN `sqrt(&1 - eps) * h0 * inv(&2 * eps) <= t1 /\

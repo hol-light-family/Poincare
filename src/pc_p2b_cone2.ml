@@ -269,7 +269,7 @@ let P2BK_LEVEL_DIST2 = prove
   ASM_REWRITE_TAC[REAL_SUB_REFL; REAL_ABS_0] THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) p /\ &0 < mfd_scalar atlas g q'`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bk_sepneck; rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bk_sepneck; rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= inv(sqrt(mfd_scalar atlas (g:B->real^3^3) p)) /\
                 &0 <= inv(sqrt(mfd_scalar atlas (g:B->real^3^3) q'))` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[REAL_LE_INV_EQ; SQRT_POS_LE; REAL_LT_IMP_LE]; ALL_TAC] THEN

@@ -88,7 +88,7 @@ let MOI_S5D_351_FROM_CORES_R3 = prove
        [MATCH_MP_TAC CONTINUOUS_OPEN_IN_PREIMAGE THEN ASM_MESON_TAC[];
         ALL_TAC] THEN
       MP_TAC(SPECL [`t:(real^N->bool)->bool`; `l:(real^N->bool)->bool`] dnb) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[graph_in_complex]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[graph_in_complex]; ALL_TAC] THEN
       DISCH_THEN(MP_TAC o CONJUNCT1 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
       SUBGOAL_THEN `IMAGE (h:real^N->real^3) (derived_dual_cell t l v) SUBSET w v`
       MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN

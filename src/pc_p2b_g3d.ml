@@ -125,7 +125,7 @@ let P2BX_PARTITION_OF_UNITY_POS = prove
      [REWRITE_TAC[mfd_smooth; o_DEF] THEN X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN
       DISCH_TAC THEN
       SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-       [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+       [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
       SUBGOAL_THEN
        `!i. i IN 1..k
             ==> smooth_map_on (IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))
@@ -188,7 +188,7 @@ let P2BX_PARTITION_OF_UNITY_POS = prove
     ALL_TAC] THEN
   EXISTS_TAC `j:num` THEN
   SUBGOAL_THEN `1 <= j /\ j <= k` (fun th -> REWRITE_TAC[th]) THENL
-   [ASM_MESON_TAC[IN_NUMSEG]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_NUMSEG]; ALL_TAC] THEN
   USE_THEN "BV" (MP_TAC o C MATCH_MP (ASSUME `j IN 1..k`) o SPECL [`j:num`; `x:A`]) THEN
   USE_THEN "W" (MP_TAC o last o CONJUNCTS o C MATCH_MP (ASSUME `j IN 1..k`)) THEN
   DISCH_THEN(fun th -> UNDISCH_TAC `(x:A) IN (w:num->A->bool) j` THEN
@@ -320,7 +320,7 @@ let P2BX_BOX_PART = prove
      [FIRST_X_ASSUM(MP_TAC o SPEC `x:B` o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `cball:real^3#real->real^3->bool`)) (concl th) &&
         can (find_term ((=) `rho:num->B->real`)) (concl th))) THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[PASTECART_IN_PCROSS; IN_INTERVAL_1; LIFT_DROP]]);;
 
@@ -649,7 +649,7 @@ let P2BX_PDATA_EXISTS = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `x:B` o check (fun th -> is_forall(concl th) &&
       can (find_term ((=) `cball:real^3#real->real^3->bool`)) (concl th) &&
       can (find_term ((=) `rho:num->B->real`)) (concl th))) THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* The support of a member, as a compact set of the limit. *)
 
@@ -818,7 +818,7 @@ let P2BX_PDATA_MEMBER = prove
     REWRITE_TAC[p2bg_cbox] THEN
     MP_TAC(ISPEC `(om:num->real^(3,1)finite_sum->bool) j` CLOSURE_SUBSET) THEN SET_TAC[];
     MATCH_MP_TAC COMPACT_IN_IMP_CLOSED_IN THEN ASM_REWRITE_TAC[];
-    REPEAT GEN_TAC THEN REWRITE_TAC[] THEN ASM_MESON_TAC[]]);;
+    REPEAT GEN_TAC THEN REWRITE_TAC[] THEN ASM_SMT_TAC[]]);;
 
 (* A point of a chart cylinder and its base point. *)
 
@@ -870,7 +870,7 @@ let P2BX_BOX_UF = prove
     UNDISCH_TAC `closure om SUBSET
                  {z | fstcart z IN IMAGE (SND c) (FST (c:(B->bool)#(B->real^3))) /\
                       &0 < drop(sndcart z)}` THEN
-    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     MP_TAC(ISPECL [`top':B topology`; `atlas':((B->bool)#(B->real^3))->bool`;
                    `g':real->B->real^3^3`; `c:(B->bool)#(B->real^3)`;
                    `om:real^(3,1)finite_sum->bool`] P2BX_BOX_A_CONT) THEN
@@ -1573,7 +1573,7 @@ let P2BX_WINT_ABSINT = prove
                  `om:real^(3,1)finite_sum->bool`] P2BX_BOX_A_CONT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(om:real^(3,1)finite_sum->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bg_cbox]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bg_cbox]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2bw_ltest]) THEN
   REWRITE_TAC[p2bx_wint; LIFT_ADD] THEN MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_ADD THEN
   CONJ_TAC THENL
@@ -1828,7 +1828,7 @@ let P2BX_GFUN_TERM = prove
     X_GEN_TAC `z:real^(3,1)finite_sum` THEN REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(\y. lift(p2bw_cfun ((c:num->(B->bool)#(B->real^3)) j)
                              (tf:real->B->real) y)) differentiable at z` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `fstcart(z:real^(3,1)finite_sum) IN
                   IMAGE (SND((c:num->(B->bool)#(B->real^3)) j)) (FST(c j))` ASSUME_TAC THENL
      [UNDISCH_TAC `(z:real^(3,1)finite_sum) IN (om:num->real^(3,1)finite_sum->bool) j` THEN
@@ -2587,7 +2587,7 @@ let P2BX_WINT_LEBM = prove
                  `om:real^(3,1)finite_sum->bool`] P2BX_BOX_A_CONT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(om:real^(3,1)finite_sum->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bg_cbox]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bg_cbox]; ALL_TAC] THEN
   REWRITE_TAC[p2bx_wint; wan_tder] THEN MATCH_MP_TAC P2BW_LEBM_ADD THEN CONJ_TAC THENL
    [MATCH_MP_TAC P2BW_LEBM_MUL THEN CONJ_TAC THENL
      [MATCH_MP_TAC P2BW_LEBM_CONT THEN MATCH_MP_TAC WAN_LOCLIP_CONTINUOUS_ON THEN

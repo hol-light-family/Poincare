@@ -70,7 +70,7 @@ let MOI_S3Z2_CHARS_TRIVIAL = prove
     REWRITE_TAC[] THEN DISCH_TAC THEN
     SUBGOAL_THEN `path (p:real^1->real^N) /\ path_image p SUBSET s /\
                   pathfinish p = pathstart p` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[moi_s33_char]; ALL_TAC] THEN
+     [ASM_SMT_TAC[moi_s33_char]; ALL_TAC] THEN
     MP_TAC(ISPECL [`s:real^N->bool`; `phi:(real^1->real^N)->bool`; `p:real^1->real^N`]
       MOI_S3Z2_CHAR_NULL) THEN
     ASM_SIMP_TAC[];
@@ -794,7 +794,7 @@ let MOI_S3Z2_TWO_LOOPS = prove
   STRIP_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `p:real^1->real^N` THEN
   ASM_CASES_TAC `path (p:real^1->real^N) /\ path_image p SUBSET s /\
                  pathfinish p = pathstart p` THENL
-   [ALL_TAC; ASM_MESON_TAC[moi_s33_char]] THEN
+   [ALL_TAC; ASM_SMT_TAC[moi_s33_char]] THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o check (is_conj o concl)) THEN
   SUBGOAL_THEN `pathstart (p:real^1->real^N) IN s` ASSUME_TAC THENL
    [UNDISCH_TAC `path_image (p:real^1->real^N) SUBSET s` THEN
@@ -971,7 +971,7 @@ let Z2_TORUS_BOUND = prove
    [ASM_REWRITE_TAC[moi_s3z2_inj]; ALL_TAC] THEN
   MP_TAC(ISPECL [`UNIONS m:real^N->bool`; `g:real^N->real^(2,2)finite_sum`]
     MOI_S3Z2_CHARS_LE_4) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[HAS_SIZE]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[HAS_SIZE]; ALL_TAC] THEN
   SUBGOAL_THEN `CARD {phi | moi_s33_char (UNIONS m:real^N->bool) phi} = 2 EXP n`
     SUBST1_TAC THENL [ASM_MESON_TAC[HAS_SIZE]; ALL_TAC] THEN
   REWRITE_TAC[MOI_S3Z2_EXP_LE_4; GSYM REAL_OF_NUM_LE] THEN

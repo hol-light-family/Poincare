@@ -337,7 +337,7 @@ let P3E_GDATA_SEQ_C1 = prove
     (STRIP_ASSUME_TAC o BETA_RULE))) THEN
   ABBREV_TAC `sub = \n. (s1:num->num) ((s2:num->num) n)` THEN
   SUBGOAL_THEN `!m n. m < n ==> (sub:num->num) m < sub n` ASSUME_TAC THENL
-   [EXPAND_TAC "sub" THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "sub" THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `((\n. lift((xis:num->real) ((sub:num->num) n))) --> lift xi0) sequentially`
   ASSUME_TAC THENL
    [EXPAND_TAC "sub" THEN
@@ -348,7 +348,7 @@ let P3E_GDATA_SEQ_C1 = prove
   SUBGOAL_THEN `((\n. (yxs:num->real^3) ((sub:num->num) n)) --> y0) sequentially` ASSUME_TAC THENL
    [EXPAND_TAC "sub" THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`betas:num->real`; `sub:num->num`] P3E_BETA_SUBSEQ) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
   MP_TAC(ISPECL
    [`\n. (Ps:num->real->real^3->real^3^3) ((sub:num->num) n) (xis((sub:num->num) n))`;
     `\n. rfs_neck_dom ((betas:num->real) ((sub:num->num) n) * eps)`;
@@ -390,14 +390,14 @@ let P3E_GDATA_SEQ_C1 = prove
           USE_THEN "MF" MATCH_MP_TAC THEN
           USE_THEN "XI" (MP_TAC o SPEC `(sub:num->num) n`) THEN REAL_ARITH_TAC;
           MP_TAC(SPEC `(betas:num->real) ((sub:num->num) n) * eps` P3E_UNIT_SPHERE_NECK_DOM) THEN
-          ANTS_TAC THENL [ASM_MESON_TAC[REAL_LT_MUL]; ALL_TAC] THEN
+          ANTS_TAC THENL [ASM_SMT_TAC[REAL_LT_MUL]; ALL_TAC] THEN
           REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN DISCH_THEN MATCH_MP_TAC THEN
           ASM_REWRITE_TAC[]];
         USE_THEN "DS" (MATCH_MP_TAC o SPEC `(sub:num->num) n`) THEN
         USE_THEN "XI" (MP_TAC o SPEC `(sub:num->num) n`) THEN
         SIMP_TAC[REAL_LT_IMP_LE] THEN DISCH_TAC THEN
         MP_TAC(SPEC `(betas:num->real) ((sub:num->num) n) * eps` P3E_UNIT_SPHERE_NECK_DOM) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[REAL_LT_MUL]; ALL_TAC] THEN
+        ANTS_TAC THENL [ASM_SMT_TAC[REAL_LT_MUL]; ALL_TAC] THEN
         REWRITE_TAC[SUBSET; IN_SPHERE_0] THEN DISCH_THEN MATCH_MP_TAC THEN
         ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
@@ -610,14 +610,14 @@ let P3E_JUNCTION_SEQ = prove
   ANTS_TAC THENL
    [CONJ_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
     USE_THEN "BK" (MP_TAC o SPEC `n:num`) THEN ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
     DISCH_TAC] THEN
   USE_THEN "ST" (MP_TAC o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o SPEC `n:num`) THEN
   DISCH_THEN(MP_TAC o SPECL [`y:real^3`; `l:num list`]) THEN
   ANTS_TAC THENL
    [CONJ_TAC THENL
      [USE_THEN "BK" (MP_TAC o SPEC `n:num`) THEN ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
       REWRITE_TAC[pde_index_lists; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC];
     DISCH_TAC] THEN
   SUBGOAL_THEN `inv(&n + &1) < e / &2` ASSUME_TAC THENL
@@ -825,7 +825,7 @@ let P3E_PSI_SUBSEQ = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN
     USE_THEN "QN" (MP_TAC o SPEC `z:real^3`) THEN ANTS_TAC THENL
-     [ASM_MESON_TAC[]; SIMP_TAC[p2cm_mnear]];
+     [ASM_SMT_TAC[]; SIMP_TAC[p2cm_mnear]];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `inv(&4 * b0 pow 2)`) THEN
   ANTS_TAC THENL
@@ -843,7 +843,7 @@ let P3E_PSI_SUBSEQ = prove
    [MAP_EVERY X_GEN_TAC [`n:num`; `z:real^3`; `a:real^3`] THEN STRIP_TAC THEN
     USE_THEN "N2" (MP_TAC o SPECL [`n:num`; `z:real^3`; `a:real^3`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
-    SUBGOAL_THEN `~(z:real^3 = vec 0)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `~(z:real^3 = vec 0)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(SPECL [`--t0:real`; `z:real^3`; `a:real^3`] P3E_CYL_QF_BOUNDS) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
     MP_TAC(ISPECL [`a0 / &2`; `&2 * b0`; `z:real^3`] P3E_INV_SQ_BOUNDS) THEN
@@ -867,12 +867,12 @@ let P3E_PSI_SUBSEQ = prove
                   c * A <= (&8 / a0 pow 2) * A /\ &0 <= c * A`
     STRIP_ASSUME_TAC THENL
      [REPEAT CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_MESON_TAC[];
+       [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_SMT_TAC[];
         MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
         MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
         EXPAND_TAC "c" THEN MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_LE_POW_2] THEN
         REAL_ARITH_TAC;
-        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_MESON_TAC[];
+        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_SMT_TAC[];
         MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
         EXPAND_TAC "c" THEN MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_LE_POW_2] THEN
         REAL_ARITH_TAC];
@@ -998,7 +998,7 @@ let P3E_PSI_SUBSEQ = prove
         SUBGOAL_THEN `(z:real^3) IN KU /\ z IN (Ds:num->real^3->bool) n` STRIP_ASSUME_TAC
         THENL [ASM SET_TAC[]; ALL_TAC] THEN
         REPEAT CONJ_TAC THENL
-         [ASM_MESON_TAC[];
+         [ASM_SMT_TAC[];
           FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> can (find_term (fun t ->
             t = `mpullback:(real^3->real^3)->(real^3->real^3^3)->real^3->real^3^3`))
             (concl th) && is_forall(concl th))) THEN ASM_REWRITE_TAC[];
@@ -1077,7 +1077,7 @@ let P3E_PSI_SUBSEQ = prove
     REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN
     USE_THEN "QN" (MP_TAC o SPEC `z:real^3`) THEN ANTS_TAC THENL
-     [ASM_MESON_TAC[]; SIMP_TAC[p2cm_mnear]];
+     [ASM_SMT_TAC[]; SIMP_TAC[p2cm_mnear]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!m. ?B N. !n w. N <= n /\ w IN L
@@ -1099,7 +1099,7 @@ let P3E_PSI_SUBSEQ = prove
       REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
       ASM_REAL_ARITH_TAC;
       USE_THEN "HN" (MP_TAC o SPEC `w:real^3`) THEN ANTS_TAC THENL
-       [ASM_MESON_TAC[]; SIMP_TAC[p2cm_mnear]]];
+       [ASM_SMT_TAC[]; SIMP_TAC[p2cm_mnear]]];
     ALL_TAC] THEN
   (* the subsequence *)
   MP_TAC(ISPECL [`psis:num->real^3->real^3`; `psis':num->real^3->real^3`;
@@ -1660,7 +1660,7 @@ let P3E_GDATA_PSI = prove
                   SUBSET rfs_neck_dom (betas n * eps / &2) /\
                   open(IMAGE ((psis:num->real^3->real^3) n) (rfs_neck_dom ((betas:num->real) n * eps)))`
     STRIP_ASSUME_TAC THENL
-     [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+     [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
@@ -1890,7 +1890,7 @@ let P3E_GDATA_C2_CORE = prove
                        (Hs:num->real->real^3->real^3^3) ((sub:num->num) n) (sigs (sub n)))
                   (vectorize o cylinder_flow (inv(&1 + t0) * (s0 + t0)))` ASSUME_TAC THENL
    [USE_THEN "HL" MATCH_MP_TAC THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]; ASM_REAL_ARITH_TAC];
+     [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `((\n. lift(inv((rs:num->real) ((sub:num->num) n)))) --> lift(&1 + t0))
                 sequentially` ASSUME_TAC THENL
@@ -2056,7 +2056,7 @@ let P3E_GDATA_SEQ_C2 = prove
   DISCH_THEN(X_CHOOSE_THEN `yx0:real^3` (X_CHOOSE_THEN `s4:num->num` STRIP_ASSUME_TAC)) THEN
   ABBREV_TAC `sub = \n. (s1:num->num) ((s2:num->num) ((s3:num->num) ((s4:num->num) n)))` THEN
   SUBGOAL_THEN `!m n. m < n ==> (sub:num->num) m < sub n` ASSUME_TAC THENL
-   [EXPAND_TAC "sub" THEN REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "sub" THEN REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\n. lift((t0s:num->real) ((sub:num->num) n))) --> lift t0) sequentially /\
     ((\n. lift((ss:num->real) ((sub:num->num) n))) --> lift s0) sequentially /\
@@ -2068,11 +2068,11 @@ let P3E_GDATA_SEQ_C2 = prove
                      `\n. (s2:num->num) ((s3:num->num) ((s4:num->num) n))`; `lift t0`]
                     LIM_SUBSEQUENCE) THEN
       REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       MP_TAC(ISPECL [`\n. lift((ss:num->real) ((s1:num->num) ((s2:num->num) n)))`;
                      `\n. (s3:num->num) ((s4:num->num) n)`; `lift s0`] LIM_SUBSEQUENCE) THEN
       REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       MP_TAC(ISPECL [`(\n. (ys:num->real^3) ((s1:num->num) ((s2:num->num) n))) o (s3:num->num)`;
                      `s4:num->num`; `y0:real^3`] LIM_SUBSEQUENCE) THEN
       ASM_REWRITE_TAC[] THEN REWRITE_TAC[o_DEF];
@@ -2199,7 +2199,7 @@ let P3E_GLUE_CORE = prove
      [ASM_REWRITE_TAC[] THEN
       MP_TAC(ISPECL [`\n. inv(&n + &3)`; `sg:num->num`] P3E_BETA_SUBSEQ) THEN
       REWRITE_TAC[] THEN ASM_REWRITE_TAC[] THEN SIMP_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* Lemma B along the shifted sequence *)
   MP_TAC(ISPECL [`eps:real`; `\n. inv(&(n + K) + &3)`;

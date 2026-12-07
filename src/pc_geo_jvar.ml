@@ -305,7 +305,7 @@ let GEOJV_JACOBI_CURVE_LOCAL = prove
 let GEOJV_JACOBI_SUBSET = prove
  (`!atlas (g:A->real^N^N) (gamma:real->A) J J' (Y:real->real^N).
         J' SUBSET J /\ mfd_jacobi atlas g gamma J Y ==> mfd_jacobi atlas g gamma J' Y`,
-  REWRITE_TAC[mfd_jacobi; mfd_field_diff; SUBSET] THEN MESON_TAC[]);;
+  REWRITE_TAC[mfd_jacobi; mfd_field_diff; SUBSET] THEN SMT_TAC[]);;
 
 (* The exponential family on a general product of open sets (the case       *)
 (* (-d,d) x (-e,1+e) is GEOG_EXP_FAMILY_CHARTS).                             *)
@@ -370,7 +370,7 @@ let GEOJV_EXP_FAMILY_CHARTS = prove
        `continuous_map (subtopology euclidean D2,top)
           (\z. (E:real^N->A) (drop(sndcart z) % ((v:real^N) + drop(fstcart z) % w)))` THEN
       EXPAND_TAC "D2" THEN REWRITE_TAC[];
-      ASM_MESON_TAC[MFDM_CHART]];
+      ASM_SMT_TAC[MFDM_CHART]];
     REWRITE_TAC[] THEN DISCH_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `E:real^N->A`; `D:real^N->bool`; `c:(A->bool)#(A->real^N)`]

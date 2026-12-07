@@ -357,7 +357,7 @@ let S2E_LTRHESS_TRACE = prove
   MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `q:num` THEN STRIP_TAC THEN BETA_TAC THEN
   REWRITE_TAC[] THEN
   SUBGOAL_THEN `matrix_inv((G:real^N->real^N^N) y)$q$p = matrix_inv(G y)$p$q`
-  SUBST1_TAC THENL [MATCH_MP_TAC LRG_MATRIX_INV_SYM THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBST1_TAC THENL [MATCH_MP_TAC LRG_MATRIX_INV_SYM THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   AP_TERM_TAC THEN
   (* the inner (i,j) contraction of nabla^2 T: LRG_LNABLA_CONTRACT at k = 1 *)
   MP_TAC(ISPECL [`1`; `U:real^N->bool`; `G:real^N->real^N^N`;
@@ -845,7 +845,7 @@ let S2E_COVEC_PULLBACK = prove
                  `h':real^N->real^N`; `y:real^N`] LRG_DIFFEO_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U':real^N->bool) /\ open(U:real^N->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `linear(frechet_derivative (\z. lift((b:real^N->real) z)) (at ((h:real^N->real^N) y)))`
   ASSUME_TAC THENL
@@ -1370,8 +1370,8 @@ let S2E_LAP_CHART = prove
                 S2E_CHART_SCALAR) THEN
   REWRITE_TAC[PAIR] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_INTER] THEN CONJ_TAC THEN REPEAT STRIP_TAC THENL
-     [MATCH_MP_TAC LLAP_PULLBACK THEN ASM_MESON_TAC[];
-      MATCH_MP_TAC LLAP_LOCAL THEN EXISTS_TAC `s:real^N->bool` THEN ASM_MESON_TAC[]];
+     [MATCH_MP_TAC LLAP_PULLBACK THEN ASM_SMT_TAC[];
+      MATCH_MP_TAC LLAP_LOCAL THEN EXISTS_TAC `s:real^N->bool` THEN ASM_SMT_TAC[]];
     SIMP_TAC[]]);;
 
 let S2E_GINNER_CHART = prove
@@ -1408,8 +1408,8 @@ let S2E_GINNER_CHART = prove
                 S2E_CHART_SCALAR) THEN
   REWRITE_TAC[PAIR] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_INTER] THEN CONJ_TAC THEN REPEAT STRIP_TAC THENL
-     [MATCH_MP_TAC S2E_LGINNER_PULLBACK THEN ASM_MESON_TAC[];
-      MATCH_MP_TAC S2E_LGINNER_LOCAL THEN EXISTS_TAC `s:real^N->bool` THEN ASM_MESON_TAC[]];
+     [MATCH_MP_TAC S2E_LGINNER_PULLBACK THEN ASM_SMT_TAC[];
+      MATCH_MP_TAC S2E_LGINNER_LOCAL THEN EXISTS_TAC `s:real^N->bool` THEN ASM_SMT_TAC[]];
     SIMP_TAC[]]);;
 
 (* Smoothness of the local Laplacian and inner product (P2BS_LLAP_SMOOTH of  *)
@@ -1571,7 +1571,7 @@ let S2E_MFD_SMOOTH_ADD = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[mfd_smooth; o_DEF; LIFT_ADD] THEN STRIP_TAC THEN
   X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_ADD_OPEN THEN ASM_SIMP_TAC[] THEN
-  ASM_MESON_TAC[MFDM_CHART]);;
+  ASM_SMT_TAC[MFDM_CHART]);;
 
 let S2E_MFD_SMOOTH_CMUL = prove
  (`!top (atlas:((A->bool)#(A->real^N))->bool) f c.
@@ -1580,7 +1580,7 @@ let S2E_MFD_SMOOTH_CMUL = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[mfd_smooth; o_DEF; LIFT_CMUL] THEN STRIP_TAC THEN
   X_GEN_TAC `cc:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_CMUL_OPEN THEN ASM_SIMP_TAC[] THEN
-  ASM_MESON_TAC[MFDM_CHART]);;
+  ASM_SMT_TAC[MFDM_CHART]);;
 
 let S2E_SCALAR_SMOOTH = prove
  (`!(top:A topology) atlas (g:A->real^N^N).
@@ -1775,7 +1775,7 @@ let S2E_IBOCHNER2 = prove
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^2))->bool`; `g:A->real^2^2`;
                    `L:A->real`; `f:A->real`] S2E_IBP) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[ETA_AX]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[ETA_AX]; ALL_TAC] THEN
     MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC MFD_HAS_INTEGRAL_EQ THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `rfa_lap atlas (g:A->real^2^2) f x = (L:A->real) x` SUBST1_TAC THENL

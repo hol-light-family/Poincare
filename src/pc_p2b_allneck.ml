@@ -37,7 +37,7 @@ let P2BAN_ALL_NECK_LINE = prove
   SUBGOAL_THEN `?x0:B. x0 IN topspace top` (X_CHOOSE_TAC `x0:B`) THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `?e0:real^3->B. rfs_neck (top,atlas) (g:B->real^3^3) eps x0 e0`
-  (X_CHOOSE_TAC `e0:real^3->B`) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  (X_CHOOSE_TAC `e0:real^3->B`) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "te" (MP_TAC o SPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                                  `g:B->real^3^3`; `eps:real`; `x0:B`; `e0:real^3->B`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN

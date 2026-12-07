@@ -29,7 +29,7 @@ let LIM_UPTO_QF_CONT = prove
      ==> (\t. v dot (g t x ** v)) real_continuous_on real_interval[s,b]`,
   REPEAT GEN_TAC THEN REWRITE_TAC[rfs_flow_upto] THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A)` o
@@ -97,7 +97,7 @@ let LIM_METRIC_BACK = prove
   FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [rfs_flow_upto]) THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 !t. a < t /\ t < b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\t. (v:real^3) dot ((g:real->A->real^3^3) t x ** v)`;
                  `\t. (v:real^3) dot ((--(&2) %% mfd_ricci_matrix atlas ((g:real->A->real^3^3) t) x)
                                        ** v)`;
@@ -152,7 +152,7 @@ let LIM_FLOW_COMPLETE_BACK = prove
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((B->bool)#(B->real^3))->bool) /\
                 riemannian_metric atlas ((g:real->B->real^3^3) s)`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
     ASM_CASES_TAC `s = b:real` THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->B->real^3^3)` THEN
     REWRITE_TAC[ricci_flow_on] THEN DISCH_THEN(MATCH_MP_TAC o el 2 o CONJUNCTS) THEN

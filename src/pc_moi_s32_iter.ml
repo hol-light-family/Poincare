@@ -88,7 +88,7 @@ let LIMIT = prove
     DISCH_THEN(X_CHOOSE_THEN `gg:real^1->real^N` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(h:real^N) IN path_image gg /\ (k:real^N) IN path_image gg`
     STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
     MP_TAC(ISPECL [`m:real^N->bool`; `ms:num->real^N->bool`; `mm:real^N->bool`; `q:real^N`;
                    `path_image (gg:real^1->real^N)`] MOI_S3IT_EVENTUALLY_MISS) THEN
     ANTS_TAC THENL
@@ -172,7 +172,7 @@ let MOI_S3IT_FAR_DISJOINT = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_S3IT_REV_DISJOINT THEN
     UNDISCH_TAC `moi_s32_tower g v pp dd s2` THEN REWRITE_TAC[moi_s32_tower] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[DISJOINT_SYM];
+    STRIP_TAC THEN ASM_SMT_TAC[DISJOINT_SYM];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`g:real^3->real^3`; `v:real^3->bool`; `pp:int->real^3`;
                  `dd:int->real^3->bool`; `s2:int->real^3->bool`; `a:int`] MOI_S3IT_REV_IN_CYL) THEN
@@ -241,7 +241,7 @@ let MOI_S3IT_LOCAL_FINITE = prove
     SUBGOAL_THEN `ball(y:real^3,r) SUBSET moi_s32_cyl` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`y:real^3`; `r:real`] BALL_SUBSET_CBALL) THEN ASM SET_TAC[];
       ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET]; ASM SET_TAC[]];
+    CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET]; ASM SET_TAC[]];
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[CENTRE_IN_BALL];
     MATCH_MP_TAC FINITE_SUBSET THEN
     EXISTS_TAC `{i:int | ~(revolution ((dd:int->real^3->bool) i) INTER cball(y,r) = {})}` THEN
@@ -558,7 +558,7 @@ let MOI_S3IT_PERSIST = prove
   MP_TAC(ISPECL [`g:real^3->real^3`; `v:real^3->bool`; `pp:int->real^3`;
                  `dd:int->real^3->bool`; `s2:int->real^3->bool`; `i:int`; `(e:num->int) k`]
                 MOI_S3IT_LVL_AWAY) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPEC `IMAGE (g:real^3->real^3) (revolution ((dd:int->real^3->bool) (&2 * (e:num->int) k)))`
                INTERIOR_SUBSET) THEN
   ASM SET_TAC[]);;
@@ -582,7 +582,7 @@ let MOI_S3IT_SEQ_PROCESSED = prove
     is_forall(concl th) && is_exists(snd(strip_forall(concl th))))) THEN
   EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[] THEN
   REWRITE_TAC[GSYM NOT_LE] THEN DISCH_TAC THEN
-  SUBGOAL_THEN `N <= k:num` (fun th -> ASM_MESON_TAC[th]) THEN ASM_ARITH_TAC);;
+  SUBGOAL_THEN `N <= k:num` (fun th -> ASM_SMT_TAC[th]) THEN ASM_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
 (* Part 6: the limit family ff = the eventual members, and the limit        *)
@@ -678,7 +678,7 @@ let MOI_S3IT_FF_FINITE = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `N:num` o check (fun th ->
       can (find_term (fun t -> try fst(dest_const t) = "moi_s32_state" with Failure _ -> false))
           (concl th))) THEN
-    REWRITE_TAC[moi_s32_state] THEN MESON_TAC[];
+    REWRITE_TAC[moi_s32_state] THEN SMT_TAC[];
     ALL_TAC] THEN
   GEN_REWRITE_TAC I [SUBSET] THEN REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `c:real^3->bool` THEN
   DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_TAC `n0:num`) ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
@@ -751,7 +751,7 @@ let MOI_S3IT_FF_MEMBER = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN USE_THEN "proc" MATCH_MP_TAC THEN X_GEN_TAC `m:num` THEN DISCH_TAC THEN
     USE_THEN "N" (MP_TAC o SPECL [`m:num`; `i:int`]) THEN ASM_SIMP_TAC[];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let MOI_S3IT_FF_LOCAL = prove
  (`!(g:real^3->real^3) v pp dd s2 e f x.

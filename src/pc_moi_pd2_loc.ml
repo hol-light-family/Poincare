@@ -1071,11 +1071,11 @@ let MOI_SMO_CREASE = prove
    [GEN_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`Fp:real^2->real^2`; `u:real^2->bool`; `k:real^2->bool`]
     MOI_PDL_DET_LOWER) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `mp:real` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`Fm:real^2->real^2`; `u:real^2->bool`; `k:real^2->bool`]
     MOI_PDL_DET_LOWER) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `mm:real` STRIP_ASSUME_TAC) THEN
   ABBREV_TAC `m = min mp mm` THEN
   ABBREV_TAC `bM = &1 + B1 + B2 + B3 + B4` THEN
@@ -1169,7 +1169,7 @@ let MOI_SMO_CREASE = prove
     CONJ_TAC THENL
      [MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `u:real^2->bool` THEN
       ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[SUBSET];
+      REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[SUBSET];
       ALL_TAC] THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_SUB_OPEN THEN REWRITE_TAC[MOI_PDL_OPEN_STRIP] THEN
     CONJ_TAC THEN
@@ -1177,7 +1177,7 @@ let MOI_SMO_CREASE = prove
      EXISTS_TAC `u:real^2->bool` THEN ASM_REWRITE_TAC[MOI_PDL_OPEN_STRIP] THEN
      CONJ_TAC THENL
       [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
-       ASM_MESON_TAC[SUBSET];
+       ASM_SMT_TAC[SUBSET];
        MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
        ASM_SIMP_TAC[SUBSET_UNIV; MOI_PDL_FOLD_SMOOTH; ETA_AX]]);
     ALL_TAC] THEN
@@ -3350,7 +3350,7 @@ let MOI_PDL_ANGSPEED = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `linear(F1:complex->complex)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+     [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
     REWRITE_TAC[has_vector_derivative] THEN
     SUBGOAL_THEN `(\t. (F0:complex->complex)((c:real^1->complex) t)) = F0 o c`
     SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
@@ -3859,7 +3859,7 @@ let MOI_PDL_JAC_FORMULA = prove
           c z * dc z * Im(cnj(L z) * DL(ii * z)))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `linear(DL:complex->complex) /\ linear(\h:complex. lift((dc:complex->real) h))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN `((\y:complex. Cx((c:complex->real) y)) has_derivative (\h:complex. Cx((dc:complex->real) h))) (at z)`
   ASSUME_TAC THENL
    [SUBGOAL_THEN `(\y:complex. Cx((c:complex->real) y)) = (Cx o drop) o (\y. lift(c y))`
@@ -4049,7 +4049,7 @@ let MOI_PDL_PIECE_FINAL = prove
     MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
     EXISTS_TAC `(:complex) DIFF {Cx(&0)}` THEN
     ASM_SIMP_TAC[MOI_PDL_CUT_SMOOTH] THEN
-    REWRITE_TAC[SUBSET; IN_DIFF; IN_UNIV; IN_SING] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_DIFF; IN_UNIV; IN_SING] THEN ASM_SMT_TAC[];
     X_GEN_TAC `x:complex` THEN STRIP_TAC THEN
     SUBGOAL_THEN `x IN (S:complex->bool) DIFF {vec 0}` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN

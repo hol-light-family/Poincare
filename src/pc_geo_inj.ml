@@ -59,7 +59,7 @@ let GEOJR_PARAM_FACTS = prove
                   (atlas:((A->bool)#(A->real^N))->bool) (e:real^N->A) v`
     LINEAR_SURJECTIVE_IMP_INJECTIVE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPECL [`h:real^N`; `vec 0:real^N`]) THEN
-  ASM_MESON_TAC[LINEAR_0]);;
+  ASM_SMT_TAC[LINEAR_0]);;
 
 let MFD_INJ_BALL_SUP = prove
  (`!top atlas (g:A->real^N^N) (x:A) r.
@@ -223,7 +223,7 @@ let GEOJR_DIST_BOUNDED = prove
   X_GEN_TAC `y:A` THEN DISCH_TAC THEN
   MATCH_MP_TAC(REAL_ARITH `x <= b ==> x <= abs b`) THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `y:A`]) THEN ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE; MFD_JOINABLE_REFL]; SIMP_TAC[]]);;
+  ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE; MFD_JOINABLE_REFL]; SIMP_TAC[]]);;
 
 let GEOJR_TNORM_VALUE = prove
  (`!top atlas (g:A->real^N^N) (x:A) t.

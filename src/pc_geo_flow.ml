@@ -166,7 +166,7 @@ let GEOF_FLOW_MAXGEO = prove
       ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN
     SUBGOAL_THEN `FST (c:(A->bool)#(A->real^N)) SUBSET topspace top` MP_TAC THENL
-     [ASM_SIMP_TAC[OPEN_IN_SUBSET]; ASM_MESON_TAC[SUBSET]];
+     [ASM_SIMP_TAC[OPEN_IN_SUBSET]; ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   (* initial data of G *)
   SUBGOAL_THEN
@@ -558,10 +558,10 @@ let GEOF_PROP_ZERO = prove
     SND c0 (geo_cpt c0 z) = fstcart z`
   STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[geo_cpt] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[GEOL_IN_PCROSS];
+    ASM_SMT_TAC[GEOL_IN_PCROSS];
     ALL_TAC] THEN
   SUBGOAL_THEN `geo_cpt (c0:(A->bool)#(A->real^N)) (z:real^(N,N)finite_sum) IN topspace top`
-  ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `geo_cpt (c0:(A->bool)#(A->real^N)) z`;
                  `geo_cvec atlas (c0:(A->bool)#(A->real^N)) z`] MFD_GEO_MAXIMAL) THEN
@@ -662,8 +662,8 @@ let GEOF_PROP_JUMP = prove
                    `c0:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
     ASM_REWRITE_TAC[geo_cpt] THEN STRIP_TAC THEN
     SUBGOAL_THEN `fstcart (z:real^(N,N)finite_sum) IN IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET; GEOL_IN_PCROSS]; ALL_TAC] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET; GEOL_IN_PCROSS]; ALL_TAC] THEN
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `c:(A->bool)#(A->real^N)`;
@@ -731,7 +731,7 @@ let GEOF_PROP_CHANGE = prove
     SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       ALL_TAC] THEN
     SUBGOAL_THEN `(y:A) IN FST (c':(A->bool)#(A->real^N))` ASSUME_TAC THENL
      [UNDISCH_TAC `(Z:real^(N,N)finite_sum->real^(N,N)finite_sum) z IN O1` THEN
@@ -789,7 +789,7 @@ let GEOF_PROP_CHANGE = prove
     ASM_REWRITE_TAC[IN_INTER] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ASM SET_TAC[];
     MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN EXISTS_TAC `O1:real^(N,N)finite_sum->bool` THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -854,7 +854,7 @@ let GEOF_PROP_OPEN = prove
   SUBGOAL_THEN `(gam0:real->A) s IN topspace top` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`; `gam0:real->A`; `s:real`]
@@ -898,8 +898,8 @@ let GEOF_PROP_BACK = prove
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN EXPAND_TAC "x0" THEN
     REWRITE_TAC[geo_cpt] THEN
     SUBGOAL_THEN `fstcart (z0:real^(N,N)finite_sum) IN IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[GEOL_IN_PCROSS]; ALL_TAC] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASSUME_TAC THENL [ASM_SMT_TAC[GEOL_IN_PCROSS]; ALL_TAC] THEN
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x0:A`; `v0:real^N`] MFD_GEO_MAXIMAL) THEN
@@ -1028,7 +1028,7 @@ let GEOF_PROPAGATE = prove
     REWRITE_TAC[geo_cpt] THEN
     SUBGOAL_THEN `fstcart (z0:real^(N,N)finite_sum) IN IMAGE (SND (c0:(A->bool)#(A->real^N))) (FST c0)`
     ASSUME_TAC THENL [ASM_MESON_TAC[GEOL_IN_PCROSS]; ALL_TAC] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x0:A`; `v0:real^N`] MFD_GEO_MAXIMAL) THEN
@@ -1321,7 +1321,7 @@ let GEOF_EXP_CHART_LOCAL_REP = prove
   ASM_SIMP_TAC[SMOOTH_MAP_ON_FSTCART_OPEN] THEN CONJ_TAC THENL
    [REWRITE_TAC[SUBSET; GEOF_EXP_CHART_DOM] THEN
     X_GEN_TAC `z:real^(N,N)finite_sum` THEN DISCH_TAC THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[SUBSET];
+     [ASM_SMT_TAC[SUBSET];
       FIRST_X_ASSUM(MP_TAC o SPEC `z:real^(N,N)finite_sum` o check (fun th ->
         can (term_match []
          `!z. z IN N ==> &1 IN mfd_geo_maxint (top,atlas) (g:A->real^N^N) (geo_cpt c0 z)
@@ -1399,7 +1399,7 @@ let GEOF_EXP_LOCAL_REP = prove
    [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `w:real^N` THEN DISCH_TAC THEN
     SUBGOAL_THEN
      `pastecart (y:real^N) (w:real^N) IN mfd_exp_chart_dom (top,atlas) (g:A->real^N^N) c0`
-    MP_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     REWRITE_TAC[GEOF_EXP_CHART_DOM; mfd_exp_dom; IN_ELIM_THM] THEN
     ASM_REWRITE_TAC[] THEN SIMP_TAC[];
     MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
@@ -1870,7 +1870,7 @@ let MFD_EXP_LOCAL_DIFFEO = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
   X_GEN_TAC `r:real` THEN STRIP_TAC THEN ASM_REWRITE_TAC[mfd_inj_ball] THEN
   SUBGOAL_THEN `mfd_tball (g:A->real^N^N) x r SUBSET t` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `t:real^N->bool` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SUBSET_TRANS THEN
@@ -1996,7 +1996,7 @@ let GEOF_UNIFORM_TIME = prove
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`y:A`; `v:real^N`; `t:real`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `c:(A->bool)#(A->real^N)`; `y:A`; `v:real^N`]
     GEOF_QUAD_CHART) THEN
@@ -2018,13 +2018,13 @@ let GEOF_UNIFORM_TIME = prove
     `!x t. x IN (C:real^(N,N)finite_sum->bool) /\ abs(drop t) <= e
            ==> t IN ode_vf_maxint X U x`) (concl th))) THEN
   ASM_REWRITE_TAC[LIFT_DROP; PASTECART_IN_PCROSS] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL]; ALL_TAC] THEN
   (* the chart velocity is bounded *)
   FIRST_X_ASSUM(MP_TAC o SPECL [`SND (c:(A->bool)#(A->real^N)) y`; `w:real^N`] o
     check (fun th -> can (term_match []
      `!y (v:real^N). y IN cball(SND (c:(A->bool)#(A->real^N)) x,rho) ==> P y v`)
      (concl th))) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[SUBSET; BALL_SUBSET_CBALL]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[SUBSET; BALL_SUBSET_CBALL]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REWRITE_TAC[IN_CBALL_0] THEN MATCH_MP_TAC REAL_LE_RSQRT THEN
   ASM_SIMP_TAC[REAL_LE_RDIV_EQ] THEN
@@ -2307,21 +2307,21 @@ let GEOF_SLICE_DIFFEO = prove
    [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN X_GEN_TAC `u:real^N` THEN
     EQ_TAC THENL
      [DISCH_THEN(X_CHOOSE_THEN `w:real^N` STRIP_ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       DISCH_TAC THEN EXISTS_TAC `sndcart((Psi:real^(M,N)finite_sum->real^(M,N)finite_sum)
                                           (pastecart (y:real^M) (u:real^N)))` THEN
-      ASM_MESON_TAC[SNDCART_PASTECART]];
+      ASM_SMT_TAC[SNDCART_PASTECART]];
     REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN X_GEN_TAC `u:real^N` THEN
     EQ_TAC THENL
      [DISCH_THEN(X_CHOOSE_THEN `w:real^N` STRIP_ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       DISCH_TAC THEN EXISTS_TAC `sndcart((Phi:real^(M,N)finite_sum->real^(M,N)finite_sum)
                                           (pastecart (y:real^M) (u:real^N)))` THEN
-      ASM_MESON_TAC[SNDCART_PASTECART]];
+      ASM_SMT_TAC[SNDCART_PASTECART]];
     REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `w:real^N` THEN DISCH_TAC THEN
-    ASM_MESON_TAC[SNDCART_PASTECART];
+    ASM_SMT_TAC[SNDCART_PASTECART];
     REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `w:real^N` THEN DISCH_TAC THEN
-    ASM_MESON_TAC[SNDCART_PASTECART];
+    ASM_SMT_TAC[SNDCART_PASTECART];
     SUBGOAL_THEN
      `(\w:real^N. sndcart((Phi:real^(M,N)finite_sum->real^(M,N)finite_sum)
                             (pastecart (y:real^M) w))) =
@@ -2375,7 +2375,7 @@ let GEOF_TRIANGULAR_INVERTIBLE = prove
     sndcart (a:real^(M,N)finite_sum) =
     D(pastecart (fstcart b) (vec 0)) + sndcart b`
   MP_TAC THENL
-   [ASM_MESON_TAC[]; REWRITE_TAC[VECTOR_ARITH `x + a:real^N = x + b <=> a = b`]]);;
+   [ASM_SMT_TAC[]; REWRITE_TAC[VECTOR_ARITH `x + a:real^N = x + b <=> a = b`]]);;
 
 (* ========================================================================= *)
 (* The map (y,w) -> (y, chart exp) near the zero section and                 *)
@@ -2805,7 +2805,7 @@ let GEOF_UNORMAL_SETUP = prove
   SUBGOAL_THEN `ball(y0:real^N,min rho1 (ep1 / &2)) SUBSET ball(y0,rho1)` ASSUME_TAC THENL
    [MATCH_MP_TAC SUBSET_BALL THEN REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS];
+   [ASM_SMT_TAC[SUBSET_TRANS];
     REPEAT STRIP_TAC THEN USE_THEN "inT" MATCH_MP_TAC THEN ASM SET_TAC[];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`y:real^N`; `y':real^N`] THEN STRIP_TAC THEN
@@ -2827,13 +2827,13 @@ let GEOF_UNORMAL_SETUP = prove
     (Phi:real^(N,N)finite_sum->real^(N,N)finite_sum) z = pastecart y y'`
   STRIP_ASSUME_TAC THENL [EXPAND_TAC "z" THEN ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `fstcart (z:real^(N,N)finite_sum) = y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FSTCART_PASTECART]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FSTCART_PASTECART]; ALL_TAC] THEN
   EXISTS_TAC `sndcart (z:real^(N,N)finite_sum)` THEN
   SUBGOAL_THEN `pastecart (y:real^N) (sndcart (z:real^(N,N)finite_sum)) = z`
   SUBST1_TAC THENL
    [FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN REWRITE_TAC[PASTECART_FST_SND]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[SNDCART_PASTECART]] THEN
+   [ALL_TAC; ASM_SMT_TAC[SNDCART_PASTECART]] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`y:real^N`; `sndcart (z:real^(N,N)finite_sum)`] o
     check (fun th ->
       can (term_match [] `!y (v:real^N). y IN cball(y0:real^N,rho0) ==> P y v`)
@@ -2913,7 +2913,7 @@ let MFD_UNIFORMLY_NORMAL = prove
     ALL_TAC] THEN
   X_GEN_TAC `p:A` THEN STRIP_TAC THEN
   SUBGOAL_THEN `(p:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `p:A`]
     CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -2981,7 +2981,7 @@ let MFD_UNIFORMLY_NORMAL = prove
     EXISTS_TAC `(J:real^N->real^N) w` THEN ASM_REWRITE_TAC[] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `pastecart (y:real^N) (w:real^N)` o check (fun th ->
       can (term_match [] `!z. z IN (Tz:real^(N,N)finite_sum->bool) ==> P z`) (concl th))) THEN
-    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[]] THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[]] THEN
   REWRITE_TAC[mfd_inj_ball] THEN CONJ_TAC THENL
    [(* the tangent ball lies in the domain of exp *)
     REWRITE_TAC[SUBSET] THEN X_GEN_TAC `v:real^N` THEN DISCH_TAC THEN
@@ -3002,7 +3002,7 @@ let MFD_UNIFORMLY_NORMAL = prove
     GEOF_SLICE_DIFFEO) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   SUBGOAL_THEN `open (S:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`L:real^N->real^N`; `J:real^N->real^N`; `S:real^N->bool`]
     GEOF_LINEAR_DIFFEO) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -3023,8 +3023,8 @@ let MFD_UNIFORMLY_NORMAL = prove
           pastecart (y:real^N) (u:real^N) = (Phi:real^(N,N)finite_sum->real^(N,N)finite_sum) z`
     STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `u = SND (c:(A->bool)#(A->real^N)) ((E:real^(N,N)finite_sum->A) z)`
-    SUBST1_TAC THENL [ASM_MESON_TAC[SNDCART_PASTECART]; ALL_TAC] THEN
-    MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[];
+    SUBST1_TAC THENL [ASM_SMT_TAC[SNDCART_PASTECART]; ALL_TAC] THEN
+    MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `mfd_param top atlas {v | (L:real^N->real^N) v IN S}

@@ -177,7 +177,7 @@ let MOI_S4VU_H_VERTEX = prove
     (X_CHOOSE_THEN `t:real^N->bool` (CONJUNCTS_THEN2
       (X_CHOOSE_THEN `x:real^N` STRIP_ASSUME_TAC) ASSUME_TAC)))) THEN
   ASM_CASES_TAC `x:real^N = w` THENL
-   [EXISTS_TAC `p:real^N` THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXISTS_TAC `p:real^N` THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC(TAUT `F ==> p`) THEN
   SUBGOAL_THEN `(h:real^N->real^3) w IN car {x:real^N}` MP_TAC THENL
    [USE_THEN "fr" (MP_TAC o SPEC `x:real^N` o el 6 o CONJUNCTS) THEN
@@ -292,7 +292,7 @@ let MOI_S4VU_FOREIGN_POINT = prove
   ASM_CASES_TAC `?u:real^N. u IN s /\ {u} IN kk /\ segment[u,w] IN kk` THENL
    [FIRST_X_ASSUM(X_CHOOSE_THEN `u:real^N` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `~(u:real^N = w)` ASSUME_TAC THENL
-     [DISCH_TAC THEN UNDISCH_TAC `~((w:real^N) IN s)` THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [DISCH_TAC THEN UNDISCH_TAC `~((w:real^N) IN s)` THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`tt:(real^N->bool)->bool`; `kk:(real^N->bool)->bool`;
                    `u:real^N`; `w:real^N`] MOI_S4L_EDGE_SD) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -530,7 +530,7 @@ let MOI_S4VU_UNCLEAN_POINT = prove
    [DISCH_TAC THEN UNDISCH_TAC `~((p0:real^3) IN IMAGE f1 (moi_s34_ft tt kk (s:real^N->bool)))` THEN
     REWRITE_TAC[moi_s34_ft] THEN
     UNDISCH_TAC `(p0:real^3) IN IMAGE f1 (moi_s34_vb tt kk (x:real^N))` THEN
-    REWRITE_TAC[IN_IMAGE; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[IN_IMAGE; IN_UNIONS; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     MP_TAC(ISPEC `q:real^3->bool` INTERIOR_SUBSET) THEN
     UNDISCH_TAC `(p0:real^3) IN interior q` THEN
     UNDISCH_TAC `(p0:real^3) IN IMAGE f1 (moi_s34_vb tt kk (x:real^N))` THEN
@@ -895,7 +895,7 @@ let MOI_S4VU_LOCAL_PIECE = prove
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
         DISCH_THEN(MP_TAC o SPECL [`vi:real^N`; `x:real^N`; `w:real^N`] o
                    el 3 o CONJUNCTS) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+        ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
         UNDISCH_TAC `(y:real^3) IN IMAGE f1 (moi_s34_vb tt kk (vi:real^N))` THEN
         UNDISCH_TAC `(y:real^3) IN IMAGE f1 (moi_s34_vb tt kk (x:real^N))` THEN
         UNDISCH_TAC `(y:real^3) IN IMAGE f1 (moi_s34_vb tt kk (w:real^N))` THEN
@@ -1034,7 +1034,7 @@ let MOI_S4VU_AV_CONNECTED = prove
      [FIRST_X_ASSUM(MP_TAC o check (is_neg o concl)) THEN ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     USE_THEN "dj" (MP_TAC o SPECL [`w:real^N`; `w':real^N`]) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[DISJOINT]]);;
 
 (* Theta' = A_a UNION A_b UNION A_c (a, b, c the vertices of s) is connected: *)
@@ -1314,7 +1314,7 @@ let MOI_S4VU_T_IN_W = prove
       UNDISCH_TAC `(p:real^3) IN u1` THEN SET_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `~(u:real^N = w)` ASSUME_TAC THENL
-     [DISCH_TAC THEN UNDISCH_TAC `~((w:real^N) IN s)` THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [DISCH_TAC THEN UNDISCH_TAC `~((w:real^N) IN s)` THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `segment[u:real^N,w] IN kk` ASSUME_TAC THENL
      [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
       USE_THEN "nadj" (MP_TAC o SPECL [`u:real^N`; `w:real^N`]) THEN
@@ -1922,7 +1922,7 @@ let MOI_S4VU_SHRINK = prove
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `e:real` THEN STRIP_TAC THEN
     ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `(y:real^3) IN {z | z IN k2 /\ (chi:real^3->real^3) z IN oo}` MP_TAC THENL
-     [ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[];
+     [ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_INTER] THEN ASM_SMT_TAC[];
       REWRITE_TAC[IN_ELIM_THM] THEN SIMP_TAC[]];
     ALL_TAC] THEN
   ABBREV_TAC `t = min (&1 / &2) (e2 / &2)` THEN
@@ -1975,7 +1975,7 @@ let MOI_S4VU_SHRINK = prove
     MAP_EVERY EXISTS_TAC [`k2:real^3->bool`; `IMAGE (chi:real^3->real^3) k2`] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `polytope (ks:real^3->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SIMPLEX_IMP_POLYTOPE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SIMPLEX_IMP_POLYTOPE]; ALL_TAC] THEN
     ASM_SIMP_TAC[LOCALLY_POLYHEDRAL_POLYTOPE] THEN
     MATCH_MP_TAC LOCALLY_POLYHEDRAL_PL_POLYHEDRON THEN
     MATCH_MP_TAC PL_POLYHEDRON_PL_IMAGE THEN

@@ -636,7 +636,7 @@ let LRG_TENSOR_FIELD_SUM = prove
                     ==> (f:num->real^N->(num->real^N)->real) j y u = f j y u') /\
             (!i u. 1 <= i /\ i <= k
                    ==> linear (\v. lift(f j y (\j'. if j' = i then v else u j'))))`
-  (LABEL_TAC "fj") THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  (LABEL_TAC "fj") THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REPEAT STRIP_TAC THENL
    [MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `j:num` THEN STRIP_TAC THEN
     BETA_TAC THEN USE_THEN "fj" (MP_TAC o C MATCH_MP
@@ -1043,7 +1043,7 @@ let LRG_TENSOR_FIELD_COMPOSE = prove
  (`!k U U' (h:real^N->real^N) (tf:real^N->(num->real^N)->real).
         ltensor_field k U tf /\ (!z. z IN U' ==> h z IN U)
         ==> ltensor_field k U' (\z. tf (h z))`,
-  REWRITE_TAC[ltensor_field] THEN MESON_TAC[]);;
+  REWRITE_TAC[ltensor_field] THEN SMT_TAC[]);;
 
 let LNABLA_PULLBACK = prove
  (`!k U U' (h:real^N->real^N) h' G tf y u.
@@ -1058,7 +1058,7 @@ let LNABLA_PULLBACK = prove
                  `h':real^N->real^N`; `y:real^N`] LRG_DIFFEO_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `!z. z IN U' ==> (h:real^N->real^N) z IN U` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[lnabla; ltpullback] THEN BETA_TAC THEN
@@ -1372,7 +1372,7 @@ let LRG_LNABLA_ITER_PULLBACK = prove
                         ltpullback h (lnabla_iter k l G tf) z u`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U':real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `U:real^N->bool`; `G:real^N->real^N^N`;
                  `tf:real^N->(num->real^N)->real`] LRG_LNABLA_ITER_FIELD) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -1477,7 +1477,7 @@ let LCK_DIST2_PULLBACK = prove
     MP_TAC(ISPECL [`2`; `U:real^N->bool`; `G0:real^N->real^N^N`;
                    `\z u. lmetric2 (G:real^N->real^N^N) z u - lmetric2 G0 z u`]
            LRG_LNABLA_ITER_FIELD) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]]]);;
+    ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]]]);;
 
 let LRM_DERIV_NORM2_LOCAL = prove
  (`!l (G1:real^N->real^N^N) G2 s y.

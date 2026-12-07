@@ -345,7 +345,7 @@ let P2BCY_CYL_MODEL_NECKS = prove
     REWRITE_TAC[diffeomorphism_on] THEN
     DISCH_THEN(MP_TAC o CONJUNCT1 o CONJUNCT2 o CONJUNCT2) THEN
     REWRITE_TAC[EXTENSION; IN_IMAGE; IN_DELETE; IN_UNIV] THEN
-    DISCH_THEN(MP_TAC o SPEC `(hm:real^3->real^3) z`) THEN ASM_MESON_TAC[];
+    DISCH_THEN(MP_TAC o SPEC `(hm:real^3->real^3) z`) THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_param top atlas ((:real^3) DELETE vec 0) ((p:real^3->B) o hm)`
   ASSUME_TAC THENL

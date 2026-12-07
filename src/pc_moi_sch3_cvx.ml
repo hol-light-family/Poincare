@@ -1182,7 +1182,7 @@ let LEVEL_CONVEXIFY = prove
   DISCH_THEN(X_CHOOSE_THEN `l:real^3->real^3` (X_CHOOSE_THEN `l':real^3->real^3`
     (X_CHOOSE_THEN `q0:real^3` STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `!x y. (l:real^3->real^3) x = l y ==> x = y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < norm(a:real^3)` ASSUME_TAC THENL
    [ASM_REWRITE_TAC[NORM_POS_LT]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1305,7 +1305,7 @@ let LEVEL_CONVEXIFY = prove
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[];
     DISCH_TAC THEN
     SUBGOAL_THEN `p0:real^3 = pt` SUBST_ALL_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[o_THM] THEN
     SUBGOAL_THEN
      `{q0 + (l:real^3->real^3) ((f':real^3->real^3) (l' (pt - q0)))} =

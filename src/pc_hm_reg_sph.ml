@@ -60,7 +60,7 @@ let HMR_CD_DOT = prove
          hmr_cd G u X j z dot (G(u z) ** Y z) + X z dot (G(u z) ** hmr_cd G u Y j z)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_map_on (:real^K) ((vectorize:real^K^K->real^(K,K)finite_prod) o G)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on s (\x. (G:real^K->real^K^K)((u:real^2->real^K) x) ** Y x)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC HMR_MATVEC_SMOOTH THEN EXISTS_TAC `(:real^K)` THEN
@@ -135,7 +135,7 @@ let HMR_GPAIR_SMOOTH = prove
   ASM_SIMP_TAC[SMOOTH_MAP_ON_PARTIAL_DERIVATIVE; ETA_AX] THEN
   MATCH_MP_TAC HMR_MATVEC_SMOOTH THEN EXISTS_TAC `(:real^K)` THEN
   ASM_SIMP_TAC[OPEN_UNIV; IN_UNIV; SMOOTH_MAP_ON_PARTIAL_DERIVATIVE; ETA_AX] THEN
-  ASM_MESON_TAC[metric_field]);;
+  ASM_SMT_TAC[metric_field]);;
 
 let HMR_HOPF_CR = prove
  (`!S (G:real^K->real^K^K) d s (u:real^2->real^K) z.
@@ -152,7 +152,7 @@ let HMR_HOPF_CR = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_harmonic]) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP HMR_METRIC_FIELD) THEN
   SUBGOAL_THEN `!y. transp((G:real^K->real^K^K) y) = G y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; IN_UNIV]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; IN_UNIV]; ALL_TAC] THEN
   SUBGOAL_THEN `!i. smooth_map_on s (partial_derivative i (u:real^2->real^K))` ASSUME_TAC THENL
    [ASM_SIMP_TAC[SMOOTH_MAP_ON_PARTIAL_DERIVATIVE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `s:real^2->bool`;
@@ -538,7 +538,7 @@ let HMR_SPH_PLANE_HARMONIC = prove
   SUBGOAL_THEN `?B. &0 < B /\ !x. norm((phi:real^2->real^K) x) <= B` STRIP_ASSUME_TAC THENL
    [MP_TAC(ISPEC `IMAGE (phi:real^2->real^K) k` COMPACT_IMP_BOUNDED) THEN ANTS_TAC THENL
      [MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON; CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_SMT_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON; CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       ALL_TAC] THEN
     REWRITE_TAC[BOUNDED_POS; FORALL_IN_IMAGE] THEN MATCH_MP_TAC MONO_EXISTS THEN
     X_GEN_TAC `B:real` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN X_GEN_TAC `x:real^2` THEN
@@ -550,7 +550,7 @@ let HMR_SPH_PLANE_HARMONIC = prove
       check (fun th -> concl th = `bounded (s:real^2->bool)`)) THEN
     DISCH_THEN(X_CHOOSE_THEN `R0:real` STRIP_ASSUME_TAC) THEN EXISTS_TAC `R0 + &1` THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_MESON_TAC[REAL_ARITH `x <= R ==> x < R + &1`];
+    REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_SMT_TAC[REAL_ARITH `x <= R ==> x < R + &1`];
     ALL_TAC] THEN
   (* the sphere test map *)
   ABBREV_TAC `psi = hmr_ctest Q (phi:real^2->real^K)` THEN
@@ -606,7 +606,7 @@ let HMR_SPH_PLANE_HARMONIC = prove
     SUBGOAL_THEN
      `smooth_map_on {z:real^3 | ~(z = vec 0)}
         (wan_rext (\y. closest_point S ((u:real^3->real^K) y + e % psi y)))`
-     (fun th -> MESON_TAC[th; smooth_map_on; CMT_REXT_WD_AE]) THEN
+     (fun th -> SMT_TAC[th; smooth_map_on; CMT_REXT_WD_AE]) THEN
     SUBGOAL_THEN
      `wan_rext (\y. closest_point S ((u:real^3->real^K) y + e % psi y)) =
       closest_point S o (\z. wan_rext u z + e % wan_rext psi z)` SUBST1_TAC THENL
@@ -840,7 +840,7 @@ let HMR_PLANE_CONFORMAL = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_harmonic]) THEN
   FIRST_ASSUM(X_CHOOSE_THEN `Lam:real` STRIP_ASSUME_TAC o MATCH_MP HMC_G_BOUNDS) THEN
   SUBGOAL_THEN `!p. transp((G:real^K->real^K^K) p) = G p` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `(:real^2)`;
                  `v:real^2->real^K`] HMR_GPAIR_SMOOTH) THEN
   ASM_REWRITE_TAC[OPEN_UNIV] THEN DISCH_TAC THEN
@@ -1086,7 +1086,7 @@ let CM_HOPF = prove
   MAP_EVERY X_GEN_TAC [`u:real^3->real^K`; `y:real^3`; `v:real^3`; `w:real^3`] THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_sharmonic]) THEN
   SUBGOAL_THEN `transp((G:real^K->real^K^K)((u:real^3->real^K) y)) = G(u y)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
   X_CHOOSE_THEN `Q:real^3^3` STRIP_ASSUME_TAC (SPEC `y:real^3` HMR_POLE_AVOID) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP CMR_CAPMAP_FACTS) THEN
   ABBREV_TAC `z0 = cmr_chart Q (y:real^3)` THEN
@@ -1168,7 +1168,7 @@ let HMR_CAP_ENERGY_LE = prove
 
 let HMR_SHARMONIC_W12 = prove
  (`!S (G:real^K->real^K^K) u. cm_sharmonic S G u ==> wan_s2_w12 u`,
-  REWRITE_TAC[cm_sharmonic; wan_s2_w12] THEN MESON_TAC[CMT_REXT_WD_AE; smooth_map_on]);;
+  REWRITE_TAC[cm_sharmonic; wan_s2_w12] THEN SMT_TAC[CMT_REXT_WD_AE; smooth_map_on]);;
 
 let HMR_PLANE_CONST = prove
  (`!(v:real^2->real^K).
@@ -1840,7 +1840,7 @@ let HMR_LOG_SUBMEAN = prove
         REWRITE_TAC[CONTINUOUS_ON_CONST];
         X_GEN_TAC `y:real^2` THEN REWRITE_TAC[IN_BALL] THEN DISCH_TAC THEN
         MATCH_MP_TAC REAL_POW_LE2 THEN REWRITE_TAC[NORM_POS_LE] THEN
-        ONCE_REWRITE_TAC[NORM_SUB] THEN ASM_MESON_TAC[dist; REAL_LT_IMP_LE]];
+        ONCE_REWRITE_TAC[NORM_SUB] THEN ASM_SMT_TAC[dist; REAL_LT_IMP_LE]];
       SIMP_TAC[INTEGRAL_CONST_GEN; MEASURABLE_BALL; DROP_CMUL; LIFT_DROP] THEN
       ASM_SIMP_TAC[AREA_BALL; REAL_LT_IMP_LE] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -1896,7 +1896,7 @@ let HMR_LOG_INT_BOUND = prove
       `!f:real^2->real^1 a r. f continuous_on cball(a,r) ==> f integrable_on ball(a,r)`) THEN
     REWRITE_TAC[LIFT_SUB; CONTINUOUS_ON_CONST] THEN
     TRY(MATCH_MP_TAC CONTINUOUS_ON_SUB THEN REWRITE_TAC[CONTINUOUS_ON_CONST]) THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\x. lift(LM - log((f:real^2->real) x + dl))`; `ball(z0:real^2,r0)`;
                  `ball(p:real^2,rho)`] INTEGRAL_SUBSET_DROP_LE) THEN
@@ -1946,7 +1946,7 @@ let HMR_UC_PLANE = prove
     MATCH_MP HMR_LOGLAP) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_harmonic]) THEN
   SUBGOAL_THEN `?z0 r0. &0 < r0 /\ ball(z0:real^2,r0) SUBSET W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MEMBER_NOT_EMPTY; OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MEMBER_NOT_EMPTY; OPEN_CONTAINS_BALL]; ALL_TAC] THEN
   ASM_CASES_TAC `hmr_e (v:real^2->real^K) p = &0` THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `&0 < hmr_e (v:real^2->real^K) p` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`v:real^2->real^K`; `p:real^2`] HMR_E_POS) THEN ASM_REAL_ARITH_TAC;
@@ -2002,7 +2002,7 @@ let HMR_UC_PLANE = prove
         HMR_DJ_TERM) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[LENGTH; ALL; REAL_POS] THEN ARITH_TAC; ALL_TAC] THEN
       REWRITE_TAC[iterated_partial; LENGTH; REAL_POW_ONE; REAL_MUL_LID; ETA_AX] THEN
-      ASM_MESON_TAC[REAL_LE_TRANS];
+      ASM_SMT_TAC[REAL_LE_TRANS];
       ALL_TAC] THEN
     SUBGOAL_THEN `!i. 1 <= i /\ i <= 2
                       ==> norm(partial_derivative i (v:real^2->real^K) y) <= D`
@@ -2012,7 +2012,7 @@ let HMR_UC_PLANE = prove
         HMR_DJ_TERM) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[LENGTH; ALL; REAL_POS] THEN ARITH_TAC; ALL_TAC] THEN
       REWRITE_TAC[iterated_partial; LENGTH; REAL_POW_ONE; REAL_MUL_LID; ETA_AX] THEN
-      ASM_MESON_TAC[REAL_LE_TRANS];
+      ASM_SMT_TAC[REAL_LE_TRANS];
       ALL_TAC] THEN
     REWRITE_TAC[hmr_e; GSYM NORM_POW_2] THEN
     MATCH_MP_TAC(REAL_ARITH `a <= d /\ b <= d ==> a + b <= &2 * d`) THEN
@@ -2173,7 +2173,7 @@ let CM_CRITICAL_ISOLATED = prove
       ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `cmr_chart Q (y:real^3)` THEN
       SUBGOAL_THEN `(y:real^3) IN sphere(vec 0,&1)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[OPEN_IN_IMP_SUBSET; SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[OPEN_IN_IMP_SUBSET; SUBSET]; ALL_TAC] THEN
       MP_TAC(MATCH_MP CMR_CAPMAP_FACTS (ASSUME `orthogonal_matrix(Q:real^3^3)`)) THEN
       ASM_SIMP_TAC[];
       REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `z:real^2` THEN DISCH_TAC THEN

@@ -320,7 +320,7 @@ let P2ACM_STD_FROM_DIFFEO = prove
       DISCH_THEN(X_CHOOSE_THEN `N:real^3->bool` (X_CHOOSE_THEN `N':real^3->bool`
         (X_CHOOSE_THEN `k:real^3->real^3` STRIP_ASSUME_TAC))) THEN
       MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `N:real^3->bool` THEN
-      ASM_MESON_TAC[diffeomorphism_on];
+      ASM_SMT_TAC[diffeomorphism_on];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`atlas:((B->bool)#(B->real^3))->bool`; `p:real^3->B`;
                    `h':real^3->real^3`; `g:B->real^3^3`; `y:real^3`]
@@ -594,7 +594,7 @@ let P2ACM_STD_SEG_BALL = prove
    REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN
    MATCH_MP_TAC REAL_LET_TRANS THEN
    EXISTS_TAC `sqrt((sqrt(&2 * c) / (norm(z0:real^3) - rho)) pow 2) * dist(z0:real^3,z)` THEN
-   CONJ_TAC THENL [ASM_MESON_TAC[REAL_LE_TRANS; REAL_LE_REFL]; ALL_TAC] THEN
+   CONJ_TAC THENL [ASM_SMT_TAC[REAL_LE_TRANS; REAL_LE_REFL]; ALL_TAC] THEN
    SUBGOAL_THEN `&0 < norm(z0:real^3) - rho` ASSUME_TAC THENL
     [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
    SUBGOAL_THEN `&0 <= sqrt(&2 * c) / (norm(z0:real^3) - rho)` ASSUME_TAC THENL
@@ -889,7 +889,7 @@ let P2ACM_STD_LOCAL_LEN = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `cc:real->real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `x <= y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   SUBGOAL_THEN `(cc:real->real^3) x IN ball(z0,norm z0 / &2) /\ gamma x = (q:real^3->B)(cc x) /\
                 cc y IN ball(z0,norm z0 / &2) /\ gamma y = q(cc y)` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[REAL_LE_REFL]; ALL_TAC] THEN
@@ -978,7 +978,7 @@ let P2ACM_STD_CURVE_LOWER = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                    `q:real^3->B`; `c:real`; `(gamma:real->B) t`] P2ACM_STD_PREIM) THEN
-    ASM_MESON_TAC[MFD_C1_CURVE_IN_TOPSPACE];
+    ASM_SMT_TAC[MFD_C1_CURVE_IN_TOPSPACE];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!u:real^1. u IN interval[lift(&0),lift(&1)]
@@ -1292,7 +1292,7 @@ let P2ACM_STD_HALF_PARAM = prove
      [FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^3`; `y:real^3`]) THEN ASM_REWRITE_TAC[] THEN
       MESON_TAC[];
       FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^3`; `y:real^3`]) THEN ASM_REWRITE_TAC[] THEN
-      STRIP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC(TAUT `F ==> p`) THEN
       UNDISCH_TAC `a / &8 < s * (y:real^3)$k` THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[rfs_twist; VECTOR_NEG_COMPONENT; VECTOR_MUL_COMPONENT] THEN
@@ -1502,7 +1502,7 @@ let P2ACM_STD_BALL_UPPER = prove
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `z0 = @z:real^3. ~(z = vec 0) /\ (q:real^3->B) z = x` THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < c` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2acm_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2acm_std]; ALL_TAC] THEN
   ABBREV_TAC `C1 = &31104 * pi * c * sqrt(&32 * c)` THEN
   SUBGOAL_THEN `&0 <= C1` ASSUME_TAC THENL
    [EXPAND_TAC "C1" THEN
@@ -1552,7 +1552,7 @@ let P2ACM_STD_BALL_UPPER = prove
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `IMAGE (box:num#num#real->B->bool) Ix`] P2ACM_VOL_UNIONS_LE) THEN
   ANTS_TAC THENL
-   [ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `u:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `sum (IMAGE (box:num#num#real->B->bool) Ix) (\K. mfd_volume (top,atlas:((B->bool)#(B->real^3))->bool) (g:B->real^3^3) K)
                 <= &((N + 1) * 3 * 2) * C1` ASSUME_TAC THENL
@@ -1564,14 +1564,14 @@ let P2ACM_STD_BALL_UPPER = prove
       FIRST_X_ASSUM(MP_TAC o SPEC `i:num#num#real` o check (fun th ->
         can (find_term ((=) `C1:real`)) (concl th) && is_forall(concl th))) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `w:real` STRIP_ASSUME_TAC) THEN
-      ASM_MESON_TAC[MFD_HAS_VOLUME_VOLUME; MFD_HAS_VOLUME_POS_LE];
+      ASM_SMT_TAC[MFD_HAS_VOLUME_VOLUME; MFD_HAS_VOLUME_POS_LE];
       FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> concl th = `CARD(Ix:num#num#real->bool) = (N + 1) * 3 * 2`)) THEN
       ASM_SIMP_TAC[GSYM SUM_CONST] THEN MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[o_THM] THEN
       X_GEN_TAC `i:num#num#real` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `i:num#num#real` o check (fun th ->
         can (find_term ((=) `C1:real`)) (concl th) && is_forall(concl th))) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `w:real` STRIP_ASSUME_TAC) THEN
-      ASM_MESON_TAC[MFD_HAS_VOLUME_VOLUME]];
+      ASM_SMT_TAC[MFD_HAS_VOLUME_VOLUME]];
     ALL_TAC] THEN
   (* the ball lies in the union of the boxes *)
   SUBGOAL_THEN `mfd_ball (top,atlas) (g:B->real^3^3) x R SUBSET

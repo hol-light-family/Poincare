@@ -754,7 +754,7 @@ let P2GE_FAR_BALL = prove
                {z | z IN p2cg_dm rho c /\
                     (kp:num->real^3->real^3) c z IN
                     topspace(p2cl_top (p2cg_dm rho) kp) DIFF S}` THEN
-  REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_DIFF] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_DIFF] THEN ASM_SMT_TAC[]);;
 
 let P2GE_GOOD_FAR = prove
  (`!top atlas (h:num->A->real^3^3) x rho K N0 B NB P Nn yc sq D Gl kp cs l c z0.
@@ -839,7 +839,7 @@ let P2GE_INV = prove
       CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN CONJ_TAC THENL
        [UNDISCH_TAC `(w1:real^3) IN ball(vec 0,rho(NUMFST((cs:num->num) l)) / &7)` THEN
         REWRITE_TAC[p2cg_dm; IN_BALL_0] THEN ASM_REAL_ARITH_TAC;
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       UNDISCH_TAC `(w1:real^3) IN ball(vec 0,rho(NUMFST((cs:num->num) l)) / &7)` THEN
       REWRITE_TAC[IN_BALL_0]];
     ALL_TAC] THEN
@@ -1645,7 +1645,7 @@ let P2GE_DV_SMALL = prove
   REPEAT DISCH_TAC THEN
   MATCH_MP_TAC REAL_LET_TRANS THEN
   EXISTS_TAC `sqrt(&2) * p2cg_dv D a z a (z':real^3)` THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LT_LMUL THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC);;
 
 (* The pointwise injectivity argument for one pair of charts. *)
@@ -1852,7 +1852,7 @@ let P2GE_INJ_LEVEL = prove
     (X_CHOOSE_THEN `Nef:num->real->num` (LABEL_TAC "un")))) THEN
   MP_TAC(ISPECL [`lamf:num->real`; `{i:num | i < P(j + 2)}`] P2CE_FINITE_MIN) THEN
   REWRITE_TAC[FINITE_NUMSEG_LT; IN_ELIM_THM] THEN
-  ANTS_TAC THENL [USE_THEN "un" (fun th -> MESON_TAC[th]); ALL_TAC] THEN
+  ANTS_TAC THENL [USE_THEN "un" (fun th -> SMT_TAC[th]); ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   ABBREV_TAC `eps = min (d / &2) (rho(j + 2) / &20)` THEN
   SUBGOAL_THEN `&0 < eps /\ eps <= d / &2 /\ eps <= rho(j + 2) / &20` STRIP_ASSUME_TAC THENL

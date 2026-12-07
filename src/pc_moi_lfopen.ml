@@ -47,7 +47,7 @@ let MOI_LFO_UNION_COMPLEX_INTER = prove
    [ASM_REWRITE_TAC[EMPTY_FACE_OF]; ALL_TAC] THEN
   SUBGOAL_THEN `convex(s INTER t:real^N->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC CONVEX_INTER THEN
-    ASM_MESON_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX];
+    ASM_SMT_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX];
     ALL_TAC] THEN
   SUBGOAL_THEN `?z:real^N. z IN relative_interior(s INTER t)`
     STRIP_ASSUME_TAC THENL
@@ -63,13 +63,13 @@ let MOI_LFO_UNION_COMPLEX_INTER = prove
   DISCH_THEN (X_CHOOSE_THEN `w:real^N->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(s INTER w:real^N->bool) face_of s /\ (s INTER w) face_of w`
     STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `(s INTER w:real^N->bool) IN y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `(t INTER (s INTER w):real^N->bool) face_of t /\
                 (t INTER (s INTER w)) face_of (s INTER w)`
     STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `(t INTER (s INTER w):real^N->bool) face_of s` ASSUME_TAC THENL
    [ASM_MESON_TAC[FACE_OF_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `s INTER t SUBSET (t INTER (s INTER w):real^N->bool)`
@@ -91,14 +91,14 @@ let MOI_LFO_UNION_COMPLEX = prove
   REPEAT STRIP_TAC THEN
   REWRITE_TAC[simplicial_complex; IN_UNION] THEN REPEAT CONJ_TAC THENL
    [ASM_MESON_TAC[simplicial_complex; FINITE_UNION];
-    ASM_MESON_TAC[simplicial_complex];
-    ASM_MESON_TAC[simplicial_complex];
+    ASM_SMT_TAC[simplicial_complex];
+    ASM_SMT_TAC[simplicial_complex];
     REPEAT GEN_TAC THEN STRIP_TAC THENL
-     [ASM_MESON_TAC[simplicial_complex];
+     [ASM_SMT_TAC[simplicial_complex];
       ASM_MESON_TAC[MOI_LFO_UNION_COMPLEX_INTER];
       ONCE_REWRITE_TAC[INTER_COMM] THEN
       ASM_MESON_TAC[MOI_LFO_UNION_COMPLEX_INTER];
-      ASM_MESON_TAC[simplicial_complex]]]);;
+      ASM_SMT_TAC[simplicial_complex]]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Part 2: an increasing union of finite complexes glued layer by layer is  *)
@@ -209,7 +209,7 @@ let MOI_LFO_CHAIN_LF = prove
       MATCH_MP_TAC (SET_RULE `!s t x:A. x IN s /\ s SUBSET t ==> x IN t`) THEN
       ASM_MESON_TAC[MOI_LFO_PREFIX_SUBSET; LE_ADD; LE_ADDR];
       ALL_TAC] THEN
-    ASM_MESON_TAC[simplicial_complex];
+    ASM_SMT_TAC[simplicial_complex];
     X_GEN_TAC `y:real^N` THEN REWRITE_TAC[MOI_LFO_IN_UNIONS2] THEN
     DISCH_THEN (X_CHOOSE_THEN `q:num`
       (X_CHOOSE_THEN `s0:real^N->bool` STRIP_ASSUME_TAC)) THEN
@@ -227,7 +227,7 @@ let MOI_LFO_CHAIN_LF = prove
     X_GEN_TAC `v:real^N->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC FINITE_SUBSET THEN
     EXISTS_TAC `UNIONS (IMAGE (nc:num->(real^N->bool)->bool) (0..SUC(SUC q)))` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
     REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `s:real^N->bool` THEN
     DISCH_THEN (CONJUNCTS_THEN2 (X_CHOOSE_TAC `p:num`) ASSUME_TAC) THEN
     ASM_CASES_TAC `p <= SUC(SUC q)` THENL
@@ -587,7 +587,7 @@ let MOI_LFO_J = prove
   REWRITE_TAC[MOI_LFO_IN_POLY] THEN
   DISCH_THEN (X_CHOOSE_THEN `q':real^N->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(q INTER q':real^N->bool) IN k` ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `(q INTER q':real^N->bool) INTER b = {}` ASSUME_TAC THENL
    [MATCH_MP_TAC (TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
     SUBGOAL_THEN `(q:real^N->bool) SUBSET u` ASSUME_TAC THENL
@@ -637,7 +637,7 @@ let MOI_LFO_G = prove
   EXISTS_TAC `t' INTER q':real^N->bool` THEN REPEAT CONJ_TAC THENL
    [ASM SET_TAC[];
     REWRITE_TAC[MOI_LFO_IN_LAYER] THEN EXISTS_TAC `t':real^N->bool` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[simplicial_complex];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[simplicial_complex];
     MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `q:real^N->bool` THEN
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     GEN_REWRITE_TAC I [SUBSET] THEN REWRITE_TAC[MOI_LFO_IN_POLY] THEN

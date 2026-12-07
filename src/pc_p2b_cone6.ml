@@ -441,7 +441,7 @@ let P2BK_NECK_REQN_HYPS = prove
     SUBGOAL_THEN `&0 < rfs_vscalar V (&0) (y:A)` ASSUME_TAC THENL
      [UNDISCH_TAC `rfs_evolving_neck V eps (y:A) (&0) len (e':real^3->A)` THEN
       REWRITE_TAC[P2BN_EVOLVING_NECK_ALT; P2BN_RFS_VSCALAR] THEN
-      MESON_TAC[P2BN_NECK_CENTRE_FACTS];
+      SMT_TAC[P2BN_NECK_CENTRE_FACTS];
       ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o SPECL
       [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`;

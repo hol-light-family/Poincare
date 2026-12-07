@@ -352,7 +352,7 @@ let MOI_SFR_ARCS_SPHERE = prove
     REWRITE_TAC[FORALL_IN_INSERT; NOT_IN_EMPTY; IMAGE_CLAUSES; o_THM] THEN
     SUBGOAL_THEN `(l1:real^2->real^1) (vec 0) = vec 0 /\ l1 (basis 1) = vec 1 /\
                   (l2:real^2->real^1) (vec 0) = vec 0 /\ l2 (basis 1) = vec 1`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `pathstart (h2:real^1->real^2) = pathstart h1` THEN
     UNDISCH_TAC `pathfinish (h2:real^1->real^2) = pathfinish h1` THEN
@@ -374,7 +374,7 @@ let MOI_SFR_ARCS_SPHERE = prove
    [REWRITE_TAC[ISPECL [`basis 1:real^2`; `basis 2:real^2`] (CONJUNCT1 SEGMENT_SYM);
                 ISPECL [`basis 2:real^2`; `vec 0:real^2`] (CONJUNCT1 SEGMENT_SYM)] THEN
     SET_TAC[];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let MOI_SFR_JORDAN_REGION = prove
  (`!(c:real^1->real^2) s.
@@ -532,7 +532,7 @@ let MOI_SFR_CELL_FACTS = prove
      [MATCH_MP_TAC SIMPLE_PATH_CONTINUOUS_IMAGE THEN ASM_REWRITE_TAC[] THEN
       CONJ_TAC THENL
        [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
-        ASM_MESON_TAC[SUBSET]];
+        ASM_SMT_TAC[SUBSET]];
       MATCH_MP_TAC PL_MAP_ON_COMPOSE THEN
       EXISTS_TAC `convex hull {a:real^2,b,c}` THEN
       ASM_REWRITE_TAC[MOI_PL2_PL_POLYGONAL_PATH; GSYM path_image]];
@@ -541,7 +541,7 @@ let MOI_SFR_CELL_FACTS = prove
     MOI_SFR_JORDAN_REGION) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(j:real^2->bool) SUBSET d` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FRONTIER_SUBSET_CLOSED; COMPACT_IMP_CLOSED]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FRONTIER_SUBSET_CLOSED; COMPACT_IMP_CLOSED]; ALL_TAC] THEN
   SUBGOAL_THEN `connected((:real^2) DIFF d)` ASSUME_TAC THENL
    [MATCH_MP_TAC(ISPECL [`d:real^2->bool`; `convex hull {a:real^2,b,c}`]
       CONNECTED_COMPLEMENT_HOMEOMORPHIC_CONVEX_COMPACT) THEN
@@ -589,11 +589,11 @@ let MOI_SFR_CELL_FACTS = prove
     ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `interior d = inside(j:real^2->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   CONJ_TAC THENL
    [EXISTS_TAC `(f:real^2->real^2) o polygonal_path[a;b;c;a]` THEN
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 3. Splitting a PL simple closed curve at two points; crosscuts: an arc   *)
@@ -702,7 +702,7 @@ let MOI_SFR_CROSSCUT = prove
   ASSUME_TAC THENL
    [ASM_MESON_TAC[path; SIMPLE_PATH_IMP_PATH]; ALL_TAC] THEN
   SUBGOAL_THEN `(gg:real^1->real^N) (vec 0) = u /\ gg (vec 1) = u`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[pathstart; pathfinish]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[pathstart; pathfinish]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?s0. s0 IN interval[vec 0,vec 1] /\ (gg:real^1->real^N) s0 = y`
   STRIP_ASSUME_TAC THENL
@@ -715,7 +715,7 @@ let MOI_SFR_CROSSCUT = prove
    [UNDISCH_TAC `s0 IN interval[vec 0:real^1,vec 1]` THEN
     REWRITE_TAC[IN_INTERVAL_1; DROP_VEC] THEN
     SUBGOAL_THEN `~(s0 = vec 0:real^1) /\ ~(s0 = vec 1:real^1)` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[GSYM DROP_EQ; DROP_VEC] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   MP_TAC(ISPECL
@@ -767,7 +767,7 @@ let MOI_SFR_CROSSCUT = prove
                            `b IN interval[s0,vec 1:real^1]`] THEN
     REWRITE_TAC[IN_INTERVAL_1; DROP_VEC] THEN
     SUBGOAL_THEN `~(a:real^1 = s0) /\ ~(b:real^1 = s0)` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[GSYM DROP_EQ] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `(a:real^1) IN interval[vec 0,vec 1] /\ (b:real^1) IN interval[vec 0,vec 1]`
@@ -801,8 +801,8 @@ let MOI_SFR_CROSSCUT = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(gg:real^1->real^N) x IN j` (fun th -> REWRITE_TAC[th]) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `subpath a b (gg:real^1->real^N)` THEN
   ASM_SIMP_TAC[ARC_SIMPLE_PATH_SUBPATH; MOI_PL2_PL_SUBPATH;
@@ -820,7 +820,7 @@ let MOI_SFR_CROSSCUT = prove
   X_GEN_TAC `z:real^N` THEN EQ_TAC THENL
    [DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `x:real^1` STRIP_ASSUME_TAC)
       ASSUME_TAC) THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN ASM_MESON_TAC[];
+    FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN ASM_SMT_TAC[];
     STRIP_TAC THEN ASM_REWRITE_TAC[] THENL
      [EXISTS_TAC `a:real^1`; EXISTS_TAC `b:real^1`] THEN
     ASM_REWRITE_TAC[IN_INTERVAL_1] THEN ASM_REAL_ARITH_TAC]);;
@@ -914,7 +914,7 @@ let MOI_SFR_THETA = prove
                 p IN path_image a2 /\ q IN path_image a2 /\
                 p IN path_image b /\ q IN path_image (b:real^1->real^2)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
   SUBGOAL_THEN `path_image a1 INTER path_image b = {p:real^2,q} /\
                 path_image a2 INTER path_image (b:real^1->real^2) = {p,q}`
   STRIP_ASSUME_TAC THENL
@@ -1069,7 +1069,7 @@ let MOI_SFR_BALL_UNION_INTERIOR = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `compact(d1:real^2->bool) /\ compact(d2:real^2->bool)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_PL2_PL_HOMEO_COMPACT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_PL2_PL_HOMEO_COMPACT]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`convex hull {vec 0:real^2,basis 1,basis 2}`;
     `convex hull {vec 0:real^2,basis 1,--basis 2}`;
@@ -1112,7 +1112,7 @@ let MOI_SFR_BALL_UNION_INTERIOR = prove
    [UNDISCH_TAC `t IN interval[vec 0:real^1,vec 1]` THEN
     REWRITE_TAC[IN_INTERVAL_1; DROP_VEC] THEN
     SUBGOAL_THEN `~(t = vec 0:real^1) /\ ~(t = vec 1:real^1)` MP_TAC THENL
-     [ASM_MESON_TAC[pathstart; pathfinish]; ALL_TAC] THEN
+     [ASM_SMT_TAC[pathstart; pathfinish]; ALL_TAC] THEN
     REWRITE_TAC[GSYM DROP_EQ; DROP_VEC] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `linepath(vec 0:real^2,basis 1) t = drop t % basis 1`
@@ -1130,7 +1130,7 @@ let MOI_SFR_BALL_UNION_INTERIOR = prove
       SET_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(ff:real^2->real^2) (drop t % basis 1) = x` ASSUME_TAC THENL
-   [EXPAND_TAC "ff" THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "ff" THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `drop t % basis 1 IN interior(convex hull {basis 1:real^2,basis 2,--basis 2})`
   ASSUME_TAC THENL
@@ -1328,7 +1328,7 @@ let MOI_SFR_BOUNDARY_CELL = prove
     (X_CHOOSE_THEN `gam:real^1->real^2` STRIP_ASSUME_TAC) STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `FINITE(g:(real^2->bool)->bool) /\ FINITE(g0:(real^2->bool)->bool)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_sfr_cplx; FINITE_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_sfr_cplx; FINITE_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `!e:real^2->bool. e IN g ==> polytope e /\ aff_dim e = &2`
   ASSUME_TAC THENL [ASM_MESON_TAC[MOI_SFR_CPLX_CELL]; ALL_TAC] THEN
   SUBGOAL_THEN `closed(UNIONS g0:real^2->bool)` ASSUME_TAC THENL
@@ -1371,7 +1371,7 @@ let MOI_SFR_BOUNDARY_CELL = prove
         UNDISCH_TAC `(j:real^2->bool) SUBSET UNIONS g0` THEN SET_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `~(interior(e:real^2->bool) = {})` MP_TAC THENL
-     [ASM_MESON_TAC[MOI_SFR_POLYGON_FACTS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MOI_SFR_POLYGON_FACTS]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_TAC `z:real^2` o REWRITE_RULE[GSYM MEMBER_NOT_EMPTY]) THEN
     SUBGOAL_THEN `(z:real^2) IN UNIONS g0` MP_TAC THENL
      [MP_TAC(ISPEC `e:real^2->bool` INTERIOR_SUBSET) THEN
@@ -1431,7 +1431,7 @@ let MOI_SFR_BOUNDARY_CELL = prove
   SUBGOAL_THEN `interior c SUBSET interior(UNIONS g:real^2->bool)` MP_TAC THENL
    [MATCH_MP_TAC SUBSET_INTERIOR THEN ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `closed(c:real^2->bool)` MP_TAC THENL
-   [ASM_MESON_TAC[POLYTOPE_IMP_CLOSED]; ALL_TAC] THEN
+   [ASM_SMT_TAC[POLYTOPE_IMP_CLOSED]; ALL_TAC] THEN
   REWRITE_TAC[frontier] THEN SIMP_TAC[CLOSURE_CLOSED] THEN
   ASM_REWRITE_TAC[] THEN ASM SET_TAC[]);;
 
@@ -1465,11 +1465,11 @@ let MOI_SFR_NOT_FRONTIER_SUBSET = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP MOI_SFR_CELL_FACTS) THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`g:(real^2->bool)->bool`; `c:real^2->bool`] MOI_SFR_TWO_CELLS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[moi_sfr_cplx]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[moi_sfr_cplx]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e:real^2->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `~(interior(c:real^2->bool) = {}) /\ ~(interior(e:real^2->bool) = {})`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_SFR_POLYGON_FACTS; MOI_SFR_CPLX_CELL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_SFR_POLYGON_FACTS; MOI_SFR_CPLX_CELL]; ALL_TAC] THEN
   SUBGOAL_THEN `interior c SUBSET inside(j:real^2->bool) /\
                 interior e SUBSET inside(j:real^2->bool)`
   STRIP_ASSUME_TAC THENL
@@ -1525,7 +1525,7 @@ let MOI_SFR_PIECE = prove
   ASSUME_TAC THENL
    [EXPAND_TAC "gw" THEN REWRITE_TAC[IN_ELIM_THM]; ALL_TAC] THEN
   SUBGOAL_THEN `FINITE(gw:(real^2->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FINITE_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FINITE_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `UNIONS gw = w:real^2->bool` ASSUME_TAC THENL
    [MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
@@ -1571,7 +1571,7 @@ let MOI_SFR_PIECE = prove
   DISCH_THEN(X_CHOOSE_THEN `e:real^2->bool` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `e:real^2->bool` THEN
   SUBGOAL_THEN `(e:real^2->bool) IN g /\ e SUBSET w` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`g:(real^2->bool)->bool`; `c:real^2->bool`; `e:real^2->bool`;
                  `w:real^2->bool`; `j:real^2->bool`] MOI_SFR_FREE_LIFT) THEN
@@ -2233,7 +2233,7 @@ let MOI_SFR_DELETE = prove
                 pathfinish h IN path_image kc /\
                 pathstart h IN path_image kj /\ pathfinish h IN path_image kj`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
   SUBGOAL_THEN `path_image kc INTER (j:real^2->bool) = {pathstart h,pathfinish h}`
   ASSUME_TAC THENL
    [MP_TAC(ISPEC `h:real^1->real^2` PATHSTART_IN_PATH_IMAGE) THEN
@@ -2330,10 +2330,10 @@ let MOI_SFR_DELETE = prove
       ASM_REWRITE_TAC[] THEN SET_TAC[];
       MATCH_MP_TAC CLOSED_UNIONS THEN
       SUBGOAL_THEN `FINITE(g:(real^2->bool)->bool)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[moi_sfr_cplx]; ALL_TAC] THEN
+       [ASM_SMT_TAC[moi_sfr_cplx]; ALL_TAC] THEN
       ASM_SIMP_TAC[FINITE_DELETE; IN_DELETE] THEN
       REPEAT STRIP_TAC THEN MATCH_MP_TAC POLYTOPE_IMP_CLOSED THEN
-      ASM_MESON_TAC[MOI_SFR_CPLX_CELL]];
+      ASM_SMT_TAC[MOI_SFR_CPLX_CELL]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `closure ((j UNION frontier c) DIFF path_image h) =

@@ -68,7 +68,7 @@ let P2B9_LCK_PARAM = prove
   ABBREV_TAC `N = {z | z IN s /\ (e:real^N->A) z IN V}` THEN
   ABBREV_TAC `N' = IMAGE (psi:A->real^N) (V INTER IMAGE (e:real^N->A) s)` THEN
   SUBGOAL_THEN `open (N:real^N->bool) /\ open (N':real^N->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:real^N) IN N` ASSUME_TAC THENL
    [EXPAND_TAC "N" THEN ASM_REWRITE_TAC[IN_ELIM_THM]; ALL_TAC] THEN
   SUBGOAL_THEN `!h:A->real^N^N. riemannian_metric atlas h
@@ -520,7 +520,7 @@ let P2B9_CYL_NABLA_SPLIT2 = prove
                 else &0)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(t:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field t (cylinder_flow s) /\ metric_field t (cylinder_flow s1)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
@@ -634,7 +634,7 @@ let P2B9_CYL_BASE2 = prove
   SUBGOAL_THEN `s < &1 /\ s1 < &1` STRIP_ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `~(y:real^3 = vec 0)` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `open(t:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field t (cylinder_flow s) /\ metric_field t (cylinder_flow s1)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
@@ -791,7 +791,7 @@ let P2B9_NECK_POINT = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
      [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3) DELETE vec 0` THEN
-      ASM_SIMP_TAC[RFB_CYL_METRIC_FIELD] THEN ASM_MESON_TAC[metric_field];
+      ASM_SIMP_TAC[RFB_CYL_METRIC_FIELD] THEN ASM_SMT_TAC[metric_field];
       MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `lck_dist2 k1 (cylinder_flow s1) (G1:real^3->real^3^3) y <= d0`
@@ -1019,7 +1019,7 @@ let P2B9_SCALAR_RATIO = prove
                 (real->A->real^3^3)`,
              `V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                 (real->A->real^3^3)`) THEN
-    REWRITE_TAC[FORALL_PAIR_THM; rfs_evolving_neck] THEN MESON_TAC[];
+    REWRITE_TAC[FORALL_PAIR_THM; rfs_evolving_neck] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < Q'` ASSUME_TAC THENL
    [UNDISCH_TAC `p3_view_close (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
@@ -1063,7 +1063,7 @@ let P2B9_SCALAR_RATIO = prove
                                 ((psi:A->B) o (e:real^3->A)) (rfs_vmetric (V':(real->B topology)#(real->((B->bool)#(B->real^3))->bool)#(real->B->real^3^3)) t') z)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN ASM_REWRITE_TAC[ETA_AX] THEN
-    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `sqrt(lck_dist2 2 (\z. rfs_vscalar (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) t x %%
              rfs_pullback (rfs_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) t) (e:real^3->A) (rfs_vmetric (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) t) z) (\z. Q' %% rfs_pullback (rfs_vatlas (V':(real->B topology)#(real->((B->bool)#(B->real^3))->bool)#(real->B->real^3^3)) t')
@@ -1348,7 +1348,7 @@ let P2B9_ENECK_POINTWISE = prove
    [MAP_EVERY EXPAND_TAC ["G1"; "G2"] THEN CONJ_TAC THEN
     MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN REWRITE_TAC[ETA_AX] THEN
     (CONJ_TAC THENL [ALL_TAC; ASM_REWRITE_TAC[]]) THEN
-    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `lck_dist2 (rfs_kreg eps) (cylinder_flow s1) (G1:real^3->real^3^3) y <= d0`
   ASSUME_TAC THENL
@@ -1459,7 +1459,7 @@ let P2B9_ENECK_CORE = prove
   SUBGOAL_THEN `?y0:real^3. y0 IN sphere(vec 0,&1) /\ (e:real^3->A) y0 = x`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_evolving_neck (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) eps x t a (e:real^3->A)` THEN
-    REWRITE_TAC[P2B9_EVOLVING_NECK_ALT; rfs_neck; IN_IMAGE] THEN MESON_TAC[];
+    REWRITE_TAC[P2B9_EVOLVING_NECK_ALT; rfs_neck; IN_IMAGE] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `abs(c - &1) <= m` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`(V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3))`; `eps:real`; `x:A`; `t:real`; `a:real`; `e:real^3->A`;
@@ -1893,7 +1893,7 @@ let P2B9_NECK_CENTRE_UNIFORM = prove
   MAP_EVERY EXISTS_TAC [`rfs_neck_dom eps`; `cylinder_flow (&0)`] THEN
   ASM_SIMP_TAC[APX_NECK_CYL_FIELD] THEN CONJ_TAC THENL
    [MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN ASM_REWRITE_TAC[ETA_AX] THEN
-    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `lck_dist2 (rfs_kreg eps) (cylinder_flow (&0))
@@ -1903,7 +1903,7 @@ let P2B9_NECK_CENTRE_UNIFORM = prove
    [MATCH_MP_TAC LCK_DIST_MONO THEN EXISTS_TAC `rfs_neck_dom eps` THEN
     ASM_REWRITE_TAC[APX_NECK_CYL_FIELD] THEN CONJ_TAC THENL
      [MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN ASM_REWRITE_TAC[ETA_AX] THEN
-      MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_MESON_TAC[];
+      MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_SMT_TAC[];
       MATCH_MP_TAC APX_KREG_TWO THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `d:real` THEN CONJ_TAC THENL
@@ -2058,7 +2058,7 @@ let P2B9_SNECK_CORE = prove
   STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["G1"; "G2"] THEN CONJ_TAC THEN
     MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN ASM_REWRITE_TAC[ETA_AX] THEN
-    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `R' = mfd_scalar atlas' (g':B->real^3^3) ((psi:A->B) x)` THEN
   ABBREV_TAC `c = R' / R` THEN

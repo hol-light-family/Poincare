@@ -113,7 +113,7 @@ let P2CO_CLASS_DIST = prove
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `C:A->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `&0`; `&1`] P2AP_LENGTH_RESTRICT) THEN
-  ASM_REWRITE_TAC[REAL_LT_01] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[REAL_LT_01] THEN ASM_SMT_TAC[]);;
 
 let P2CO_CLASS_CBALL = prove
  (`!top (atlas:((A->bool)#(A->real^N))->bool) (g:A->real^N^N) x0 x r.
@@ -221,7 +221,7 @@ let P2CO_CHART_PARAM = prove
       ASM_REWRITE_TAC[PAIR];
       MATCH_MP_TAC P2CA_CHART_IMAGE_OPEN_C THEN
       MAP_EVERY EXISTS_TAC [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`] THEN
-      ASM_MESON_TAC[mfd_diffeo];
+      ASM_SMT_TAC[mfd_diffeo];
       SET_TAC[]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTER] THEN ASM_SIMP_TAC[]]);;
 
@@ -310,7 +310,7 @@ let P2CO_LCK_RESTRICT = prove
            (SND(chart_at atlas y) y)`,
   REPEAT GEN_TAC THEN DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
   SUBGOAL_THEN `open_in top (W:B->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
    [MATCH_MP_TAC(SET_RULE `!s t (z:B). z IN s /\ s SUBSET t ==> z IN t`) THEN
     EXISTS_TAC `W:B->bool` THEN ASM_REWRITE_TAC[] THEN
@@ -776,7 +776,7 @@ let P2CO_RICCI_FLOW_ON_RESTRICT = prove
                        (\s. restrict_metric atlas Cs (g s))`,
   REPEAT STRIP_TAC THEN MATCH_MP_TAC P2CA_RICCI_FLOW_ON_CHARTS THEN
   ASM_SIMP_TAC[SMOOTH_MANIFOLD_ATLAS_RESTRICT] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   REWRITE_TAC[FORALL_PAIR_THM; IN_RESTRICT_ATLAS] THEN
   MAP_EVERY X_GEN_TAC [`V:A->bool`; `phi:A->real^N`] THEN
   DISCH_THEN(X_CHOOSE_THEN `U:A->bool` (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)) THEN

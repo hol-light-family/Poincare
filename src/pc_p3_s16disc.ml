@@ -38,7 +38,7 @@ let P3N_EVENT_DICHOTOMY = prove
      [MATCH_MP_TAC CONNECTED_IN_CONTINUOUS_MAP_IMAGE THEN
       EXISTS_TAC `subtopology topX (topspace topX DIFF
                     mfd_cut_spheres (ev_index ev) (ev_neck (ev:(A)rfs_event)))` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[homeomorphic_maps]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[homeomorphic_maps]; ALL_TAC] THEN
       REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN ASM SET_TAC[];
       REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY; IMAGE_ID] THEN SIMP_TAC[]];
     ALL_TAC] THEN
@@ -46,7 +46,7 @@ let P3N_EVENT_DICHOTOMY = prove
          CONNECTED_IN_CLOPEN_CASES) THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(B:A->bool) SUBSET topspace(ev_ztop (ev:(A)rfs_event))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_IN_SUBSET_TOPSPACE]; ALL_TAC] THEN
   ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN ASM SET_TAC[]);;
 
 (* ========================================================================= *)
@@ -138,7 +138,7 @@ let P3N_PW_CYL = prove
                      ((a - &1) * exp(a * log(norm y)) * inv(norm y pow 3) * (y dot h)) % y)` THEN
   DISCH_TAC THEN
   SUBGOAL_THEN `linear(f':real^3->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   REWRITE_TAC[mpullback] THEN
   FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP FRECHET_DERIVATIVE_AT) THEN
   MATCH_MP_TAC P3N_MATRIX_EQ_DOT THEN
@@ -626,8 +626,8 @@ let P3N_RFS_PULLBACK_O = prove
                 at ((psi:real^3->real^3) y) /\
                 (psi:real^3->real^3) differentiable at y` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THENL
-     [EXISTS_TAC `N:real^3->bool` THEN ASM_MESON_TAC[diffeomorphism_on];
-      EXISTS_TAC `t:real^3->bool` THEN ASM_MESON_TAC[diffeomorphism_on]];
+     [EXISTS_TAC `N:real^3->bool` THEN ASM_SMT_TAC[diffeomorphism_on];
+      EXISTS_TAC `t:real^3->bool` THEN ASM_SMT_TAC[diffeomorphism_on]];
     ALL_TAC] THEN
   REWRITE_TAC[rfs_pullback; o_THM] THEN
   MATCH_MP_TAC EQ_TRANS THEN
@@ -768,7 +768,7 @@ let P3N_INNER_PARAM = prove
     EXISTS_TAC `(\x. p3n_pw (inv a) (inv c % p3_std_nc g0 A0 x)) o (Phi':A->real^3)` THEN
     SUBGOAL_THEN `IMAGE ((Phi:real^3->A) o p3n_psi g0 A0 c a) (annulus (exp(--u)) (exp u)) =
                   IMAGE Phi V` SUBST1_TAC THENL
-     [REWRITE_TAC[IMAGE_o] THEN AP_TERM_TAC THEN ASM_MESON_TAC[diffeomorphism_on];
+     [REWRITE_TAC[IMAGE_o] THEN AP_TERM_TAC THEN ASM_SMT_TAC[diffeomorphism_on];
       ALL_TAC] THEN
     MATCH_MP_TAC(ISPECL [`euclidean:(real^3)topology`; `open_set_atlas (:real^3)`;
       `annulus (exp(--u)) (exp u):real^3->bool`; `euclidean:(real^3)topology`;
@@ -780,7 +780,7 @@ let P3N_INNER_PARAM = prove
     MATCH_MP_TAC MFD_DIFFEO_RESTRICT THEN
     MAP_EVERY EXISTS_TAC [`{x:real^3 | p3_std_dist g0 x < m}`;
                           `IMAGE (Phi:real^3->A) {x:real^3 | p3_std_dist g0 x < m}`] THEN
-    ASM_REWRITE_TAC[OPEN_IN_EUCLIDEAN] THEN ASM_MESON_TAC[diffeomorphism_on];
+    ASM_REWRITE_TAC[OPEN_IN_EUCLIDEAN] THEN ASM_SMT_TAC[diffeomorphism_on];
     ALL_TAC] THEN
   REWRITE_TAC[IMAGE_o] THEN AP_TERM_TAC THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `c:real`; `a:real`;
@@ -877,7 +877,7 @@ let P3N_INNER_NECK = prove
   ABBREV_TAC `H = \z:real^3. inv(h pow 2) %% rfs_pullback atlas (Phi:real^3->A) g z` THEN
   ABBREV_TAC `C = mpullback (p3_std_nc g0 A0) (cylinder_flow s)` THEN
   SUBGOAL_THEN `open(V:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field V (H:real^3->real^3^3) /\ metric_field V (G0:real^3->real^3^3) /\
                 metric_field V (C:real^3->real^3^3)` STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
@@ -949,14 +949,14 @@ let P3N_INNER_NECK = prove
                   ==> lck_dist2 k (cylinder_flow (&0)) X y <= bt pow 2` ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `p3n_psi g0 A0 c a y IN (V:real^3->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[diffeomorphism_on; FUN_IN_IMAGE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[diffeomorphism_on; FUN_IN_IMAGE]; ALL_TAC] THEN
     MP_TAC(ISPECL [`k:num`; `V:real^3->bool`; `rfs_neck_dom eps`; `p3n_psi g0 A0 c a`;
                    `\x. p3n_pw (inv a) (inv c % p3_std_nc g0 A0 x)`;
                    `C:real^3->real^3^3`; `H:real^3->real^3^3`; `y:real^3`]
                   LCK_DIST2_PULLBACK) THEN
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     SUBGOAL_THEN `IMAGE (p3n_psi g0 A0 c a) (rfs_neck_dom eps) = (V:real^3->bool)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     SUBGOAL_THEN
        `lck_dist2 k (\z:real^3. (&1 - s) %% cylinder_flow (&0) z)
           (\z. inv(h pow 2) %% rfs_pullback atlas (e:real^3->A) g z) y =
@@ -1934,7 +1934,7 @@ let P3N_SLICE_DISC = prove
         `g:A->real^3^3`; `eps:real`; `xS:A`; `eS:real^3->A`; `y:real^3`]
         APX_NECK_SCALAR_COMPARE) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; SIMP_TAC[]];
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       MATCH_MP_TAC SUBSET_TRANS THEN
       EXISTS_TAC `IMAGE (Phi:real^3->A) (ball(vec 0,R))` THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC IMAGE_SUBSET THEN REWRITE_TAC[SUBSET; IN_SPHERE_0; IN_BALL_0] THEN

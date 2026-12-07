@@ -1115,17 +1115,17 @@ let RFA_FIRST_BAD_TIME = prove
      [CONJ_TAC THENL
        [REWRITE_TAC[FORALL_IN_IMAGE] THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
         EXPAND_TAC "cov" THEN REWRITE_TAC[] THEN COND_CASES_TAC THENL
-         [ASM_MESON_TAC[];
+         [ASM_SMT_TAC[];
           MATCH_MP_TAC OPEN_IN_DIFF THEN REWRITE_TAC[OPEN_IN_TOPSPACE] THEN
           FIRST_ASSUM ACCEPT_TAC];
         REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
         EXISTS_TAC `x:A` THEN ASM_REWRITE_TAC[] THEN EXPAND_TAC "cov" THEN REWRITE_TAC[] THEN
-        COND_CASES_TAC THENL [ASM_MESON_TAC[]; ASM SET_TAC[]]];
+        COND_CASES_TAC THENL [ASM_SMT_TAC[]; ASM SET_TAC[]]];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `V:(A->bool)->bool` STRIP_ASSUME_TAC) THEN
     MP_TAC(ISPECL [`cov:A->A->bool`; `K:A->bool`; `V:(A->bool)->bool`] FINITE_SUBSET_IMAGE) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN REPEAT STRIP_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `del = inf ((&1) INSERT IMAGE (dd:A->real) Fs)` THEN
   SUBGOAL_THEN `&0 < del /\ !x:A. x IN Fs ==> del <= dd x` STRIP_ASSUME_TAC THENL
@@ -1148,8 +1148,8 @@ let RFA_FIRST_BAD_TIME = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `tb:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `s < tb /\ tb <= Tm /\ T1 <= tb /\ ?xb:A. xb IN X /\ ~Good tb xb`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `(tb:real) IN Bs` THEN EXPAND_TAC "Bs" THEN REWRITE_TAC[IN_ELIM_THM] THEN
     MESON_TAC[];
     ALL_TAC] THEN
@@ -1157,7 +1157,7 @@ let RFA_FIRST_BAD_TIME = prove
    [USE_THEN "cpt" MATCH_MP_TAC THEN EXISTS_TAC `tb:real` THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `?xc:A. xc IN Fs /\ (xb:A) IN (cov:A->A->bool) xc` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(K:A->bool) SUBSET UNIONS (IMAGE (cov:A->A->bool) Fs)` THEN
-    REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_CASES_TAC `(xc:A) IN X` THENL
    [UNDISCH_TAC `~(Good:real->A->bool) tb xb` THEN REWRITE_TAC[] THEN
@@ -1224,7 +1224,7 @@ let RFA_PSI_CHART_CONT = prove
       MATCH_MP_TAC MFDD_CHART_INV_CONTINUOUS THEN
       EXISTS_TAC `atlas:((A->bool)#(A->real^3))->bool` THEN ASM_REWRITE_TAC[]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; FORALL_IN_PCROSS; SNDCART_PASTECART] THEN
-    REWRITE_TAC[IN_IMAGE; IN_INTER] THEN REPEAT STRIP_TAC THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[IN_IMAGE; IN_INTER] THEN REPEAT STRIP_TAC THEN ASM_SMT_TAC[]]);;
 
 let RFA_LRICCI_FLOW_RESTRICT = prove
  (`!U V a b a1 b1 (G:real->real^N->real^N^N).
@@ -1329,11 +1329,11 @@ let RFA_HSET_CHART = prove
               ==> metric_field (IMAGE (SND c) (FST c)) (metric_local atlas c (g t)))`,
   REPEAT GEN_TAC THEN REWRITE_TAC[rfa_hset] THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `b:real`;
                  `g:real->A->real^3^3`; `c:(A->bool)#(A->real^3)`] LRG_RICCI_FLOW_ON_CHART) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP LRG_FLOW_BASIC) THEN
   REPEAT STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `t:real`) THEN ASM_REWRITE_TAC[]);;
 
@@ -1644,16 +1644,16 @@ let RFA_HGOOD_OPEN = prove
                 ricci_flow_on (top,atlas) a b (g:real->A->real^3^3) /\ a < s /\ T2 < b`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfa_hset (top,atlas) (g:real->A->real^3^3) a b s T2 KR KP KM0 K` THEN
-    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `X = {x:A | mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) x0 x}` THEN
   SUBGOAL_THEN `open_in top (X:A->bool) /\ (x:A) IN X /\ x IN topspace top` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "X" THEN ASM_SIMP_TAC[MFD_JOINABLE_OPEN; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE];
+    ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE];
     ALL_TAC] THEN
   ABBREV_TAC `c = chart_at (atlas:((A->bool)#(A->real^3))->bool) x` THEN
   SUBGOAL_THEN `(c:(A->bool)#(A->real^3)) IN atlas /\ (x:A) IN FST c` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "c" THEN MATCH_MP_TAC CHART_AT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "c" THEN MATCH_MP_TAC CHART_AT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `c:(A->bool)#(A->real^3)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1706,8 +1706,8 @@ let RFA_HGOOD_OPEN = prove
                  `z1:real^(1,3)finite_sum`] RFA_HPD_OPEN) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
     EXPAND_TAC "z1" THEN MAP_EVERY EXPAND_TAC ["alz"; "bez"] THEN
     REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `x:A` o check (fun th -> try fst(dest_imp(snd(dest_forall(concl th)))) = `(x:A) IN FST (c:(A->bool)#(A->real^3))` with Failure _ -> false)) THEN
@@ -1833,7 +1833,7 @@ let RFA_HPSD_LIMIT_CHART = prove
                 ricci_flow_on (top,atlas) a b (g:real->A->real^3^3) /\ a < s /\ T2 < b`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfa_hset (top,atlas) (g:real->A->real^3^3) a b s T2 KR KP KM0 K` THEN
-    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `X = {x:A | mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) x0 x}` THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -1897,8 +1897,8 @@ let RFA_HPSD_LIMIT_CHART = prove
      [REWRITE_TAC[PASTECART_IN_PCROSS; IN_INTERVAL_1; LIFT_DROP] THEN ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]; ALL_TAC] THEN
     X_GEN_TAC `ep:real` THEN DISCH_TAC THEN
     ABBREV_TAC `h = min (ep / &2) ((Ts - s) / &2)` THEN
     SUBGOAL_THEN `&0 < h /\ h < ep /\ s < Ts - h /\ Ts - h < Ts` STRIP_ASSUME_TAC THENL
@@ -1974,17 +1974,17 @@ let RFA_HGOOD_TOUCH = prove
                 ricci_flow_on (top,atlas) a b (g:real->A->real^3^3) /\ a < s /\ T2 < b /\ s < T2`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfa_hset (top,atlas) (g:real->A->real^3^3) a b s T2 KR KP KM0 K` THEN
-    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `X = {x:A | mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) x0 x}` THEN
   SUBGOAL_THEN `open_in top (X:A->bool) /\ (xs:A) IN X /\ xs IN topspace top`
   STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "X" THEN ASM_SIMP_TAC[MFD_JOINABLE_OPEN; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE];
+    ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE];
     ALL_TAC] THEN
   ABBREV_TAC `c = chart_at (atlas:((A->bool)#(A->real^3))->bool) xs` THEN
   SUBGOAL_THEN `(c:(A->bool)#(A->real^3)) IN atlas /\ (xs:A) IN FST c` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "c" THEN MATCH_MP_TAC CHART_AT THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "c" THEN MATCH_MP_TAC CHART_AT THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                  `c:(A->bool)#(A->real^3)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -2036,7 +2036,7 @@ let RFA_HGOOD_TOUCH = prove
            RFA_HPSD_CC_CHARTS) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* positive semidefinite at time Ts on the chart image *)
   SUBGOAL_THEN
@@ -2231,7 +2231,7 @@ let RFA_HARNACK_PD_PERT = prove
                 a < s /\ s < T2 /\ T2 < b /\ &0 <= KR /\ &0 <= KP /\ &0 <= KM0 /\ &0 <= K`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfa_hset (top,atlas) (g:real->A->real^3^3) a b s T2 KR KP KM0 K` THEN
-    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[rfa_hset; ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < tau0` ASSUME_TAC THENL
    [FIRST_ASSUM(SUBST1_TAC o SYM o check (fun th -> rand(concl th) = `tau0:real`)) THEN
@@ -2316,7 +2316,7 @@ let RFA_HARNACK_PD_PERT = prove
     FIRST_ASSUM ACCEPT_TAC; FIRST_ASSUM ACCEPT_TAC;
     (* bad points lie in the compact set *)
     MAP_EVERY X_GEN_TAC [`t:real`; `x:A`] THEN STRIP_TAC THEN
-    ASM_CASES_TAC `t <= s + tau0` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASM_CASES_TAC `t <= s + tau0` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       try can (find_term ((=) `Kc:A->bool`)) (concl th) && is_forall(concl th) with Failure _ -> false)) THEN
     EXISTS_TAC `t:real` THEN USE_THEN "jx" (fun th -> REWRITE_TAC[th]) THEN
@@ -2559,7 +2559,7 @@ let RFA_HARNACK_MATRIX = prove
                 T2 < b /\ &0 <= KR /\ &0 <= KP /\ &0 <= KM0 /\ &0 <= K`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfa_hset (top,atlas) (g:real->A->real^3^3) a b s T2 KR KP KM0 K` THEN
-    REWRITE_TAC[rfa_hset] THEN MESON_TAC[];
+    REWRITE_TAC[rfa_hset] THEN SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:real->A->real^3^3`;
                  `a:real`; `b:real`; `s:real`; `T2:real`; `Kric:real`; `x:A`] RFA_HBAR_EXISTS) THEN

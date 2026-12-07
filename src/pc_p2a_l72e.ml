@@ -184,7 +184,7 @@ let P2AK_SOL_ENERGY = prove
   ANTS_TAC THENL [ASM_SIMP_TAC[REAL_LT_IMP_LE]; STRIP_TAC] THEN
   ABBREV_TAC `w = inv(s2 - s1) % ((y2:real^N) - y1)` THEN
   SUBGOAL_THEN `segment[y1:real^N,y2] SUBSET U` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONVEX_CONTAINS_SEGMENT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONVEX_CONTAINS_SEGMENT]; ALL_TAC] THEN
   SUBGOAL_THEN `!s. vector_derivative (\x. (y1:real^N) + (drop x - s1) % w) (at (lift s)) = w`
   ASSUME_TAC THENL
    [GEN_TAC THEN MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN REWRITE_TAC[P2AK_AFFINE_VD]; ALL_TAC] THEN
@@ -356,7 +356,7 @@ let P2AK_JOIN_FACTS = prove
     REWRITE_TAC[BOUNDED_POS; FORALL_IN_IMAGE; FORALL_LIFT; IN_INTERVAL_1; LIFT_DROP] THEN
     DISCH_THEN(X_CHOOSE_THEN `M1:real` STRIP_ASSUME_TAC) THEN
     DISCH_THEN(X_CHOOSE_THEN `M2:real` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `max M1 M2` THEN ASM_MESON_TAC[REAL_LE_MAX];
+    EXISTS_TAC `max M1 M2` THEN ASM_SMT_TAC[REAL_LE_MAX];
     ALL_TAC] THEN
   EXISTS_TAC `M:real` THEN
   SUBGOAL_THEN `(soa:real^1->real^N) continuous_on interval[lift s1,lift sm] /\
@@ -393,14 +393,14 @@ let P2AK_JOIN_FACTS = prove
         can (find_term ((=) `soa:real^1->real^N`)) (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "has_vector_derivative")) (concl th))) THEN
       ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN DISCH_TAC THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
       FIRST_ASSUM(SUBST1_TAC o MATCH_MP VECTOR_DERIVATIVE_AT) THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       FIRST_X_ASSUM(MP_TAC o SPEC `s:real` o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `sob:real^1->real^N`)) (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "has_vector_derivative")) (concl th))) THEN
       ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN DISCH_TAC THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
       FIRST_ASSUM(SUBST1_TAC o MATCH_MP VECTOR_DERIVATIVE_AT) THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     REWRITE_TAC[p2a_cL] THEN
@@ -752,7 +752,7 @@ let P2AK_UNIQ_CHART = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `s:real` o check (fun th -> is_forall(concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "p2a_lacc")) (concl th))) THEN
     ASM_REWRITE_TAC[] THEN
-    MESON_TAC[differentiable; has_vector_derivative; DIFFERENTIABLE_IMP_CONTINUOUS_AT];
+    SMT_TAC[differentiable; has_vector_derivative; DIFFERENTIABLE_IMP_CONTINUOUS_AT];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `sa':real`; `sb':real`; `Gt:real->real^N->real^N^N`; `tt:real`;
                  `(sol:real->real->real^N->real^N->real^1->real^N) p sm ya ym`; `(sol:real->real->real^N->real^N->real^1->real^N) sm q ym yb`; `p:real`; `sm:real`; `q:real`] P2AK_JOIN_FACTS) THEN
@@ -1019,7 +1019,7 @@ let P2AK_SQ_MONO = prove
  (`!U U' a b (z:real^1->real^N) z' K B.
      p2ak_sq U a b z z' K B /\ (!s. a <= s /\ s <= b ==> z(lift s) IN U')
      ==> p2ak_sq U' a b z z' K B`,
-  REWRITE_TAC[p2ak_sq] THEN MESON_TAC[]);;
+  REWRITE_TAC[p2ak_sq] THEN SMT_TAC[]);;
 
 let P2AK_CHART_CONV = prove
  (`!(V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))
@@ -1452,7 +1452,7 @@ let P2AK_SB_PIECE_LIMIT = prove
                     DIST_SYM) THEN
       MESON_TAC[];
       REWRITE_TAC[IN_ELIM_THM; IN_CBALL] THEN STRIP_TAC] THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[DIST_SYM]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[DIST_SYM]; ALL_TAC] THEN
     REWRITE_TAC[LIM_SEQUENTIALLY] THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`(V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))`; `W:A->bool`; `a':real`; `tt:real`; `U:A->bool`; `phi:A->real^N`;
                    `tt - s pow 2`; `(gamma:real->A)(s pow 2)`;
@@ -2496,7 +2496,7 @@ let P2AK_SB_EPS = prove
                    `U:A->bool`; `phi:A->real^N`; `Y:real^1->real^N`; `p:real`; `p':real`]
                   P2AK_GOOD_LINT) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; DISCH_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[real_integrable_on]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[real_integrable_on]; ALL_TAC] THEN
     FIRST_ASSUM(SUBST1_TAC o MATCH_MP REAL_INTEGRAL_UNIQUE) THEN
     ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -2665,7 +2665,7 @@ let P2AK_SB_INT = prove
                 REAL_MONOTONE_CONVERGENCE_INCREASING_AE) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       MAP_EVERY X_GEN_TAC [`k:num`; `tau:real`] THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN
       STRIP_TAC THEN EXPAND_TAC "fk" THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN
       USE_THEN "TK" (STRIP_ASSUME_TAC o SPEC `k:num`) THEN
@@ -2877,7 +2877,7 @@ let P2AK_SB_CONT = prove
     is_forall(concl th) && can (find_term ((=) `r1:real`)) (concl th))) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `chart_inv (U INTER W,phi:A->real^N) (phi((gamma:real->A) tau)) = gamma tau`
-  (fun th -> ASM_MESON_TAC[th]) THEN
+  (fun th -> ASM_SMT_TAC[th]) THEN
   MATCH_MP_TAC P2A_REGION_CHART_INV THEN
   MAP_EVERY EXISTS_TAC [`(V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))`; `a':real`; `tt:real`] THEN ASM_REWRITE_TAC[] THEN
   ASM_REAL_ARITH_TAC);;

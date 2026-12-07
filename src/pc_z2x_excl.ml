@@ -476,7 +476,7 @@ let Z2X_SHELL = prove
         REAL_ARITH_TAC;
         USE_THEN "nz" MATCH_MP_TAC THEN UNDISCH_TAC `norm(z:real^3) = rho` THEN
         UNDISCH_TAC `inv rho < &1` THEN UNDISCH_TAC `&1 < rho` THEN REAL_ARITH_TAC;
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `inv(norm(y:real^3)) < rho` ASSUME_TAC THENL
      [GEN_REWRITE_TAC RAND_CONV [GSYM REAL_INV_INV] THEN MATCH_MP_TAC REAL_LT_INV2 THEN
@@ -1233,7 +1233,7 @@ let Z2X_EXCLUSION = prove
                       ==> a = b` (LABEL_TAC "injk") THENL
    [FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS o check (fun th ->
       can (find_term (fun t -> t = `psiW:B->B`)) (concl th))) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `~((s:num->B) k IN IMAGE ((phi:num->B->B) k o (p:real^3->B) o (\w:real^3. rho % w))
                                       (rfs_neck_dom eps))` ASSUME_TAC THENL

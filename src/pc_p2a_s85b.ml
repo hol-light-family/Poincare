@@ -760,7 +760,7 @@ let P2AS85_SPLIT_TRIPLE_SEP = prove
      [USE_THEN "gin" (fun th -> REWRITE_TAC[th]);
       USE_THEN "rin" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  SUBGOAL_THEN `~(bb:B = a)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `~(bb:B = a)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `a:B`; `bb:B`] APXT_SEGMENT) THEN
   ANTS_TAC THENL
@@ -933,7 +933,7 @@ let P2AS85_SPLIT_TRIPLE = prove
         UNDISCH_TAC
          `~connected_component_of (subtopology top (topspace top DIFF IMAGE e (sphere(vec 0,&1))))
                                   ((e:real^3->B)(&3 / &4 % basis 1)) (e(&4 / &3 % basis 1))` THEN
-        REWRITE_TAC[] THEN ASM_MESON_TAC[CONNECTED_COMPONENT_OF_SYM;
+        REWRITE_TAC[] THEN ASM_SMT_TAC[CONNECTED_COMPONENT_OF_SYM;
                                           CONNECTED_COMPONENT_OF_TRANS]];
       SIMP_TAC[]];
     USE_THEN "sep" (MP_TAC o SPECL [`eps:real`; `top:B topology`;
@@ -971,7 +971,7 @@ let P2AS85_SPLITS_FROM_APPROX = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "appr"))))))) THEN
   SUBGOAL_THEN `(K:B->bool) SUBSET topspace top /\ (Km:B->bool) SUBSET topspace top`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[compact_in]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[compact_in]; ALL_TAC] THEN
   SUBGOAL_THEN `!a b:B. a IN topspace top /\ b IN topspace top
                         ==> mfd_joinable (top,atlas:((B->bool)#(B->real^3))->bool) a b`
   (LABEL_TAC "join") THENL
@@ -1119,7 +1119,7 @@ let P2AS85_LIMIT_TRIPLES = prove
                 xl IN topspace top /\ (!k. &0 < (Q:num->real) k) /\
                 (!k. (phi:num->B->A) k xl = x k)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
   USE_THEN "L2" (MP_TAC o REWRITE_RULE[LIM_BALL_STATEMENT]) THEN
   DISCH_THEN(MP_TAC o SPECL
    [`V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`;
@@ -1137,7 +1137,7 @@ let P2AS85_LIMIT_TRIPLES = prove
      [MATCH_MP_TAC COMPACT_IN_UNION THEN ASM_REWRITE_TAC[COMPACT_IN_SING];
       SET_TAC[];
       SET_TAC[];
-      REWRITE_TAC[UNION_SUBSET; SING_SUBSET] THEN ASM_MESON_TAC[compact_in]];
+      REWRITE_TAC[UNION_SUBSET; SING_SUBSET] THEN ASM_SMT_TAC[compact_in]];
     ALL_TAC] THEN
   ABBREV_TAC `Km = mfd_cball (top,atlas) ((g:real->B->real^3^3) s) xl (r0 + &1)` THEN
   SUBGOAL_THEN `compact_in (top:B topology) Km` ASSUME_TAC THENL
@@ -1274,7 +1274,7 @@ let P2AS85_LIMIT_LINE = prove
                 smooth_manifold_atlas top (atlas:((B->bool)#(B->real^3))->bool) /\
                 (xl:B) IN topspace top`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2c_flow_limit_with]; ALL_TAC] THEN
   MATCH_MP_TAC P2AS85_LINE_FROM_SPLITS THEN
   MAP_EVERY EXISTS_TAC [`mfd_cball (top,atlas) ((g:real->B->real^3^3) s) xl (r0 + &1)`;
                         `xl:B`] THEN

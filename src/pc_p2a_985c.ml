@@ -240,7 +240,7 @@ let P2A985C_UPPER = prove
                           (D * inv(sqrt(mfd_scalar atlas (g(&0)) p)))` THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   SUBGOAL_THEN
    `&0 < mfd_scalar atlas ((g:real->B->real^3^3) (&0)) p /\
     &0 < mfd_scalar atlas (g(&0)) x`

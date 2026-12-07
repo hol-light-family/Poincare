@@ -84,7 +84,7 @@ let P2AX_ADMX_ADM = prove
     tt x b gamma P.
      p2a_admx V tt x b gamma /\ p2a_pc1 V tt gamma (&0) b P
      ==> p2a_adm V tt x b gamma`,
-  REWRITE_TAC[p2a_admx; p2a_adm] THEN MESON_TAC[]);;
+  REWRITE_TAC[p2a_admx; p2a_adm] THEN SMT_TAC[]);;
 
 (* A minimizer among admx curves that is p2a_adm is a minimizer.            *)
 
@@ -213,10 +213,10 @@ let P2AX_T1 = prove
   DISCH_THEN(MP_TAC o SPEC `hs:(A)rfs_history`) THEN ASM_REWRITE_TAC[] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `p2a_atlas_lc (rfs_view (hs:(A)rfs_history))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2A_ATLAS_LC_HIST]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2A_ATLAS_LC_HIST]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `&0 <= tt /\ tt < rfs_horizon (hs:(A)rfs_history)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2A_TOPSPACE_LIVE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2A_TOPSPACE_LIVE]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < r pow 2` ASSUME_TAC THENL
    [ASM_SIMP_TAC[REAL_POW_LT]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
@@ -226,12 +226,12 @@ let P2AX_T1 = prove
     ASM_REAL_ARITH_TAC;
     MATCH_MP_TAC CLOSED_IN_COMPACT_SPACE THEN
     ASM_REWRITE_TAC[CLOSED_IN_CLOSURE_OF];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `q:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `?gamma:real->A. rfs_min_Lgeod (hs:(A)rfs_history) tt x tau0 gamma /\
                                   gamma tau0 = q /\ rfs_lx hs tt x tau0 q <= l0`
       (X_CHOOSE_THEN `gamma:real->A` STRIP_ASSUME_TAC) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     EXISTS_TAC `gamma:real->A` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[GSYM P2A_L_LENGTH_VIEW] THEN
@@ -324,9 +324,9 @@ let P2AX_T3 = prove
     DISCH_TAC THEN X_GEN_TAC `t:real` THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `t:real`) THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y:A` THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]] THEN
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]] THEN
   SUBGOAL_THEN `&0 <= tt /\ tt < rfs_horizon (hs:(A)rfs_history)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2A_TOPSPACE_LIVE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2A_TOPSPACE_LIVE]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REAL_ARITH_TAC;
@@ -343,20 +343,20 @@ let P2AX_T3 = prove
     SUBGOAL_THEN `?gamma:real->A. rfs_min_Lgeod (hs:(A)rfs_history) tt x (tt - t) gamma /\
                                   gamma (tt - t) = y`
       (X_CHOOSE_THEN `gamma:real->A` STRIP_ASSUME_TAC) THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     EXISTS_TAC `gamma:real->A` THEN ASM_REWRITE_TAC[] THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       can (find_term (fun t -> t = `p2a_min:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)->real->A->real->(real->A)->bool`))
           (concl th) && is_forall(concl th) &&
       not (can (find_term (fun t -> t = `p2a_pc1:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)->real->(real->A)->real->real->(real->bool)->bool`)) (concl th)))) THEN
-    ASM_MESON_TAC[P2A_MIN_LGEOD_LT];
+    ASM_SMT_TAC[P2A_MIN_LGEOD_LT];
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
     X_GEN_TAC `t:real` THEN STRIP_TAC THEN
     SUBGOAL_THEN `p2a_Lmin_set (rfs_view (hs:(A)rfs_history)) tt x U t =
                   p3_Lmin_set hs tt x U t` SUBST1_TAC THENL
      [REWRITE_TAC[EXTENSION; p2a_Lmin_set; p3_Lmin_set; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[];
+      ASM_SMT_TAC[]];
     MAP_EVERY X_GEN_TAC [`t:real`; `e:real`] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`t:real`; `e:real`] o check (fun th ->
       can (find_term (fun t -> t = `rfs_lx:(A)rfs_history->real->A->real->A->real`))
@@ -366,7 +366,7 @@ let P2AX_T3 = prove
     MAP_EVERY X_GEN_TAC [`t':real`; `y':A`] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`t':real`; `y':A`]) THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y:A` THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]]);;
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]]);;
 
 let P2AX_T2 = prove
  (`!u:A->bool. P2A_LEMMA_7_2_VIEW_X_STATEMENT u /\ P2A_HIST_VIEW_X_STATEMENT u
@@ -380,9 +380,9 @@ let P2AX_T2 = prove
                         REWRITE_RULE[P2A_HIST_VIEW_X_STATEMENT]) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2a_atlas_lc (rfs_view (hs:(A)rfs_history))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2A_ATLAS_LC_HIST]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2A_ATLAS_LC_HIST]; ALL_TAC] THEN
   SUBGOAL_THEN `rfs_L_adm (hs:(A)rfs_history) tt x tau0 (gs 0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace(rfs_top_at (hs:(A)rfs_history) tt)` ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_L_adm (hs:(A)rfs_history) tt x tau0 (gs 0)` THEN
     REWRITE_TAC[rfs_L_adm; rfs_st_curve] THEN STRIP_TAC THEN
@@ -402,7 +402,7 @@ let P2AX_T2 = prove
       MAP_EVERY EXISTS_TAC [`tau0:real`; `(gs:num->real->A) 0`; `K:real->A->bool`] THEN
       ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-      X_GEN_TAC `n:num` THEN ASM_MESON_TAC[]];
+      X_GEN_TAC `n:num` THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `sub:num->num` THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `gamma:real->A` THEN
@@ -419,7 +419,7 @@ let P2AX_T2 = prove
     MATCH_MP_TAC(TAUT `(a ==> c) /\ (b ==> d) ==> a /\ b ==> c /\ d`) THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `gamma':real->A` THEN STRIP_TAC THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       REWRITE_TAC[]];
     X_GEN_TAC `q:A` THEN STRIP_TAC THEN
     SUBGOAL_THEN `p2a_min (rfs_view (hs:(A)rfs_history)) tt x tau0 gamma /\
@@ -482,7 +482,7 @@ let P2AX_FULL_CHAIN = prove
               P2A_ROUTE_LEMMA_7_2_X_STATEMENT; P2A_ROUTE_COR_7_12_FIX_STATEMENT] THEN
   MP_TAC P2A_DINI THEN MP_TAC(ISPEC `u:A->bool` P2AX_T1) THEN
   MP_TAC(ISPEC `u:A->bool` P2AX_T2) THEN MP_TAC(ISPEC `u:A->bool` P2AX_T3) THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Teeth for the corrected clause.  In a view whose slice atlas is the same *)

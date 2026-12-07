@@ -78,7 +78,7 @@ let CMPB_RAY_DENSITY = prove
      [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
       `x:A`; `E:real^N^N`; `P:real^N^N`; `t:real`; `t % inv(norm(w:real^N)) % w`] THEN
     ASM_SIMP_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[CMPQ_FRAME_INVERTIBLE];
+     [ASM_SMT_TAC[CMPQ_FRAME_INVERTIBLE];
       MATCH_MP_TAC CMPQ_FRAME_DOM THEN EXISTS_TAC `R:real` THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[NORM_MUL; REAL_ABS_INV; REAL_ABS_NORM] THEN
       ASM_SIMP_TAC[REAL_MUL_LINV; REAL_LT_IMP_NZ; REAL_MUL_RID] THEN
@@ -491,7 +491,7 @@ let CMPB_VOLUME_FACTS = prove
     ASM_SIMP_TAC[SUBSET_BALL; LEBESGUE_MEASURABLE_BALL];
     ALL_TAC] THEN
   USE_THEN "vol" (MP_TAC o SPEC `r:real`) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MFD_HAS_VOLUME_UNIQUE THEN
   MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                         `g:A->real^N^N`; `mfd_ball (top,atlas) (g:A->real^N^N) x r`] THEN

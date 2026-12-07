@@ -182,7 +182,7 @@ let MOI_S3SS_RADIAL_CONE = prove
        UNDISCH_TAC `(z2:real^2) IN sphere(w,t0)` THEN SET_TAC[];
        ALL_TAC] THEN
      SUBGOAL_THEN `dist(w:real^2,z1) = t0 /\ dist(w:real^2,z2) = t0` STRIP_ASSUME_TAC THENL
-      [ASM_MESON_TAC[IN_SPHERE]; ALL_TAC] THEN
+      [ASM_SMT_TAC[IN_SPHERE]; ALL_TAC] THEN
      ASM_REWRITE_TAC[] THEN
      ASM_SIMP_TAC[REAL_LE_MUL; REAL_LE_INV_EQ; REAL_LT_IMP_LE] THEN
      ASM_SIMP_TAC[GSYM real_div; REAL_LE_LDIV_EQ; REAL_MUL_LID]);
@@ -206,14 +206,14 @@ let MOI_S3SS_RADIAL_CONE = prove
        [EXISTS_TAC `w + t0 % basis 1:real^2` THEN REWRITE_TAC[IN_SPHERE] THEN
         REWRITE_TAC[NORM_ARITH `dist(w:real^2,w + y) = norm y`; NORM_MUL] THEN
         SIMP_TAC[NORM_BASIS; DIMINDEX_2; ARITH] THEN ASM_REAL_ARITH_TAC;
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       ALL_TAC] THEN
     ABBREV_TAC `z1 = w + (t0 / norm(z - w:real^2)) % (z - w)` THEN
     ABBREV_TAC `l = norm(z - w:real^2) / t0` THEN
     SUBGOAL_THEN `&0 < norm(z - w:real^2)` ASSUME_TAC THENL
      [ASM_REWRITE_TAC[NORM_POS_LT; VECTOR_SUB_EQ]; ALL_TAC] THEN
     SUBGOAL_THEN `norm(z - w:real^2) < t0` ASSUME_TAC THENL
-     [ASM_MESON_TAC[dist; NORM_SUB]; ALL_TAC] THEN
+     [ASM_SMT_TAC[dist; NORM_SUB]; ALL_TAC] THEN
     SUBGOAL_THEN `(z1:real^2) IN sphere(w,t0)` ASSUME_TAC THENL
      [EXPAND_TAC "z1" THEN
       REWRITE_TAC[IN_SPHERE; NORM_ARITH `dist(w:real^2,w + y) = norm y`; NORM_MUL] THEN
@@ -752,7 +752,7 @@ let MOI_S3SS_DOUBLE = prove
         MP_TAC THENL [ASM SET_TAC[]; ASM_REWRITE_TAC[]];
         ALL_TAC] THEN
       SUBGOAL_THEN `(c:real^2->real^2) ((c':real^2->real^2) z) = z` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `infnorm(z:real^2) = infnorm((c':real^2->real^2) z) / &2` ASSUME_TAC THENL
        [FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> is_eq(concl th) &&
           rhs(concl th) = `z:real^2`)) THEN ASM_SIMP_TAC[] THEN
@@ -1170,7 +1170,7 @@ let MOI_S3SS_PIECES = prove
   MP_TAC MOI_S3GF_CYL_PARTS THEN STRIP_TAC THEN
   SUBGOAL_THEN `!i. pl_annulus_with_ends ((hh:int->real^3->bool) i) (jl i) (jh i) /\
                     pl_annulus_with_ends ((bb:int->real^3->bool) i) (jh i) (jl (i + &1))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!i k. ~(i = k) ==> DISJOINT ((hh:int->real^3->bool) i) (hh k)`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
@@ -1189,7 +1189,7 @@ let MOI_S3SS_PIECES = prove
                    `(dd:int->real^3->bool) (&2 * k)`] MOI_STD_IMAGE_REV_DISJOINT) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[GSYM DISJOINT] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[SUBSET_TRANS]; ASM_MESON_TAC[SUBSET_TRANS]];
+       [ASM_SMT_TAC[SUBSET_TRANS]; ASM_SMT_TAC[SUBSET_TRANS]];
       ALL_TAC] THEN
     SUBGOAL_THEN `(hh:int->real^3->bool) i SUBSET IMAGE (g:real^3->real^3)
                     (revolution ((dd:int->real^3->bool) (&2 * i))) /\
@@ -1211,7 +1211,7 @@ let MOI_S3SS_PIECES = prove
       EXISTS_TAC `k:int` THEN REWRITE_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `(bb:int->real^3->bool) i INTER moi_s32_evens s2 = jh i UNION jl (i + &1)`
-    MP_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]];
+    MP_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `!i. jl i SUBSET (hh:int->real^3->bool) i /\ jh i SUBSET hh i /\
@@ -1392,9 +1392,9 @@ let MOI_S3SS_CLASSIFY = prove
      [EXISTS_TAC `(hh:int->real^3->bool) i0 UNION bb i0` THEN REPEAT CONJ_TAC THENL
        [ASM_REWRITE_TAC[UNION_SUBSET];
         X_GEN_TAC `k:int` THEN DISCH_TAC THEN
-        SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]];
+        SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]];
         X_GEN_TAC `k:int` THEN DISCH_TAC THEN
-        SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]];
+        SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]];
         MATCH_MP_TAC MOI_S3SS_ANN_DOUBLE_MODEL THEN
         MAP_EVERY EXISTS_TAC [`(jl:int->real^3->bool) i0`; `(jh:int->real^3->bool) i0`;
                               `(jl:int->real^3->bool) (i0 + &1)`] THEN
@@ -1404,9 +1404,9 @@ let MOI_S3SS_CLASSIFY = prove
      [EXISTS_TAC `(bb:int->real^3->bool) (i0 - &1) UNION hh i0` THEN REPEAT CONJ_TAC THENL
        [ASM_REWRITE_TAC[UNION_SUBSET];
         X_GEN_TAC `k:int` THEN DISCH_TAC THEN
-        SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]];
+        SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]];
         X_GEN_TAC `k:int` THEN DISCH_TAC THEN
-        SUBGOAL_THEN `k:int = i0 - &1` SUBST1_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]];
+        SUBGOAL_THEN `k:int = i0 - &1` SUBST1_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]];
         MATCH_MP_TAC MOI_S3SS_ANN_DOUBLE_MODEL THEN
         MAP_EVERY EXISTS_TAC [`(jh:int->real^3->bool) (i0 - &1)`; `(jl:int->real^3->bool) i0`;
                               `(jh:int->real^3->bool) i0`] THEN
@@ -1420,23 +1420,23 @@ let MOI_S3SS_CLASSIFY = prove
     EXISTS_TAC `(hh:int->real^3->bool) i0` THEN REPEAT CONJ_TAC THENL
      [ASM_REWRITE_TAC[];
       X_GEN_TAC `k:int` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]];
-      ASM_MESON_TAC[];
+      SUBGOAL_THEN `k:int = i0` SUBST1_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]];
+      ASM_SMT_TAC[];
       MATCH_MP_TAC MOI_S3SS_ANN_INNER THEN
       MAP_EVERY EXISTS_TAC [`(jl:int->real^3->bool) i0`; `(jh:int->real^3->bool) i0`] THEN
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(q:real^3) IN (bb:int->real^3->bool) i` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[NOT_EXISTS_THM]) THEN
   EXISTS_TAC `(bb:int->real^3->bool) i` THEN REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `k:int` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `k:int = i` SUBST1_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]];
+    SUBGOAL_THEN `k:int = i` SUBST1_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]];
     MATCH_MP_TAC MOI_S3SS_ANN_INNER THEN
     MAP_EVERY EXISTS_TAC [`(jh:int->real^3->bool) i`; `(jl:int->real^3->bool) (i + &1)`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]]);;
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]]);;
 
 (* Local finiteness: near a point q of the chain other than the centre only *)
 (* finitely many pieces occur (the tower is locally finite off the centre   *)
@@ -1486,9 +1486,9 @@ let MOI_S3SS_LOCFIN = prove
     REWRITE_TAC[SUBSET; IN_INSERT; IN_IMAGE] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `?d. &0 < d /\ cball(p:real^3,d) SUBSET v` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_CONTAINS_CBALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_CONTAINS_CBALL]; ALL_TAC] THEN
   SUBGOAL_THEN `v SUBSET moi_s32_cyl` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   ABBREV_TAC `ss = {i:int | ~(revolution ((dd:int->real^3->bool) i) INTER cball(p,d) = {})}` THEN
   SUBGOAL_THEN `FINITE (ss:int->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "ss" THEN
@@ -1515,8 +1515,8 @@ let MOI_S3SS_LOCFIN = prove
     REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC INVARIANCE_OF_DOMAIN THEN REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THENL
        [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `moi_s32_cyl` THEN
-        ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SUBSET_TRANS];
-        ASM_MESON_TAC[SUBSET]];
+        ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET_TRANS];
+        ASM_SMT_TAC[SUBSET]];
       REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `p:real^3` THEN
       ASM_REWRITE_TAC[CENTRE_IN_BALL];
       MATCH_MP_TAC IMAGE_SUBSET THEN ASM_REWRITE_TAC[]];
@@ -1536,7 +1536,7 @@ let MOI_S3SS_LOCFIN = prove
          [ASM_REWRITE_TAC[]; ASM SET_TAC[]];
         CONJ_TAC THENL
          [MP_TAC(ISPECL [`p:real^3`; `d:real`] BALL_SUBSET_CBALL) THEN ASM SET_TAC[];
-          ASM_MESON_TAC[]]];
+          ASM_SMT_TAC[]]];
       ALL_TAC] THEN
     REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN EXISTS_TAC `a:real^3` THEN
     ASM_REWRITE_TAC[] THEN
@@ -1649,7 +1649,7 @@ let MOI_S3SS_LOCFIN = prove
      [EXPAND_TAC "zz" THEN REWRITE_TAC[IN_UNIONS; IN_UNION; IN_ELIM_THM] THEN
       EXISTS_TAC `(hh:int->real^3->bool) k` THEN ASM_REWRITE_TAC[] THEN
       DISJ1_TAC THEN EXISTS_TAC `k:int` THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ASM_CASES_TAC `(q:real^3) IN (bb:int->real^3->bool) k` THENL
      [UNDISCH_TAC `(x:real^3) IN (bb:int->real^3->bool) k` THEN
       MP_TAC(MP (SPEC `k:int` (ASSUME `!k. (q:real^3) IN (bb:int->real^3->bool) k
@@ -1661,7 +1661,7 @@ let MOI_S3SS_LOCFIN = prove
      [EXPAND_TAC "zz" THEN REWRITE_TAC[IN_UNIONS; IN_UNION; IN_ELIM_THM] THEN
       EXISTS_TAC `(bb:int->real^3->bool) k` THEN ASM_REWRITE_TAC[] THEN
       DISJ2_TAC THEN EXISTS_TAC `k:int` THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[]]]);;
+      ASM_SMT_TAC[]]]);;
 
 (* The local two sides at every point of the chain other than the centre.  *)
 
@@ -1717,7 +1717,7 @@ let MOI_S3SS_LOCAL_SIDES = prove
   DISCH_THEN(X_CHOOSE_THEN `e1:real^3->bool` (X_CHOOSE_THEN `e2:real^3->bool`
     STRIP_ASSUME_TAC)) THEN
   MAP_EVERY EXISTS_TAC [`r:real`; `e1:real^3->bool`; `e2:real^3->bool`] THEN
-  ASM_REWRITE_TAC[SUBSET_INTER] THEN ASM_MESON_TAC[SUBSET_TRANS]);;
+  ASM_REWRITE_TAC[SUBSET_INTER] THEN ASM_SMT_TAC[SUBSET_TRANS]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 6. The model cylinder from the inside: convex, the closure of its        *)
@@ -2033,7 +2033,7 @@ let MOI_S3SS_HEMI_NBHD = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `x:real^3`) THEN ASM_REWRITE_TAC[] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `x:real^3` o check (fun th -> is_forall(concl th) &&
       can (find_term (fun t -> t = `d1:real`)) (concl th))) THEN
-    ASM_MESON_TAC[REAL_NOT_LE];
+    ASM_SMT_TAC[REAL_NOT_LE];
     REWRITE_TAC[MOI_S3SS_L0_IN] THEN STRIP_TAC THEN
     REWRITE_TAC[EXTENSION; IN_INTER; NOT_IN_EMPTY; moi_s32_hihemi; moi_s32_hi; IN_ELIM_THM] THEN
     X_GEN_TAC `z:real^3` THEN STRIP_TAC THEN
@@ -2363,12 +2363,12 @@ let MOI_S3SS_AXIS_SIDE = prove
         EXISTS_TAC `moi_s32_open (g:real^3->real^3) DIFF c` THEN ASM_REWRITE_TAC[] THEN
         REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_DIFF] THEN X_GEN_TAC `x:real^3` THEN
         DISCH_TAC THEN CONJ_TAC THENL
-         [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+         [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[]; ALL_TAC] THEN
         DISCH_TAC THEN
         SUBGOAL_THEN `(g:real^3->real^3) x IN g (vec 0) INSERT IMAGE g v` MP_TAC THENL
          [ASM SET_TAC[]; ALL_TAC] THEN
         REWRITE_TAC[IN_INSERT; IN_IMAGE] THEN STRIP_TAC THENL
-         [SUBGOAL_THEN `x:real^3 = vec 0` (fun th -> ASM_MESON_TAC[th]) THEN
+         [SUBGOAL_THEN `x:real^3 = vec 0` (fun th -> ASM_SMT_TAC[th]) THEN
           FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
             can (find_term (fun t -> t = `moi_s32_cyl`)) (concl th) &&
             length(fst(strip_forall(concl th))) = 2)) THEN
@@ -2382,7 +2382,7 @@ let MOI_S3SS_AXIS_SIDE = prove
             UNDISCH_TAC `DISJOINT (v:real^3->bool) moi_s32_axis` THEN ASM SET_TAC[]]];
         EXPAND_TAC "seg" THEN REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
         X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-        MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[]];
+        MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[]];
       ALL_TAC] THEN
     STRIP_TAC THEN
     SUBGOAL_THEN `(g:real^3->real^3) (vector[&0; sg / &2; &0]) IN IMAGE g seg` MP_TAC THENL
@@ -3071,7 +3071,7 @@ let MOI_S3SS_TWO_COMPONENTS = prove
         (e1 SUBSET k1 \/ e2 SUBSET k1) /\ (e1 SUBSET k2 \/ e2 SUBSET k2) /\
         (e1 SUBSET k \/ e2 SUBSET k)
         ==> ~(k INTER k1 = {}) \/ ~(k INTER k2 = {})`)) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`x:real^3->bool`; `k:real^3->bool`; `k1:real^3->bool`]
     COMPONENTS_NONOVERLAP) THEN
   MP_TAC(ISPECL [`x:real^3->bool`; `k:real^3->bool`; `k2:real^3->bool`]

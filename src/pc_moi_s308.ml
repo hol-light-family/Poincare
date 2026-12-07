@@ -177,7 +177,7 @@ let MOI_S38_SOLID_TORUS_HOMOTOPIC_LOOPS_EQ = prove
                  `d:real^1->real^N`] MOI_S38_HOMEO_HOMOTOPIC_LOOPS_EQ) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   MATCH_MP_TAC MOI_S38_MODEL_HOMOTOPIC_LOOPS_EQ THEN
-  ASM_MESON_TAC[MOI_S38_HOMEO_LOOP]);;
+  ASM_SMT_TAC[MOI_S38_HOMEO_LOOP]);;
 
 let MOI_S38_SOLID_TORUS_COORD = prove
  (`!(x:real^N->bool) f g.
@@ -359,7 +359,7 @@ let MOI_S38_LOOP_AS_POWER = prove
   MP_TAC(SPECL [`c:real^1->real^N`; `n:num`] MOI_S38_LOOPPOW_LOOP) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `path_image (moi_s38_looppow (c:real^1->real^N) n) SUBSET x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`x:real^N->bool`; `f:real^(2,2)finite_sum->real^N`;
                  `g:real^N->real^(2,2)finite_sum`; `gam:real^1->real^N`;
                  `moi_s38_looppow (c:real^1->real^N) n`]
@@ -438,11 +438,11 @@ let MOI_S38_DEGREE_COMPARE = prove
                  `d:real^1->real^N`] MOI_S38_LOOP_AS_POWER) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `n:num`) THEN
   SUBGOAL_THEN `path_image (c:real^1->real^N) SUBSET z` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN
    `homotopic_loops z (d:real^1->real^N) (moi_s38_looppow c n) \/
     homotopic_loops z d (reversepath(moi_s38_looppow c n))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[HOMOTOPIC_LOOPS_SUBSET]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[HOMOTOPIC_LOOPS_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`x:real^N->bool`; `fx:real^(2,2)finite_sum->real^N`;
                  `gx:real^N->real^(2,2)finite_sum`; `c:real^1->real^N`;
                  `d:real^1->real^N`; `n:num`] MOI_S38_HOMOTOPIC_POWER_DEGREE) THEN
@@ -604,7 +604,7 @@ let MOI_S38_COLLAR_COLLAPSE = prove
    [REWRITE_TAC[PCROSS_UNION] THEN MATCH_MP_TAC CONTINUOUS_ON_CASES THEN
     ASM_SIMP_TAC[CLOSED_PCROSS; CLOSED_INTERVAL; LINEAR_CONTINUOUS_ON; LINEAR_SNDCART] THEN
     X_GEN_TAC `z:real^(1,N)finite_sum` THEN REWRITE_TAC[MOI_FH1_IN_PCROSS] THEN
-    STRIP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
      `?u:real^M. u IN b /\
                  sndcart (z:real^(1,N)finite_sum) =
@@ -615,7 +615,7 @@ let MOI_S38_COLLAR_COLLAPSE = prove
                          ((b:real^M->bool) PCROSS {vec 0:real^1})` THEN
       REWRITE_TAC[SUBSET; IN_INTER; IN_IMAGE; EXISTS_PASTECART; PASTECART_IN_PCROSS;
                   IN_SING] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `pastecart (u:real^M) (vec 0:real^1) IN
                   (b:real^M->bool) PCROSS interval[vec 0:real^1,vec 1]`
@@ -770,7 +770,7 @@ let MOI_S38_CORE = prove
   SUBGOAL_THEN `(vec 0:real^2) IN cball(vec 0,&1) /\ (p1:real^2) IN cball(vec 0,&1)`
   STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[CENTRE_IN_CBALL; REAL_POS] THEN
-    ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET];
+    ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?c1:real^1->real^N.
@@ -811,7 +811,7 @@ let MOI_S38_CORE = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(s1:real^N->bool) SUBSET s2 /\ path_image (c1:real^1->real^N) SUBSET s /\
                 path_image (c1:real^1->real^N) SUBSET s2`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
   (* Step A: the spine loop of s1 has degree +1 or -1 in s2 *)
   SUBGOAL_THEN
    `winding_number(sndcart o (g2:real^N->real^(2,2)finite_sum) o (c1:real^1->real^N),
@@ -822,7 +822,7 @@ let MOI_S38_CORE = prove
     ASM_REWRITE_TAC[] THEN
     DISCH_THEN(X_CHOOSE_THEN `q0:real^1->real^N` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `path_image (q0:real^1->real^N) SUBSET s2` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
     SUBGOAL_THEN
      `winding_number(sndcart o (g2:real^N->real^(2,2)finite_sum) o (q0:real^1->real^N),
                      vec 0) = Cx(&1)`
@@ -867,7 +867,7 @@ let MOI_S38_CORE = prove
     EXISTS_TAC `reversepath(moi_s38_looppow (c1:real^1->real^N) n)`] THEN
   ASM_REWRITE_TAC[PATH_REVERSEPATH; PATHSTART_REVERSEPATH; PATHFINISH_REVERSEPATH;
                   PATH_IMAGE_REVERSEPATH] THEN
-  ASM_MESON_TAC[SUBSET_TRANS]);;
+  ASM_SMT_TAC[SUBSET_TRANS]);;
 
 let MOISE_308 = prove
  (`MOISE_308_STATEMENT`,

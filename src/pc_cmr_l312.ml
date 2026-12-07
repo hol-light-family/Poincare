@@ -113,7 +113,7 @@ let CMR_REPN_DEC_SUM = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`; `n:num`;
                  `Q:num->real^3^3`; `c:num->real^2`; `r:num->real`; `u:real^3->real^K`]
                 CMR_REPN_FACTS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `n:num`) THEN REWRITE_TAC[LE_REFL] THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[cmr_dec]);;
 
@@ -136,7 +136,7 @@ let CMR_FAM_CAP_BOUND = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `orthogonal_matrix((Q:num->real^3^3) j)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+     [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
     MP_TAC(ISPECL [`G:real^K->real^K^K`; `f:real^3->real^K`; `(Q:num->real^3^3) j`;
                    `Lam:real`; `ball((c:num->real^2) j,r j)`] CMR_CAP_EN) THEN
     ASM_REWRITE_TAC[OPEN_BALL; GSYM cm_gen] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
@@ -166,11 +166,11 @@ let CMR_REPN_FOP_BOUND = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `u:real^3->real^K`; `n1:num`;
                  `Q1:num->real^3^3`; `c1:num->real^2`; `r1:num->real`] CMR_SEN_FAM_SUM) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; ALL_TAC] THEN
   DISCH_THEN(SUBST1_TAC o CONJUNCT2) THEN
   MATCH_MP_TAC CMR_REPN_SEN_ON_LE THEN
   MAP_EVERY EXISTS_TAC [`e:real`; `Lam:real`] THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_MESON_TAC[cmr_dfam]);;
+  MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_SMT_TAC[cmr_dfam]);;
 
 
 (* ========================================================================= *)
@@ -309,13 +309,13 @@ let CMR_PBALL_SUM = prove
     EXISTS_TAC `tau:real` THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[SKOLEM_THM] THEN DISCH_THEN(X_CHOOSE_TAC `rho:num->real`) THEN
-  EXISTS_TAC `rho:num->real` THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  EXISTS_TAC `rho:num->real` THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!j. 1 <= j /\ j <= n /\ J j ==> &0 <= (XX:num->real) j /\ &0 <= (YY:num->real) j`
   ASSUME_TAC THENL
    [REPEAT GEN_TAC THEN STRIP_TAC THEN MAP_EVERY EXPAND_TAC ["XX"; "YY"] THEN REWRITE_TAC[] THEN
     SUBGOAL_THEN `&0 < (R:num->real) j /\ orthogonal_matrix((Q:num->real^3^3) j)`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`S:real^K->bool`; `a:real^3->real^K`; `(Q:num->real^3^3) j`;
                    `(c:num->real^2) j`; `(R:num->real) j`] CMR_CHART_CMAP) THEN
     MP_TAC(ISPECL [`S:real^K->bool`; `b:real^3->real^K`; `(Q:num->real^3^3) j`;
@@ -436,7 +436,7 @@ let CMR_L3_CAPS = prove
     EXISTS_TAC `cmr_sen_on G (cmr_repn S G n1 Q1 c1 r1 (u:real^3->real^K))
                   (cmr_fop n2 Q2 (c2:num->real^2) r2)` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CMR_FAM_CAP_BOUND THEN
-    EXISTS_TAC `Lam:real` THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cm_smap]]);;
+    EXISTS_TAC `Lam:real` THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cm_smap]]);;
 
 (* Circles around a cap of F2 that is not inside any open cap of F1 carry a *)
 (* point where u and H(u,F1) agree (no type-X configuration: e/2 < E(u)).  *)
@@ -462,7 +462,7 @@ let CMR_L3_ZERO = prove
                  (u:real^3->real^K)` THEN
   REWRITE_TAC[cmr_l3hyp] THEN STRIP_TAC THEN
   SUBGOAL_THEN `orthogonal_matrix((Q2:num->real^3^3) j)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
   MP_TAC(ISPECL [`n1:num`; `Q1:num->real^3^3`; `c1:num->real^2`; `r1:num->real`;
                  `(Q2:num->real^3^3) j`; `(c2:num->real^2) j`; `s:real`; `rho:real`]
                 CMR_CIRCLE_MEETS_OFF) THEN
@@ -472,7 +472,7 @@ let CMR_L3_ZERO = prove
                    `(Q1:num->real^3^3) k`; `(c1:num->real^2) k`; `(r1:num->real) k`;
                    `(Q2:num->real^3^3) j`; `(c2:num->real^2) j`; `rho:real`]
                   CMR_TWO_CAPS_COVER) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap; cmr_dfam]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap; cmr_dfam]; ALL_TAC] THEN
     MATCH_MP_TAC(REAL_ARITH `e / &2 < s /\ a <= e / &4 /\ b <= e / &4 ==> s <= a + b ==> F`) THEN
     ASM_SIMP_TAC[] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `cm_gen G (ball((c2:num->real^2) j,r2 j))
@@ -494,8 +494,8 @@ let CMR_L3_ZERO = prove
                  `Q1:num->real^3^3`; `c1:num->real^2`; `r1:num->real`; `u:real^3->real^K`]
                 CMR_REPN_FACTS) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN
     ASM_SIMP_TAC[] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -589,7 +589,7 @@ let CMR_L3_SUMY = prove
   ABBREV_TAC `u1 = cmr_repn S G n1 Q1 (c1:num->real^2) r1 (u:real^3->real^K)` THEN
   DISCH_TAC THEN
   SUBGOAL_THEN `wan_s2_w12 (\y. (u1:real^3->real^K) y - u y)` ASSUME_TAC THENL
-   [MATCH_MP_TAC CMR_S2_W12_SUB THEN ASM_MESON_TAC[cm_smap]; ALL_TAC] THEN
+   [MATCH_MP_TAC CMR_S2_W12_SUB THEN ASM_SMT_TAC[cm_smap]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\y:real^K. mat 1:real^K^K`; `&1`; `\y. (u1:real^3->real^K) y - u y`;
                  `n:num`; `Q:num->real^3^3`; `c:num->real^2`; `R:num->real`]
                 CMR_SEN_FAM_SUM) THEN
@@ -642,20 +642,20 @@ let CMR_L3_DROP = prove
   REWRITE_TAC[REAL_ARITH `u - (u - s) = s:real`] THEN
   MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `u:real^3->real^K`; `n:num`;
                  `Q:num->real^3^3`; `c:num->real^2`; `r:num->real`] CMR_SEN_FAM_SUM) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
     COND_CASES_TAC THEN REWRITE_TAC[REAL_LE_REFL] THEN
     MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`;
                    `(Q:num->real^3^3) p`; `(c:num->real^2) p`; `(r:num->real) p`;
                    `u:real^3->real^K`] CMR_DEC_FACTS) THEN
-    ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[cmr_dfam]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[cmr_dfam]; SIMP_TAC[]];
     MATCH_MP_TAC SUM_LE_NUMSEG THEN X_GEN_TAC `k:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN
     COND_CASES_TAC THENL
      [MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`;
                      `(Q:num->real^3^3) k`; `(c:num->real^2) k`; `(r:num->real) k`;
                      `u:real^3->real^K`] CMR_DEC_FACTS) THEN
-      ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[cmr_dfam]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[cmr_dfam]; SIMP_TAC[]];
       SUBGOAL_THEN `ball((c:num->real^2) k,r k) = {}` SUBST1_TAC THENL
        [REWRITE_TAC[BALL_EQ_EMPTY] THEN ASM_REAL_ARITH_TAC;
         REWRITE_TAC[CMR_CM_GEN_EMPTY; REAL_LE_REFL]]]]);;
@@ -691,7 +691,7 @@ let CMR_L3_WDIFF = prove
   UNDISCH_TAC `cmr_stabok S (G:real^K->real^K^K) e CS` THEN REWRITE_TAC[cmr_stabok] THEN
   DISCH_THEN(MP_TAC o SPECL [`n1:num`; `Q1:num->real^3^3`; `c1:num->real^2`;
                              `r1:num->real`; `u:real^3->real^K`; `W:real^3->bool`]) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
   REWRITE_TAC[REAL_MUL_ASSOC] THEN
   MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
@@ -729,7 +729,7 @@ let CMR_L3_WDIFF = prove
         ASM_REWRITE_TAC[OPEN_BALL] THEN
         MP_TAC(ISPECL [`S:real^K->bool`; `u:real^3->real^K`; `(Q1:num->real^3^3) k`;
                        `(c1:num->real^2) k`; `(r1:num->real) k`] CMR_CHART_CMAP) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[cmr_dfam]; SIMP_TAC[cm_cmap]];
+        ANTS_TAC THENL [ASM_SMT_TAC[cmr_dfam]; SIMP_TAC[cm_cmap]];
         SUBGOAL_THEN `ball((c1:num->real^2) k,r1 k) = {}` SUBST1_TAC THENL
          [REWRITE_TAC[BALL_EQ_EMPTY] THEN ASM_REAL_ARITH_TAC;
           REWRITE_TAC[wan_gdir; INTEGRAL_EMPTY; DROP_VEC; SUM_0; REAL_LE_REFL]]];
@@ -751,17 +751,17 @@ let CMR_L3_WDIFF = prove
   SUBST1_TAC THENL
    [MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `u:real^3->real^K`; `n1:num`;
                    `Q1:num->real^3^3`; `c1:num->real^2`; `r1:num->real`] CMR_SEN_FAM_SUM) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
     REWRITE_TAC[cm_gen; GSYM SUM_LMUL] THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
     REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= cmr_sen_on G (u:real^3->real^K) (cmr_fop n1 Q1 (c1:num->real^2) r1)`
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`G:real^K->real^K^K`; `u:real^3->real^K`; `Lam:real`] CMR_SEN_ON_BASICS) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; ALL_TAC] THEN STRIP_TAC THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; ALL_TAC] THEN STRIP_TAC THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN MATCH_MP_TAC LEBESGUE_MEASURABLE_OPEN THEN
     MATCH_MP_TAC CMR_CONE_OPEN THEN MATCH_MP_TAC CMR_FOP_OPEN_IN THEN
-    ASM_MESON_TAC[cmr_dfam];
+    ASM_SMT_TAC[cmr_dfam];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(&1 + e / &2) * (&2 * cmr_sen_on G (u:real^3->real^K) (cmr_fop n1 Q1 (c1:num->real^2) r1))
@@ -816,7 +816,7 @@ let CMR_L3_SUMX = prove
         REWRITE_TAC[wan_gdir; wan_dir; INTEGRAL_EMPTY; DROP_VEC; SUM_0; REAL_LE_REFL;
                     REAL_MUL_RZERO]]] THEN
     SUBGOAL_THEN `orthogonal_matrix((Q2:num->real^3^3) j)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+     [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
     MP_TAC(ISPECL [`S:real^K->bool`; `f:real^3->real^K`; `(Q2:num->real^3^3) j`;
                    `(c2:num->real^2) j`; `(r2:num->real) j`] CMR_CHART_CMAP) THEN
     ASM_REWRITE_TAC[cm_cmap] THEN STRIP_TAC THEN
@@ -858,7 +858,7 @@ let CMR_L3_SUMX = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `f:real^3->real^K`; `n2:num`;
                    `Q2:num->real^3^3`; `c2:num->real^2`; `r2:num->real`] CMR_SEN_FAM_SUM) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
     REWRITE_TAC[cm_gen; GSYM SUM_LMUL] THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
     REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -1030,7 +1030,7 @@ let CMR_L312_PLUS = prove
        [MATCH_MP_TAC SUBSET_BALL THEN ASM_REAL_ARITH_TAC;
         MP_TAC(ISPECL [`S:real^K->bool`; `u:real^3->real^K`; `(Q2:num->real^3^3) j`;
                        `(c2:num->real^2) j`; `(r2:num->real) j`] CMR_CHART_CMAP) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[cmr_dfam]; SIMP_TAC[cm_cmap]]];
+        ANTS_TAC THENL [ASM_SMT_TAC[cmr_dfam]; SIMP_TAC[cm_cmap]]];
       MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN
       ASM_SIMP_TAC[] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -1050,20 +1050,20 @@ let CMR_L312_PLUS = prove
     MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`; `n2:num`;
                    `Q2:num->real^3^3`; `c2:num->real^2`; `rp:num->real`; `u:real^3->real^K`]
                   CMR_REPN_FACTS) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `n2:num`) THEN REWRITE_TAC[LE_REFL] THEN STRIP_TAC THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN X_GEN_TAC `k:num` THEN STRIP_TAC THEN
     ASM_CASES_TAC `(cnd:num->bool) k` THENL
      [ALL_TAC;
       SUBGOAL_THEN `ball((c2:num->real^2) k,rp k) = {}` SUBST1_TAC THENL
-       [REWRITE_TAC[BALL_EQ_EMPTY] THEN ASM_MESON_TAC[REAL_NOT_LT];
+       [REWRITE_TAC[BALL_EQ_EMPTY] THEN ASM_SMT_TAC[REAL_NOT_LT];
         REWRITE_TAC[IMAGE_CLAUSES; NOT_IN_EMPTY]]] THEN
     UNDISCH_TAC `(cnd:num->bool) k` THEN EXPAND_TAC "cnd" THEN
     REWRITE_TAC[cmr_inside] THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `l:num` STRIP_ASSUME_TAC)) THEN
     SUBGOAL_THEN `(rp:num->real) k = r2 k / &2` SUBST1_TAC THENL
      [EXPAND_TAC "rp" THEN EXPAND_TAC "cnd" THEN REWRITE_TAC[cmr_inside] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     DISCH_TAC THEN
     UNDISCH_TAC `~(y IN cmr_fop n1 Q1 (c1:num->real^2) r1)` THEN
@@ -1146,7 +1146,7 @@ let CMR_L312_MINUS = prove
   REWRITE_TAC[cmr_l3hyp] THEN STRIP_TAC THEN
   ABBREV_TAC `u1 = cmr_repn S G n1 Q1 (c1:num->real^2) r1 (u:real^3->real^K)` THEN
   SUBGOAL_THEN `!j. 1 <= j /\ j <= n2 ==> orthogonal_matrix((Q2:num->real^3^3) j)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
   (* the drops of energy *)
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`; `n1:num`;
                  `Q1:num->real^3^3`; `c1:num->real^2`; `r1:num->real`; `u:real^3->real^K`]
@@ -1190,7 +1190,7 @@ let CMR_L312_MINUS = prove
     SUBGOAL_THEN `(Y:num->real) j0 <= sum(1..n2) Y` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`{j0:num}`; `1..n2`; `Y:num->real`] SUM_SUBSET_SIMPLE) THEN
       REWRITE_TAC[SUM_SING; FINITE_NUMSEG] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_REWRITE_TAC[SING_SUBSET; IN_NUMSEG; IN_DIFF] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[SING_SUBSET; IN_NUMSEG; IN_DIFF] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `cc * tau < cc * (Y:num->real) j0` MP_TAC THENL
      [MATCH_MP_TAC REAL_LT_LMUL THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1213,7 +1213,7 @@ let CMR_L312_MINUS = prove
      [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN ASM_SIMP_TAC[] THEN
       ASM_REAL_ARITH_TAC;
       SUBGOAL_THEN `~(tau < (Y:num->real) j)` MP_TAC THENL
-       [ASM_MESON_TAC[]; EXPAND_TAC "Y" THEN REWRITE_TAC[REAL_NOT_LT]];
+       [ASM_SMT_TAC[]; EXPAND_TAC "Y" THEN REWRITE_TAC[REAL_NOT_LT]];
       X_GEN_TAC `rho:real` THEN STRIP_TAC THEN
       MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`;
                      `n1:num`; `Q1:num->real^3^3`; `c1:num->real^2`; `r1:num->real`;
@@ -1256,7 +1256,7 @@ let CMR_L312_MINUS = prove
    [MATCH_MP_TAC CMR_DFAM_SHRINK THEN EXISTS_TAC `r2:num->real` THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `j:num` THEN EXPAND_TAC "rr" THEN REWRITE_TAC[] THEN
     COND_CASES_TAC THEN REWRITE_TAC[REAL_LT_REFL] THEN STRIP_TAC THEN
-    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `sum(1..n2) (\j. if &0 < (r2:num->real) j /\
@@ -1272,8 +1272,8 @@ let CMR_L312_MINUS = prove
     MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `u1:real^3->real^K`; `n2:num`;
                    `Q2:num->real^3^3`; `c2:num->real^2`; `rr:num->real`] CMR_SEN_FAM_SUM) THEN
     ASM_REWRITE_TAC[] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
     REWRITE_TAC[GSYM SUM_SUB_NUMSEG] THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
     X_GEN_TAC `j:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN EXPAND_TAC "rr" THEN
     REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN
@@ -1289,7 +1289,7 @@ let CMR_L312_MINUS = prove
    [MATCH_MP_TAC(REAL_ARITH `abs(b - a) <= c ==> a - b <= c`) THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
       free_in `CS:real` (concl th))) THEN
-    MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_MESON_TAC[cmr_dfam];
+    MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_SMT_TAC[cmr_dfam];
     ALL_TAC] THEN
   (* (c) the error sums *)
   ABBREV_TAC
@@ -1411,7 +1411,7 @@ let CMR_L3_HALF = prove
         MP_TAC(ISPECL [`S:real^K->bool`; `u:real^3->real^K`; `(Q2:num->real^3^3) k`;
                        `(c2:num->real^2) k`; `(r2:num->real) k`] CMR_CHART_CMAP) THEN
         ANTS_TAC THENL
-         [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cmr_dfam];
+         [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cmr_dfam];
           SIMP_TAC[cm_cmap]]];
       MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN ASM_SIMP_TAC[] THEN
       ASM_REAL_ARITH_TAC];
@@ -1421,12 +1421,12 @@ let CMR_L3_HALF = prove
     cmr_sen_on G u (cmr_fop n2 Q2 c2 r2)`
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`G:real^K->real^K^K`; `u:real^3->real^K`; `Lam:real`] CMR_SEN_ON_BASICS) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; STRIP_TAC] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC LEBESGUE_MEASURABLE_OPEN THEN MATCH_MP_TAC CMR_CONE_OPEN THEN
-      MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_MESON_TAC[cmr_dfam];
+      MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_SMT_TAC[cmr_dfam];
       MATCH_MP_TAC LEBESGUE_MEASURABLE_OPEN THEN MATCH_MP_TAC CMR_CONE_OPEN THEN
-      MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_MESON_TAC[cmr_dfam];
+      MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_SMT_TAC[cmr_dfam];
       MATCH_MP_TAC(SET_RULE `s SUBSET t ==> s SUBSET (t:real^3->bool)`) THEN
       REWRITE_TAC[cmr_fop; SUBSET; IN_ELIM_THM; IN_IMAGE] THEN
       X_GEN_TAC `y:real^3` THEN DISCH_THEN(X_CHOOSE_THEN `k:num` STRIP_ASSUME_TAC) THEN
@@ -1641,7 +1641,7 @@ let CMR_L313_PLUS = prove
     ASM_SIMP_TAC[OPEN_BALL; SUBSET_BALL] THEN
     MP_TAC(ISPECL [`S:real^K->bool`; `u1:real^3->real^K`; `(Q2:num->real^3^3) j`;
                    `(c2:num->real^2) j`; `(r2:num->real) j`] CMR_CHART_CMAP) THEN
-    ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[cmr_dfam]; SIMP_TAC[cm_cmap]];
+    ANTS_TAC THENL [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[cmr_dfam]; SIMP_TAC[cm_cmap]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`; `n2:num`;
                  `Q2:num->real^3^3`; `c2:num->real^2`; `rp:num->real`; `u1:real^3->real^K`]
@@ -1659,21 +1659,21 @@ let CMR_L313_PLUS = prove
     MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`; `n2:num`;
                    `Q2:num->real^3^3`; `c2:num->real^2`; `rp:num->real`; `u1:real^3->real^K`]
                   CMR_REPN_FACTS) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `n2:num`) THEN REWRITE_TAC[LE_REFL] THEN STRIP_TAC THEN
     MATCH_MP_TAC EQ_TRANS THEN EXISTS_TAC `(u1:real^3->real^K) y` THEN CONJ_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN X_GEN_TAC `k:num` THEN STRIP_TAC THEN
       ASM_CASES_TAC `(cnd:num->bool) k` THENL
        [ALL_TAC;
         SUBGOAL_THEN `ball((c2:num->real^2) k,rp k) = {}` SUBST1_TAC THENL
-         [REWRITE_TAC[BALL_EQ_EMPTY] THEN ASM_MESON_TAC[REAL_NOT_LT];
+         [REWRITE_TAC[BALL_EQ_EMPTY] THEN ASM_SMT_TAC[REAL_NOT_LT];
           REWRITE_TAC[IMAGE_CLAUSES; NOT_IN_EMPTY]]] THEN
       UNDISCH_TAC `(cnd:num->bool) k` THEN EXPAND_TAC "cnd" THEN
       REWRITE_TAC[cmr_inside] THEN
       DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `l:num` STRIP_ASSUME_TAC)) THEN
       SUBGOAL_THEN `(rp:num->real) k = mu * r2 k` SUBST1_TAC THENL
        [EXPAND_TAC "rp" THEN EXPAND_TAC "cnd" THEN REWRITE_TAC[cmr_inside] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ALL_TAC] THEN
       DISCH_TAC THEN
       UNDISCH_TAC `~(y IN cmr_fop n1 Q1 (c1:num->real^2) r1)` THEN
@@ -1688,8 +1688,8 @@ let CMR_L313_PLUS = prove
                      `Q1:num->real^3^3`; `c1:num->real^2`; `r1:num->real`; `u:real^3->real^K`]
                     CMR_REPN_FACTS) THEN
       ANTS_TAC THENL
-       [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
-        CONJ_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+       [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
         REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &2` THEN
         ASM_SIMP_TAC[] THEN ASM_REAL_ARITH_TAC;
         ALL_TAC] THEN
@@ -1818,7 +1818,7 @@ let CMR_FAM_SCALE = prove
   SUBGOAL_THEN `!k. &0 < mu * (r:num->real) k <=> &0 < r k` ASSUME_TAC THENL
    [GEN_TAC THEN ASM_SIMP_TAC[REAL_LT_MUL_EQ]; ALL_TAC] THEN
   SUBGOAL_THEN `!k. 1 <= k /\ k <= n ==> orthogonal_matrix((Q:num->real^3^3) k)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
   SUBGOAL_THEN `cmr_dfam n Q (c:num->real^2) (\j. mu * r j)` ASSUME_TAC THENL
    [MATCH_MP_TAC CMR_DFAM_SHRINK THEN EXISTS_TAC `r:num->real` THEN ASM_REWRITE_TAC[] THEN
     REPEAT STRIP_TAC THEN
@@ -1849,7 +1849,7 @@ let CMR_FAM_SCALE = prove
     cmr_sen_on G f (cmr_fop n Q c r)`
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`G:real^K->real^K^K`; `f:real^3->real^K`; `Lam:real`] CMR_SEN_ON_BASICS) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; STRIP_TAC] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC LEBESGUE_MEASURABLE_OPEN THEN MATCH_MP_TAC CMR_CONE_OPEN THEN
       MATCH_MP_TAC CMR_FOP_OPEN_IN THEN ASM_REWRITE_TAC[];
@@ -1938,7 +1938,7 @@ let CMR_L313_MINUS = prove
                    (u:real^3->real^K)`) THEN
   REWRITE_TAC[cmr_l3hyp] THEN STRIP_TAC THEN
   SUBGOAL_THEN `!j. 1 <= j /\ j <= n2 ==> orthogonal_matrix((Q2:num->real^3^3) j)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[cmr_dfam]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[cmr_dfam]; ALL_TAC] THEN
   ABBREV_TAC `u1 = cmr_repn S G n1 Q1 (c1:num->real^2) r1 (u:real^3->real^K)` THEN
   (* (a) the decreases of u on the discs of radius 2 mu r *)
   SUBGOAL_THEN
@@ -2012,7 +2012,7 @@ let CMR_L313_MINUS = prove
     SUBGOAL_THEN `(Y:num->real) j0 <= sum(1..n2) Y` ASSUME_TAC THENL
      [MP_TAC(ISPECL [`{j0:num}`; `1..n2`; `Y:num->real`] SUM_SUBSET_SIMPLE) THEN
       REWRITE_TAC[SUM_SING; FINITE_NUMSEG] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_REWRITE_TAC[SING_SUBSET; IN_NUMSEG; IN_DIFF] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[SING_SUBSET; IN_NUMSEG; IN_DIFF] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `cc * tau < cc * (Y:num->real) j0` MP_TAC THENL
      [MATCH_MP_TAC REAL_LT_LMUL THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -2043,7 +2043,7 @@ let CMR_L313_MINUS = prove
        [EXPAND_TAC "Y" THEN REWRITE_TAC[] THEN MATCH_MP_TAC CMR_CHART_DIFF_DIR_MONO THEN
         EXISTS_TAC `S:real^K->bool` THEN ASM_SIMP_TAC[];
         SUBGOAL_THEN `~(tau < (Y:num->real) j)` MP_TAC THENL
-         [ASM_MESON_TAC[]; REAL_ARITH_TAC]];
+         [ASM_SMT_TAC[]; REAL_ARITH_TAC]];
       ALL_TAC] THEN
     X_GEN_TAC `rho:real` THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `Lam:real`;
@@ -2123,9 +2123,9 @@ let CMR_L313_MINUS = prove
     X_GEN_TAC `j:num` THEN EXPAND_TAC "rr" THEN REWRITE_TAC[] THEN
     COND_CASES_TAC THEN REWRITE_TAC[REAL_LT_REFL] THEN STRIP_TAC THEN
     SUBGOAL_THEN `mu * (r2:num->real) j < rho j /\ rho j < (&2 * mu) * r2 j` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(&2 * mu) * (r2:num->real) j <= r2 j` MP_TAC THENL
-     [ASM_MESON_TAC[]; REAL_ARITH_TAC];
+     [ASM_SMT_TAC[]; REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `sum(1..n2) (\j. if &0 < (r2:num->real) j /\
@@ -2143,8 +2143,8 @@ let CMR_L313_MINUS = prove
     MP_TAC(ISPECL [`G:real^K->real^K^K`; `Lam:real`; `u1:real^3->real^K`; `n2:num`;
                    `Q2:num->real^3^3`; `c2:num->real^2`; `rr:num->real`] CMR_SEN_FAM_SUM) THEN
     ASM_REWRITE_TAC[] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_smap]; DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
     REWRITE_TAC[GSYM SUM_SUB_NUMSEG] THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
     X_GEN_TAC `j:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN EXPAND_TAC "rr" THEN
     REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN

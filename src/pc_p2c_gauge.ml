@@ -2490,7 +2490,7 @@ let P2C_GINV_DER = prove
     ASM_ARITH_TAC;
     STRIP_TAC] THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
   SUBGOAL_THEN `p2c_dn 2 j (lmetric2 (G:real^N->real^N^N)) z <= L` ASSUME_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `!i. i <= j ==> p2c_dn 2 i (p2c_ginv (G:real^N->real^N^N)) z <= KI`
@@ -2640,7 +2640,7 @@ let P2C_AF_DER = prove
   USE_THEN "gi" (MP_TAC o SPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `z:real^N`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] P2C_GINV_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRG_LMETRIC2_FIELD) THEN
@@ -2807,7 +2807,7 @@ let P2C_CONV = prove
                        `Tf:real^N->(num->real^N)->real`; `z:real^N`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
   ABBREV_TAC `Nf = \i. ltnorm2 (k + i) p2c_flat
                         (lnabla_iter k i (G:real^N->real^N^N) Tf) (z:real^N)` THEN
   SUBGOAL_THEN `!i. &0 <= (Nf:num->real) i` ASSUME_TAC THENL
@@ -2948,7 +2948,7 @@ let P2C_TOPCONV = prove
                        `Tf:real^N->(num->real^N)->real`; `z:real^N`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
   ABBREV_TAC `Nf = \i. ltnorm2 (k + i) p2c_flat
                         (lnabla_iter k i (G:real^N->real^N^N) Tf) (z:real^N)` THEN
   SUBGOAL_THEN `!i. &0 <= (Nf:num->real) i` ASSUME_TAC THENL
@@ -3377,7 +3377,7 @@ let P2C_QT_BOUND = prove
   MAP_EVERY X_GEN_TAC [`U:real^N->bool`; `G:real^N->real^N^N`; `z:real^N`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
   MP_TAC(ISPEC `U:real^N->bool` P2C_XT_FIELD) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRM4_TENSOR_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -3501,7 +3501,7 @@ let P2C_PGP_BOUND = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (LABEL_TAC "low") ASSUME_TAC))) THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] P2C_PHI_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] P2C_GINV_FIELD) THEN
@@ -3743,7 +3743,7 @@ let P2C_SS_BOUND = prove
         LABEL_TAC "low" a10
     | _ -> failwith "P2C_SS_BOUND: hypotheses") THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2C_MF_OPEN]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] LRG_LMETRIC2_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`] P2C_PHI_FIELD) THEN
@@ -4450,7 +4450,7 @@ let P2C_EXP_RMD = prove
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [EXPAND_TAC "Gc" THEN ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+     [EXPAND_TAC "Gc" THEN ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
     UNDISCH_TAC `diffeomorphism_on t u (h:real^N->real^N) hinv` THEN
     REWRITE_TAC[diffeomorphism_on] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> rand(concl th) = `u:real^N->bool`)) THEN

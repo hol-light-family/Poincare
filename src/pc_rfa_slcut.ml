@@ -569,7 +569,7 @@ let RFA_CUT_LAP = prove
   SUBGOAL_THEN `&0 <= C1 /\ &0 <= C2 /\ &0 <= inv a + K * rho` STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
      [ASM_MESON_TAC[REAL_ABS_POS; REAL_LE_TRANS];
-      ASM_MESON_TAC[REAL_ABS_POS; REAL_LE_TRANS];
+      ASM_SMT_TAC[REAL_ABS_POS; REAL_LE_TRANS];
       MATCH_MP_TAC REAL_LE_ADD THEN ASM_SIMP_TAC[REAL_LE_INV_EQ; REAL_LT_IMP_LE] THEN
       MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
       MP_TAC(ISPEC `z:real^N` NORM_POS_LE) THEN ASM_REAL_ARITH_TAC];
@@ -705,7 +705,7 @@ let RFA_LQFORM_DERIV = prove
          (atreal t)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`; `y:real^N`;
                  `v:real^N`; `v:real^N`] LRG_LRICCI_DOT_FORM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
@@ -940,7 +940,7 @@ let RFA_DGAMMA_BOUND = prove
          sqrt(&(dimindex(:N)) * lrm_deriv_norm2 1 (G t) y) * norm u * norm v`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   ABBREV_TAC `R = &(dimindex(:N)) * lrm_deriv_norm2 1 ((G:real->real^N->real^N^N) t) y` THEN
   SUBGOAL_THEN `&0 <= R` ASSUME_TAC THENL
    [EXPAND_TAC "R" THEN MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POS] THEN

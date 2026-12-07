@@ -119,7 +119,7 @@ let RDT_TRHESS_TFAM = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [RULE_ASSUM_TAC(REWRITE_RULE[mfd_tensor2_smooth]) THEN ASM_SIMP_TAC[];
-      ASM_MESON_TAC[riemannian_metric]];
+      ASM_SMT_TAC[riemannian_metric]];
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[PDE_ML_COEFF_FUN; o_DEF]]);;
 
 let RDT_DIFF_SOL = prove
@@ -359,7 +359,7 @@ let RDT_CHART_ENERGY0_F = prove
   SUBGOAL_THEN `(!y. y IN U /\ ~(y IN K) ==> (u:real^N->real^Q) y = vec 0) /\
                 (!y. y IN U /\ ~(y IN K) ==> (pF:real^N->real^Q) y = vec 0) /\
                 (!y. y IN U /\ ~(y IN K) ==> (p:real^N->real^1) y = vec 0)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `K:real^N->bool`; `A:real^N->real^N^N`;
                  `B:real^N->num->real^Q^Q`; `p:real^N->real^1`; `W:real^N->real^Q`]
     RDT_COMM_FACTS) THEN
@@ -535,7 +535,7 @@ let RDT_MCHART0 = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)) /\ a < b /\ a <= t`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`; `phi:A->real`; `K:real^N->bool`] RDT_CUTOFF_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -546,7 +546,7 @@ let RDT_MCHART0 = prove
                 mfd_tensor2_smooth atlas ((f:real->A->real^N^N) t)` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC PDE_ML_TFAM_SLICE THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `a:real`; `b:real`] THEN
-    ASM_MESON_TAC[pde_mlin_sol];
+    ASM_SMT_TAC[pde_mlin_sol];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `smooth_map_on (IMAGE (SND c) (FST c))
@@ -759,7 +759,7 @@ let RDT_MCHART0 = prove
   (* the chart energy at level 0 *)
   REWRITE_TAC[PDE_INDEX_LISTS_0; SUM_SING; iterated_partial; ETA_AX] THEN
   USE_THEN "ce" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-  EXPAND_TAC "p" THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  EXPAND_TAC "p" THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The level-0 energy on the manifold with dissipation:                      *)
@@ -1196,7 +1196,7 @@ let RDT_FD_PT = prove
                 smooth_map_on U ((vectorize:real^N^N->real^(N,N)finite_prod) o H) /\
                 (!z. z IN U ==> ~(det((H:real^N->real^N^N) z) = &0))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; LRG_METRIC_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN `norm(rdt_gv (H:real^N->real^N^N) y) <= Cg /\ norm(rdt_gdv H y) <= Cd`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL

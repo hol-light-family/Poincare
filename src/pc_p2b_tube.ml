@@ -68,7 +68,7 @@ let P2BT_GEOH_EXTEND_T = prove
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool) ((ga:real->A) tt) y`
   ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `x:A` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   (* a uniformly normal neighbourhood of q = ga tt *)
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -127,7 +127,7 @@ let P2BT_GEOH_EXTEND_T = prove
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THEN MATCH_MP_TAC MFD_JOINABLE_TRANS THENL
      [EXISTS_TAC `(ga:real->A) tt`; EXISTS_TAC `p:A`; EXISTS_TAC `(ga:real->A) tt`] THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_dist (top,atlas) (g:A->real^N^N) p z = eta + d` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -251,7 +251,7 @@ let P2BT_RAY_REACH = prove
     SUBGOAL_THEN `mfd_joinable (top,atlas) (mfd_geo (top,atlas) (g:A->real^N^N) x u t) y`
     ASSUME_TAC THENL
      [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `x:A` THEN
-      ASM_MESON_TAC[MFD_JOINABLE_SYM];
+      ASM_SMT_TAC[MFD_JOINABLE_SYM];
       ALL_TAC] THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
       can (find_term (fun t -> t = `K:A->bool`)) (concl th))) THEN
@@ -277,13 +277,13 @@ let P2BT_RAY_REACH = prove
    [EXPAND_TAC "S" THEN REWRITE_TAC[IN_ELIM_THM] THEN MESON_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPEC `S:real->bool` SUP) THEN
   ANTS_TAC THENL
-   [CONJ_TAC THENL [ASM SET_TAC[]; EXISTS_TAC `R:real` THEN ASM_MESON_TAC[]]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM SET_TAC[]; EXISTS_TAC `R:real` THEN ASM_SMT_TAC[]]; ALL_TAC] THEN
   ABBREV_TAC `ts = sup (S:real->bool)` THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "ub") (LABEL_TAC "lub")) THEN
   SUBGOAL_THEN `dl <= ts /\ ts <= R` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
      [USE_THEN "ub" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-      USE_THEN "lub" MATCH_MP_TAC THEN ASM_MESON_TAC[]];
+      USE_THEN "lub" MATCH_MP_TAC THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   (* below ts the ray is defined *)
   SUBGOAL_THEN `!s. &0 <= s /\ s < ts ==> s % u IN mfd_exp_dom (top,atlas) (g:A->real^N^N) x`
@@ -293,7 +293,7 @@ let P2BT_RAY_REACH = prove
      [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
       DISCH_THEN(ASSUME_TAC o REWRITE_RULE[NOT_EXISTS_THM]) THEN
       SUBGOAL_THEN `ts <= s:real` MP_TAC THENL
-       [USE_THEN "lub" MATCH_MP_TAC THEN ASM_MESON_TAC[REAL_NOT_LT]; ASM_REAL_ARITH_TAC];
+       [USE_THEN "lub" MATCH_MP_TAC THEN ASM_SMT_TAC[REAL_NOT_LT]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     USE_THEN "Sdef" (MP_TAC o SPEC `t:real`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -321,7 +321,7 @@ let P2BT_RAY_REACH = prove
      [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
       DISCH_THEN(ASSUME_TAC o REWRITE_RULE[NOT_EXISTS_THM]) THEN
       SUBGOAL_THEN `ts <= t1:real` MP_TAC THENL
-       [USE_THEN "lub" MATCH_MP_TAC THEN ASM_MESON_TAC[REAL_NOT_LT]; ASM_REAL_ARITH_TAC];
+       [USE_THEN "lub" MATCH_MP_TAC THEN ASM_SMT_TAC[REAL_NOT_LT]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     USE_THEN "Sdef" (MP_TAC o SPEC `t:real`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -382,7 +382,7 @@ let P2BT_RAY_REACH = prove
        [CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN REPEAT STRIP_TAC THEN
         USE_THEN "upto" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
         STRIP_TAC] THEN
-      ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]];
+      ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(S:real->bool) SUBSET A0` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET] THEN X_GEN_TAC `t:real` THEN DISCH_TAC THEN
@@ -395,13 +395,13 @@ let P2BT_RAY_REACH = prove
   SUBGOAL_THEN `!t. t IN (A0:real->bool) ==> dl <= t /\ t <= ts` ASSUME_TAC THENL
    [EXPAND_TAC "A0" THEN SIMP_TAC[IN_ELIM_THM; IN_REAL_INTERVAL]; ALL_TAC] THEN
   MP_TAC(ISPECL [`A0:real->bool`; `ts:real`] REAL_CLOSED_CONTAINS_SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY; SUBSET]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY; SUBSET]; DISCH_TAC] THEN
   MP_TAC(ISPEC `A0:real->bool` SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY; SUBSET]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY; SUBSET]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "ubA") (LABEL_TAC "lubA")) THEN
   SUBGOAL_THEN `sup (A0:real->bool) = ts` ASSUME_TAC THENL
    [REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN CONJ_TAC THENL
-     [USE_THEN "lubA" MATCH_MP_TAC THEN ASM_MESON_TAC[];
+     [USE_THEN "lubA" MATCH_MP_TAC THEN ASM_SMT_TAC[];
       USE_THEN "lub" MATCH_MP_TAC THEN X_GEN_TAC `t:real` THEN DISCH_TAC THEN
       USE_THEN "ubA" MATCH_MP_TAC THEN ASM SET_TAC[]];
     ALL_TAC] THEN
@@ -451,7 +451,7 @@ let P2BT_RAY_REACH = prove
      [CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN REPEAT STRIP_TAC THEN
       USE_THEN "upto" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       STRIP_TAC] THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `mfd_geo (top,atlas) (g:A->real^N^N) x u R`; `y:A`]
@@ -581,7 +581,7 @@ let P2BT_HR_BETWEEN = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (MP_TAC o fst o EQ_IMP_RULE) ASSUME_TAC) THEN
   ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
-  DISCH_TAC THEN ASM_MESON_TAC[]);;
+  DISCH_TAC THEN ASM_SMT_TAC[]);;
 
 (* ========================================================================= *)
 (* The sides of a neck sphere, and a curve that leaves the closed upper      *)
@@ -1011,9 +1011,9 @@ let P2BT_NEG_DIP = prove
     ASM_REWRITE_TAC[REAL_LE_REFL] THEN MESON_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`T0:real->bool`; `b:real`] REAL_CLOSED_CONTAINS_SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY]; DISCH_TAC] THEN
   MP_TAC(ISPEC `T0:real->bool` SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
   ABBREV_TAC `ts = sup (T0:real->bool)` THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "ub") (K ALL_TAC)) THEN
   SUBGOAL_THEN `a <= ts /\ ts <= b /\ (c:real->A) ts IN IMAGE (e:real^3->A) (sphere(vec 0,&1))`
@@ -1510,7 +1510,7 @@ let P2BT_ANNULUS_REGION = prove
      [EXISTS_TAC `S1:A->bool` THEN EXISTS_TAC `((r0 + r1) / &2) % basis 1:real^3`;
       EXISTS_TAC `S2:A->bool` THEN EXISTS_TAC `((r2 + r3) / &2) % basis 1:real^3`] THEN
     ASM_REWRITE_TAC[] THEN
-    (CONJ_TAC THENL [ASM_MESON_TAC[CLOSED_IN_SUBSET]; ALL_TAC]) THEN
+    (CONJ_TAC THENL [ASM_SMT_TAC[CLOSED_IN_SUBSET]; ALL_TAC]) THEN
     (CONJ_TAC THENL [EXPAND_TAC "X" THEN SET_TAC[]; ALL_TAC]) THEN
     SIMP_TAC[annulus; IN_ELIM_THM; NORM_MUL; NORM_BASIS; DIMINDEX_3; ARITH] THEN
     ASM_REAL_ARITH_TAC;
@@ -1975,7 +1975,7 @@ let P2BT_A13_REGION = prove
       EXISTS_TAC `radial_ext (f:real^3->real^3) (inv rL % w)` THEN CONJ_TAC THENL
        [ASM_REWRITE_TAC[] THEN USE_THEN "e5" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
         MP_TAC(ISPECL [`f:real^3->real^3`; `inv rL % (w:real^3)`] SMT_RADIAL_EXT_NORM) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_THEN SUBST1_TAC] THEN
+        ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_THEN SUBST1_TAC] THEN
         ASM_REWRITE_TAC[NORM_MUL; REAL_ABS_INV] THEN
         ASM_SIMP_TAC[REAL_ARITH `&0 < x ==> abs x = x`; REAL_MUL_LINV; REAL_LT_IMP_NZ]]];
     ALL_TAC] THEN
@@ -2234,7 +2234,7 @@ let P2BT_CHAIN_BETWEEN = prove
       MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                             `(x:int->A)(&n)`; `(x:int->A)(&0)`] THEN
       ASM_SIMP_TAC[APX_REV_NECK] THEN
-      ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM; REAL_ADD_SYM]]]);;
+      ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM; REAL_ADD_SYM]]]);;
 
 (* A minimizing radial geodesic on [0,1] is a constant-speed shortest curve *)
 (* in the sense of apx_shortest.                                           *)
@@ -2433,7 +2433,7 @@ let P2BT_CHAIN_PAIR_BETWEEN = prove
         UNDISCH_TAC `apx_chain (top,atlas) (g:A->real^3^3) eps Ix x e` THEN
         REWRITE_TAC[apx_chain; apx_int_interval] THEN
         DISCH_THEN(MP_TAC o CONJUNCT1) THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `?n. (c:int) = a + &n` (X_CHOOSE_THEN `n:num` SUBST_ALL_TAC) THENL
      [EXISTS_TAC `num_of_int(c - a)` THEN
@@ -2450,11 +2450,11 @@ let P2BT_CHAIN_PAIR_BETWEEN = prove
     EXISTS_TAC `K:A->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC SUBSET_TRANS THEN
       EXISTS_TAC `apx_chain_union eps {k:int | a <= k /\ k <= a + &n} (e:int->real^3->A)` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[SUBSET; APX21_IN_CHAIN_UNION; IN_ELIM_THM] THEN
       UNDISCH_TAC `apx_chain (top,atlas) (g:A->real^3^3) eps Ix x e` THEN
       REWRITE_TAC[apx_chain; apx_int_interval] THEN
-      DISCH_THEN(MP_TAC o CONJUNCT1) THEN ASM_MESON_TAC[];
+      DISCH_THEN(MP_TAC o CONJUNCT1) THEN ASM_SMT_TAC[];
       ONCE_REWRITE_TAC[INT_ADD_SYM] THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   DISJ_CASES_TAC(INT_ARITH `i:int <= j \/ j <= i`) THENL
@@ -2464,7 +2464,7 @@ let P2BT_CHAIN_PAIR_BETWEEN = prove
     DISCH_THEN(X_CHOOSE_THEN `K:A->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `K:A->bool` THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `b:A` THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM; REAL_ADD_SYM]]);;
+    ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM; REAL_ADD_SYM]]);;
 
 (* MT Claim 10.3, chain case: two centres of a chain are joined by a       *)
 (* constant-speed shortest curve inside the chain union.                    *)
@@ -2785,7 +2785,7 @@ let P2BT_CAP_ENDPOINT = prove
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   STRIP_TAC THEN STRIP_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[APX22_CAP_SMOOTH]; ALL_TAC] THEN
+   [ASM_SMT_TAC[APX22_CAP_SMOOTH]; ALL_TAC] THEN
   ABBREV_TAC `rp = mfd_scalar atlas (g:A->real^3^3) p` THEN
   ABBREV_TAC `rw = mfd_scalar atlas (g:A->real^3^3) w` THEN
   ABBREV_TAC `rz = mfd_scalar atlas (g:A->real^3^3) z` THEN
@@ -2799,7 +2799,7 @@ let P2BT_CAP_ENDPOINT = prove
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `w:A` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&2 * rw` THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
@@ -2808,9 +2808,9 @@ let P2BT_CAP_ENDPOINT = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `p:A`; `w:A`; `z:A`] MFD_DIST_TRIANGLE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_dist (top,atlas) (g:A->real^3^3) w z = mfd_dist (top,atlas) g z w`
-  SUBST1_TAC THENL [ASM_MESON_TAC[MFD_DIST_SYM]; ALL_TAC] THEN
+  SUBST1_TAC THENL [ASM_SMT_TAC[MFD_DIST_SYM]; ALL_TAC] THEN
   MP_TAC(SPECL [`rp:real`; `rz:real`; `&2 * C`] P2BT_INV_SQRT_LE) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; DISCH_TAC] THEN
   SUBGOAL_THEN `&0 <= inv(sqrt rz) /\ &0 <= inv eps /\ &1 <= inv eps` STRIP_ASSUME_TAC THENL
@@ -3366,7 +3366,7 @@ let P2BT_ROUND_UNIFORM = prove
   EXISTS_TAC `q:real` THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `x:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`]
                 CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -4205,9 +4205,9 @@ let P2BT_EXCURSION = prove
   MAP_EVERY EXISTS_TAC [`c:real`; `d:real`] THEN ASM_REWRITE_TAC[] THEN
   REPEAT CONJ_TAC THENL
    [REWRITE_TAC[REAL_LT_LE] THEN ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST_ALL_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     REWRITE_TAC[REAL_LT_LE] THEN ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST_ALL_TAC o SYM) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     X_GEN_TAC `t:real` THEN STRIP_TAC THEN
     MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
     SUBGOAL_THEN `(gamma:real->A) t IN topspace top` ASSUME_TAC THENL

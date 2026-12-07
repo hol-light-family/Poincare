@@ -54,7 +54,7 @@ let RFA_C2_SHI_SCALED = prove
   STRIP_TAC THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_flow_upto (top,atlas) a b (g:real->A->real^3^3)` THEN
@@ -337,7 +337,7 @@ let RFA_C2_RATIO_CCOMP = prove
                   d0 <= mfd_sectional atlas g x u1 w1 /\
                   d0 <= mfd_sectional atlas g x v1 w1` MP_TAC THENL
      [REPEAT CONJ_TAC THEN USE_THEN "lb" MATCH_MP_TAC THEN
-      MAP_EVERY EXISTS_TAC [`x:A`] THEN ASM_MESON_TAC[];
+      MAP_EVERY EXISTS_TAC [`x:A`] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `&0 < mfd_sectional atlas (g:A->real^3^3) x u1 v1 /\
                   &0 < mfd_sectional atlas g x u1 w1 /\
@@ -398,7 +398,7 @@ let RFA_C2_ROUND_SCALAR_Q = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[rfs_mclose] THEN STRIP_TAC THEN
   X_GEN_TAC `x:A` THEN DISCH_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`]
                 CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -537,7 +537,7 @@ let RFA_C2_RATIO_ROUND = prove
   REPEAT CONJ_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o SPEC `x:A`) THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
     MATCH_MP_TAC CONNECTED_COMPONENTS_OF_SUBSET THEN
-    ASM_MESON_TAC[rfs_round_component];
+    ASM_SMT_TAC[rfs_round_component];
     X_GEN_TAC `y:A` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(fun th -> MP_TAC(SPEC `x:A` th) THEN MP_TAC(SPEC `y:A` th)) THEN
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]);;
@@ -566,7 +566,7 @@ let RFA_C2_RATIO = prove
   REPEAT GEN_TAC THEN
   REWRITE_TAC[rfs_canonical_nbhd] THEN STRIP_TAC THENL
    [SUBGOAL_THEN `&0 < mfd_scalar atlas (g:A->real^3^3) x` ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [UNDISCH_TAC `rfs_neck (top,atlas) (g:A->real^3^3) eps x e` THEN
       REWRITE_TAC[rfs_neck; mfd_param; mfd_diffeo] THEN STRIP_TAC THEN

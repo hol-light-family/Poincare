@@ -32,7 +32,7 @@ let STNC_RESTRICT_CBFLOW = prove
    [MATCH_MP_TAC PDE_RFF_RESTRICT THEN MAP_EVERY EXISTS_TAC [`&0`; `te:real`] THEN
     ASM_REWRITE_TAC[REAL_LE_REFL] THEN ASM_REAL_ARITH_TAC;
     MATCH_MP_TAC P2CF_RFO_UPTO THEN MAP_EVERY EXISTS_TAC [`&0`; `te:real`] THEN
-    ASM_REWRITE_TAC[REAL_LE_REFL] THEN ASM_MESON_TAC[ricci_flow_from];
+    ASM_REWRITE_TAC[REAL_LE_REFL] THEN ASM_SMT_TAC[ricci_flow_from];
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
     FIRST_X_ASSUM(MP_TAC o SPEC `t:real` o check (fun th -> is_forall(concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "mfd_rm_norm")) (concl th))) THEN
@@ -262,7 +262,7 @@ let STNC_COMPETITOR = prove
                  `s2 pow 2`; `s1 pow 2`] P2A_SEG_GLUE) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[p2a_min];
+     [ASM_SMT_TAC[p2a_min];
       SIMP_TAC[];
       X_GEN_TAC `tau:real` THEN DISCH_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN
       SUBGOAL_THEN `tau = s1 pow 2` SUBST1_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -580,7 +580,7 @@ let STNC_LX_BALL = prove
     ASM_REWRITE_TAC[VECTOR_MUL_LZERO; VECTOR_MUL_LID] THEN ASM_SIMP_TAC[STNC_PSI_0];
     ALL_TAC] THEN
   SUBGOAL_THEN `p2a_cbflow (euclidean,open_set_atlas (:real^3)) (&0) t (G:real->real^3->real^3^3)`
-  ASSUME_TAC THENL [MATCH_MP_TAC STNC_RESTRICT_CBFLOW THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [MATCH_MP_TAC STNC_RESTRICT_CBFLOW THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   FIRST_ASSUM(X_CHOOSE_TAC `m:real` o MATCH_MP P2AW_CBFLOW_SCAL_LOWER) THEN
   SUBGOAL_THEN `!s y. &0 <= s /\ s <= t
                       ==> m <= mfd_scalar (open_set_atlas (:real^3))
@@ -754,7 +754,7 @@ let STNC_B_VOLUME = prove
       UNDISCH_TAC `p3_partial_std g0 te (G:real->real^3->real^3^3)` THEN
       REWRITE_TAC[p3_partial_std; ricci_flow_from; ricci_flow_on] THEN STRIP_TAC THEN
       ASM_CASES_TAC `s = &0` THENL
-       [ASM_MESON_TAC[];
+       [ASM_SMT_TAC[];
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC]];
     ALL_TAC] THEN
   ABBREV_TAC `B = IMAGE (stnc_psi g0 A0 (q:real^3)) (ball(vec 0,&1 / &4))` THEN

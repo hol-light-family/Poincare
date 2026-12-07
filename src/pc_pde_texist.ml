@@ -543,7 +543,7 @@ let PDE_STOP_ITERATED_BOUND = prove
          &(dimindex(:N) * dimindex(:N) + dimindex(:N) + 1) * A * &2 pow (LENGTH l) *
          pde_pjet ((LENGTH l - pde_ntime l) + 2) (pde_ntime l) V z`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= A` ASSUME_TAC THENL [ASM_MESON_TAC[pde_stbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= A` ASSUME_TAC THENL [ASM_SMT_TAC[pde_stbnd]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^(1,N)finite_sum->bool`; `p:num`; `A:real`;
                  `a:real^(1,N)finite_sum->real^N^N`; `b:real^(1,N)finite_sum->num->real^K^K`;
                  `c:real^(1,N)finite_sum->real^K^K`; `V:real^(1,N)finite_sum->real^K`;
@@ -795,7 +795,7 @@ let PDE_PJET_TIME_STEP = prove
          (&(dimindex(:N) * dimindex(:N) + dimindex(:N) + 1) * A * &2 pow (r + n) *
           (pde_pjet (r + 2) n V z + pde_pjet (r + 2) n W z))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= A` ASSUME_TAC THENL [ASM_MESON_TAC[pde_stbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= A` ASSUME_TAC THENL [ASM_SMT_TAC[pde_stbnd]; ALL_TAC] THEN
   ABBREV_TAC `L1 = {l | ALL (\i. 1 <= i /\ i <= dimindex(:(1,N)finite_sum)) l /\
                         pde_ntime l <= SUC n /\ LENGTH l <= r + SUC n /\
                         LENGTH l - pde_ntime l <= r}` THEN
@@ -952,7 +952,7 @@ let PDE_PJET_SEQ_BOUND = prove
   FIRST_ASSUM(X_CHOOSE_THEN `C1:real` STRIP_ASSUME_TAC o SPEC `r:num`) THEN
   FIRST_X_ASSUM(X_CHOOSE_THEN `C2:real` STRIP_ASSUME_TAC o SPEC `r + 2`) THEN
   FIRST_X_ASSUM(X_CHOOSE_THEN `A:real` STRIP_ASSUME_TAC o SPEC `r + n:num`) THEN
-  SUBGOAL_THEN `&0 <= A` ASSUME_TAC THENL [ASM_MESON_TAC[pde_stbnd]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= A` ASSUME_TAC THENL [ASM_SMT_TAC[pde_stbnd]; ALL_TAC] THEN
   ABBREV_TAC `Ct = &(CARD(pde_index_lists (r + SUC n) (:(1,N)finite_sum))) *
                    (&(dimindex(:N) * dimindex(:N) + dimindex(:N) + 1) * A * &2 pow (r + n))` THEN
   SUBGOAL_THEN `&0 <= Ct` ASSUME_TAC THENL
@@ -1089,7 +1089,7 @@ let pde_tbnd = new_definition
 let PDE_TCOEFF_TBND = prove
  (`!tmax lam (aa:real->real^N->real^N^N) (bb:real->real^N->num->real^K^K) cc.
      pde_tcoeff tmax lam aa bb cc ==> pde_tbnd tmax aa bb cc`,
-  REWRITE_TAC[pde_tcoeff; pde_tbnd] THEN MESON_TAC[]);;
+  REWRITE_TAC[pde_tcoeff; pde_tbnd] THEN SMT_TAC[]);;
 
 let PDE_TBND_FBND = prove
  (`!tmax (aa:real->real^N->real^N^N) (bb:real->real^N->num->real^K^K) cc T1 p.
@@ -1218,7 +1218,7 @@ let PDE_ENERGY_FT12 = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC PDE_LOP0_SMOOTH THEN
     MAP_EVERY EXISTS_TAC [`m + 1`] THENL
-     [EXISTS_TAC `M1:real` THEN ASM_MESON_TAC[pde_fcoeff];
+     [EXISTS_TAC `M1:real` THEN ASM_SMT_TAC[pde_fcoeff];
       EXISTS_TAC `M2:real` THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -1332,7 +1332,7 @@ let PDE_CONTRACT = prove
                               ==> exp(--(mu * t)) * pde_hs2 m (u t) <=
                                   pde_zn m lam1 mu K T2 w / &2`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < lam1` ASSUME_TAC THENL [ASM_MESON_TAC[pde_tcoeff]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < lam1` ASSUME_TAC THENL [ASM_SMT_TAC[pde_tcoeff]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= T2 /\ T2 < tmax` STRIP_ASSUME_TAC THENL
    [MAP_EVERY UNDISCH_TAC [`&0 < T2`; `T2 < t1`; `t1 <= tmax`] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
@@ -1736,7 +1736,7 @@ let PDE_TSOL_FORCING_EQ = prove
      ==> (pde_tsol t1 aa bb cc f u0 u <=> pde_tsol t1 aa bb cc g u0 u)`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[pde_tsol] THEN
   EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let PDE_LOP_LIN = prove
  (`!(aa:real->real^N->real^N^N) (bb:real->real^N->num->real^K^K) cc
@@ -1901,12 +1901,12 @@ let PDE_ITER_DIFF = prove
    [CONJ_TAC THEN MATCH_MP_TAC PDE_UPTO_SLICE_SMOOTH THEN EXISTS_TAC `t1:real` THEN
     ASM_SIMP_TAC[REAL_LT_IMP_LE] THENL
      [ASM_CASES_TAC `k = 0` THENL
-       [ASM_MESON_TAC[pde_tsol];
-        ASM_MESON_TAC[pde_tsol]];
+       [ASM_SMT_TAC[pde_tsol];
+        ASM_SMT_TAC[pde_tsol]];
       ASM_CASES_TAC `k = 0` THENL
-       [ASM_MESON_TAC[pde_tsol];
+       [ASM_SMT_TAC[pde_tsol];
         SUBGOAL_THEN `?j. k = SUC j` (X_CHOOSE_THEN `j:num` SUBST1_TAC) THENL
-         [EXISTS_TAC `k - 1` THEN ASM_ARITH_TAC; ASM_MESON_TAC[pde_tsol]]]];
+         [EXISTS_TAC `k - 1` THEN ASM_ARITH_TAC; ASM_SMT_TAC[pde_tsol]]]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`aa2:real->real^N->real^N^N`; `bb2:real->real^N->num->real^K^K`;
                  `cc2:real->real^N->real^K^K`; `(U:num->real->real^N->real^K) (SUC k)`;
@@ -2371,7 +2371,7 @@ let PDE_STBND_MONO = prove
  (`!S p A A' (a:real^(1,N)finite_sum->real^N^N) (b:real^(1,N)finite_sum->num->real^K^K) c.
      pde_stbnd S p A a b c /\ A <= A' ==> pde_stbnd S p A' a b c`,
   REWRITE_TAC[pde_stbnd] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  TRY ASM_REAL_ARITH_TAC THEN ASM_MESON_TAC[REAL_LE_TRANS]);;
+  TRY ASM_REAL_ARITH_TAC THEN ASM_SMT_TAC[REAL_LE_TRANS]);;
 
 (* The ratio rho = sqrt(1/2) of the geometric decay of the jets. *)
 
@@ -2469,7 +2469,7 @@ let PDE_ITER_SPACE_DECAY = prove
       EXISTS_TAC `interval(lift(&0 - (E:num->real) k),lift t1) PCROSS (:real^N)` THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC PCROSS_MONO THEN
       REWRITE_TAC[SUBSET_REFL; SUBSET; IN_INTERVAL_1; LIFT_DROP] THEN
-      SUBGOAL_THEN `&0 < (E:num->real) k` MP_TAC THENL [ASM_MESON_TAC[]; REAL_ARITH_TAC];
+      SUBGOAL_THEN `&0 < (E:num->real) k` MP_TAC THENL [ASM_SMT_TAC[]; REAL_ARITH_TAC];
       REPEAT STRIP_TAC THEN ASM_SIMP_TAC[REAL_LT_IMP_LE]];
     ALL_TAC] THEN
   REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
@@ -2515,12 +2515,12 @@ let PDE_ITER_JET_SUMMABLE = prove
                         !k z. N0 <= k /\ z IN interval[lift(&0),lift T2] PCROSS (:real^N)
                               ==> norm(iterated_partial l (V k) z) <= b k`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `l:num list` THEN DISCH_TAC THEN
-  SUBGOAL_THEN `!k. &0 < (E:num->real) k` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `!k. &0 < (E:num->real) k` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `T2 < tmax` ASSUME_TAC THENL
    [MAP_EVERY UNDISCH_TAC [`T2 < t1`; `t1 <= tmax`] THEN REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN
    `pde_tbnd tmax (aa1:real->real^N->real^N^N) (bb1:real->real^N->num->real^K^K) cc1`
-  ASSUME_TAC THENL [ASM_MESON_TAC[PDE_TCOEFF_TBND]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[PDE_TCOEFF_TBND]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!p. ?A. pde_stbnd (interval(lift(&0),lift T2) PCROSS (:real^N)) p A
               (\z. (aa1:real->real^N->real^N^N) (drop(fstcart z)) (sndcart z))
@@ -2793,11 +2793,11 @@ let PDE_ITER_SLAB_SERIES = prove
                  `D:num->real->real^N->real^K`; `V:num->real^(1,N)finite_sum->real^K`;
                  `E:num->real`] PDE_ITER_JET_SUMMABLE) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN(LABEL_TAC "JS")] THEN
-  SUBGOAL_THEN `!k. &0 < (E:num->real) k` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `!k. &0 < (E:num->real) k` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!k. smooth_map_on (interval(lift(&0 - (E:num->real) k),lift t1) PCROSS (:real^N))
                       ((V:num->real^(1,N)finite_sum->real^K) k)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `interval(lift(&0),lift T2) PCROSS (:real^N) SUBSET
                 interval[lift(&0),lift T2] PCROSS (:real^N)` ASSUME_TAC THENL
    [MATCH_MP_TAC PCROSS_MONO THEN REWRITE_TAC[SUBSET_REFL; INTERVAL_OPEN_SUBSET_CLOSED];
@@ -2817,7 +2817,7 @@ let PDE_ITER_SLAB_SERIES = prove
    [SIMP_TAC[OPEN_PCROSS; OPEN_INTERVAL; OPEN_UNIV] THEN CONJ_TAC THENL
      [X_GEN_TAC `n:num` THEN MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
       EXISTS_TAC `interval(lift(&0 - (E:num->real) n),lift t1) PCROSS (:real^N)` THEN
-      ASM_MESON_TAC[SUBSET_TRANS];
+      ASM_SMT_TAC[SUBSET_TRANS];
       X_GEN_TAC `l:num list` THEN DISCH_TAC THEN
       USE_THEN "JS" (MP_TAC o SPEC `l:num list`) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -3020,7 +3020,7 @@ let PDE_ITER_LIMIT_EQ = prove
     EXISTS_TAC `interval(lift(&0 - (E:num->real) k),lift t1) PCROSS (:real^N)` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC PCROSS_MONO THEN
     REWRITE_TAC[SUBSET_REFL; SUBSET; IN_INTERVAL_1; LIFT_DROP] THEN
-    SUBGOAL_THEN `&0 < (E:num->real) k` MP_TAC THENL [ASM_MESON_TAC[]; REAL_ARITH_TAC];
+    SUBGOAL_THEN `&0 < (E:num->real) k` MP_TAC THENL [ASM_SMT_TAC[]; REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!l. ALL (\i. 1 <= i /\ i <= dimindex(:(1,N)finite_sum)) l
@@ -3119,7 +3119,7 @@ let PDE_ITER_LIMIT_EQ = prove
         EXISTS_TAC `interval(lift(&0 - (e:num->real) n),lift t1) PCROSS (:real^N)` THEN
         ASM_REWRITE_TAC[] THEN MATCH_MP_TAC PCROSS_MONO THEN
         REWRITE_TAC[SUBSET_REFL; SUBSET; IN_INTERVAL_1; LIFT_DROP] THEN
-        SUBGOAL_THEN `&0 < (e:num->real) n` MP_TAC THENL [ASM_MESON_TAC[]; REAL_ARITH_TAC];
+        SUBGOAL_THEN `&0 < (e:num->real) n` MP_TAC THENL [ASM_SMT_TAC[]; REAL_ARITH_TAC];
         REPEAT STRIP_TAC THEN ASM_SIMP_TAC[REAL_LT_IMP_LE]];
       ALL_TAC] THEN
     MATCH_MP_TAC LIM_ADD THEN CONJ_TAC THENL
@@ -3147,7 +3147,7 @@ let PDE_ITER_LIMIT_EQ = prove
     SUBGOAL_THEN `&0 <= drop r /\ drop r < t1` STRIP_ASSUME_TAC THENL
      [POP_ASSUM MP_TAC THEN MAP_EVERY UNDISCH_TAC [`&0 < t`; `t < t1`] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
-    REWRITE_TAC[] THEN AP_TERM_TAC THEN ABS_TAC THEN ASM_MESON_TAC[LIFT_DROP];
+    REWRITE_TAC[] THEN AP_TERM_TAC THEN ABS_TAC THEN ASM_SMT_TAC[LIFT_DROP];
     MATCH_MP_TAC PDE_ST_TIME_DERIV THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `interval(lift(&0),lift t1) PCROSS (:real^N)` THEN
     ASM_SIMP_TAC[OPEN_PCROSS; OPEN_INTERVAL; OPEN_UNIV]]);;
@@ -3197,7 +3197,7 @@ let PDE_ITER_ITDATA = prove
     REWRITE_TAC[pde_tsol] THEN DISCH_TAC] THEN
   SUBGOAL_THEN `!k. pde_upto (&0) t1 (:real^N) ((D:num->real->real^N->real^K) k) /\
                     (!t. &0 <= t /\ t < t1 ==> pde_zper (D k t))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!k. &0 < (E:num->real) k /\
         smooth_map_on (interval(lift(&0 - E k),lift t1) PCROSS (:real^N))
@@ -3277,7 +3277,7 @@ let PDE_ITER_LIMIT = prove
   MP_TAC THENL
    [GEN_TAC THEN
     SUBGOAL_THEN `pde_upto (&0) t1 (:real^N) ((U:num->real->real^N->real^K) k)` MP_TAC THENL
-     [STRUCT_CASES_TAC(SPEC `k:num` num_CASES) THEN ASM_MESON_TAC[pde_tsol];
+     [STRUCT_CASES_TAC(SPEC `k:num` num_CASES) THEN ASM_SMT_TAC[pde_tsol];
       REWRITE_TAC[pde_upto; IN_UNIV] THEN MESON_TAC[]];
     REWRITE_TAC[SKOLEM_THM] THEN
     DISCH_THEN(X_CHOOSE_THEN `e:num->real`
@@ -3544,7 +3544,7 @@ let PDE_CONT_METHOD = prove
      pde_tcoeff tmax lam aa bb cc /\ &0 < t1 /\ t1 < tmax
      ==> pde_solvable t1 aa bb cc`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < lam` ASSUME_TAC THENL [ASM_MESON_TAC[pde_tcoeff]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < lam` ASSUME_TAC THENL [ASM_SMT_TAC[pde_tcoeff]; ALL_TAC] THEN
   SUBGOAL_THEN `?t2. t1 < t2 /\ t2 < tmax` STRIP_ASSUME_TAC THENL
    [EXISTS_TAC `(t1 + tmax) / &2` THEN UNDISCH_TAC `t1 < tmax` THEN REAL_ARITH_TAC;
     ALL_TAC] THEN

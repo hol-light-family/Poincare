@@ -98,7 +98,7 @@ let MOI_P35_SHELL_FACTS = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(h:real^3->real^3) continuous_on {y:real^3 | &1 <= norm y /\ norm y <= &2} /\
                 IMAGE h {y:real^3 | &1 <= norm y /\ norm y <= &2} = x`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[homeomorphism]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN `2 <= dimindex(:3)` ASSUME_TAC THENL
    [REWRITE_TAC[DIMINDEX_3] THEN ARITH_TAC; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL

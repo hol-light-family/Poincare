@@ -63,7 +63,7 @@ let P2BX46_HYP_MCF = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[p2bx46_hyp; p2bx46_solX] THEN STRIP_TAC THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC P2BX46_SOL_MCF_HYP THEN EXISTS_TAC `K:real` THEN ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[p2b_shrinker]]);;
+    ASM_SMT_TAC[p2b_shrinker]]);;
 
 (* The flow maps are inverse diffeomorphisms of the whole manifold. *)
 
@@ -206,7 +206,7 @@ let P2BX46_FLOW_CHART_FDERIV = prove
   EXISTS_TAC `d:real` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `r:real^1` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
     AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     MP_TAC(ISPECL
      [`\r. SND (c:(A->bool)#(A->real^N)) (mfl_flow top atlas (X:real->A->real^N) s r x)`;
       `\y. lift((H:real^N->real) y)`;
@@ -354,12 +354,12 @@ let P2BX46_ISOMETRY_CBALL = prove
     FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `(f':B->A) y`]) THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(f:A->B) ((f':B->A) y) = y` SUBST1_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[];
+    STRIP_TAC THEN ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(z:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `z:A`]) THEN ASM_REWRITE_TAC[] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[]]);;
+    STRIP_TAC THEN ASM_SMT_TAC[]]);;
 
 let P2BX46_ISOMETRY_COMPLETE = prove
  (`!(top:A topology) atlas (g:A->real^N^N) (top':B topology) atlas' g' f f'.
@@ -449,7 +449,7 @@ let P2BX46_SOL_COMPLETE = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2BX46_HYP_MCF) THEN
   SUBGOAL_THEN `mfd_complete (top,atlas) (g:A->real^N^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bx46_hyp]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bx46_hyp]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `f:A->real`; `K:real`; `t:real`] P2BX46_SOL_ISOM) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -606,7 +606,7 @@ let P2BX46_SOL_RDERIV = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2BX46_HYP_MCF) THEN
   SUBGOAL_THEN `p2b_shrinker (top,atlas) (g:A->real^N^N) f` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bx46_hyp]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bx46_hyp]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `f:A->real`; `K:real`; `t:real`] P2BX46_SOL_FLOW) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -671,7 +671,7 @@ let P2BX46_SOL_FFDERIV = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2BX46_HYP_MCF) THEN
   SUBGOAL_THEN `p2b_shrinker (top,atlas) (g:A->real^N^N) f` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bx46_hyp]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bx46_hyp]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `f:A->real`; `K:real`; `t:real`] P2BX46_SOL_FLOW) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -773,10 +773,10 @@ let P2BX46_SOL_DR_POS = prove
     `\s. mfd_scalar atlas (p2bx46_G top atlas (g:A->real^N^N) f s) x`; `t:real`] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC P2BX46_SOL_RDERIV THEN EXISTS_TAC `K:real` THEN ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[p2bx46_hyp];
+    ASM_SMT_TAC[p2bx46_hyp];
     MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POS] THEN
     MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_INV THEN REAL_ARITH_TAC; ASM_MESON_TAC[p2bx46_hyp]];
+     [MATCH_MP_TAC REAL_LE_INV THEN REAL_ARITH_TAC; ASM_SMT_TAC[p2bx46_hyp]];
     X_GEN_TAC `s:real` THEN DISCH_TAC THEN
     MATCH_MP_TAC P2BX46_SOL_SCALAR THEN EXISTS_TAC `K:real` THEN ASM_REWRITE_TAC[]]);;
 
@@ -956,12 +956,12 @@ let P2BX46_LIMSUP_POINTS = prove
      [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN
       MAP_EVERY EXISTS_TAC [`(sig:(A->bool)->real) {}`; `{}:A->bool`] THEN
       REWRITE_TAC[COMPACT_IN_EMPTY];
-      EXISTS_TAC `r0:real` THEN ASM_MESON_TAC[]];
+      EXISTS_TAC `r0:real` THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ABBREV_TAC `L = inf {(sig:(A->bool)->real) S | S | compact_in top S}` THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "lb") (LABEL_TAC "glb")) THEN
   SUBGOAL_THEN `r0 <= L` ASSUME_TAC THENL
-   [USE_THEN "glb" MATCH_MP_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [USE_THEN "glb" MATCH_MP_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!e. &0 < e ==> ?S. compact_in top S /\ (sig:(A->bool)->real) S < L + e`
   (LABEL_TAC "near") THENL
@@ -1003,7 +1003,7 @@ let P2BX46_LIMSUP_POINTS = prove
     SUBGOAL_THEN `&N <= &k` MP_TAC THENL
      [ASM_REWRITE_TAC[REAL_OF_NUM_LE]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  EXISTS_TAC `pp:num->A` THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  EXISTS_TAC `pp:num->A` THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   CONJ_TAC THENL [USE_THEN "leave" ACCEPT_TAC; ALL_TAC] THEN
   EXISTS_TAC `L:real` THEN REPEAT CONJ_TAC THENL
    [ASM_REAL_ARITH_TAC;
@@ -1053,7 +1053,7 @@ let P2BX46_F_CONTINUOUS = prove
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `\x:A. lift((f:A->real) x)`] MFD_SMOOTH_ON_TOPSPACE) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `\x:A. lift((f:A->real) x)`] GRGE_MFD_SMOOTH_CONTINUOUS) THEN
@@ -1133,7 +1133,7 @@ let P2BX46_SOL_R_MONO = prove
      [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `f:A->real`; `K:real`; `s:real`] P2BX46_SOL_FLOW) THEN
       ASM_SIMP_TAC[];
-      ASM_MESON_TAC[p2bx46_hyp]]]);;
+      ASM_SMT_TAC[p2bx46_hyp]]]);;
 
 let P2BX46_SOL_F_MONO = prove
  (`!top (atlas:((A->bool)#(A->real^N))->bool) (g:A->real^N^N) f K x a b.
@@ -1281,7 +1281,7 @@ let P2BX46_SOL_POINTS = prove
     SUBGOAL_THEN
      `topspace top = {x:A | x IN topspace top /\ f x <= Rmax - C + &1}`
     SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[REAL_NOT_LE; REAL_LT_IMP_LE];
+     [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[REAL_NOT_LE; REAL_LT_IMP_LE];
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `mfd_scalar atlas (g:A->real^N^N)`; `f:A->real`;

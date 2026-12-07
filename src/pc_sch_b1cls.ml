@@ -261,7 +261,7 @@ let SCHY_HP_NECK = prove
   CONJ_TAC THENL [ASM_MESON_TAC[sch_neck]; ALL_TAC] THEN
   MATCH_MP_TAC SCH_DIFFEO_RESTRICT_UNIV THEN
   ASM_SIMP_TAC[SCHY_HP_DIFFEO] THEN
-  ASM_MESON_TAC[sch_neck; diffeomorphism_on]);;
+  ASM_SMT_TAC[sch_neck; diffeomorphism_on]);;
 
 let SCHY_HP_AT = prove
  (`!(A:real^2->real^2) b z w. schy_hp A b (sch5v_at (z - b) w) = sch5v_at z (A w)`,
@@ -288,7 +288,7 @@ let SCHY_HP_HCHART = prove
    [REWRITE_TAC[IMAGE_o] THEN MATCH_MP_TAC DIFFEOMORPHISM_ON_COMPOSE THEN
     EXISTS_TAC `IMAGE (ph:real^2->real^2) (ball(vec 0,r))` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC SCH_DIFFEO_RESTRICT_UNIV THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[diffeomorphism_on];
+    ASM_SMT_TAC[diffeomorphism_on];
     REWRITE_TAC[o_THM] THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[GSYM sch5v_pr; GSYM SCHY_HP_FACTS] THEN REWRITE_TAC[sch5v_pr];
     MAP_EVERY X_GEN_TAC [`u:real^2`; `z:real`] THEN STRIP_TAC THEN
@@ -606,7 +606,7 @@ let SCHY_NEARID = prove
       MAP_EVERY X_GEN_TAC [`t:real`; `x:real^2`; `v:real^2`] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(h:real^2->real^2) differentiable (at x)` ASSUME_TAC THENL
        [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^2->bool` THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `frechet_derivative (\x:real^2. x + t % ((h:real^2->real^2) x - x)) (at x) =
                     (\v. v + t % (frechet_derivative h (at x) v - v))` ASSUME_TAC THENL
@@ -680,7 +680,7 @@ let SCHY_NORMALIZE = prove
                 (!u. u IN ball(vec 0,r) ==> ph'((ph:real^2->real^2) u) = u) /\
                 diffeomorphism_on W (ball(vec 0,r)) ph' ph`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     UNDISCH_TAC `diffeomorphism_on (ball(vec 0,r)) W (ph:real^2->real^2) ph'` THEN
     DISCH_THEN(fun th -> ASSUME_TAC(MATCH_MP DIFFEOMORPHISM_ON_SYM th) THEN MP_TAC th) THEN
     REWRITE_TAC[diffeomorphism_on] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
@@ -733,7 +733,7 @@ let SCHY_NORMALIZE = prove
         MATCH_MP_TAC SMOOTH_MAP_ON_ADD_OPEN THEN
         ASM_REWRITE_TAC[SMOOTH_MAP_ON_ID; SMOOTH_MAP_ON_CONST]];
       CONJ_TAC THENL
-       [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[LINEAR_0]; ALL_TAC] THEN
+       [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[LINEAR_0]; ALL_TAC] THEN
       GEN_TAC THEN
       SUBGOAL_THEN `((\z:real^2. (M:real^2->real^2)((ph':real^2->real^2)(z + q))) has_derivative
                      (\v. M((L:real^2->real^2) v))) (at (vec 0))` MP_TAC THENL
@@ -993,7 +993,7 @@ let SCHY_JORDAN_CORE = prove
       SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV];
       ALL_TAC] THEN
     SUBGOAL_THEN `(h':real^2->real^3)((h:real^3->real^2) p) = p` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[continuous_at] THEN DISCH_THEN(MP_TAC o SPEC `eps:real`) THEN
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -1004,7 +1004,7 @@ let SCHY_JORDAN_CORE = prove
   DISCH_TAC THEN
   SUBGOAL_THEN `(h':real^2->real^3) w IN s DELETE q /\ (h:real^3->real^2)(h' w) = w`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[IN_UNIV]]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[IN_UNIV]]; ALL_TAC] THEN
   SUBGOAL_THEN `~((h':real^2->real^3) w IN path_image c)` ASSUME_TAC THENL
    [DISCH_TAC THEN
     SUBGOAL_THEN `(w:real^2) IN G` MP_TAC THENL
@@ -1464,7 +1464,7 @@ SUBGOAL_THEN `!x:real^3. x IN path_image c ==> &0 <= x$3` (LABEL_TAC "NN") THENL
   ASSUME_TAC THENL
    [REWRITE_TAC[UNION_SUBSET] THEN REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
     REWRITE_TAC[SUBSET; IN_DIFF; IN_DELETE] THEN X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `(x:real^3)$3 = --e` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(x:real^3)$3 = --e` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [UNDISCH_TAC `(K':real^3->bool) SUBSET S` THEN UNDISCH_TAC `(x:real^3) IN K'` THEN SET_TAC[];
       DISCH_TAC THEN UNDISCH_TAC `(x:real^3)$3 = --e` THEN
@@ -1710,7 +1710,7 @@ let SCHY_PANCAKE_CHART_F = prove
                   ASSUME `ode_vf_flow (v:real^3->real^3) (:real^3) s q IN IMAGE (g:real^3->real^3) (annulus (&1 / &2) (&2))`] THEN
       REPEAT DISCH_TAC THEN
       SUBGOAL_THEN `(q:real^3) IN IMAGE (g:real^3->real^3) (sphere(vec 0,&1))` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `IMAGE (g:real^3->real^3) (sphere(vec 0,&1)) INTER K0 SUBSET C` THEN
       UNDISCH_TAC `(q:real^3) IN K0` THEN SET_TAC[];
       SUBGOAL_THEN `!u. u IN interval[vec 0,s] UNION interval[s,vec 0] ==> ?y. y IN C /\ dist(y,ode_vf_flow (v:real^3->real^3) (:real^3) u q) < &2 * d` (LABEL_TAC "CL") THENL
@@ -1737,7 +1737,7 @@ let SCHY_PANCAKE_CHART_F = prove
       REWRITE_TAC[ASSUME `sch_neck (g:real^3->real^3) g'`;
                   ASSUME `(q:real^3) IN IMAGE (g:real^3->real^3) (annulus (&1 / &2) (&2))`;
                   ASSUME `ode_vf_flow (v:real^3->real^3) (:real^3) s q IN IMAGE (g:real^3->real^3) (annulus (&1 / &2) (&2))`] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [USE_THEN "TH" ACCEPT_TAC;
@@ -1837,7 +1837,7 @@ let SCHY_PANCAKE_F = prove
   DISCH_THEN(X_CHOOSE_THEN `c:real^2->real^2` (X_CHOOSE_THEN `c':real^2->real^2`
     (X_CHOOSE_THEN `K0:real^3->bool` (X_CHOOSE_THEN `dax:real` STRIP_ASSUME_TAC)))) THEN
   SUBGOAL_THEN `sch_neck (g:real^3->real^3) g'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`; `C:real^3->bool`;
                  `K0:real^3->bool`; `dax / &2`] SCH5V_PANCAKE_FIELD) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2414,7 +2414,7 @@ let SCHY_SADDLES_FINITE = prove
  (`!g:real^3->real^3. sch_morse g ==> FINITE(sch_saddles g)`,
   REPEAT STRIP_TAC THEN MATCH_MP_TAC FINITE_SUBSET THEN
   EXISTS_TAC `{t | sch_crit (g:real^3->real^3) t}` THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[sch_morse]; REWRITE_TAC[sch_saddles; SUBSET; IN_ELIM_THM] THEN MESON_TAC[]]);;
+   [ASM_SMT_TAC[sch_morse]; REWRITE_TAC[sch_saddles; SUBSET; IN_ELIM_THM] THEN MESON_TAC[]]);;
 
 let SCHY_SADDLE_SPLIT = prove
  (`!(g:real^3->real^3) ga gb t0.

@@ -109,7 +109,7 @@ let CMR_AFF_INTEGRAL = prove
                  `r:real`; `c:real^2`] HAS_INTEGRAL_AFFINITY) THEN
   ASM_SIMP_TAC[GSYM HAS_INTEGRAL_INTEGRAL; REAL_LT_IMP_NZ; DIMINDEX_2;
                REAL_ARITH `&0 < r ==> abs r = r`] THEN
-  MESON_TAC[integrable_on; INTEGRAL_UNIQUE]);;
+  SMT_TAC[integrable_on; INTEGRAL_UNIQUE]);;
 
 let CMR_AFF_LSPACE = prove
  (`!(f:real^2->real^K) s r c.
@@ -267,7 +267,7 @@ let CMR_AFF_GDIR = prove
            ~(wan_wd (IMAGE (\x. inv r % x + --(inv r % c)) s) i (\x. (u:real^2->real^K)(r % x + c)) x =
              r % wan_wd s i u (r % x + c))}` THEN
     ASM_SIMP_TAC[CMR_AFF_WD] THEN
-    REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN MESON_TAC[];
+    REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN SMT_TAC[];
     MATCH_MP_TAC CMR_AFF_QUAD THEN EXISTS_TAC `Lam:real` THEN
     ASM_SIMP_TAC[LEBESGUE_MEASURABLE_OPEN]]);;
 
@@ -417,13 +417,13 @@ let CMR_AFF_MINIMIZER = prove
    [REWRITE_TAC[cm_gen] THEN EXPAND_TAC "t" THEN
     MP_TAC(ISPECL [`s:real^2->bool`; `G:real^K->real^K^K`; `w:real^2->real^K`; `Lam:real`;
                    `r:real`; `c:real^2`] CMR_AFF_GDIR) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[cm_wmap]; SIMP_TAC[REAL_LE_REFL]];
+    ANTS_TAC THENL [ASM_SMT_TAC[cm_wmap]; SIMP_TAC[REAL_LE_REFL]];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `cm_gen G s (w'':real^2->real^K)` THEN
   CONJ_TAC THENL [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[cm_gen] THEN
   MP_TAC(ISPECL [`s:real^2->bool`; `G:real^K->real^K^K`; `w'':real^2->real^K`; `Lam:real`;
                  `r:real`; `c:real^2`] CMR_AFF_GDIR) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[cm_wmap]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[cm_wmap]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[REAL_LE_REFL]);;
 

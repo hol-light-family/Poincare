@@ -181,7 +181,7 @@ let P2AU_GFUN_DERIV_EQ = prove
   DISCH_THEN(fun th -> MATCH_MP_TAC P2AL_HRD_EQ THEN EXISTS_TAC (rand(rator(concl th))) THEN
                        REWRITE_TAC[th]) THEN
   SUBGOAL_THEN `metric_field U ((Gt:real->real^N->real^N^N)(tt - s pow 2))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   ABBREV_TAC `G = (Gt:real->real^N->real^N^N)(tt - s pow 2)` THEN
   ABBREV_TAC `y0 = (y:real^1->real^N)(lift s)` THEN
   ABBREV_TAC `A0 = (A:real^1->real^N)(lift s)` THEN
@@ -230,7 +230,7 @@ let P2AU_WOK_GW_DERIV_EQ = prove
                  `Phi:real^N->real^(N,N)finite_sum`; `Z0:real^N`; `s:real`] P2AL_WOK_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt s1 r W a' b' U (phi:A->real^N) N Phi` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `s1:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z0:real^N`; `s:real`] P2AL_LWIN_JACOBI) THEN
@@ -289,7 +289,7 @@ let P2AU_WIN_SHAPE = prove
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z0:real^N`; `s0:real`]
                 P2AL_WIN_DETNZ_NBHD) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e2:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "E2"))) THEN
   SUBGOAL_THEN `s0 < sqrt b` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LT_RSQRT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -373,14 +373,14 @@ let P2AU_WIN_SHAPE = prove
                 (fstcart(p2al_lfl V tt s1 r W b' U phi Phi Z0 s0))` THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC P2AL_METRIC_PD THEN EXISTS_TAC `IMAGE (phi:A->real^N) (U INTER W)` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[lricci_flow];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[lricci_flow];
     REWRITE_TAC[p2au_wdef] THEN ONCE_REWRITE_TAC[MATRIX_SUB_LDISTRIB] THEN
     MATCH_MP_TAC SYMMETRIC_MATRIX_SUB THEN CONJ_TAC THENL
      [MATCH_MP_TAC P2AL_WOK_SYM THEN
       MAP_EVERY EXISTS_TAC [`x:A`; `b:real`; `a':real`; `N:real^N->bool`] THEN
       ASM_REWRITE_TAC[];
       MATCH_MP_TAC P2AU_GX_SYM THEN EXISTS_TAC `IMAGE (phi:A->real^N) (U INTER W)` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[lricci_flow]]]);;
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[lricci_flow]]]);;
 
 let P2AU_SHAPE_FROM_CONST = prove
  (`!(V:p2alv) tt (x:A) b (Z:real^N) s0 d.

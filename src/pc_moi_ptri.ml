@@ -192,7 +192,7 @@ let PL_MAP_EXTENSION = prove
     POLYTOPES_SIMPLICIAL_REFINEMENT) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[FINITE_UNION; IN_UNION] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[simplicial_complex];
+     [ASM_SMT_TAC[simplicial_complex];
       ASM_MESON_TAC[MOI_PTR_SIMPLICIAL_COMPLEX_POLYTOPE]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `t:(real^M->bool)->bool`
@@ -210,9 +210,9 @@ let PL_MAP_EXTENSION = prove
     MP_TAC(ISPECL [`h:real^M->real^N`; `t:(real^M->bool)->bool`]
       MOI_REAL_PIECEWISE_AFFINE_UNIONS) THEN
     ANTS_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
       X_GEN_TAC `s:real^M->bool` THEN DISCH_TAC THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[MOI_PTR_SIMPLICIAL_COMPLEX_POLYTOPE];
+       [ASM_SMT_TAC[MOI_PTR_SIMPLICIAL_COMPLEX_POLYTOPE];
         REMOVE_THEN "haff" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
       SIMP_TAC[]];
     ALL_TAC] THEN
@@ -228,7 +228,7 @@ let PL_MAP_EXTENSION = prove
     DISCH_THEN(X_CHOOSE_THEN `s:real^M->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `s:real^M->bool` THEN ASM_REWRITE_TAC[] THEN
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[SUBSET; IN_UNIONS] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_UNIONS] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `?vs:real^M->bool. vs IN moi_real_vertex_sets t /\
                                   s = convex hull vs`
@@ -248,21 +248,21 @@ let PL_MAP_EXTENSION = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN X_GEN_TAC `v:real^M` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(v:real^M) IN s` ASSUME_TAC THENL
-     [ASM_MESON_TAC[HULL_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[HULL_SUBSET; SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN `(v:real^M) IN a` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     REMOVE_THEN "hvert" (MP_TAC o SPECL [`vs:real^M->bool`; `v:real^M`]) THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(v:real^M) IN k` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `x:real^M`) THEN
   SUBGOAL_THEN `(x:real^M) IN convex hull vs` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(x:real^M) IN k` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Compact polyhedra that are finite unions of polytopes of                *)
@@ -526,7 +526,7 @@ let MOI_PTR_CHART_MAPS = prove
          ?psi. homeomorphic_maps (subtopology top U,
                                   subtopology euclidean (IMAGE phi U))
                                  (phi,psi)`,
-  REWRITE_TAC[pl_manifold_atlas; HOMEOMORPHIC_MAP_MAPS] THEN MESON_TAC[]);;
+  REWRITE_TAC[pl_manifold_atlas; HOMEOMORPHIC_MAP_MAPS] THEN SMT_TAC[]);;
 
 let MOI_PTR_CHART_FACTS = prove
  (`!(top:A topology) U (phi:A->real^N) psi.
@@ -573,9 +573,9 @@ let MOI_PTR_CHART_INVERSE_HOMEO = prove
       REWRITE_TAC[EXTENSION; IN_IMAGE; IN_INTER; IN_ELIM_THM] THEN
       X_GEN_TAC `z:A` THEN EQ_TAC THENL
        [DISCH_THEN(X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC) THEN
-        ASM_MESON_TAC[SUBSET];
+        ASM_SMT_TAC[SUBSET];
         STRIP_TAC THEN EXISTS_TAC `(phi:A->real^N) z` THEN
-        ASM_MESON_TAC[SUBSET; IN_IMAGE]]];
+        ASM_SMT_TAC[SUBSET; IN_IMAGE]]];
     REWRITE_TAC[SUBTOPOLOGY_SUBTOPOLOGY] THEN
     ASM_SIMP_TAC[SET_RULE `(k:real^N->bool) SUBSET s ==> s INTER k = k`;
                  SET_RULE `(U:A->bool) INTER {x | x IN U /\ P x} =
@@ -626,11 +626,11 @@ let MOI_PTR_PL_TRI_COMPOSE = prove
   DISCH_THEN(X_CHOOSE_THEN `g:real^N->real^P` STRIP_ASSUME_TAC) THEN
   MATCH_MP_TAC PL_MAP_ON_EQ THEN
   EXISTS_TAC `(g:real^N->real^P) o (f:real^M->real^N)` THEN CONJ_TAC THENL
-   [REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[];
     MATCH_MP_TAC PL_MAP_ON_COMPOSE THEN
     EXISTS_TAC `{y | y IN UNIONS c /\ (t:real^N->A) y IN V}` THEN
     ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN ASM_SMT_TAC[]]);;
 
 let MOI_PTR_TRIANGULATION_FROM_POLYHEDRON = prove
  (`!(top:A topology) (atlas:((A->bool)#(A->real^P))->bool) (x:real^M->bool)
@@ -652,7 +652,7 @@ let MOI_PTR_TRIANGULATION_FROM_POLYHEDRON = prove
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [pl_homeomorphism]) THEN
   SUBGOAL_THEN `FINITE (c:(real^N->bool)->bool) /\ lf_simplicial_complex c`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
   SUBGOAL_THEN
    `homeomorphic_map (subtopology euclidean (UNIONS c),subtopology top s)
                      ((theta:real^M->A) o (h':real^N->real^M))`
@@ -678,7 +678,7 @@ let MOI_PTR_TRIANGULATION_FROM_POLYHEDRON = prove
       MOI_PTR_LOCALLY_POLYHEDRAL_PREIMAGE_OPEN) THEN
     REWRITE_TAC[o_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[LOCALLY_POLYHEDRAL_LF_COMPLEX];
+     [ASM_SMT_TAC[LOCALLY_POLYHEDRAL_LF_COMPLEX];
       FIRST_X_ASSUM(MP_TAC o MATCH_MP HOMEOMORPHIC_IMP_CONTINUOUS_MAP o
         check (fun th -> can (find_term ((=) `UNIONS (c:(real^N->bool)->bool)`))
                              (concl th) &&
@@ -686,7 +686,7 @@ let MOI_PTR_TRIANGULATION_FROM_POLYHEDRON = prove
                          fst(dest_const(fst(strip_comb(concl th)))) =
                            "homeomorphic_map")) THEN
       MESON_TAC[CONTINUOUS_MAP_INTO_FULLTOPOLOGY];
-      ASM_MESON_TAC[MOI_PTR_CHART_MAPS]];
+      ASM_SMT_TAC[MOI_PTR_CHART_MAPS]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
     UNDISCH_TAC
      `homeomorphism (x:real^M->bool,UNIONS c) (h:real^M->real^N,h')` THEN
@@ -775,7 +775,7 @@ let MOI_PTR_PL_TRI_POLYHEDRON = prove
      FINITE c /\ pl_triangulation top atlas c t s
      ==> simplicial_complex c /\ pl_polyhedron (UNIONS c) /\ compact (UNIONS c)`,
   REWRITE_TAC[pl_triangulation] THEN REPEAT STRIP_TAC THEN
-  ASM_MESON_TAC[MOI_SIMPLICIAL_COMPLEX_LF; PL_POLYHEDRON_EQ_SIMPLICIAL_COMPLEX;
+  ASM_SMT_TAC[MOI_SIMPLICIAL_COMPLEX_LF; PL_POLYHEDRON_EQ_SIMPLICIAL_COMPLEX;
                 PL_POLYHEDRON_IMP_COMPACT]);;
 
 let MOI_PTR_LOCALLY_POLYHEDRAL_PL_PREIMAGE = prove
@@ -834,7 +834,7 @@ let MOI_PTR_CHART_COMPACT = prove
    [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN X_GEN_TAC `z:A` THEN
     EQ_TAC THENL
      [DISCH_THEN(X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC) THEN
-      ASM_MESON_TAC[SUBSET];
+      ASM_SMT_TAC[SUBSET];
       STRIP_TAC THEN EXISTS_TAC `(phi:A->real^N) z` THEN ASM_MESON_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN
@@ -933,9 +933,9 @@ let MOI_PTR_TRIANGULATION_DIM3 = prove
                   (z2:real^N) IN UNIONS c /\ t z2 IN V`
     STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(chi:A->real^3)(t(z1:real^N)) = chi(t z2)` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o AP_TERM `om:real^3->A`) THEN ASM_SIMP_TAC[] THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let MOI_PTR_CONTINUOUS_MAP_CLOSED_UNION = prove
  (`!(top:A topology) (top':B topology) f s t.
@@ -1035,7 +1035,7 @@ let MOI_PTR_GLUE_TRIANGULATION = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `compact (x1:real^M->bool) /\ compact (x2:real^M->bool)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_PTR_DIM_POLYHEDRON_IMP_PL_POLYHEDRON;
+   [ASM_SMT_TAC[MOI_PTR_DIM_POLYHEDRON_IMP_PL_POLYHEDRON;
                   PL_POLYHEDRON_IMP_COMPACT];
     ALL_TAC] THEN
   MATCH_MP_TAC MOI_PTR_TRIANGULATION_FROM_POLYHEDRON THEN
@@ -1229,12 +1229,12 @@ let MOI_PTR_UNION_CUBE_G = prove
                  `\y. (phi:A->real^3)((t1:real^N->A) y)`] PL_MAP_EXTENSION) THEN
   REWRITE_TAC[IN_ELIM_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[MOI_PTR_PL_TRI_POLYHEDRON];
+   [ASM_SMT_TAC[MOI_PTR_PL_TRI_POLYHEDRON];
     SET_TAC[];
     MATCH_MP_TAC PL_MAP_ON_SUBSET THEN
     EXISTS_TAC `{y | y IN UNIONS c1 /\ (t1:real^N->A) y IN U}` THEN
     ASM_SIMP_TAC[LOCALLY_POLYHEDRAL_PL_POLYHEDRON] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[MOI_PTR_PL_TRI_CHART]; SET_TAC[]]]);;
+    CONJ_TAC THENL [ASM_SMT_TAC[MOI_PTR_PL_TRI_CHART]; SET_TAC[]]]);;
 
 let MOI_PTR_UNION_CUBE_H = prove
  (`!(top:A topology) (atlas:((A->bool)#(A->real^3))->bool)
@@ -1284,7 +1284,7 @@ let MOI_PTR_UNION_CUBE_H = prove
     MAP_EVERY X_GEN_TAC [`y1:real^N`; `y2:real^N`] THEN STRIP_TAC THEN
     UNDISCH_TAC `(phi:A->real^3)((t1:real^N->A) y1) = phi(t1 y2)` THEN
     DISCH_THEN(MP_TAC o AP_TERM `psi:real^3->A`) THEN ASM_SIMP_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_TAC `g:real^3->real^N`)] THEN
   FIRST_ASSUM(MP_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [homeomorphism]) THEN
   REWRITE_TAC[IN_ELIM_THM] THEN DISCH_TAC THEN
@@ -1388,7 +1388,7 @@ let MOI_PTR_UNION_CUBE_ALPHA = prove
     UNDISCH_TAC `(z:real^N) IN UNIONS c1 INTER w` THEN
     REWRITE_TAC[IN_INTER] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     DISCH_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN
-    CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+    CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
     MATCH_MP_TAC PL_MAP_ON_CONST THEN
     MATCH_MP_TAC LOCALLY_POLYHEDRAL_INTER_OPEN THEN ASM_REWRITE_TAC[]]);;
 
@@ -1405,7 +1405,7 @@ let MOI_PTR_PASTECART3_EQ = prove
      p = q <=> fstcart(fstcart p) = fstcart(fstcart q) /\
                sndcart(fstcart p) = sndcart(fstcart q) /\
                sndcart p = sndcart q`,
-  MESON_TAC[PASTECART_EQ]);;
+  SMT_TAC[PASTECART_EQ]);;
 
 let MOI_PTR_PL_MAP_ON_LINEAR = prove
  (`!(s:real^M->bool) (l:real^M->real^N).
@@ -1450,7 +1450,7 @@ let MOI_PTR_UNION_CUBE_KEY = prove
     UNDISCH_TAC
      `(F1:real^N->real^((N,M)finite_sum,P)finite_sum) y = F2 (z:real^M)` THEN
     ONCE_REWRITE_TAC[MOI_PTR_PASTECART3_EQ] THEN ASM_SIMP_TAC[] THEN
-    STRIP_TAC THEN ASM_MESON_TAC[];
+    STRIP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y. y IN s0 /\ (t1:real^N->A) y IN U /\ (phi:A->real^M)(t1 y) IN k
@@ -1498,21 +1498,21 @@ let MOI_PTR_UNION_CUBE_KEY = prove
   (LABEL_TAC "K7") THENL
    [REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `(t1:real^N->A) y = (psi:real^M->A) z` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(z:real^M) IN IMAGE (phi:A->real^M) U` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(t1:real^N->A) y IN U /\ (phi:A->real^M)(t1 y) = z`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REMOVE_THEN "K6" (MP_TAC o SPEC `y:real^N`) THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   ASM_SIMP_TAC[] THEN
   REWRITE_TAC[IN_UNION; IN_IMAGE] THEN REPEAT STRIP_TAC THEN
   REPEAT(FIRST_X_ASSUM(SUBST_ALL_TAC o check (is_var o lhs o concl))) THENL
-   [ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     SUBGOAL_THEN `(psi:real^M->A) x = psi x'` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o AP_TERM `phi:A->real^M`) THEN
     SUBGOAL_THEN `(x:real^M) IN IMAGE (phi:A->real^M) U /\ x' IN IMAGE phi U`
     STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -1590,7 +1590,7 @@ let MOI_PTR_UNION_CUBE_GLUE = prove
                  `F2:real^3->real^((N,3)finite_sum,1)finite_sum`;
                  `theta:real^((N,3)finite_sum,1)finite_sum->A`]
     MOI_PTR_UNION_CUBE_KEY) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN
    `pl_polyhedron (IMAGE (F1:real^N->real^((N,3)finite_sum,1)finite_sum)
                          (UNIONS c1)) /\
@@ -1688,7 +1688,7 @@ let MOI_PTR_UNION_CUBE_GLUE = prove
     FIRST_ASSUM ACCEPT_TAC;
     MAP_EVERY X_GEN_TAC [`V:A->bool`; `chi:A->real^3`] THEN DISCH_TAC THEN
     SUBGOAL_THEN `open_in top (V:A->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MOI_PTR_CHART_MAPS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MOI_PTR_CHART_MAPS]; ALL_TAC] THEN
     SUBGOAL_THEN
      `locally_polyhedral
         {p | p IN IMAGE (F1:real^N->real^((N,3)finite_sum,1)finite_sum)
@@ -1712,10 +1712,10 @@ let MOI_PTR_UNION_CUBE_GLUE = prove
     ASM_SIMP_TAC[MOI_PTR_PL_MAP_ON_LINEAR; MOI_PTR_LINEAR_PROJ] THEN
     REWRITE_TAC[IN_ELIM_THM; IN_IMAGE] THEN REPEAT STRIP_TAC THEN
     REPEAT(FIRST_X_ASSUM(SUBST_ALL_TAC o check (is_var o lhs o concl))) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`V:A->bool`; `chi:A->real^3`] THEN DISCH_TAC THEN
     SUBGOAL_THEN `open_in top (V:A->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[MOI_PTR_CHART_MAPS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MOI_PTR_CHART_MAPS]; ALL_TAC] THEN
     SUBGOAL_THEN
      `locally_polyhedral
         {p | p IN IMAGE (F2:real^3->real^((N,3)finite_sum,1)finite_sum)
@@ -1741,7 +1741,7 @@ let MOI_PTR_UNION_CUBE_GLUE = prove
     ASM_SIMP_TAC[MOI_PTR_PL_MAP_ON_LINEAR; MOI_PTR_LINEAR_PROJ] THEN
     REWRITE_TAC[IN_ELIM_THM; IN_IMAGE] THEN REPEAT STRIP_TAC THEN
     REPEAT(FIRST_X_ASSUM(SUBST_ALL_TAC o check (is_var o lhs o concl))) THEN
-    ASM_SIMP_TAC[] THENL [ASM SET_TAC[]; ASM_MESON_TAC[]]]);;
+    ASM_SIMP_TAC[] THENL [ASM SET_TAC[]; ASM_SMT_TAC[]]]);;
 
 let PL_TRIANGULATION_UNION_CUBE = prove
  (`!(top:A topology) (atlas:((A->bool)#(A->real^3))->bool)
@@ -2016,7 +2016,7 @@ let PL_TRIANGULATION_COMPACT_NBHD = prove
    [REWRITE_TAC[FORALL_IN_IMAGE; SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN
     CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN EXISTS_TAC `x:A` THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[EXISTS_FINITE_SUBSET_IMAGE] THEN
   DISCH_THEN(X_CHOOSE_THEN `xs:A->bool` STRIP_ASSUME_TAC) THEN
@@ -2026,7 +2026,7 @@ let PL_TRIANGULATION_COMPACT_NBHD = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `xs:A->bool`) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN X_GEN_TAC `i:A` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `(i:A) IN k` (fun th -> ASM_MESON_TAC[th]) THEN
+    SUBGOAL_THEN `(i:A) IN k` (fun th -> ASM_SMT_TAC[th]) THEN
     ASM SET_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `c:(real^N->bool)->bool`
@@ -2079,7 +2079,7 @@ let PL_TRIANGULATION_COMPACT_NBHD = prove
       MESON_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET];
       MATCH_MP_TAC OPEN_IN_UNIONS THEN REWRITE_TAC[FORALL_IN_IMAGE] THEN
       X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `(x:A) IN k` (fun th -> ASM_MESON_TAC[th]) THEN
+      SUBGOAL_THEN `(x:A) IN k` (fun th -> ASM_SMT_TAC[th]) THEN
       ASM SET_TAC[]]]);;
 
 let PL_TRIANGULATION_COMPACT_EXISTS = prove

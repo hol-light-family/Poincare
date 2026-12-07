@@ -74,7 +74,7 @@ let P2AL_LFL_PSI_DERIV = prove
                  `Phi:real^N->real^(N,N)finite_sum`; `s:real`] P2AL_PSI_FACTS) THEN
   ASM_REWRITE_TAC[diffeomorphism_on] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open (N:real^N->bool) /\ smooth_map_on N (Phi:real^N->real^(N,N)finite_sum)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2al_lwa]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2al_lwa]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `s1:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z0:real^N`; `s:real`] P2AL_LFL_HASDER_YB) THEN
@@ -267,7 +267,7 @@ let P2AL_J_CONT = prove
     (X_CHOOSE_THEN `Phi:real^N->real^(N,N)finite_sum` STRIP_ASSUME_TAC))))))))) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP P2AL_LWIN_WOK) THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt s1 r W a' b' U (phi:A->real^N) N Phi` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `x:A`; `s1:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z:real^N`; `s0:real`] P2AL_WOK_FACTS) THEN
@@ -476,7 +476,7 @@ let P2AL_CONJ_DATA = prove
     (X_CHOOSE_THEN `Phi:real^N->real^(N,N)finite_sum` STRIP_ASSUME_TAC))))))))) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP P2AL_LWIN_WOK) THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt s1 r W a' b' U (phi:A->real^N) N Phi /\ &0 < s1`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2al_wok; p2al_lwin]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2al_wok; p2al_lwin]; ALL_TAC] THEN
   SUBGOAL_THEN `det(p2al_jy (V:p2alv) tt s1 r W b' U (phi:A->real^N) Phi Z sz) = &0`
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `x:A`; `s1:real`; `r:real`; `W:A->bool`; `a':real`;
@@ -779,7 +779,7 @@ let P2AL_LG_CURVE_CONT = prove
   SUBGOAL_THEN `open(interval(lift sa,lift sb) PCROSS ((U:real^N->bool) PCROSS (:real^N)))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_INTERVAL] THEN
-    MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_UNIV] THEN ASM_MESON_TAC[p2a_lsmooth];
+    MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_UNIV] THEN ASM_SMT_TAC[p2a_lsmooth];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o MATCH_MP SMOOTH_MAP_ON_CONTINUOUS) THEN
   ASM_SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT] THEN DISCH_THEN MATCH_MP_TAC THEN
@@ -840,7 +840,7 @@ let P2AL_CTL = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 (LABEL_TAC "T") (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (LABEL_TAC "TAY") (LABEL_TAC "H")))))))))) THEN
-  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_lsmooth]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_lsmooth]; ALL_TAC] THEN
   SUBGOAL_THEN `open(interval(lift sa,lift sb) PCROSS ((U:real^N->bool) PCROSS (:real^N)))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_INTERVAL] THEN
@@ -876,7 +876,7 @@ let P2AL_CTL = prove
                            (vector_derivative y0 (at (lift s)))) IN K /\
       pastecart (lift s) (pastecart (y0(lift s) + (eta:real^1->real^N)(lift s))
         (vector_derivative y0 (at (lift s)) + vector_derivative eta (at (lift s)))) IN K`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ENDS_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ENDS_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN `(y0:real^1->real^N)(lift s) IN U /\
                   y0(lift s) + (eta:real^1->real^N)(lift s) IN U`
     STRIP_ASSUME_TAC THENL
@@ -1139,14 +1139,14 @@ let P2AL_WIN_TUBE = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     ONCE_REWRITE_TAC[GSYM PASTECART_FST_SND] THEN
-    REWRITE_TAC[PASTECART_IN_PCROSS; IN_UNIV] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[PASTECART_IN_PCROSS; IN_UNIV] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `open(interval(lift(sw - r),lift(sw + r)) PCROSS
          (IMAGE (phi:A->real^N) (U INTER W) PCROSS (:real^N)))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_INTERVAL] THEN
-    MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_UNIV] THEN ASM_MESON_TAC[p2a_lsmooth];
+    MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_UNIV] THEN ASM_SMT_TAC[p2a_lsmooth];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`K0:real^(1,(N,N)finite_sum)finite_sum->bool`;
                  `interval(lift(sw - r),lift(sw + r)) PCROSS
@@ -1264,7 +1264,7 @@ let P2AL_FLOW_CURVE = prove
             (sndcart(p2al_lfl V tt sw r W b' U phi Phi Z s))) (at (lift s))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt sw r W a' b' U (phi:A->real^N) N Phi` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `x:A`; `sw:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z:real^N`; `s:real`] P2AL_WOK_FACTS) THEN
@@ -1289,7 +1289,7 @@ let P2AL_FLOW_CURVE = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE];
+   [ASM_SMT_TAC[HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE];
     MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_REWRITE_TAC[];
     MATCH_MP_TAC CONTINUOUS_TRANSFORM_AT THEN
     EXISTS_TAC `\w. sndcart(p2al_lfl (V:p2alv) tt sw r W b' U (phi:A->real^N) Phi Z (drop w))` THEN
@@ -1442,7 +1442,7 @@ let P2AL_MDERIV_VEC0 = prove
                 differentiable (at (y:real^N))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ASM_SIMP_TAC[P2AL_FD_ZERO; MATRIFY_0]]);;
 
 let P2AL_SEG_FORM = prove
@@ -1509,7 +1509,7 @@ let P2AL_CTL_WIN = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 (LABEL_TAC "TAY")
     (CONJUNCTS_THEN2 (LABEL_TAC "SEG") (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "NRM")))))))))))))) THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt sw r W a' b' U (phi:A->real^N) N Phi` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!s. s1 <= s /\ s <= s2
         ==> (Z:real^N) IN N /\ p2al_lin (V:p2alv) tt sw r W b' U (phi:A->real^N) Phi Z s /\
@@ -1652,7 +1652,7 @@ let P2AL_CORE_EST = prove
                               <= e * t)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt sw r W a' b' U (phi:A->real^N) N Phi` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `sw:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z:real^N`; `sz:real`] P2AL_LFL_HASDER_YB) THEN
@@ -1733,7 +1733,7 @@ let P2AL_CORE_NEG = prove
             p2a_cL (p2a_rlocal V W b' (U INTER W,phi)) tt (\v. fstcart(p2al_lfl V tt sw r W b' U phi Phi Z (drop v))) sz sb) < &0`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt sw r W a' b' U (phi:A->real^N) N Phi /\ &0 < r`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2al_wok; p2al_lwa]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2al_wok; p2al_lwa]; ALL_TAC] THEN
   SUBGOAL_THEN `p2al_lin (V:p2alv) tt sw r W b' U (phi:A->real^N) Phi Z sz` ASSUME_TAC THENL
    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `x:A`; `b:real`; `sw:real`; `r:real`; `W:A->bool`;
@@ -2006,7 +2006,7 @@ let P2AL_LGEO_ADM = prove
   REPEAT STRIP_TAC THEN MATCH_MP_TAC P2AL_LGEOD_ADM THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP P2A_LGEO_PROP) THEN REWRITE_TAC[p2a_Lgeod_from] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_Lgeod]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_Lgeod]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\(Z:real^N) s. p2a_lsint (V:(real->A topology)#
                      (real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N)) tt
                      (p2a_Lgeo V tt x Z b) b s`; `&0`; `sqrt b`; `{Z:real^N}`]
@@ -2091,7 +2091,7 @@ let P2AL_LTIL_ADD = prove
      ==> p2a_Ltil V tt x (s2 pow 2) Z - p2a_Ltil V tt x (s1 pow 2) Z =
          p2a_cL (p2a_rlocal V W b' (U INTER W,phi)) tt (\v. fstcart(p2al_lfl V tt sw r W b' U phi Phi Z (drop v))) s1 s2`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= sw` ASSUME_TAC THENL [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= sw` ASSUME_TAC THENL [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `x:A`; `sw:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z:real^N`; `s2:real`] P2AL_WOK_FACTS) THEN
@@ -2160,7 +2160,7 @@ let P2AL_FLOW_AFF_CURVE = prove
            continuous (at (lift s))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt sw r W a' b' U (phi:A->real^N) N Phi` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `x:A`; `sw:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z:real^N`; `s:real`] P2AL_WOK_FACTS) THEN
@@ -2218,7 +2218,7 @@ let P2AL_GLUE3 = prove
               real_integral (real_interval[b3,b]) (p2a_L_integrand V tt gz b)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `b1 < b2 /\ b2 < b3` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_lseg]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_lseg]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `x:A`; `sg1:real->A`; `g0:real->A`;
                  `\tau. if tau <= b1 then (g0:real->A) tau else sg1 tau`;
@@ -2237,7 +2237,7 @@ let P2AL_GLUE3 = prove
    [ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `~(b2 <= b1)` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-    REPEAT COND_CASES_TAC THEN ASM_MESON_TAC[REAL_LE_ANTISYM; REAL_LE_TRANS];
+    REPEAT COND_CASES_TAC THEN ASM_SMT_TAC[REAL_LE_ANTISYM; REAL_LE_TRANS];
     STRIP_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `x:A`; `gz:real->A`;
@@ -2253,7 +2253,7 @@ let P2AL_GLUE3 = prove
     SUBGOAL_THEN `~(b3 <= b2) /\ ~(b3 <= b1)` STRIP_ASSUME_TAC THENL
      [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN REPEAT COND_CASES_TAC THEN
-    ASM_MESON_TAC[REAL_LE_ANTISYM; REAL_LE_TRANS];
+    ASM_SMT_TAC[REAL_LE_ANTISYM; REAL_LE_TRANS];
     STRIP_TAC] THEN
   EXISTS_TAC `\tau. if tau <= b3
                     then (if tau <= b2 then (if tau <= b1 then (g0:real->A) tau else sg1 tau)
@@ -2280,9 +2280,9 @@ let P2AL_NOCONJ_WIN = prove
   REWRITE_TAC[p2a_min] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "MIN"))) THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt sw r W a' b' U (phi:A->real^N) N Phi /\ &0 <= sw`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < r /\ p2a_region (V:p2alv) W a' b' /\ (U,phi:A->real^N) IN p2a_vatlas V b'`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2al_lwa]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2al_lwa]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sa /\ sa pow 2 < sz pow 2 /\ sz pow 2 < sb pow 2 /\ sz pow 2 < b`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `sa pow 2 < sz pow 2 /\ sz pow 2 < sb pow 2` MP_TAC THENL

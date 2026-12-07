@@ -1077,7 +1077,7 @@ let CMT_GRAM_PULLBACK = prove
       check (fun th -> can (find_term (fun t -> t = `(f:A->real^K) o (u:real^M->A)`))
                            (concl th))) THEN
     MATCH_MP_TAC MATRIX_COMPOSE THEN
-    ASM_MESON_TAC[has_derivative];
+    ASM_SMT_TAC[has_derivative];
     ALL_TAC] THEN
   REWRITE_TAC[MATRIX_TRANSP_MUL; GSYM MATRIX_MUL_ASSOC] THEN AP_TERM_TAC THEN
   REWRITE_TAC[MATRIX_MUL_ASSOC] THEN AP_THM_TAC THEN AP_TERM_TAC THEN
@@ -2061,7 +2061,7 @@ let CMT_AMBIENT_EXT = prove
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) ((Y:real^K->real^N) z) IN topspace
         top`
-    ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     EXPAND_TAC "r" THEN ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `f:A->real^K`; `chart_inv (c:(A->bool)#(A->real^N)) ((Y:real^K->real^N)
@@ -2108,7 +2108,7 @@ let CMT_AMBIENT_EXT = prove
       SUBST1_TAC THENL
        [EXPAND_TAC "r" THEN ASM_REWRITE_TAC[] THEN MATCH_MP_TAC GRGE_EMB_INV_LEFT THEN
         EXISTS_TAC `atlas:((A->bool)#(A->real^N))->bool` THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+        ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
         ALL_TAC] THEN
       CONV_TAC SYM_CONV THEN USE_THEN "CHEQ" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
@@ -2206,7 +2206,7 @@ let CMT_AMBIENT_EXT = prove
                       TRANSP_MAT];
       ALL_TAC] THEN
     SUBGOAL_THEN `(z:real^K) IN L` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(r:real^K->A) z IN topspace top` ASSUME_TAC THENL
      [USE_THEN "RT" MATCH_MP_TAC THEN
       SUBGOAL_THEN `(z:real^K) IN Td` MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -2223,7 +2223,7 @@ let CMT_AMBIENT_EXT = prove
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) y IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   USE_THEN "GFX" (fun th -> REWRITE_TAC[MATCH_MP th (ASSUME
     `chart_inv (c:(A->bool)#(A->real^N)) y IN topspace top`)]) THEN
   USE_THEN "CHEQ" (fun th -> REWRITE_TAC[MATCH_MP th (CONJ
@@ -3456,7 +3456,7 @@ let CMT_FV_ENERGY = prove
    [MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_EQ_OPEN THEN EXISTS_TAC `u:real^3->real^K` THEN
     REWRITE_TAC[CMT_OPEN_NONZERO; IN_ELIM_THM] THEN CONJ_TAC THENL
      [USE_THEN "RX" (fun th -> SIMP_TAC[th]);
-      ASM_MESON_TAC[smooth_map_on]];
+      ASM_SMT_TAC[smooth_map_on]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`{z:real^3 | ~(z = vec 0)}`; `wan_rext (u:real^3->real^K)`]
                 CMT_C1_FACTS) THEN
@@ -4195,7 +4195,7 @@ let CMT_PROJ_VARIATION = prove
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `continuously_differentiable 1 {z:real^3 | ~(z = vec 0)}
                   (wan_rext (ws:real^3->real^K))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[smooth_map_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[smooth_map_on]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `f:A->real^K`; `G:real^K->real^K^K`; `d:real`; `g:A->real^N^N`;
@@ -4305,7 +4305,7 @@ let CMT_VARIATION_FAMILY = prove
     (LABEL_TAC "VS"))) THEN
   USE_THEN "EMB" (MP_TAC o REWRITE_RULE[cm_emb]) THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_immersion_into (atlas:((A->bool)#(A->real^N))->bool) (f:A->real^K)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[mfd_embedding]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[mfd_embedding]; ALL_TAC] THEN
   USE_THEN "VC" (ASSUME_TAC o MATCH_MP CMT_VAR_CONT) THEN
   ABBREV_TAC `D1 = {x:real^(1,3)finite_sum | drop(fstcart x) IN real_interval(--(&1),&1) /\
                                              ~(sndcart x = vec 0)}` THEN
@@ -4432,7 +4432,7 @@ let CMT_VARIATION_FAMILY = prove
          [MATCH_MP_TAC SMOOTH_MAP_ON_PASTECART_OPEN THEN
           REWRITE_TAC[CMT_OPEN_NONZERO; SMOOTH_MAP_ON_CONST; SMOOTH_MAP_ON_ID];
           SIMP_TAC[smooth_map_on]];
-        ASM_MESON_TAC[smooth_map_on]];
+        ASM_SMT_TAC[smooth_map_on]];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o CONJUNCT1) THEN
     MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC CMT_P4_C1_SPHERE_EQ THEN
@@ -5203,7 +5203,7 @@ let CMT_SWEEP_TO_C1 = prove
     CONJ_TAC THENL [SET_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `f:A->real^K`; `c:(A->bool)#(A->real^N)`] GRGE_IMMERSION_CHART) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[mfd_embedding]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[mfd_embedding]; SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y t. y IN sphere(vec 0,&1) /\ t IN real_interval[&0,&1]

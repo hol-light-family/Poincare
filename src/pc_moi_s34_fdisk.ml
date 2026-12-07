@@ -94,9 +94,9 @@ let MOI_S4FD_INNERMOST = prove
   FIRST_X_ASSUM(X_CHOOSE_THEN `k:real^3->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `pl_sphere 1 (k:real^3->bool) /\ k SUBSET sg /\
                 pl_sphere 1 (j:real^3->bool) /\ j SUBSET sg /\ DISJOINT k j`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `connected (k:real^3->bool) /\ connected (j:real^3->bool)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[MOI_SLV_CIRCLE_CLOSED]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[MOI_SLV_CIRCLE_CLOSED]; ALL_TAC] THEN
   SUBGOAL_THEN `(k:real^3->bool) SUBSET d` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_S4FD_SIDE THEN
     MAP_EVERY EXISTS_TAC [`d':real^3->bool`; `j:real^3->bool`] THEN
@@ -114,12 +114,12 @@ let MOI_S4FD_INNERMOST = prove
   SUBGOAL_THEN `DISJOINT (u:real^3->bool) j` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(k:real^3->bool) SUBSET u` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS]; ALL_TAC] THEN
   SUBGOAL_THEN `(u:real^3->bool) SUBSET d` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_S4FD_SIDE THEN
     MAP_EVERY EXISTS_TAC [`d':real^3->bool`; `j:real^3->bool`] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS];
+     [ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS];
       ASM SET_TAC[];
       ASM SET_TAC[]];
     ALL_TAC] THEN
@@ -204,7 +204,7 @@ let MOI_S4FD_EDGE_IN_S = prove
                  `s:real^N->bool`] MOI_S4A_KK_SIMPLEX) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN
-  ASM_REWRITE_TAC[CONVEX_CONVEX_HULL] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[CONVEX_CONVEX_HULL] THEN ASM_SMT_TAC[]);;
 
 (* Two set facts used below, in abstract form (so that SET_TAC does not   *)
 (* expand images).                                                          *)
@@ -276,7 +276,7 @@ let MOI_S4FD_L9_ONE = prove
                              ~(x = y) /\ ~(x = v) /\ ~(y = v)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(v:real^N) IN {v1,v2,v3}` THEN
-    REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`tt:(real^N->bool)->bool`; `kk:(real^N->bool)->bool`;
                  `h:real^N->real^3`; `ep:real^N->real`; `f1:real^N->real^3`;
@@ -458,7 +458,7 @@ let MOI_S4FD_CB_NB = prove
   FIRST_X_ASSUM(MP_TAC o el 3 o CONJUNCTS o REWRITE_RULE[moi_s34_fb1]) THEN
   REWRITE_TAC[moi_s34_ft; SUBSET; IN_INTER; IN_IMAGE; IN_UNIONS; IN_ELIM_THM;
               DISJOINT; EXTENSION; NOT_IN_EMPTY] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* No disk in the face torus bounds a trace component (MOI_S4T_COMP_NO_DISK *)
@@ -695,7 +695,7 @@ let MOI_S4FD_RIMS_THREE = prove
      ==> CARD (j INTER moi_s34_rims tt kk f1) = 3`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `~(v1:real^N = v2) /\ ~(v1 = v3) /\ ~(v2 = v3)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s4t_tri]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s4t_tri]; ALL_TAC] THEN
   MAP_EVERY (fun (u,w) ->
     MP_TAC(ISPECL [`tt:(real^N->bool)->bool`; `kk:(real^N->bool)->bool`;
                    `h:real^N->real^3`; `ep:real^N->real`; `f1:real^N->real^3`;

@@ -131,7 +131,7 @@ let MOI_S3ZB_SIMPLEX_VERTS = prove
              !x. {x} IN c /\ x IN t ==> x IN V`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `?n. n simplex (t:real^N->bool)` MP_TAC THENL
-   [ASM_MESON_TAC[lf_simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex]; ALL_TAC] THEN
   REWRITE_TAC[simplex; LEFT_IMP_EXISTS_THM] THEN
   MAP_EVERY X_GEN_TAC [`n:int`; `V:real^N->bool`] THEN STRIP_TAC THEN
   EXISTS_TAC `V:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
@@ -156,7 +156,7 @@ let MOI_S3ZB_FACE_VERTS = prove
      [UNDISCH_TAC `t = convex hull (V:real^N->bool)` THEN DISCH_THEN SUBST1_TAC THEN
       ASM_SIMP_TAC[FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
       EXISTS_TAC `S:real^N->bool` THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[lf_simplicial_complex]];
+      ASM_SMT_TAC[lf_simplicial_complex]];
     ASM_MESON_TAC[AFFINE_INDEPENDENT_SUBSET]]);;
 
 let MOI_S3ZB_ADJ = prove
@@ -224,10 +224,10 @@ let MOI_S3ZB_TRI = prove
     REWRITE_TAC[IN_ELIM_THM] THEN EQ_TAC THENL
      [STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `(e:real^N->bool) IN c /\ aff_dim e = &1` STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[z2_cocycle]; ALL_TAC] THEN
+       [ASM_SMT_TAC[z2_cocycle]; ALL_TAC] THEN
       SUBGOAL_THEN `(e:real^N->bool) face_of convex hull {a,b,d}` MP_TAC THENL
        [SUBGOAL_THEN `e INTER convex hull {a:real^N,b,d} = e` (SUBST1_TAC o SYM) THENL
-         [ASM SET_TAC[]; ASM_MESON_TAC[lf_simplicial_complex]];
+         [ASM SET_TAC[]; ASM_SMT_TAC[lf_simplicial_complex]];
         ALL_TAC] THEN
       ASM_SIMP_TAC[FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
       DISCH_THEN(X_CHOOSE_THEN `S:real^N->bool` STRIP_ASSUME_TAC) THEN
@@ -248,7 +248,7 @@ let MOI_S3ZB_TRI = prove
       UNDISCH_TAC `{x:real^N,y} SUBSET {a,b,d}` THEN
       REWRITE_TAC[INSERT_SUBSET; EMPTY_SUBSET; IN_INSERT; NOT_IN_EMPTY] THEN
       UNDISCH_TAC `~(x:real^N = y)` THEN
-      REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN MESON_TAC[];
+      REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN SMT_TAC[];
       REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN STRIP_TAC THEN
       ASM_REWRITE_TAC[SEGMENT_CONVEX_HULL] THEN MATCH_MP_TAC HULL_MONO THEN SET_TAC[]];
     ALL_TAC] THEN
@@ -421,7 +421,7 @@ let MOI_S3ZB_STAR_SEGMENT = prove
       ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN `convex(s:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
   REWRITE_TAC[SUBSET; IN_SEGMENT] THEN X_GEN_TAC `y:real^N` THEN
   DISCH_THEN(X_CHOOSE_THEN `u:real` STRIP_ASSUME_TAC) THEN
   ASM_CASES_TAC `u = &0` THENL
@@ -662,7 +662,7 @@ let MOI_S3ZB_ICHAIN_SAME = prove
   MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `z:(real^N->bool)->bool`;
                  `v:num->real^N`; `w:num->real^N`; `m:num`] MOI_S3ZB_LADDER) THEN
   SUBGOAL_THEN `(v:num->real^N) m = v 0 /\ (w:num->real^N) m = w 0` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ALL_TAC; CONV_TAC TAUT] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
@@ -693,7 +693,7 @@ let MOI_S3ZB_ICHAIN_UNIQUE = prove
      ==> (moi_s3zb_par z v m <=> moi_s3zb_par z w m')`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `1 <= m /\ 1 <= m'` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
   MP_TAC(ISPECL [`z:(real^N->bool)->bool`; `v:num->real^N`; `m':num`]
     MOI_S3ZB_PAR_REFINE) THEN
   MP_TAC(ISPECL [`z:(real^N->bool)->bool`; `w:num->real^N`; `m:num`]
@@ -978,7 +978,7 @@ let MOI_S3ZB_LPAR_JOIN_SAME = prove
           ~(moi_s3zb_par z v M <=> moi_s3zb_par z w M))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `1 <= M /\ (v:num->real^N) M = v 0 /\ (w:num->real^N) M = w 0`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
   MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `p:real^1->real^N`; `q:real^1->real^N`;
                  `M:num`; `v:num->real^N`; `w:num->real^N`] MOI_S3ZB_ICHAIN_JOIN) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1053,7 +1053,7 @@ let MOI_S3ZB_LPAR_JOIN = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `m':num` (X_CHOOSE_TAC `w:num->real^N`)) THEN
   SUBGOAL_THEN `1 <= m /\ 1 <= m'` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s3zb_ichain]; ALL_TAC] THEN
   SUBGOAL_THEN
    `moi_s3zb_ichain c p (m * m') (\i. (v:num->real^N) (i DIV m')) /\
     moi_s3zb_ichain c q (m * m') (\i. (w:num->real^N) (i DIV m))`
@@ -1273,7 +1273,7 @@ let MOI_S3ZB_PCHAIN_UNIQUE = prove
      ==> (moi_s3zb_par z w m <=> moi_s3zb_par z w' m')`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `1 <= m /\ 1 <= m'` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s3zb_pchain]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s3zb_pchain]; ALL_TAC] THEN
   MP_TAC(ISPECL [`z:(real^N->bool)->bool`; `w:num->real^N`; `m':num`]
     MOI_S3ZB_PAR_REFINE) THEN
   MP_TAC(ISPECL [`z:(real^N->bool)->bool`; `w':num->real^N`; `m:num`]
@@ -1482,7 +1482,7 @@ let MOI_S3ZB_EDGE_VERTS = prove
      ==> ?u v. ~(u = v) /\ {u} IN c /\ {v} IN c /\ e = segment[u,v]`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `?n. n simplex (e:real^N->bool)` MP_TAC THENL
-   [ASM_MESON_TAC[lf_simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex]; ALL_TAC] THEN
   REWRITE_TAC[simplex; LEFT_IMP_EXISTS_THM] THEN
   MAP_EVERY X_GEN_TAC [`n:int`; `V:real^N->bool`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(V:real^N->bool) HAS_SIZE 2` MP_TAC THENL
@@ -1504,7 +1504,7 @@ let MOI_S3ZB_EDGE_VERTS = prove
   SUBGOAL_THEN `{x:real^N} face_of e` MP_TAC THENL
    [REWRITE_TAC[FACE_OF_SING] THEN ASM_REWRITE_TAC[] THEN
     ASM_SIMP_TAC[EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT];
-    ASM_MESON_TAC[lf_simplicial_complex]]);;
+    ASM_SMT_TAC[lf_simplicial_complex]]);;
 
 let MOI_S3ZB_EDGE_ODD = prove
  (`!c (w:real^N->bool) u v.
@@ -1544,7 +1544,7 @@ let MOI_S3ZB_PCHAIN_JOIN_ANY = prove
                (moi_s3zb_par z x M <=> ~(moi_s3zb_par z w1 m <=> moi_s3zb_par z w2 n))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `1 <= m /\ 1 <= n` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s3zb_pchain]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s3zb_pchain]; ALL_TAC] THEN
   SUBGOAL_THEN `~(m = 0) /\ ~(n = 0)` STRIP_ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN
    `moi_s3zb_pchain c p (m * n) (\i. (w1:num->real^N) (i DIV n)) /\
@@ -1642,7 +1642,7 @@ let MOI_S3ZB_EDGE_LOOP = prove
    [ASM_SIMP_TAC[PATHSTART_JOIN; PATHFINISH_JOIN; PATHSTART_LINEPATH; PATHFINISH_LINEPATH;
                  PATHSTART_REVERSEPATH; PATHFINISH_REVERSEPATH] THEN
     MATCH_MP_TAC MOI_S3ZB_PCHAIN_ICHAIN THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[SUB_REFL];
+    ASM_SMT_TAC[SUB_REFL];
     DISCH_THEN SUBST1_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   REWRITE_TAC[MOI_S3ZB_PAR_LINEPATH; MOI_S3ZB_PAR_REV] THEN
@@ -1773,7 +1773,7 @@ let MOI_S3ZB_PV_HOM = prove
     path(gam(pathfinish p)) /\ path_image(gam(pathfinish p)) SUBSET s /\
     pathstart(gam(pathfinish p)) = v0 /\ pathfinish(gam(pathfinish p)) = pathfinish p`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[moi_s3zb_gam]; ALL_TAC] THEN
+   [ASM_SMT_TAC[moi_s3zb_gam]; ALL_TAC] THEN
   FIRST_ASSUM(MATCH_MP_TAC o CONJUNCT1 o CONJUNCT2 o GEN_REWRITE_RULE I [moi_s33_char]) THEN
   MATCH_MP_TAC HOMOTOPIC_PATHS_IMP_HOMOTOPIC_LOOPS THEN
   ASM_SIMP_TAC[PATHSTART_JOIN; PATHFINISH_JOIN; PATHSTART_REVERSEPATH;
@@ -1850,7 +1850,7 @@ let MOI_S3ZB_PV_JOIN = prove
   SUBGOAL_THEN
    `!x. x IN s ==> path((gam:real^N->real^1->real^N) x) /\ path_image(gam x) SUBSET s /\
                    pathstart(gam x) = v0 /\ pathfinish(gam x) = x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[moi_s3zb_gam]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[moi_s3zb_gam]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPECL
    [`(gam:real^N->real^1->real^N) (pathstart p) ++ p ++ reversepath(gam(pathstart q))`;
     `(gam:real^N->real^1->real^N) (pathstart q) ++ q ++ reversepath(gam(pathfinish q))`] o
@@ -1874,7 +1874,7 @@ let MOI_S3ZB_PV_REV = prove
   SUBGOAL_THEN
    `!x. x IN s ==> path((gam:real^N->real^1->real^N) x) /\ path_image(gam x) SUBSET s /\
                    pathstart(gam x) = v0 /\ pathfinish(gam x) = x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[moi_s3zb_gam]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[moi_s3zb_gam]; ALL_TAC] THEN
   ABBREV_TAC `A = (gam:real^N->real^1->real^N) (pathstart p)` THEN
   ABBREV_TAC `B = (gam:real^N->real^1->real^N) (pathfinish p)` THEN
   SUBGOAL_THEN `path (A:real^1->real^N) /\ path_image A SUBSET s /\ pathstart A = v0 /\
@@ -1960,26 +1960,26 @@ let MOI_S3ZB_PV_PIECE = prove
       MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `(p:real^1->real^N) t`]
         MOI_S3ZB_STAR_COMMON) THEN
       ANTS_TAC THENL [ASM_MESON_TAC[MOI_S3ZB_STAR_UNIONS]; ALL_TAC] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN STRIP_TAC THEN ASM_MESON_TAC[];
+      MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN STRIP_TAC THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `(a:real^1) IN interval[a,b] /\ (b:real^1) IN interval[a,b]`
     STRIP_ASSUME_TAC THENL
      [REWRITE_TAC[IN_INTERVAL_1] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     STRIP_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       FIRST_X_ASSUM(MP_TAC o SPEC `a:real^1`) THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `r:real^N->bool` THEN STRIP_TAC THEN
       ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `segment[u:real^N,(p:real^1->real^N) a] SUBSET r` MP_TAC THENL
        [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
+        ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
         ASM SET_TAC[]];
       FIRST_X_ASSUM(MP_TAC o SPEC `b:real^1`) THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `r:real^N->bool` THEN STRIP_TAC THEN
       ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `segment[(p:real^1->real^N) b,u'] SUBSET r` MP_TAC THENL
        [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
+        ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX];
         ASM SET_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1991,12 +1991,12 @@ let MOI_S3ZB_PV_PIECE = prove
     DISCH_THEN(fun th -> FIRST_X_ASSUM(MP_TAC o C MP th o SPEC `x:real^N`)) THEN
     DISCH_THEN(X_CHOOSE_THEN `r:real^N->bool` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `convex(r:real^N->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
+     [ASM_SMT_TAC[lf_simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
     MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `r:real^N->bool` THEN CONJ_TAC THENL
      [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN ASM_REWRITE_TAC[] THEN
       MP_TAC(ISPECL [`r:real^N->bool`; `u:real^N`; `u':real^N`] SEGMENT_SUBSET_CONVEX) THEN
       ASM SET_TAC[];
-      REWRITE_TAC[SUBSET; IN_UNIONS] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[SUBSET; IN_UNIONS] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `segment[u:real^N,(p:real^1->real^N) a] SUBSET UNIONS c /\
                 segment[p b,u'] SUBSET UNIONS c /\
@@ -2114,7 +2114,7 @@ let MOI_S3ZB_PV_SUBDIV = prove
       MOI_S3ZB_PV_CONST) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; pathstart; SUBSET];
+      ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; pathstart; SUBSET];
       CONV_TAC TAUT];
     ALL_TAC] THEN
   DISCH_TAC THEN
@@ -2180,7 +2180,7 @@ let MOI_S3ZB_TRI_VERTS = prove
                  ~affine_dependent {a,b,d} /\ t = convex hull {a,b,d}`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `?n. n simplex (t:real^N->bool)` MP_TAC THENL
-   [ASM_MESON_TAC[lf_simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex]; ALL_TAC] THEN
   REWRITE_TAC[simplex; LEFT_IMP_EXISTS_THM] THEN
   MAP_EVERY X_GEN_TAC [`n:int`; `V:real^N->bool`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(V:real^N->bool) HAS_SIZE 3` MP_TAC THENL
@@ -2202,7 +2202,7 @@ let MOI_S3ZB_TRI_VERTS = prove
   SUBGOAL_THEN `{x:real^N} face_of t` MP_TAC THENL
    [REWRITE_TAC[FACE_OF_SING] THEN ASM_REWRITE_TAC[] THEN
     ASM_SIMP_TAC[EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT];
-    ASM_MESON_TAC[lf_simplicial_complex]]);;
+    ASM_SMT_TAC[lf_simplicial_complex]]);;
 
 let MOI_S3ZB_TRI_EDGES = prove
  (`!c z (a:real^N) b d.
@@ -2218,7 +2218,7 @@ let MOI_S3ZB_TRI_EDGES = prove
      [ASM_MESON_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(e:real^N->bool) face_of convex hull {a,b,d}` MP_TAC THENL
      [SUBGOAL_THEN `e INTER convex hull {a:real^N,b,d} = e` (SUBST1_TAC o SYM) THENL
-       [ASM SET_TAC[]; ASM_MESON_TAC[lf_simplicial_complex]];
+       [ASM SET_TAC[]; ASM_SMT_TAC[lf_simplicial_complex]];
       ALL_TAC] THEN
     ASM_SIMP_TAC[FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
     DISCH_THEN(X_CHOOSE_THEN `S:real^N->bool` STRIP_ASSUME_TAC) THEN
@@ -2239,7 +2239,7 @@ let MOI_S3ZB_TRI_EDGES = prove
     UNDISCH_TAC `{x:real^N,y} SUBSET {a,b,d}` THEN
     REWRITE_TAC[INSERT_SUBSET; EMPTY_SUBSET; IN_INSERT; NOT_IN_EMPTY] THEN
     UNDISCH_TAC `~(x:real^N = y)` THEN
-    REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN MESON_TAC[];
+    REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN SMT_TAC[];
     REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN STRIP_TAC THEN
     ASM_REWRITE_TAC[SEGMENT_CONVEX_HULL] THEN MATCH_MP_TAC HULL_MONO THEN SET_TAC[]]);;
 
@@ -2270,7 +2270,7 @@ let MOI_S3ZB_SURJ_EZ = prove
     UNDISCH_TAC `segment[u:real^N,v] = segment[a,b]` THEN
     REWRITE_TAC[SEGMENT_EQ; EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN DISCH_TAC THEN
     SUBGOAL_THEN `(a:real^N = u /\ b = v) \/ (a = v /\ b = u)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ASM_MESON_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(SUBST_ALL_TAC o check (fun th -> lhs(concl th) = `a:real^N`)) THEN
     FIRST_X_ASSUM(SUBST_ALL_TAC o check (fun th -> lhs(concl th) = `b:real^N`)) THEN
     UNDISCH_TAC `moi_s3zb_pv phi gam (linepath(v:real^N,u))` THEN
@@ -2381,7 +2381,7 @@ let MOI_S3ZB_SURJ_COCYCLE = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `~(phi:(real^1->real^N)->bool) L` MP_TAC THENL
    [MATCH_MP_TAC MOI_S3Z2_CHAR_NULL THEN EXISTS_TAC `UNIONS c:real^N->bool` THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
     MATCH_MP_TAC HOMOTOPIC_LOOPS_SUBSET THEN
     EXISTS_TAC `convex hull {a:real^N,b,d}` THEN ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPEC `convex hull {a:real^N,b,d}` CONVEX_IMP_SIMPLY_CONNECTED) THEN
@@ -2390,7 +2390,7 @@ let MOI_S3ZB_SURJ_COCYCLE = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`UNIONS c:real^N->bool`; `phi:(real^1->real^N)->bool`; `v0:real^N`;
                  `gam:real^N->real^1->real^N`; `L:real^1->real^N`] MOI_S3ZB_PV_LOOP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[SUBSET_TRANS]; DISCH_THEN(SUBST1_TAC o SYM)] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[SUBSET_TRANS]; DISCH_THEN(SUBST1_TAC o SYM)] THEN
   ASM_REWRITE_TAC[] THEN CONV_TAC TAUT);;
 
 let MOI_S3ZB_PCHAIN_ADJ = prove
@@ -2434,7 +2434,7 @@ let MOI_S3ZB_SURJ_LOOPV = prove
   MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `p:real^1->real^N`; `m:num`; `w:num->real^N`]
     MOI_S3ZB_PCHAIN_VERTEX_ENDS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `1 <= m` ASSUME_TAC THENL [ASM_MESON_TAC[moi_s3zb_pchain]; ALL_TAC] THEN
+  SUBGOAL_THEN `1 <= m` ASSUME_TAC THENL [ASM_SMT_TAC[moi_s3zb_pchain]; ALL_TAC] THEN
   SUBGOAL_THEN `z2_cocycle c (moi_s3zb_ycoc c (phi:(real^1->real^N)->bool) gam)`
   ASSUME_TAC THENL [ASM_MESON_TAC[MOI_S3ZB_SURJ_COCYCLE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `moi_s3zb_ycoc c (phi:(real^1->real^N)->bool) gam`;
@@ -2499,7 +2499,7 @@ let MOI_S3ZB_SURJ = prove
   ABBREV_TAC `g = (gam:real^N->real^1->real^N) (pathstart p)` THEN
   SUBGOAL_THEN `path (g:real^1->real^N) /\ path_image g SUBSET UNIONS c /\
                 pathstart g = v0 /\ pathfinish g = pathstart p` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "g" THEN ASM_MESON_TAC[moi_s3zb_gam]; ALL_TAC] THEN
+   [EXPAND_TAC "g" THEN ASM_SMT_TAC[moi_s3zb_gam]; ALL_TAC] THEN
   ABBREV_TAC `q = (g:real^1->real^N) ++ p ++ reversepath g` THEN
   SUBGOAL_THEN `path (q:real^1->real^N) /\ path_image q SUBSET UNIONS c /\
                 pathstart q = v0 /\ pathfinish q = v0` STRIP_ASSUME_TAC THENL
@@ -2577,7 +2577,7 @@ let MOI_S3ZB_ICHAIN_ADJ = prove
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `s0:real^N->bool`; `(v:num->real^N) i`;
                  `(v:num->real^N) (SUC i)`] MOI_S3ZB_ADJ) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; MESON_TAC[]]);;
+  ANTS_TAC THENL [ASM_SMT_TAC[]; MESON_TAC[]]);;
 
 let MOI_S3ZB_LPAR_COB = prove
  (`!c y (p:real^1->real^N).
@@ -2692,7 +2692,7 @@ let MOI_S3ZB_FZ_EQ = prove
      moi_s3zb_fz c z' = moi_s3zb_fz c z <=>
      !p. path p /\ path_image p SUBSET UNIONS c /\ pathfinish p = pathstart p
          ==> (moi_s3zb_lpar c z' p <=> moi_s3zb_lpar c z p)`,
-  REWRITE_TAC[FUN_EQ_THM; moi_s3zb_fz] THEN MESON_TAC[]);;
+  REWRITE_TAC[FUN_EQ_THM; moi_s3zb_fz] THEN SMT_TAC[]);;
 
 let MOI_S3ZB_FZ_CHAR = prove
  (`!c z:(real^N->bool)->bool.

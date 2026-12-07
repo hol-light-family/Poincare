@@ -63,7 +63,7 @@ let P2BX_DINI_MONO_E = prove
     STRIP_ASSUME_TAC THENL
      [MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
       USE_THEN "LUB" (MP_TAC o SPEC `u:real`) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[REAL_NOT_LT]; ASM_REAL_ARITH_TAC];
+      ANTS_TAC THENL [ASM_SMT_TAC[REAL_NOT_LT]; ASM_REAL_ARITH_TAC];
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `(f:real->real) m <= f a + e * (m - a)` (LABEL_TAC "ATM") THENL
@@ -741,7 +741,7 @@ let P2BX_MOVE_POINT = prove
    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field (IMAGE (SND (c:(B->bool)#(B->real^3))) (FST c))
                   (metric_local atlas c ((g:real->B->real^3^3) (--s)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+   [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   MP_TAC(ISPECL [`IMAGE (SND (c:(B->bool)#(B->real^3))) (FST c)`;
                  `metric_local atlas (c:(B->bool)#(B->real^3)) ((g:real->B->real^3^3) (--s))`;
                  `x:real^3`] LRG_FRAME) THEN
@@ -1166,7 +1166,7 @@ let P2BX_VEL_BOUND = prove
   ABBREV_TAC `c = chart_at (atlas:((B->bool)#(B->real^3))->bool) (q:B)` THEN
   SUBGOAL_THEN `metric_field (IMAGE (SND (c:(B->bool)#(B->real^3))) (FST c))
                   (metric_local atlas c ((g:real->B->real^3^3) (--tau)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+   [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_local atlas (c:(B->bool)#(B->real^3)) ((g:real->B->real^3^3) (--tau))
                   (SND c q) = g(--tau) q` ASSUME_TAC THENL
    [EXPAND_TAC "c" THEN MATCH_MP_TAC METRIC_LOCAL_AT THEN EXISTS_TAC `top:B topology` THEN
@@ -1283,7 +1283,7 @@ let P2BX_L925_CURVE = prove
   EXISTS_TAC `gamma:real->B` THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[--(Tf + &1),&0])
                            (g:real->B->real^3^3)) (&0) p Tf gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[p2a_adm] o check (fun th ->
     can (find_term (fun t -> is_const t && fst(dest_const t) = "p2a_adm")) (concl th))) THEN
   SUBGOAL_THEN `!s. &0 <= s /\ s <= Tf ==> (gamma:real->B) s IN topspace top`
@@ -1624,7 +1624,7 @@ let P2BX_L925_LEFT = prove
   USE_THEN "N2" (MP_TAC o SPEC `(gamma2:real->B) (s - h)`) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `(gamma1:real->B) (s - h) IN topspace top /\ (gamma2:real->B) (s - h) IN topspace top`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   ABBREV_TAC `X = mfd_dist (top,atlas) ((g:real->B->real^3^3) (--s)) (gamma1(s - h))
                     (gamma2(s - h))` THEN
   ABBREV_TAC `Y = mfd_dist (top,atlas) ((g:real->B->real^3^3) (--(s - h))) (gamma1(s - h))

@@ -329,7 +329,7 @@ let P2BPC_POINCARE_CONVEX = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `frechet_derivative (h:real^N->real^1) (at x) = (\v. lift(w x dot v))`
-  (fun th -> ASM_MESON_TAC[th; FRECHET_DERIVATIVE_WORKS]) THEN
+  (fun th -> ASM_SMT_TAC[th; FRECHET_DERIVATIVE_WORKS]) THEN
   MATCH_MP_TAC LINEAR_EQ_STDBASIS THEN
   ASM_SIMP_TAC[LINEAR_FRECHET_DERIVATIVE; LINEAR_LIFT_DOT] THEN
   X_GEN_TAC `i:num` THEN STRIP_TAC THEN
@@ -1272,18 +1272,18 @@ let P2BPC_SHELL_EXACT = prove
   SUBGOAL_THEN `!y:real^3. y IN AN ==> (h:real^3->real^1) y = h1(p2bpc_ann_n_inv y)`
   ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN EXPAND_TAC "h" THEN REWRITE_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^3. y IN AS ==> (h:real^3->real^1) y = h2(p2bpc_ann_s_inv y)`
   ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN EXPAND_TAC "h" THEN REWRITE_TAC[] THEN
     COND_CASES_TAC THEN REWRITE_TAC[] THEN
     SUBGOAL_THEN `(y:real^3) IN A /\ ~(norm y = --(y$3))` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ABBREV_TAC `z = p2bpc_ann_n_inv (y:real^3)` THEN
     SUBGOAL_THEN `p2bpc_ann_n z = (y:real^3)` ASSUME_TAC THENL
      [EXPAND_TAC "z" THEN MATCH_MP_TAC P2BPC_ANN_N_RIGHT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN `(z:real^3) IN O` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(z:real^3) IN O` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `~((z:real^3)$1 pow 2 + z$2 pow 2 = &0)` ASSUME_TAC THENL
      [REWRITE_TAC[REAL_SOS_EQ_0] THEN STRIP_TAC THEN
       UNDISCH_TAC `~(norm(y:real^3) = --(y$3))` THEN
@@ -1301,14 +1301,14 @@ let P2BPC_SHELL_EXACT = prove
         check (fun th -> concl th = `p2bpc_ann_n z = (y:real^3)`)) THEN
       ASM_SIMP_TAC[GSYM P2BPC_ANN_TAU; P2BPC_ANN_S_LEFT];
       ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y:real^3. y IN AN ==> ((h:real^3->real^1) has_derivative (\v. lift(w y dot v))) (at y)`
   ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^3) IN A /\ ~(norm y = y$3)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN THEN
     MAP_EVERY EXISTS_TAC [`(h1:real^3->real^1) o p2bpc_ann_n_inv`; `AN:real^3->bool`] THEN
     ASM_SIMP_TAC[o_THM] THEN
@@ -1322,7 +1322,7 @@ let P2BPC_SHELL_EXACT = prove
                    `frechet_derivative p2bpc_ann_n_inv (at y)`;
                    `\v. lift((wN:real^3->real^3)(p2bpc_ann_n_inv y) dot v)`; `y:real^3`]
                   DIFF_CHAIN_AT) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC P2BPC_HAS_DERIVATIVE_EQ_DERIV THEN
     REWRITE_TAC[FUN_EQ_THM; o_THM] THEN X_GEN_TAC `v:real^3` THEN
     EXPAND_TAC "wN" THEN ASM_SIMP_TAC[P2BPC_PULL_DOT; P2BPC_ANN_N_RIGHT; P2BPC_ANN_N_INV_DERIV];
@@ -1332,7 +1332,7 @@ let P2BPC_SHELL_EXACT = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^3) IN A /\ ~(norm y = --(y$3))` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN THEN
     MAP_EVERY EXISTS_TAC [`(h2:real^3->real^1) o p2bpc_ann_s_inv`; `AS:real^3->bool`] THEN
     ASM_SIMP_TAC[o_THM] THEN
@@ -1346,7 +1346,7 @@ let P2BPC_SHELL_EXACT = prove
                    `frechet_derivative p2bpc_ann_s_inv (at y)`;
                    `\v. lift((wS:real^3->real^3)(p2bpc_ann_s_inv y) dot v)`; `y:real^3`]
                   DIFF_CHAIN_AT) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC P2BPC_HAS_DERIVATIVE_EQ_DERIV THEN
     REWRITE_TAC[FUN_EQ_THM; o_THM] THEN X_GEN_TAC `v:real^3` THEN
     EXPAND_TAC "wS" THEN ASM_SIMP_TAC[P2BPC_PULL_DOT; P2BPC_ANN_S_RIGHT; P2BPC_ANN_S_INV_DERIV];
@@ -1356,14 +1356,14 @@ let P2BPC_SHELL_EXACT = prove
      [MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN EXISTS_TAC `(h1:real^3->real^1) o p2bpc_ann_n_inv` THEN
       ASM_SIMP_TAC[o_THM] THEN MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
       EXISTS_TAC `O:real^3->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
         MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
         EXISTS_TAC `{y:real^3 | ~(norm y = y$3)}` THEN
         REWRITE_TAC[P2BPC_ANN_N_INV_SMOOTH] THEN EXPAND_TAC "AN" THEN SET_TAC[]];
       MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN EXISTS_TAC `(h2:real^3->real^1) o p2bpc_ann_s_inv` THEN
       ASM_SIMP_TAC[o_THM] THEN MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN
       EXISTS_TAC `O:real^3->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[];
         MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
         EXISTS_TAC `{y:real^3 | ~(norm y = --(y$3))}` THEN
         REWRITE_TAC[P2BPC_ANN_S_INV_SMOOTH] THEN EXPAND_TAC "AS" THEN SET_TAC[]]];
@@ -1372,12 +1372,12 @@ let P2BPC_SHELL_EXACT = prove
    [MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^3) IN AN \/ y IN AS` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     STRIP_TAC THENL
      [EXISTS_TAC `AN:real^3->bool` THEN ASM_REWRITE_TAC[];
       EXISTS_TAC `AS:real^3->bool` THEN ASM_REWRITE_TAC[]];
     X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^3) IN AN \/ y IN AS` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     STRIP_TAC THEN ASM_SIMP_TAC[]]);;
 

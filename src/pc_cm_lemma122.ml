@@ -1250,7 +1250,7 @@ let CML_CORE = prove
         MATCH_MP_TAC CML_SM_ADD THEN ASM_SIMP_TAC[OPEN_UNIV; CML_SM_CMUL; CML_RHO_SMOOTH];
         MATCH_MP_TAC(MESON[NEGLIGIBLE_EMPTY] `(s:real^2->bool) = {} ==> negligible s`) THEN
         REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY; IN_UNIV] THEN
-        ASM_MESON_TAC[REAL_LT_IMP_NZ]];
+        ASM_SMT_TAC[REAL_LT_IMP_NZ]];
       ALL_TAC] THEN
     ASM_SIMP_TAC[ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE] THEN
     MATCH_MP_TAC CML_GB_INEQ THEN
@@ -1621,7 +1621,7 @@ let CML_S3_FUBINI = prove
     REWRITE_TAC[NEGLIGIBLE_INTERVAL; INTERVAL_NE_EMPTY_1; DROP_VEC] THEN
     CONV_TAC REAL_RAT_REDUCE_CONV THEN
     REWRITE_TAC[SUBSET; IN_INTERVAL_1; IN_ELIM_THM; DROP_VEC; NOT_IMP] THEN CONJ_TAC THENL
-     [X_GEN_TAC `x:real^1` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+     [X_GEN_TAC `x:real^1` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       REWRITE_TAC[INTERVAL_NE_EMPTY_1; DROP_VEC] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `(\z. lift((g:real^2->real) z)) absolutely_integrable_on (:real^2)` ASSUME_TAC THENL
@@ -1871,7 +1871,7 @@ let CML_CORE_GEN = prove
         MATCH_MP_TAC CML_SM_ADD THEN ASM_SIMP_TAC[OPEN_UNIV; CML_SM_CMUL];
         MATCH_MP_TAC(MESON[NEGLIGIBLE_EMPTY] `(s:real^2->bool) = {} ==> negligible s`) THEN
         REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY; IN_UNIV] THEN
-        ASM_MESON_TAC[REAL_LT_IMP_NZ]];
+        ASM_SMT_TAC[REAL_LT_IMP_NZ]];
       ALL_TAC] THEN
     ASM_SIMP_TAC[ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE] THEN
     MATCH_MP_TAC CML_GB_INEQ THEN
@@ -2458,7 +2458,7 @@ let CML_CHR_SMOOTH = prove
      [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN EXISTS_TAC `V:real^3->bool` THEN
     ASM_REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+     [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     MATCH_MP_TAC LRG_CHRISTOFFEL_SMOOTH THEN ASM_REWRITE_TAC[]]);;
 
 let CML_COV_SMOOTH = prove
@@ -2511,7 +2511,7 @@ let CML_MATVEC_SMOOTH = prove
    [REWRITE_TAC[FUN_EQ_THM; o_THM]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_COMPOSE_OPEN THEN EXISTS_TAC `V:real^3->bool` THEN
   ASM_REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MATCH_MP_TAC CML_GENTRY_SMOOTH THEN ASM_REWRITE_TAC[]);;
 
 let CML_QUAD_SMOOTH = prove
@@ -2678,7 +2678,7 @@ let CML_GPOS = prove
                                     (x dot (G y ** x) = &0 <=> x = vec 0)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `!v:real^3. ~(v = vec 0) ==> &0 < v dot ((G:real^3->real^3^3) y ** v)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ASM_CASES_TAC `x:real^3 = vec 0` THEN
   ASM_REWRITE_TAC[MATRIX_VECTOR_MUL_RZERO; DOT_RZERO; REAL_LE_REFL] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `x:real^3`) THEN ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC);;
@@ -3035,7 +3035,7 @@ let CML_BOCHNER = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POS] THEN MATCH_MP_TAC REAL_LE_ADD THEN
-    ASM_MESON_TAC[CML_GPOS];
+    ASM_SMT_TAC[CML_GPOS];
     ALL_TAC] THEN
   (* Kato *)
   REWRITE_TAC[cml_grad2] THEN MATCH_MP_TAC CML_KATO_ARITH THEN
@@ -3118,7 +3118,7 @@ let CML_HOPF_CR = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `!x u. x dot ((G:real^3->real^3^3)((w:real^2->real^3) z) ** u) =
                       u dot (G(w z) ** x)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
   REWRITE_TAC[MATRIX_VECTOR_MUL_RNEG; DOT_LNEG; DOT_RNEG] THEN
   FIRST_ASSUM(fun th -> MP_TAC(SPECL [`partial_derivative 1 (w:real^2->real^3) z`;
                                       `cml_cov G (w:real^2->real^3) (partial_derivative 1 w) 1 z`] th) THEN
@@ -3450,7 +3450,7 @@ let CML_FAM_SMOOTH = prove
                    `(U:A->bool,phi:A->real^3)`] GRGE_IMMERSION_CHART) THEN
     ASM_REWRITE_TAC[FST; SND] THEN STRIP_TAC THEN ASM_SIMP_TAC[] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
+     [ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
       X_GEN_TAC `x:real^(1,3)finite_sum` THEN STRIP_TAC THEN
       UNDISCH_TAC `sndcart(x:real^(1,3)finite_sum) IN C` THEN EXPAND_TAC "C" THEN
@@ -3475,7 +3475,7 @@ let CML_FAM_SMOOTH = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `sndcart(x0:real^(1,3)finite_sum) IN E` ASSUME_TAC THENL
    [UNDISCH_TAC `~(sndcart(x0:real^(1,3)finite_sum) IN C)` THEN EXPAND_TAC "C" THEN
-    REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `{x:real^(1,3)finite_sum | x IN D /\ sndcart x IN E}` THEN
   ASM_SIMP_TAC[IN_ELIM_THM] THEN
@@ -3627,7 +3627,7 @@ let CML_FAM_PD = prove
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[FST; SND] o GEN_REWRITE_RULE I [cml_famhyp]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_emb]) THEN
   SUBGOAL_THEN `smooth_immersion_into (atlas:((A->bool)#(A->real^3))->bool) (f:A->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_embedding]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_embedding]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p4_s2_smooth]) THEN
   ABBREV_TAC `C = {z:real^3 | ~(z = vec 0) /\ (v:real^3->A)(inv(norm z) % z) IN U}` THEN
   SUBGOAL_THEN `open(C:real^3->bool) /\ (y:real^3) IN C` STRIP_ASSUME_TAC THENL
@@ -3858,7 +3858,7 @@ let CML_FAM_Q = prove
   EXISTS_TAC `IMAGE (phi:A->real^3) U` THEN CONJ_TAC THENL
    [SUBGOAL_THEN `metric_field (IMAGE (SND(U:A->bool,phi:A->real^3)) (FST(U:A->bool,phi)))
                                (metric_local atlas (U,phi) (g:A->real^3^3))` MP_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
+     [ASM_SMT_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
     MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]]);;
 
 (* Away from the chart the family is constant in s.                         *)
@@ -4037,7 +4037,7 @@ let CML_FAM_PLANE = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN `metric_field (IMAGE (SND(U:A->bool,phi:A->real^3)) (FST(U:A->bool,phi)))
                                (metric_local atlas (U,phi) (g:A->real^3^3))` MP_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
+     [ASM_SMT_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(phi:A->real^3)((v:real^3->A)(stereo2_n_inv z)) IN IMAGE phi U` ASSUME_TAC THENL
    [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -4179,7 +4179,7 @@ let CML_FAM_HOMOG = prove
     SUBGOAL_THEN `(y:real^3) IN E /\ t % y IN E` STRIP_ASSUME_TAC THENL
      [SUBGOAL_THEN `(v:real^3->A)(inv(norm(t % y:real^3)) % (t % y)) = v(inv(norm y) % y)`
       ASSUME_TAC THENL [ASM_SIMP_TAC[CML_NRM_SCALE]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                    `f:A->real^K`; `G:real^K->real^K^K`; `d:real`; `v:real^3->A`; `U:A->bool`;
@@ -4225,7 +4225,7 @@ let CML_FAM_HOMOG = prove
    [FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_emb]) THEN
     SUBGOAL_THEN `metric_field (IMAGE (SND(U:A->bool,phi:A->real^3)) (FST(U:A->bool,phi)))
                                (metric_local atlas (U,phi) (g:A->real^3^3))` MP_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; REWRITE_TAC[FST; SND] THEN DISCH_TAC] THEN
+     [ASM_SMT_TAC[riemannian_metric]; REWRITE_TAC[FST; SND] THEN DISCH_TAC] THEN
     MP_TAC(ISPECL [`IMAGE (phi:A->real^3) U`; `metric_local atlas (U,phi) (g:A->real^3^3)`;
                    `(phi:A->real^3)((v:real^3->A)(inv(norm(y:real^3)) % y))`]
                   LRG_CHRISTOFFEL_LINEAR) THEN
@@ -4359,7 +4359,7 @@ let CML_FV_PLANE = prove
   SUBGOAL_THEN `(\y. lift((q:real^3->real) y)) measurable_on (:real^3)` ASSUME_TAC THENL
    [MATCH_MP_TAC CMT_CONT_NONZERO_MEASURABLE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPEC `q:real^3->real` CM_SHELL_INTEGRAL) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `(\x. lift((q:real^3->real)(inv(norm x) % x))) absolutely_integrable_on
                 ball(vec 0,&1)` ASSUME_TAC THENL
    [MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE THEN
@@ -4403,7 +4403,7 @@ let CML_FV_PLANE = prove
        [REWRITE_TAC[GSYM NORM_EQ_0; CML_P_NORM; REAL_INV_1; VECTOR_MUL_LID] THEN REAL_ARITH_TAC;
         ALL_TAC] THEN
       SUBGOAL_THEN `stereo2_n_inv z IN E` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       EXPAND_TAC "q" THEN REWRITE_TAC[REAL_MUL_RZERO] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                      `f:A->real^K`; `G:real^K->real^K^K`; `d:real`; `v:real^3->A`; `U:A->bool`;
@@ -4790,7 +4790,7 @@ let CML_EL_CHART = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN `metric_field (IMAGE (SND(U:A->bool,phi:A->real^3)) (FST(U:A->bool,phi)))
                                (metric_local atlas (U,phi) (g:A->real^3^3))` MP_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
+     [ASM_SMT_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
     ALL_TAC] THEN
   ABBREV_TAC `Gl = metric_local atlas (U:A->bool,phi:A->real^3) (g:A->real^3^3)` THEN
   ABBREV_TAC `w = cml_wc (U:A->bool,phi:A->real^3) (v:real^3->A) stereo2_n_inv` THEN
@@ -4829,7 +4829,7 @@ let CML_EL_CHART = prove
   SUBGOAL_THEN `?e. &0 < e /\ ball((w:real^2->real^3) z0,e) SUBSET IMAGE (phi:A->real^3) U`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `open(IMAGE (phi:A->real^3) U)` MP_TAC THENL
-     [ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]; ALL_TAC] THEN
     REWRITE_TAC[OPEN_CONTAINS_BALL] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -4858,7 +4858,7 @@ let CML_EL_CHART = prove
     DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC) THEN
     DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `?d3. &0 < d3 /\ ball(z0:real^2,d3) SUBSET Wc` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
     EXISTS_TAC `min d1 (min d2 d3)` THEN
     ASM_REWRITE_TAC[REAL_LT_MIN] THEN CONJ_TAC THENL
      [MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `ball(z0:real^2,d3)` THEN
@@ -5097,7 +5097,7 @@ let CML_EL_CHART = prove
 let CML_P4_SMOOTH_C1 = prove
  (`!top atlas (u:real^3->A).
      p4_s2_smooth (top,atlas) u ==> p4_s2_c1 (top,atlas:((A->bool)#(A->real^N))->bool) u`,
-  REWRITE_TAC[p4_s2_smooth; p4_s2_c1; smooth_map_on] THEN MESON_TAC[]);;
+  REWRITE_TAC[p4_s2_smooth; p4_s2_c1; smooth_map_on] THEN SMT_TAC[]);;
 
 let CML_XS_PROPS = prove
  (`smooth_map_on (:real^2) stereo2_s_inv /\
@@ -5192,7 +5192,7 @@ let CML_PULL_EMB = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_emb]) THEN
   SUBGOAL_THEN `smooth_immersion_into (atlas:((A->bool)#(A->real^3))->bool) (f:A->real^K)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[mfd_embedding]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[mfd_embedding]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on {z:real^3 | ~(z = vec 0)} (wan_rext ((f:A->real^K) o (v:real^3->A)))`
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
@@ -5564,7 +5564,7 @@ let CML_CR_GLOBAL = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN `metric_field (IMAGE (SND(U:A->bool,phi:A->real^3)) (FST(U:A->bool,phi)))
                                (metric_local atlas (U,phi) (g:A->real^3^3))` MP_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
+     [ASM_SMT_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
     ALL_TAC] THEN
   ABBREV_TAC `Wc = {z:real^2 | (v:real^3->A)(stereo2_n_inv z) IN U}` THEN
   ABBREV_TAC `w = cml_wc (U:A->bool,phi:A->real^3) (v:real^3->A) stereo2_n_inv` THEN
@@ -5790,7 +5790,7 @@ let CML_HS_TARGET = prove
                     matrix(frechet_derivative (f o chart_inv c) (at w)))`,
   REPEAT GEN_TAC THEN REWRITE_TAC[cml_hs; cm_emb] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_target]) THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 
 let CML_HS_PULL = prove
  (`!top atlas (g:A->real^3^3) (f:A->real^K) G d (v:real^3->A) X z i j.
@@ -6059,7 +6059,7 @@ let CML_RIC_ALG = prove
     ASM_REWRITE_TAC[DOT_LZERO] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < lam` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CML_GPOS; REAL_LT_LE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CML_GPOS; REAL_LT_LE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:real^3->bool`; `G:real^3->real^3^3`; `y:real^3`; `e:real^3`; `f:real^3`;
                  `lam:real`] CML_GNORMAL) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `n:real^3` STRIP_ASSUME_TAC) THEN
@@ -6069,10 +6069,10 @@ let CML_RIC_ALG = prove
     ASM_SIMP_TAC[SQRT_POW_2; REAL_LT_IMP_LE; REAL_MUL_LINV; REAL_LT_IMP_NZ];
     ALL_TAC] THEN
   SUBGOAL_THEN `!a b. a dot ((G:real^3->real^3^3) y ** b) = b dot (G y ** a)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
   SUBGOAL_THEN `f dot ((G:real^3->real^3^3) y ** e) = &0 /\ n dot (G y ** e) = &0 /\
                 n dot (G y ** f) = &0` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`(G:real^3->real^3^3) y`; `s % e:real^3`; `s % f:real^3`; `n:real^3`]
                 CML_GTRACE) THEN
   ANTS_TAC THENL
@@ -6179,7 +6179,7 @@ let CML_NORTH_CHART = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [SUBGOAL_THEN `metric_field (IMAGE (SND(U:A->bool,phi:A->real^3)) (FST(U:A->bool,phi)))
                                (metric_local atlas (U,phi) (g:A->real^3^3))` MP_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
+     [ASM_SMT_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
     REPEAT STRIP_TAC THEN REWRITE_TAC[cml_wc; SND] THEN MATCH_MP_TAC CML_PULL_CHART THEN
     EXISTS_TAC `top:A topology` THEN ASM_REWRITE_TAC[CML_XN_PROPS];
     REPEAT STRIP_TAC THEN MATCH_MP_TAC CML_EL_CHART THEN
@@ -6266,9 +6266,9 @@ let CML_BOCHNER_GLOBAL = prove
            partial_derivative i (cml_wc (U:A->bool,phi:A->real^3) v stereo2_n_inv) z0 dot
            (metric_local atlas (U,phi) Q (cml_wc (U,phi) v stereo2_n_inv z0) **
             partial_derivative j (cml_wc (U,phi) v stereo2_n_inv) z0)`
-  (LABEL_TAC "PQ") THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  (LABEL_TAC "PQ") THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `cml_wc (U:A->bool,phi:A->real^3) (v:real^3->A) stereo2_n_inv z0 IN IMAGE phi U`
-  ASSUME_TAC THENL [ASM_MESON_TAC[IN_ELIM_THM]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[IN_ELIM_THM]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `f:A->real^K`; `G:real^K->real^K^K`; `d:real`; `v:real^3->A`]
                 CML_CONFORMAL_N) THEN
@@ -6344,7 +6344,7 @@ let CML_PULL_ZERO_CONST = prove
     ASM_REWRITE_TAC[OPEN_UNIV; OPEN_NONZERO; SUBSET; FORALL_IN_IMAGE; IN_UNIV; IN_ELIM_THM] THEN
     CONJ_TAC THENL
      [REWRITE_TAC[GSYM NORM_EQ_0] THEN ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
-      ASM_MESON_TAC[cml_hs]];
+      ASM_SMT_TAC[cml_hs]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!z a. 1 <= a /\ a <= 2 ==> partial_derivative a (u:real^2->real^K) z = vec 0`
   ASSUME_TAC THENL
@@ -6384,7 +6384,7 @@ let CML_PULL_ZERO_CONST = prove
     MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
     ASM_SIMP_TAC[CML_FRECHET_BASIS2; ARITH; VECTOR_MUL_RZERO; VECTOR_ADD_LID];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let CML_LAM_ZERO_S = prove
  (`!top atlas (g:A->real^3^3) (f:A->real^K) G d (v:real^3->A).
@@ -6610,7 +6610,7 @@ let CML_GRAM_PROPS = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cml_hs]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_emb]) THEN
   SUBGOAL_THEN `smooth_immersion_into (atlas:((A->bool)#(A->real^3))->bool) (f:A->real^K)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[mfd_embedding]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[mfd_embedding]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `R:A->real^3^3`;
                  `f:A->real^K`; `Qa:real^K->real^K^K`; `v:real^3->A`; `y:real^3`] CM_S2_GRAM) THEN
   ASM_SIMP_TAC[CML_P4_SMOOTH_C1] THEN DISCH_THEN SUBST1_TAC THEN
@@ -6800,7 +6800,7 @@ let CML_TRDENSITY_PLANE = prove
   ASM_REWRITE_TAC[REAL_POW_EQ_0; REAL_ENTIRE; ARITH_EQ] THEN
   ASM_SIMP_TAC[REAL_LT_IMP_NZ] THEN
   SUBGOAL_THEN `&0 <= ir * lz` ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_MUL THEN ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN ASM_MESON_TAC[];
+   [MATCH_MP_TAC REAL_LE_MUL THEN ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_SIMP_TAC[POW_2_SQRT] THEN
   UNDISCH_TAC `cml_rho z * ir = &1` THEN UNDISCH_TAC `~(lz = &0)` THEN
@@ -6927,7 +6927,7 @@ let CML_GRAM_RAD_EQ = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cml_hs]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_emb]) THEN
   MATCH_MP_TAC CM_S2_GRAM THEN EXISTS_TAC `top:A topology` THEN
-  ASM_SIMP_TAC[CML_P4_SMOOTH_C1; P4_RADIAL_SPHERE] THEN ASM_MESON_TAC[mfd_embedding]);;
+  ASM_SIMP_TAC[CML_P4_SMOOTH_C1; P4_RADIAL_SPHERE] THEN ASM_SMT_TAC[mfd_embedding]);;
 
 let CML_DENS_RAD_CONT = prove
  (`!top atlas (g:A->real^3^3) (f:A->real^K) G d (v:real^3->A).
@@ -7101,13 +7101,13 @@ let CML_SCAL_RAD_CONT = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN `metric_field (IMAGE (SND(U:A->bool,phi:A->real^3)) (FST(U:A->bool,phi)))
                                (metric_local atlas (U,phi) (g:A->real^3^3))` MP_TAC THENL
-     [ASM_MESON_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
+     [ASM_SMT_TAC[riemannian_metric]; REWRITE_TAC[FST; SND]];
     ALL_TAC] THEN
   MATCH_MP_TAC CONTINUOUS_TRANSFORM_AT THEN
   EXISTS_TAC `(\y. lift(lscalar (metric_local atlas (U:A->bool,phi:A->real^3) (g:A->real^3^3)) y)) o
               (\x:real^3. (phi:A->real^3)((v:real^3->A)(inv(norm x) % x)))` THEN
   SUBGOAL_THEN `?e. &0 < e /\ ball(x0:real^3,e) SUBSET C` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
   EXISTS_TAC `e:real` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:real^3) IN C` MP_TAC THENL
@@ -7128,7 +7128,7 @@ let CML_SCAL_RAD_CONT = prove
     MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `IMAGE (phi:A->real^3) U` THEN
     ASM_SIMP_TAC[LRG_LSCALAR_SMOOTH] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]; ALL_TAC] THEN
     MATCH_MP_TAC FUN_IN_IMAGE THEN UNDISCH_TAC `(x0:real^3) IN C` THEN EXPAND_TAC "C" THEN
     SIMP_TAC[IN_ELIM_THM]]);;
 

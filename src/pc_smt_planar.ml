@@ -588,7 +588,7 @@ let SMT_TRIANG_DERIV_INJ = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (LABEL_TAC "ij") STRIP_ASSUME_TAC)) THEN
   (SUBGOAL_THEN `linear(f':real^2->real^2)` ASSUME_TAC THENL
-    [ASM_MESON_TAC[has_derivative]; ALL_TAC]) THEN
+    [ASM_SMT_TAC[has_derivative]; ALL_TAC]) THEN
   (SUBGOAL_THEN `!h:real^2. (f' h:real^2)$i = h$i` ASSUME_TAC THENL
     [MP_TAC(ISPECL [`f:real^2->real^2`; `f':real^2->real^2`; `x:real^2`]
        HAS_DERIVATIVE_COMPONENTWISE_AT) THEN
@@ -854,7 +854,7 @@ let SMT_END_SIGMA = prove
     ALL_TAC] THEN
   ABBREV_TAC `D = frechet_derivative ((Psi:real->real^2->real^2) s) (at p)` THEN
   SUBGOAL_THEN `linear(D:real^2->real^2)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!t. &0 <= t
         ==> ((Psi:real->real^2->real^2) s (p + t % basis 2))$2 =

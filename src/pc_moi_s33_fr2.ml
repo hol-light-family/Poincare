@@ -558,7 +558,7 @@ let MOI_S3F2_TRI_EDGES = prove
     ASM_REWRITE_TAC[GSYM SEGMENT_CONVEX_HULL] THEN DISCH_THEN SUBST1_TAC THEN
     UNDISCH_TAC `(S:real^N->bool) SUBSET {a,b,d}` THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[INSERT_SUBSET; IN_INSERT; NOT_IN_EMPTY; EMPTY_SUBSET] THEN
-    ASM_MESON_TAC[SEGMENT_SYM];
+    ASM_SMT_TAC[SEGMENT_SYM];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!p q:real^N. p IN {a,b,d} /\ q IN {a,b,d} /\ ~(p = q)
@@ -658,7 +658,7 @@ let MOI_S3F2_TRI_VP_EDGES = prove
                   MOI_S3F2_FULL_VERTS) THEN
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `moi_frn_vp t l (r:real^N->bool)` THEN REWRITE_TAC[moi_frn_vp] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   (* the edges of r *)
   MP_TAC(ISPECL [`barycentric_subdivision (t:(real^N->bool)->bool)`; `a:real^N`;
@@ -800,7 +800,7 @@ let MOI_S3F2_LOCAL_EDGE = prove
   ABBREV_TAC `tt = {r | r IN c /\ aff_dim r = &2 /\ (e:real^N->bool) SUBSET r}` THEN
   SUBGOAL_THEN `FINITE (tt:(real^N->bool)->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "tt" THEN MATCH_MP_TAC FINITE_RESTRICT THEN
-    ASM_MESON_TAC[simplicial_complex];
+    ASM_SMT_TAC[simplicial_complex];
     ALL_TAC] THEN
   SUBGOAL_THEN `~(CARD (tt:(real^N->bool)->bool) = 0)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[CARD_EQ_0] THEN DISCH_TAC THEN
@@ -996,7 +996,7 @@ let MOI_S3F2_FCX_DEGREE = prove
       ASM_REWRITE_TAC[IMAGE_CLAUSES; GSYM SEGMENT_CONVEX_HULL] THEN
       DISCH_THEN(MP_TAC o SYM) THEN REWRITE_TAC[SEGMENT_EQ_SING] THEN
       DISCH_THEN(CONJUNCTS_THEN ASSUME_TAC) THEN
-      SUBGOAL_THEN `(e:real^N->bool) = r` (fun th -> ASM_MESON_TAC[th]) THEN
+      SUBGOAL_THEN `(e:real^N->bool) = r` (fun th -> ASM_SMT_TAC[th]) THEN
       MATCH_MP_TAC MOI_S3F2_RELINT_EQ THEN
       MAP_EVERY EXISTS_TAC [`barycentric_subdivision (t:(real^N->bool)->bool)`; `v:real^N`] THEN
       SUBGOAL_THEN `moi_frn_vp t l (e:real^N->bool) /\ moi_frn_vp t l (r:real^N->bool)`
@@ -1074,7 +1074,7 @@ let MOI_S3F2_FCX_DEGREE = prove
           ALL_TAC] THEN
         REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN ASM_MESON_TAC[];
         MATCH_MP_TAC FINITE_RESTRICT THEN
-        ASM_MESON_TAC[MOI_BAR_SUBDIVISION_FINITE; simplicial_complex]];
+        ASM_SMT_TAC[MOI_BAR_SUBDIVISION_FINITE; simplicial_complex]];
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     (* f a triangle: one segment per vp edge of f *)
     MATCH_MP_TAC EQ_TRANS THEN
@@ -1131,7 +1131,7 @@ let MOI_S3F2_FCX_DEGREE = prove
           ALL_TAC] THEN
         REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN ASM_MESON_TAC[];
         MATCH_MP_TAC FINITE_RESTRICT THEN
-        ASM_MESON_TAC[MOI_BAR_SUBDIVISION_FINITE; simplicial_complex]];
+        ASM_SMT_TAC[MOI_BAR_SUBDIVISION_FINITE; simplicial_complex]];
       MATCH_MP_TAC MOI_S3F2_TRI_VP_EDGES THEN ASM_REWRITE_TAC[]]]);;
 
 let MOI_S3F2_BSD_DIM = prove
@@ -1214,7 +1214,7 @@ let MOI_S3F2_DFR_EDGE_STAR = prove
   MP_TAC THENL
    [REWRITE_TAC[HAS_SIZE] THEN CONJ_TAC THENL
      [MATCH_MP_TAC FINITE_RESTRICT THEN
-      ASM_MESON_TAC[MOI_BAR_SUBDIVISION_FINITE; simplicial_complex];
+      ASM_SMT_TAC[MOI_BAR_SUBDIVISION_FINITE; simplicial_complex];
       FIRST_X_ASSUM(MP_TAC o SPEC `e:real^N->bool` o check (fun th ->
         can (find_term (fun t -> is_const t && fst(dest_const t) = "moi_s28_locally_r2"))
           (concl th))) THEN
@@ -1245,12 +1245,12 @@ let MOI_S3F2_DFR_EDGE_STAR = prove
     EQ_TAC THENL
      [DISCH_THEN(X_CHOOSE_THEN `e':real^N->bool` (X_CHOOSE_THEN `r:real^N->bool`
         STRIP_ASSUME_TAC)) THENL
-       [ASM_MESON_TAC[];
-        ASM_MESON_TAC[INT_ARITH `~(&1:int = &2)`]];
+       [ASM_SMT_TAC[];
+        ASM_SMT_TAC[INT_ARITH `~(&1:int = &2)`]];
       STRIP_TAC THENL
        [MAP_EVERY EXISTS_TAC [`e:real^N->bool`; `r1:real^N->bool`];
         MAP_EVERY EXISTS_TAC [`e:real^N->bool`; `r2:real^N->bool`]] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `segment[simplex_barycentre e,simplex_barycentre r1] IN moi_s3f2_fcx t l /\
@@ -1300,7 +1300,7 @@ let MOI_S3F2_DFR_EDGE_STAR = prove
       MP_TAC THENL
        [REWRITE_TAC[IN_ELIM_THM] THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN
-      STRIP_TAC THEN ASM_MESON_TAC[];
+      STRIP_TAC THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `aff_dim(s:real^N->bool) = &0` MP_TAC THENL
      [MP_TAC(ISPEC `s:real^N->bool` AFF_DIM_GE) THEN

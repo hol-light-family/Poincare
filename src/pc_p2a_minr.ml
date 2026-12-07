@@ -272,7 +272,7 @@ let P2A_GLUE_CONT = prove
     SUBGOAL_THEN `(gamma':real->A) b' IN O /\ (gamma:real->A) b' IN O`
     STRIP_ASSUME_TAC THENL
      [SUBGOAL_THEN `(gg:real->A) b' = gamma' b' /\ (gg:real->A) b' = gamma b'`
-        (fun th -> ASM_MESON_TAC[th]) THEN
+        (fun th -> ASM_SMT_TAC[th]) THEN
       CONJ_TAC THENL [USE_THEN "E1" MATCH_MP_TAC; USE_THEN "E2" MATCH_MP_TAC] THEN
       REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -333,7 +333,7 @@ let P2A_GLUE_PC1 = prove
   ASM_CASES_TAC `s0 < b'` THENL
    [SUBGOAL_THEN `(gamma':real->A) s0 IN FST(c:(A->bool)#(A->real^N))`
     ASSUME_TAC THENL
-     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_MESON_TAC[th]) THEN
+     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_SMT_TAC[th]) THEN
       USE_THEN "E1" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     USE_THEN "G'" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN
@@ -360,7 +360,7 @@ let P2A_GLUE_PC1 = prove
     SUBGOAL_THEN `(gamma':real->A) b' IN FST(c:(A->bool)#(A->real^N)) /\
                   (gamma:real->A) b' IN FST c` STRIP_ASSUME_TAC THENL
      [SUBGOAL_THEN `(gg:real->A) b' = gamma' b' /\ (gg:real->A) b' = gamma b'`
-        (fun th -> ASM_MESON_TAC[th]) THEN
+        (fun th -> ASM_SMT_TAC[th]) THEN
       CONJ_TAC THENL [USE_THEN "E1" MATCH_MP_TAC; USE_THEN "E2" MATCH_MP_TAC] THEN
       REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -390,7 +390,7 @@ let P2A_GLUE_PC1 = prove
   SUBGOAL_THEN `b' < s0` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) s0 IN FST(c:(A->bool)#(A->real^N))`
   ASSUME_TAC THENL
-   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_MESON_TAC[th]) THEN
+   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_SMT_TAC[th]) THEN
     USE_THEN "E2" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   USE_THEN "G" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN

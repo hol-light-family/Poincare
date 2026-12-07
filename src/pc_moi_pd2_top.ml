@@ -519,7 +519,7 @@ let MOI_PDT_NO_FOLD_CORE = prove
    [UNDISCH_TAC `&0 < s` THEN REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN
    `(C:real^2->real^2)(--(s % basis 2)) = --(s % C(basis 2))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[LINEAR_CMUL; LINEAR_NEG]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[LINEAR_CMUL; LINEAR_NEG]; ALL_TAC] THEN
   USE_THEN "est" (MP_TAC o SPEC `--(s % basis 2):real^2`) THEN
   REWRITE_TAC[VECTOR_SUB_RZERO; NORM_NEG; NORM_MUL; ASSUME `abs s = s`;
               ASSUME `norm(basis 2:real^2) = &1`; REAL_MUL_RID;
@@ -675,7 +675,7 @@ let MOI_PDT_FOLD_POINT = prove
     linear(frechet_derivative (Gm:real^2->real^2) (at (vec 0)))`
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THEN MATCH_MP_TAC MOI_PDT_HAS_DERIVATIVE_IMP_LINEAR THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `det(matrix((g':real^2->real^2->real^2)((Gp:real^2->real^2)(vec 0)) o

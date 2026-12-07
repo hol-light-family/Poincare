@@ -156,7 +156,7 @@ let MOI_SVX_GLUE = prove
      [MATCH_MP_TAC OPEN_IN_INTER_OPEN THEN ASM_SIMP_TAC[MOI_SVX_CELL_OPEN];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_IMP_SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_IMP_SUBSET]; ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o MATCH_MP MOI_SLK_HMAP) THEN
     DISCH_THEN(X_CHOOSE_TAC `g:real^3->real^N` o CONJUNCT1) THEN
     EXISTS_TAC `g:real^3->real^N` THEN
@@ -173,9 +173,9 @@ let MOI_SVX_GLUE = prove
      [USE_THEN "ch" (MP_TAC o SPECL [`V:real^N->bool`; `psi:real^N->real^3`]) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
       SUBGOAL_THEN `V SUBSET X DIFF (P:real^N->bool)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[OPEN_IN_IMP_SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[OPEN_IN_IMP_SUBSET]; ALL_TAC] THEN
       REPEAT CONJ_TAC THENL
-       [ASM_MESON_TAC[OPEN_IN_TRANS];
+       [ASM_SMT_TAC[OPEN_IN_TRANS];
         ASM_REWRITE_TAC[];
         UNDISCH_TAC
          `homeomorphic_map
@@ -208,15 +208,15 @@ let MOI_SVX_GLUE = prove
      [MAP_EVERY EXISTS_TAC
        [`(U:real^N->real^N->bool) x INTER moi_svx_cell P x`;
         `(phi:real^N->real^N->real^3) x`] THEN
-      CONJ_TAC THENL [DISJ2_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-      REWRITE_TAC[IN_INTER; MOI_SVX_CELL_SELF] THEN ASM_MESON_TAC[];
+      CONJ_TAC THENL [DISJ2_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+      REWRITE_TAC[IN_INTER; MOI_SVX_CELL_SELF] THEN ASM_SMT_TAC[];
       USE_THEN "cov" (MP_TAC o SPEC `x:real^N`) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[IN_DIFF]; MESON_TAC[]]];
     (* transitions *)
     MAP_EVERY X_GEN_TAC [`V1:real^N->bool`; `psi1:real^N->real^3`;
                          `V2:real^N->bool`; `psi2:real^N->real^3`] THEN
     DISCH_THEN(CONJUNCTS_THEN2 STRIP_ASSUME_TAC STRIP_ASSUME_TAC) THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       FIRST_X_ASSUM SUBST_ALL_TAC THEN FIRST_X_ASSUM SUBST_ALL_TAC THEN
       USE_THEN "pt" (MP_TAC o SPEC `p:real^N`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -403,13 +403,13 @@ let MOI_SVX_REGMAP_DIST = prove
   SUBGOAL_THEN `(tet1 INTER tet2:real^N->bool) face_of tet1 /\
                 (tet1 INTER tet2) face_of tet2`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[lf_simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `?V1:real^N->bool. ~affine_dependent V1 /\ tet1 = convex hull V1`
   (CHOOSE_THEN (CONJUNCTS_THEN2 ASSUME_TAC SUBST_ALL_TAC)) THENL
-   [ASM_MESON_TAC[lf_simplicial_complex; simplex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex; simplex]; ALL_TAC] THEN
   SUBGOAL_THEN `?V2:real^N->bool. ~affine_dependent V2 /\ tet2 = convex hull V2`
   (CHOOSE_THEN (CONJUNCTS_THEN2 ASSUME_TAC SUBST_ALL_TAC)) THENL
-   [ASM_MESON_TAC[lf_simplicial_complex; simplex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex; simplex]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V1:real^N->bool`;
                  `convex hull V1 INTER convex hull V2:real^N->bool`]
     FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT) THEN
@@ -437,8 +437,8 @@ let MOI_SVX_REGMAP_DIST = prove
   MATCH_MP_TAC MOI_SVX_AFFINE_DIST_HULL THEN
   EXISTS_TAC `C1:real^N->bool` THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[moi_smo_regmap];
-    ASM_MESON_TAC[moi_smo_regmap];
+   [ASM_SMT_TAC[moi_smo_regmap];
+    ASM_SMT_TAC[moi_smo_regmap];
     ASM_MESON_TAC[FINITE_SUBSET; AFFINE_INDEPENDENT_IMP_FINITE];
     MAP_EVERY X_GEN_TAC [`p:real^N`; `q:real^N`] THEN STRIP_TAC THEN
     ASM_CASES_TAC `p:real^N = q` THEN ASM_REWRITE_TAC[DIST_REFL] THEN
@@ -450,7 +450,7 @@ let MOI_SVX_REGMAP_DIST = prove
      [ASM_SIMP_TAC[EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
       ASM SET_TAC[];
       ALL_TAC] THEN
-    ASM_MESON_TAC[moi_smo_regmap];
+    ASM_SMT_TAC[moi_smo_regmap];
     ASM_MESON_TAC[IN_INTER];
     ASM_MESON_TAC[IN_INTER]]);;
 
@@ -618,7 +618,7 @@ let MOI_SVX_RHO_POS = prove
   MATCH_MP_TAC MOI_SVX_REGMAP_INJ_TET THEN
   MAP_EVERY EXISTS_TAC [`c:(real^N->bool)->bool`; `tet:real^N->bool`;
                         `A:real^N->real^3`] THEN
-  ASM_MESON_TAC[combinatorial_manifold]);;
+  ASM_SMT_TAC[combinatorial_manifold]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Continuity of the regular distance on the open star; openness of the     *)
@@ -652,7 +652,7 @@ let MOI_SVX_RHO_CONT = prove
       ASM SET_TAC[];
       MATCH_MP_TAC CONTINUOUS_ON_LIFT_NORM_COMPOSE THEN
       MATCH_MP_TAC MOI_SBA_AFFINE_CONTINUOUS_ON THEN
-      ASM_MESON_TAC[moi_smo_regmap]];
+      ASM_SMT_TAC[moi_smo_regmap]];
     REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN
     X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `v:real^N`; `x:real^N`]
@@ -767,7 +767,7 @@ let MOI_SVX_RAY_PROPS = prove
    [ASM_SIMP_TAC[CONVEX_HULL_FINITE; IN_ELIM_THM] THEN
     EXISTS_TAC `\p:real^N. inv t * u p` THEN BETA_TAC THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[REAL_LE_MUL; REAL_LE_INV_EQ; REAL_LT_IMP_LE];
+     [ASM_SMT_TAC[REAL_LE_MUL; REAL_LE_INV_EQ; REAL_LT_IMP_LE];
       ASM_REWRITE_TAC[SUM_LMUL] THEN
       ASM_SIMP_TAC[REAL_MUL_LINV; REAL_LT_IMP_NZ];
       EXPAND_TAC "l" THEN REWRITE_TAC[GSYM VECTOR_MUL_ASSOC; VSUM_LMUL]];
@@ -797,7 +797,7 @@ let MOI_SVX_RAY_PROPS = prove
     EXISTS_TAC `\p:real^N. if p = v then &1 - r else r * inv t * u p` THEN
     ASM_SIMP_TAC[SUM_CLAUSES; VSUM_CLAUSES; FORALL_IN_INSERT] THEN
     SUBGOAL_THEN `!p:real^N. p IN C ==> ~(p = v)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [ASM_REAL_ARITH_TAC;
       X_GEN_TAC `p:real^N` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
@@ -853,7 +853,7 @@ let MOI_SVX_RHO_RAY = prove
   SUBGOAL_THEN `(A:real^N->real^3) x = s % A l` ASSUME_TAC THENL
    [UNDISCH_TAC `v + s % (l - v):real^N = x` THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
-    MATCH_MP_TAC MOI_SBA_AFFINE_HOMOG THEN ASM_MESON_TAC[moi_smo_regmap];
+    MATCH_MP_TAC MOI_SBA_AFFINE_HOMOG THEN ASM_SMT_TAC[moi_smo_regmap];
     ALL_TAC] THEN
   SUBGOAL_THEN `moi_smo_rho c v (x:real^N) = norm((A:real^N->real^3) x) /\
                 moi_smo_rho c v (l:real^N) = norm(A l)`
@@ -867,7 +867,7 @@ let MOI_SVX_RHO_RAY = prove
   MATCH_MP_TAC MOI_SVX_REGMAP_INJ_TET THEN
   MAP_EVERY EXISTS_TAC [`c:(real^N->bool)->bool`; `tet:real^N->bool`;
                         `A:real^N->real^3`] THEN
-  ASM_MESON_TAC[combinatorial_manifold]);;
+  ASM_SMT_TAC[combinatorial_manifold]);;
 
 (* ========================================================================= *)
 (* Edge charts at v.  Every point of the punctured open star of v lies in   *)
@@ -911,7 +911,7 @@ let MOI_SVX_EDGE_AT = prove
     EXISTS_TAC `{v:real^N,w}` THEN ASM SET_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `segment[v:real^N,w]` THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[lf_simplicial_complex];
+   [ASM_SMT_TAC[lf_simplicial_complex];
     ASM_REWRITE_TAC[AFF_DIM_SEGMENT];
     REWRITE_TAC[EXTREME_POINT_OF_SEGMENT];
     REWRITE_TAC[moi_smo_open_star; IN_UNIONS; IN_ELIM_THM] THEN
@@ -1047,9 +1047,9 @@ let MOI_SVX_EDGE_NORM = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN ASM_SIMP_TAC[MOI_SMO_TWIST_NORM]; ALL_TAC] THEN
   SUBGOAL_THEN `(a:real^N) IN tet /\ (b:real^N) IN tet` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[ENDS_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ENDS_IN_SEGMENT; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `v:real^N = a \/ v = b` MP_TAC THENL
-   [ASM_MESON_TAC[EXTREME_POINT_OF_SEGMENT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[EXTREME_POINT_OF_SEGMENT]; ALL_TAC] THEN
   DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THENL
    [MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `a:real^N`; `x:real^N`;
                    `tet:real^N->bool`; `A:real^N->real^3`] MOI_SVX_RHO_EQ) THEN
@@ -1069,11 +1069,11 @@ let MOI_SVX_EDGE_NORM = prove
       SUBST1_TAC THENL [VECTOR_ARITH_TAC; ALL_TAC] THEN
       MATCH_MP_TAC IN_CONVEX_SET THEN ASM_REWRITE_TAC[] THEN
       CONJ_TAC THENL
-       [ASM_MESON_TAC[MOI_SBA_LF_CONVEX]; ASM_REAL_ARITH_TAC];
+       [ASM_SMT_TAC[MOI_SBA_LF_CONVEX]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`A:real^N->real^3`; `b:real^N`; `x:real^N`; `t0:real`]
       MOI_SVX_AFFINE_SEG) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[moi_smo_regmap]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[moi_smo_regmap]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     SUBGOAL_THEN
      `norm((A:real^N->real^3) (b + t0 % (x - b))) =
@@ -1394,7 +1394,7 @@ let MOI_SVX_CONE_DET = prove
   ABBREV_TAC `DG = frechet_derivative (G:real^2->real^3) (at p0)` THEN
   SUBGOAL_THEN `((\y:real^3. lift(norm y)) has_derivative Nn) (at y0)`
   ASSUME_TAC THENL
-   [EXPAND_TAC "Nn" THEN ASM_MESON_TAC[SMOOTH_MAP_ON_HAS_DERIVATIVE]; ALL_TAC] THEN
+   [EXPAND_TAC "Nn" THEN ASM_SMT_TAC[SMOOTH_MAP_ON_HAS_DERIVATIVE]; ALL_TAC] THEN
   SUBGOAL_THEN `(moi_smo_gnom has_derivative Dg) (at ((R:real^3->real^3) y0))`
   ASSUME_TAC THENL
    [EXPAND_TAC "Dg" THEN
@@ -1408,7 +1408,7 @@ let MOI_SVX_CONE_DET = prove
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_ELIM_THM; real_gt]];
     ALL_TAC] THEN
   SUBGOAL_THEN `((G:real^2->real^3) has_derivative DG) (at p0)` ASSUME_TAC THENL
-   [EXPAND_TAC "DG" THEN ASM_MESON_TAC[SMOOTH_MAP_ON_HAS_DERIVATIVE]; ALL_TAC] THEN
+   [EXPAND_TAC "DG" THEN ASM_SMT_TAC[SMOOTH_MAP_ON_HAS_DERIVATIVE]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\y:real^3. (G:real^2->real^3)(moi_smo_gnom(R y))) has_derivative
      (\h. (DG:real^2->real^3)((Dg:real^3->real^2)(R h)))) (at y0)`
@@ -1437,7 +1437,7 @@ let MOI_SVX_CONE_DET = prove
     ASM_REWRITE_TAC[o_DEF; LIFT_DROP; ETA_AX];
     ALL_TAC] THEN
   SUBGOAL_THEN `linear (L:real^3->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP FRECHET_DERIVATIVE_AT) THEN
   REWRITE_TAC[GSYM HOMOGENEOUS_LINEAR_EQUATIONS_DET] THEN
   ASM_SIMP_TAC[MATRIX_WORKS] THEN
@@ -1471,12 +1471,12 @@ let MOI_SVX_CONE_DET = prove
   ASSUME_TAC THENL
    [UNDISCH_TAC `(L:real^3->real^3) h = vec 0` THEN EXPAND_TAC "L" THEN
     ASM_REWRITE_TAC[VECTOR_MUL_LZERO; VECTOR_ADD_RID; VECTOR_MUL_EQ_0] THEN
-    REWRITE_TAC[NORM_EQ_0] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[NORM_EQ_0] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(Dg:real^3->real^2)((R:real^3->real^3) h) = vec 0` ASSUME_TAC THENL
    [UNDISCH_TAC `(DG:real^2->real^3)((Dg:real^3->real^2)
                                      ((R:real^3->real^3) h)) = vec 0` THEN
-    EXPAND_TAC "DG" THEN ASM_MESON_TAC[];
+    EXPAND_TAC "DG" THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`(R:real^3->real^3) y0`; `(R:real^3->real^3) h`]
     MOI_SVX_GNOM_KERNEL) THEN
@@ -1569,7 +1569,7 @@ let MOI_SVX_LOCAL = prove
   SUBGOAL_THEN `~((kappa:real^N->real^3) x0 = vec 0)` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_SLK_NONZERO THEN
     MAP_EVERY EXISTS_TAC [`K:real^N->bool`; `v:real^N`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`(kappa:real^N->real^3) x0`;
                  `norm((kappa:real^N->real^3) x0) % basis 3:real^3`]
@@ -1579,7 +1579,7 @@ let MOI_SVX_LOCAL = prove
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `R:real^3->real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `linear (R:real^3->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!l. l IN UNIONS(simplicial_link c v) ==> norm((d:real^N->real^3) l) = &1`
   ASSUME_TAC THENL
@@ -1741,7 +1741,7 @@ let MOI_SVX_G0 = prove
   DISCH_THEN(X_CHOOSE_THEN `R:real^3->real^3` (X_CHOOSE_THEN `G:real^2->real^3`
     (X_CHOOSE_THEN `P:real^2->bool` STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `linear (R:real^3->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
   ABBREV_TAC `t = IMAGE (kappa:real^N->real^3) (moi_smo_vertex_dom c v INTER K) INTER
                   {y | &0 < ((R:real^3->real^3) y)$3}` THEN
   SUBGOAL_THEN `open (t:real^3->bool)` ASSUME_TAC THENL
@@ -1882,8 +1882,8 @@ let MOI_SVX_CHART_CONT = prove
     EXISTS_TAC `(G0:real^3->real^3) o (kappa:real^N->real^3)` THEN
     CONJ_TAC THENL [ASM_SIMP_TAC[o_THM]; ALL_TAC] THEN
     MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; INTER_SUBSET];
-      ASM_MESON_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON]];
+     [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; INTER_SUBSET];
+      ASM_SMT_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON]];
     ALL_TAC] THEN
   REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
   DISCH_THEN(MP_TAC o SPEC `x:real^N`) THEN ASM_REWRITE_TAC[IN_INTER] THEN
@@ -1973,7 +1973,7 @@ let MOI_SVX_CHART_INJ = prove
                   VECTOR_MUL_LCANCEL] THEN
       SUBGOAL_THEN `~(moi_smo_rho c v (y:real^N) = &0)`
         (fun th -> REWRITE_TAC[th]) THEN
-      ASM_MESON_TAC[REAL_LT_IMP_NZ];
+      ASM_SMT_TAC[REAL_LT_IMP_NZ];
       UNDISCH_TAC `homeomorphism (UNIONS(simplicial_link c (v:real^N)),
                                   sphere(vec 0:real^3,&1))
                                  ((d:real^N->real^3),(d':real^3->real^N))` THEN
@@ -1983,9 +1983,9 @@ let MOI_SVX_CHART_INJ = prove
   SUBGOAL_THEN `s:real = s'` ASSUME_TAC THENL
    [UNDISCH_TAC `moi_smo_rho c v (x:real^N) = moi_smo_rho c v y` THEN
     ASM_REWRITE_TAC[REAL_EQ_MUL_RCANCEL] THEN
-    ASM_MESON_TAC[REAL_LT_IMP_NZ];
+    ASM_SMT_TAC[REAL_LT_IMP_NZ];
     ALL_TAC] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let MOI_SVX_CHART_HOMEO = prove
  (`!u c (v:real^N) (d:real^N->real^3) d'.
@@ -2080,7 +2080,7 @@ let MOI_SVX_H = prove
   DISCH_THEN(X_CHOOSE_THEN `R:real^3->real^3` (X_CHOOSE_THEN `G:real^2->real^3`
     (X_CHOOSE_THEN `P:real^2->bool` STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `linear (R:real^3->real^3)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
   ABBREV_TAC `S = IMAGE (kappa:real^N->real^3) (moi_smo_vertex_dom c v INTER K) INTER
                   {y | &0 < ((R:real^3->real^3) y)$3}` THEN
   SUBGOAL_THEN `open (S:real^3->bool)` ASSUME_TAC THENL
@@ -2113,7 +2113,7 @@ let MOI_SVX_H = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`R:real^3->real^3`; `G:real^2->real^3`; `P:real^2->bool`;
                  `(kappa:real^N->real^3) x0`] MOI_SVX_CONE_DET) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN
   MP_TAC(ISPECL [`\y:real^3. norm y % (G:real^2->real^3)(moi_smo_gnom(R y))`;
                  `S:real^3->bool`; `(kappa:real^N->real^3) x0`]
     SMOOTH_INVERSE_FUNCTION_THEOREM) THEN
@@ -2135,14 +2135,14 @@ let MOI_SVX_H = prove
     ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(kappa:real^N->real^3) x IN S` MP_TAC THENL
-     [ASM SET_TAC[]; ASM_MESON_TAC[]];
+     [ASM SET_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [USE_THEN "openimg" MATCH_MP_TAC THEN MATCH_MP_TAC OPEN_IN_TRANS THEN
     EXISTS_TAC `moi_smo_vertex_dom c (v:real^N) INTER K` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CONTINUOUS_OPEN_IN_PREIMAGE THEN
     ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; INTER_SUBSET];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; INTER_SUBSET];
     MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_ELIM_THM; IN_INTER];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN EXISTS_TAC `Finv:real^3->real^3` THEN
@@ -2151,7 +2151,7 @@ let MOI_SVX_H = prove
     EXISTS_TAC `moi_smo_vertex_dom c (v:real^N) INTER K` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CONTINUOUS_OPEN_IN_PREIMAGE THEN
     ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; INTER_SUBSET];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; INTER_SUBSET];
     REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM] THEN X_GEN_TAC `x:real^N` THEN
     STRIP_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `(cinv:real^3->real^N)(moi_smo_vertex_chart c v d x) = x`

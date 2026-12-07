@@ -187,7 +187,7 @@ let GEOL_FRECHET_ALONG = prove
           (\i. drop(lift(((v:real^1->real^N) r)$i)) %
                frechet_derivative (h:real^N->real^M) (at (y r)) (basis i))` THEN
   SUBGOAL_THEN `(y:real^1->real^N) continuous at t` MP_TAC THENL
-   [ASM_MESON_TAC[DIFFERENTIABLE_IMP_CONTINUOUS_AT; differentiable;
+   [ASM_SMT_TAC[DIFFERENTIABLE_IMP_CONTINUOUS_AT; differentiable;
                   has_vector_derivative]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o SPEC `(y:real^1->real^N) t` o
     GEN_REWRITE_RULE I [OPEN_CONTAINS_BALL]) THEN
@@ -313,7 +313,7 @@ let GEOL_CHART_TRANS_FACTS = prove
   SUBST1_TAC(GSYM(ISPEC `c:(A->bool)#(A->real^N)` PAIR)) THEN
   SUBST1_TAC(GSYM(ISPEC `c':(A->bool)#(A->real^N)` PAIR)) THEN
   PURE_REWRITE_TAC[FST; SND] THEN STRIP_TAC THEN
-  ASM_MESON_TAC[CHART_OVERLAP_IMAGE_OPEN; CHART_TRANS_SMOOTH; CHART_TRANS_DIFFEO;
+  ASM_SMT_TAC[CHART_OVERLAP_IMAGE_OPEN; CHART_TRANS_SMOOTH; CHART_TRANS_DIFFEO;
                 CHART_TRANS_AT; CHART_TRANS_HAS_DERIVATIVE]);;
 
 (* Times at which a continuous curve lies in an open set form an open set. *)
@@ -365,7 +365,7 @@ let GEOL_CHART_CHANGE_VEL = prove
                  `t:real`] GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_TRANSFORM_AT THEN
@@ -377,7 +377,7 @@ let GEOL_CHART_CHANGE_VEL = prove
       `!x:A. x IN FST (c:(A->bool)#(A->real^N))
              ==> chart_trans c c' (SND c x) = SND (c':(A->bool)#(A->real^N)) x`)
       (concl th))) THEN
-    SUBGOAL_THEN `abs(drop s - t) < d` (fun th -> ASM_MESON_TAC[th; IN_INTER]) THEN
+    SUBGOAL_THEN `abs(drop s - t) < d` (fun th -> ASM_SMT_TAC[th; IN_INTER]) THEN
     UNDISCH_TAC `dist(s:real^1,lift t) < d` THEN
     REWRITE_TAC[DIST_REAL; GSYM drop; LIFT_DROP];
     ALL_TAC] THEN
@@ -540,7 +540,7 @@ let MFD_GEODESIC_CHART_TRANS = prove
 let GEOL_IN_PCROSS = prove
  (`!(s:real^M->bool) (t:real^N->bool) z.
         z IN s PCROSS t <=> fstcart z IN s /\ sndcart z IN t`,
-  MESON_TAC[PASTECART_FST_SND; PASTECART_IN_PCROSS]);;
+  SMT_TAC[PASTECART_FST_SND; PASTECART_IN_PCROSS]);;
 
 (* A solution Z of z' = geo_spray G z with first component in the chart     *)
 (* image gives, through the chart, a geodesic whose chart velocity is the   *)
@@ -843,7 +843,7 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   RULE_ASSUM_TAC(REWRITE_RULE[mfd_geodesic]) THEN
   SUBGOAL_THEN `(gamma1:real->A) t1 IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[continuous_map; TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY]; ALL_TAC] THEN
+   [ASM_SMT_TAC[continuous_map; TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY]; ALL_TAC] THEN
   ABBREV_TAC `c = chart_at (atlas:((A->bool)#(A->real^N))->bool) ((gamma1:real->A) t1)` THEN
   SUBGOAL_THEN `(c:(A->bool)#(A->real^N)) IN atlas /\ (gamma1:real->A) t1 IN FST c`
   STRIP_ASSUME_TAC THENL
@@ -873,12 +873,12 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
    [SUBGOAL_THEN
      `mfd_vel atlas (gamma1:real->A) t1 = (v1:real->real^N) t1 /\
       mfd_vel atlas (gamma2:real->A) t1 = (v2:real->real^N) t1`
-     (fun th -> ASM_MESON_TAC[th]) THEN
+     (fun th -> ASM_SMT_TAC[th]) THEN
     REWRITE_TAC[mfd_vel] THEN
     SUBGOAL_THEN `chart_at (atlas:((A->bool)#(A->real^N))->bool) ((gamma2:real->A) t1) = c`
     SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]] THEN
-    CONJ_TAC THEN MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_MESON_TAC[];
+     [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]] THEN
+    CONJ_TAC THEN MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* a common time neighbourhood inside the chart *)
   MP_TAC(ISPECL [`top:A topology`; `gamma1:real->A`; `J1:real->bool`;
@@ -886,7 +886,7 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma2:real->A`; `J2:real->bool`;
                  `FST(c:(A->bool)#(A->real^N))`; `t1:real`] GEOL_CURVE_NEAR) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `min d1 d2` THEN ASM_REWRITE_TAC[REAL_LT_MIN] THEN
   SUBGOAL_THEN
@@ -894,7 +894,7 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
         ==> t IN J1 /\ t IN J2 /\ (gamma1:real->A) t IN FST c /\
             (gamma2:real->A) t IN FST (c:(A->bool)#(A->real^N))`
   ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_LT_MIN] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[REAL_LT_MIN] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   (* ODE uniqueness for the chart states *)
   ABBREV_TAC `U = IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c) PCROSS (:real^N)` THEN
   ABBREV_TAC `X = geo_spray (metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N))` THEN
@@ -907,7 +907,7 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
       MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)`;
                      `metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N)`]
         GEOL_SPRAY_SMOOTH) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[riemannian_metric]; SIMP_TAC[smooth_map_on]]];
+      ANTS_TAC THENL [ASM_SMT_TAC[riemannian_metric]; SIMP_TAC[smooth_map_on]]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!(gamma:real->A) (v:real->real^N) J.
@@ -938,7 +938,7 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
        [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       SUBGOAL_THEN `drop s IN J /\ (gamma:real->A) (drop s) IN FST (c:(A->bool)#(A->real^N))`
       STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       CONJ_TAC THENL
        [EXPAND_TAC "U" THEN REWRITE_TAC[PASTECART_IN_PCROSS; IN_UNIV] THEN
         MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
@@ -965,7 +965,7 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
                ==> pastecart (SND c (gamma(drop t))) (v(drop t)) =
                    ode_vf_flow X U (t - lift t1)
                      (pastecart (SND c (gamma t1)) (v t1))`)) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `lift t`) THEN ASM_REWRITE_TAC[LIFT_DROP] THEN
   DISCH_TAC THEN
   MP_TAC(SPECL [`gamma2:real->A`; `v2:real->real^N`; `J2:real->bool`]
@@ -981,7 +981,7 @@ let GEOL_GEODESIC_LOCAL_UNIQUE = prove
                ==> pastecart (SND c (gamma(drop t))) (v(drop t)) =
                    ode_vf_flow X U (t - lift t1)
                      (pastecart (SND c (gamma t1)) (v t1))`)) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `lift t`) THEN ASM_REWRITE_TAC[LIFT_DROP] THEN
   DISCH_TAC THEN
   SUBGOAL_THEN
@@ -1104,7 +1104,7 @@ let GEOL_UNIQUE_COMPLEMENT = prove
     X_GEN_TAC `s:real` THEN STRIP_TAC THEN
     SUBGOAL_THEN
      `s IN J1 /\ (gamma1:real->A) s IN u1 /\ s IN J2 /\ (gamma2:real->A) s IN u2`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[NOT_EXISTS_THM] THEN X_GEN_TAC `d':real` THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `s:real`) THEN
     ASM_REWRITE_TAC[REAL_SUB_REFL; REAL_ABS_0] THEN ASM SET_TAC[]] THEN
@@ -1143,12 +1143,12 @@ let GEOL_UNIQUE_COMPLEMENT = prove
    [SUBGOAL_THEN
      `mfd_vel atlas (gamma1:real->A) z = (v1:real->real^N) z /\
       mfd_vel atlas (gamma2:real->A) z = (v2:real->real^N) z`
-     (fun th -> ASM_MESON_TAC[th]) THEN
+     (fun th -> ASM_SMT_TAC[th]) THEN
     REWRITE_TAC[mfd_vel] THEN
     SUBGOAL_THEN
      `chart_at (atlas:((A->bool)#(A->real^N))->bool) ((gamma2:real->A) z) = c`
-    SUBST1_TAC THENL [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]] THEN
-    CONJ_TAC THEN MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_MESON_TAC[];
+    SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]] THEN
+    CONJ_TAC THEN MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`v1:real->real^N`;
@@ -1156,7 +1156,7 @@ let GEOL_UNIQUE_COMPLEMENT = prove
                     (SND c ((gamma1:real->A) z)) ((v1:real->real^N) z) (v1 z))`;
     `z:real`; `dist((v1:real->real^N) z,v2 z) / &2`] GEOL_VEL_CONTINUOUS) THEN
   ANTS_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_SIMP_TAC[REAL_HALF; DIST_POS_LT]];
+   [CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_SIMP_TAC[REAL_HALF; DIST_POS_LT]];
     DISCH_THEN(X_CHOOSE_THEN `d3:real` STRIP_ASSUME_TAC)] THEN
   MP_TAC(ISPECL
    [`v2:real->real^N`;
@@ -1164,21 +1164,21 @@ let GEOL_UNIQUE_COMPLEMENT = prove
                     (SND c ((gamma2:real->A) z)) ((v2:real->real^N) z) (v2 z))`;
     `z:real`; `dist((v1:real->real^N) z,v2 z) / &2`] GEOL_VEL_CONTINUOUS) THEN
   ANTS_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_SIMP_TAC[REAL_HALF; DIST_POS_LT]];
+   [CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_SIMP_TAC[REAL_HALF; DIST_POS_LT]];
     DISCH_THEN(X_CHOOSE_THEN `d4:real` STRIP_ASSUME_TAC)] THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma1:real->A`; `J1:real->bool`;
                  `FST(c:(A->bool)#(A->real^N))`; `z:real`] GEOL_CURVE_NEAR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma2:real->A`; `J2:real->bool`;
                  `FST(c:(A->bool)#(A->real^N))`; `z:real`] GEOL_CURVE_NEAR) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `min (min d1 d2) (min d3 d4)` THEN ASM_REWRITE_TAC[REAL_LT_MIN] THEN
   X_GEN_TAC `s:real` THEN STRIP_TAC THEN
   SUBGOAL_THEN
    `s IN J1 /\ (gamma1:real->A) s IN FST c /\
     s IN J2 /\ (gamma2:real->A) s IN FST (c:(A->bool)#(A->real^N))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[NOT_EXISTS_THM] THEN X_GEN_TAC `d':real` THEN STRIP_TAC THEN
   SUBGOAL_THEN `(v1:real->real^N) s = v2 s` ASSUME_TAC THENL
    [MATCH_MP_TAC GEOL_CHART_VEL_LOCAL_EQ THEN
@@ -1256,7 +1256,7 @@ let MFD_GEODESIC_UNIQUE = prove
                      `g:A->real^N^N`; `gamma1:real->A`; `gamma2:real->A`;
                      `J1:real->bool`; `J2:real->bool`; `z:real`]
         GEOL_UNIQUE_COMPLEMENT) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `{s | s IN J1 INTER J2 /\ abs(s - z) < d}` THEN
       REWRITE_TAC[GEOL_OPEN_IN_REAL_BALL] THEN
@@ -1354,11 +1354,11 @@ let MFD_GEODESIC_SPRAY = prove
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_UNIV] THEN
-      ASM_MESON_TAC[MFDM_CHART];
+      ASM_SMT_TAC[MFDM_CHART];
       MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)`;
                      `metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N)`]
         GEOL_SPRAY_SMOOTH) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[riemannian_metric]; SIMP_TAC[smooth_map_on]];
+      ANTS_TAC THENL [ASM_SMT_TAC[riemannian_metric]; SIMP_TAC[smooth_map_on]];
       REWRITE_TAC[IS_INTERVAL_INTERVAL];
       REWRITE_TAC[GSYM IMAGE_LIFT_REAL_INTERVAL] THEN
       MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
@@ -1435,7 +1435,7 @@ let MFD_GEODESIC_SMOOTH = prove
                    `c:(A->bool)#(A->real^N)`; `t0:real`; `t:real`]
       MFD_GEODESIC_SPRAY) THEN
     ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[IN_REAL_INTERVAL] THEN REPEAT STRIP_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `s:real` o check (fun th -> can (term_match []
         `!x'. abs(x' - t0) < d ==> x' IN J /\ (gamma:real->A) x' IN FST (c:(A->bool)#(A->real^N))`)
@@ -1454,7 +1454,7 @@ let MFD_GEODESIC_SMOOTH = prove
   STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["D"; "X"] THEN CONJ_TAC THENL
      [MATCH_MP_TAC OPEN_PCROSS THEN ASM_REWRITE_TAC[OPEN_UNIV];
-      MATCH_MP_TAC GEOL_SPRAY_SMOOTH THEN ASM_MESON_TAC[riemannian_metric]];
+      MATCH_MP_TAC GEOL_SPRAY_SMOOTH THEN ASM_SMT_TAC[riemannian_metric]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`X:real^(N,N)finite_sum->real^(N,N)finite_sum`;
                  `D:real^(N,N)finite_sum->bool`] ODE_VF_FLOW_SMOOTH) THEN
@@ -1575,7 +1575,7 @@ let GEOL_ENERGY_DERIV_ZERO = prove
                 differentiable at ((y:real->real^N) t)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`\s. (G:real^N->real^N^N)((y:real->real^N)(drop s))`;
@@ -1678,7 +1678,7 @@ let MFD_GEODESIC_SPEED = prove
       ASM_SIMP_TAC[];
       MATCH_MP_TAC GEOL_ENERGY_DERIV_ZERO THEN
       EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
-      ASM_SIMP_TAC[FUN_IN_IMAGE] THEN ASM_MESON_TAC[riemannian_metric]];
+      ASM_SIMP_TAC[FUN_IN_IMAGE] THEN ASM_SMT_TAC[riemannian_metric]];
     REWRITE_TAC[] THEN ASM_MESON_TAC[]]);;
 
 (* ========================================================================= *)
@@ -1796,7 +1796,7 @@ let MFD_GEODESIC_AFFINE = prove
                        `SND (c:(A->bool)#(A->real^N)) ((gamma:real->A)(a * t + b))`]
           CHRISTOFFEL_BILINEAR) THEN
         ANTS_TAC THENL
-         [CONJ_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+         [CONJ_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
           MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
           ALL_TAC] THEN
         SIMP_TAC[BILINEAR_LMUL; BILINEAR_RMUL] THEN DISCH_TAC THEN

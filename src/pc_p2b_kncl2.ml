@@ -97,7 +97,7 @@ let KNCL_EXIT_DIST = prove
                  `(e:real^3->A) y`; `q:A`;
                  `sqrt(&1 - eps) * inv(sqrt(mfd_scalar atlas (g:A->real^3^3) x)) *
                   (inv eps - abs(apx_sval(y:real^3)))`] APX_DIST_SHORT_CURVE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `gamma:real->A` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `eps:real`; `x:A`; `e:real^3->A`; `y:real^3`; `gamma:real->A`;
@@ -504,7 +504,7 @@ let KNCL_CORE_TOP = prove
   FIRST_ASSUM(X_CHOOSE_THEN `e':A->real^3` STRIP_ASSUME_TAC o MATCH_MP MFD_PARAM_MAPS o
     check (fun th -> concl th = `mfd_param top atlas (apx_slab (--a0) a0) (e:real^3->A)`)) THEN
   SUBGOAL_THEN `mfd_param top atlas (ball(vec 0,&2)) (b:real^3->A)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_ball_chart]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_ball_chart]; ALL_TAC] THEN
   FIRST_ASSUM(X_CHOOSE_THEN `b':A->real^3` STRIP_ASSUME_TAC o MATCH_MP MFD_PARAM_MAPS o
     check (fun th -> concl th = `mfd_param top atlas (ball(vec 0,&2)) (b:real^3->A)`)) THEN
   SUBGOAL_THEN `&0 < sqrt(&2) /\ &1 <= sqrt(&2)` STRIP_ASSUME_TAC THENL
@@ -512,7 +512,7 @@ let KNCL_CORE_TOP = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (e:real^3->A) (apx_slab (--a0) a0) SUBSET topspace top /\
                 IMAGE (b:real^3->A) (ball(vec 0,&2)) SUBSET topspace top`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   (* slabs inside the domain *)
   SUBGOAL_THEN
    `apx_slab (--a0) a SUBSET apx_slab (--a0) a0 /\
@@ -722,7 +722,7 @@ let KNCL_CORE_TOP = prove
     SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `Y = Yin UNION IMAGE (e:real^3->A) (apx_slab (--a0) a)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `U = Yin UNION IMAGE (e:real^3->A) (apx_slab (--a0) (&3 * a))` ASSUME_TAC THENL
    [FIRST_X_ASSUM(SUBST1_TAC o check (fun th -> lhs(concl th) = `U:A->bool`)) THEN
     FIRST_ASSUM(SUBST1_TAC o check (fun th -> lhs(concl th) = `Y:A->bool`)) THEN
@@ -1360,12 +1360,12 @@ let KNCL_SOUL_CAP = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `eps0:real`; `z3:A`; `e0:real^3->A`; `p:A`] KNCL_SOUL_SIDE) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN TRY(ASM_REAL_ARITH_TAC) THEN ASM_MESON_TAC[];
+   [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN TRY(ASM_REAL_ARITH_TAC) THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e3:real^3->A` (X_CHOOSE_THEN `K:A->bool`
     (X_CHOOSE_THEN `w0:real^3` STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `~(p IN IMAGE (e3:real^3->A) (rfs_neck_dom (&3 / &2 * eps0)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `h3 = inv(sqrt(mfd_scalar atlas (g:A->real^3^3) z3))` THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [rfs_neck] o
     check (fun th -> concl th = `rfs_neck (top,atlas) (g:A->real^3^3) eps0 z3 e3`)) THEN

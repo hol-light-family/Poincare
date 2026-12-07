@@ -547,7 +547,7 @@ let P2GA_LOCAL_PACK = prove
        [MAP_EVERY X_GEN_TAC [`y:A`; `v:real^3`] THEN DISCH_TAC THEN
         MATCH_MP_TAC P2GA_RICCI_LOWER THEN EXISTS_TAC `top:A topology` THEN
         ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-         [ASM_MESON_TAC[P2CU_BALL_SUBSET; SUBSET]; ALL_TAC] THEN
+         [ASM_SMT_TAC[P2CU_BALL_SUBSET; SUBSET]; ALL_TAC] THEN
         MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `K0:real` THEN ASM_REWRITE_TAC[] THEN
         USE_THEN "h1" (MP_TAC o SPECL [`n:num`; `t:A`]) THEN
         ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC; ALL_TAC] THEN
@@ -587,7 +587,7 @@ let P2GA_LOCAL_PACK = prove
         MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                        `g:A->real^3^3`; `y':A`; `p:A`] MFD_DIST_SYM) THEN
         ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ASM_REAL_ARITH_TAC]];
+        ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ASM_REAL_ARITH_TAC]];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `v:real` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `v <= w` ASSUME_TAC THENL
@@ -857,7 +857,7 @@ let P2GA_SHELL_NETS = prove
      [REPEAT CONJ_TAC THENL
        [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS_IN] THEN
         UNDISCH_TAC `mfd_joinable_in (top:A topology,atlas:((A->bool)#(A->real^3))->bool) D z p` THEN
-        REWRITE_TAC[mfd_joinable_in] THEN MESON_TAC[];
+        REWRITE_TAC[mfd_joinable_in] THEN SMT_TAC[];
         EXISTS_TAC `&0` THEN X_GEN_TAC `L:real` THEN DISCH_TAC THEN
         MATCH_MP_TAC (INST_TYPE [`:3`,`:N`] GRGD_LENGTHS_IN_POS_LE) THEN
         MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -866,7 +866,7 @@ let P2GA_SHELL_NETS = prove
         UNDISCH_TAC `mfd_dist_in (top:A topology,atlas:((A->bool)#(A->real^3))->bool)
                        (g:A->real^3^3) D z p < &(SUC i) * r / &2` THEN
         REWRITE_TAC[mfd_dist_in]];
-      REWRITE_TAC[GRGD_IN_LENGTHS_IN] THEN MESON_TAC[]];
+      REWRITE_TAC[GRGD_IN_LENGTHS_IN] THEN SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_dist_in (top:A topology,atlas:((A->bool)#(A->real^3))->bool)
                   (g:A->real^3^3) D z p <= mfd_length atlas g gamma (&0) (&1)` ASSUME_TAC THENL
@@ -892,7 +892,7 @@ let P2GA_SHELL_NETS = prove
   UNDISCH_TAC `(q:A) IN mfd_ball (top,atlas) (g:A->real^3^3) t r` THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `mfd_joinable (top:A topology,atlas:((A->bool)#(A->real^3))->bool) t p`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `(p:A) IN Sh INTER mfd_ball (top,atlas) (g:A->real^3^3) t (&2 * r)`
   ASSUME_TAC THENL
    [ASM_REWRITE_TAC[IN_INTER; mfd_ball; IN_ELIM_THM] THEN
@@ -915,7 +915,7 @@ let P2GA_SHELL_NETS = prove
   USE_THEN "Rf" (MP_TAC o C MP (ASSUME `(t:A) IN Tn`) o SPEC `t:A`) THEN
   REWRITE_TAC[SUBSET; IN_INTER; mfd_ball; IN_ELIM_THM] THEN
   DISCH_THEN(MP_TAC o SPEC `u:A` o last o CONJUNCTS) THEN ASM_REWRITE_TAC[] THEN
-  STRIP_TAC THEN ASM_MESON_TAC[MFD_JOINABLE_TRANS; MFD_JOINABLE_SYM]);;
+  STRIP_TAC THEN ASM_SMT_TAC[MFD_JOINABLE_TRANS; MFD_JOINABLE_SYM]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The normal-chart data at deep points (pc_p2c_lcn).  At a                  *)

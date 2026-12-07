@@ -100,11 +100,11 @@ let GEON_PARAM_CHART_INSERT = prove
      [ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC HOMEOMORPHIC_MAP_EQ THEN EXISTS_TAC `e':A->real^N` THEN
       CONJ_TAC THENL
-       [REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN ASM_SMT_TAC[];
         REWRITE_TAC[HOMEOMORPHIC_MAP_MAPS] THEN EXISTS_TAC `Fm:real^N->A` THEN
         ONCE_REWRITE_TAC[HOMEOMORPHIC_MAPS_SYM] THEN ASM_REWRITE_TAC[]];
-      ASM_MESON_TAC[]];
-    ASM_MESON_TAC[];
+      ASM_SMT_TAC[]];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`U:A->bool`; `phi:A->real^N`; `V:A->bool`; `chi:A->real^N`] THEN
   DISCH_THEN(CONJUNCTS_THEN2
@@ -124,7 +124,7 @@ let GEON_PARAM_CHART_INSERT = prove
         ==> smooth_map_on s f ==> smooth_map_on t h`) THEN
       CONJ_TAC THENL
        [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM; IN_INTER; IN_UNIV] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         REWRITE_TAC[o_THM] THEN SIMP_TAC[MFDM_CHART_INV_ID; IN_UNIV]];
       REWRITE_TAC[IN_INTER; IN_IMAGE; o_THM] THEN REPEAT STRIP_TAC THEN
       ASM_SIMP_TAC[]];
@@ -142,7 +142,7 @@ let GEON_PARAM_CHART_INSERT = prove
                      `(U:A->bool,phi:A->real^N)`] MFDM_CHART) THEN
       ASM_SIMP_TAC[FST; SND]];
     (* old, old *)
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* The normal parametrization w -> exp_x(E w) of ball(0,r)                   *)
@@ -211,7 +211,7 @@ let GEON_NORMAL_PARAM = prove
    [SUBGOAL_THEN `IMAGE (\w:real^N. (E:real^N^N) ** w) (ball(vec 0,r)) =
                   mfd_tball (g:A->real^N^N) x r`
     (fun th -> REWRITE_TAC[GSYM th]) THENL
-     [ASM_MESON_TAC[diffeomorphism_on]; REWRITE_TAC[GSYM IMAGE_o; o_DEF]];
+     [ASM_SMT_TAC[diffeomorphism_on]; REWRITE_TAC[GSYM IMAGE_o; o_DEF]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[mfd_param] THEN
   UNDISCH_TAC `mfd_inj_ball (top,atlas) (g:A->real^N^N) x r` THEN
@@ -478,7 +478,7 @@ let GEON_EXPMETRIC_FIELD = prove
   DISCH_TAC THEN
   SUBGOAL_THEN `(E:real^N^N) ** v = vec 0` MP_TAC THENL
    [USE_THEN "ns" MATCH_MP_TAC THEN
-    EXISTS_TAC `(E:real^N^N) ** w` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `(E:real^N^N) ** w` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o AP_TERM `\u:real^N. matrix_inv(E:real^N^N) ** u`) THEN
   ASM_SIMP_TAC[MATRIX_VECTOR_MUL_ASSOC; MATRIX_INV; MATRIX_VECTOR_MUL_LID;
@@ -591,5 +591,5 @@ let MFD_NORMAL_CHART = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `x:A`; `r:real`; `(E:real^N^N) ** w`] MFD_EXP_DIST) THEN
     ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [ASM_MESON_TAC[IN_BALL_0]; SIMP_TAC[]]]);;
+     [ASM_SMT_TAC[IN_BALL_0]; SIMP_TAC[]]]);;
 

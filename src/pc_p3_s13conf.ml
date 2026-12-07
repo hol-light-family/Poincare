@@ -257,14 +257,14 @@ let P3S_CGRAD_DERIV = prove
      (\w. lift(p3s_cd2f cf y w x))) (at y)`
   (LABEL_TAC "D2") THENL
    [SUBGOAL_THEN `?d. &0 < d /\ ball(y:real^N,d) SUBSET U` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_CONTAINS_BALL]; ALL_TAC] THEN
     MATCH_MP_TAC HAS_DERIVATIVE_TRANSFORM_AT THEN
     EXISTS_TAC `\z. frechet_derivative (\x. lift((cf:real^N->real) x)) (at z) x` THEN
     EXISTS_TAC `d:real` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN BETA_TAC THEN
       SUBGOAL_THEN `(z:real^N) IN U` ASSUME_TAC THENL
        [FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET]) THEN
-        REWRITE_TAC[IN_BALL] THEN ASM_MESON_TAC[DIST_SYM];
+        REWRITE_TAC[IN_BALL] THEN ASM_SMT_TAC[DIST_SYM];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `cf:real^N->real`;
                      `z:real^N`; `x:real^N`] P3S_CGRAD_DOT) THEN
@@ -408,7 +408,7 @@ let P3S_CDF_CHRISTOFFEL = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `(\z. lift((cf:real^N->real) z)) differentiable at y` ASSUME_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `cf:real^N->real`; `y:real^N`;
                  `christoffel (G:real^N->real^N^N) y a b`] P3S_CGRAD_DOT) THEN
@@ -437,7 +437,7 @@ let P3S_CONF_SECTIONAL = prove
           p3s_cdf cf y (p3s_cgrad G cf y))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `cf:real^N->real`; `y:real^N`] P3S_CDF_LIN3) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `bilinear(christoffel (G:real^N->real^N^N) y)` ASSUME_TAC THENL

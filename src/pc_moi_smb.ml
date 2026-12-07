@@ -63,13 +63,13 @@ let MOI_SMB_TRANSITION = prove
      smooth_boundary_atlas top atlas /\ (U,phi) IN atlas /\ (V,psi) IN atlas
      ==> ?g w. open w /\ IMAGE phi (U INTER V) SUBSET w /\ smooth_map_on w g /\
                !x. x IN U INTER V ==> g(phi x) = psi x`,
-  REWRITE_TAC[smooth_boundary_atlas] THEN MESON_TAC[]);;
+  REWRITE_TAC[smooth_boundary_atlas] THEN SMT_TAC[]);;
 
 let MOI_SMB_COVER = prove
  (`!(top:A topology) (atlas:((A->bool)#(A->real^N))->bool) x.
      smooth_boundary_atlas top atlas /\ x IN topspace top
      ==> ?U phi. (U,phi) IN atlas /\ x IN U`,
-  REWRITE_TAC[smooth_boundary_atlas] THEN MESON_TAC[]);;
+  REWRITE_TAC[smooth_boundary_atlas] THEN SMT_TAC[]);;
 
 (* An open subset of the closed half-space lies in the open half-space.      *)
 
@@ -218,7 +218,7 @@ let MOI_SMB_BOUNDARY_INVARIANT = prove
   SUBGOAL_THEN `(g:real^N->real^N) continuous_on ball((phi:A->real^N) x,r)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `w:real^N->bool` THEN
-    ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON] THEN ASM_MESON_TAC[SUBSET_TRANS];
+    ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON] THEN ASM_SMT_TAC[SUBSET_TRANS];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y1 y2. y1 IN ball((phi:A->real^N) x,r) /\ y2 IN ball(phi x,r) /\
@@ -232,14 +232,14 @@ let MOI_SMB_BOUNDARY_INVARIANT = prove
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `z1:A` STRIP_ASSUME_TAC)
                                (X_CHOOSE_THEN `z2:A` STRIP_ASSUME_TAC)) THEN
     SUBGOAL_THEN `(psi:A->real^N) z1 = psi z2` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(z1:A) = z2` (fun th -> ASM_REWRITE_TAC[th]) THEN
     MP_TAC(ISPECL [`subtopology top (V:A->bool)`;
                    `subtopology euclidean (IMAGE (psi:A->real^N) V)`;
                    `psi:A->real^N`] HOMEOMORPHIC_IMP_INJECTIVE_MAP) THEN
     ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN
     DISCH_THEN(MP_TAC o SPECL [`z1:A`; `z2:A`]) THEN
-    ANTS_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+    ANTS_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `open (IMAGE (g:real^N->real^N) (ball((phi:A->real^N) x,r)))`
   ASSUME_TAC THENL
@@ -256,7 +256,7 @@ let MOI_SMB_BOUNDARY_INVARIANT = prove
     REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(g:real^N->real^N) y = (psi:A->real^N) z` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `IMAGE (psi:A->real^N) V SUBSET {y:real^N | &0 <= y$(dimindex(:N))}` THEN
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM SET_TAC[];
@@ -540,7 +540,7 @@ let SMOOTH_BOUNDARY_ATLAS_TRANSPORT = prove
     MATCH_MP_TAC HOMEOMORPHIC_MAP_COMPOSE THEN
     EXISTS_TAC `subtopology top (U:A->bool)` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC HOMEOMORPHIC_MAP_SUBTOPOLOGIES THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[HOMEOMORPHIC_MAPS_IMP_MAP; HOMEOMORPHIC_MAPS_SYM];
+     [ASM_SMT_TAC[HOMEOMORPHIC_MAPS_IMP_MAP; HOMEOMORPHIC_MAPS_SYM];
       ALL_TAC] THEN
     SUBGOAL_THEN `IMAGE (t:A->B) U SUBSET topspace top'` ASSUME_TAC THENL
      [ASM_MESON_TAC[CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE; IMAGE_SUBSET;
@@ -549,7 +549,7 @@ let SMOOTH_BOUNDARY_ATLAS_TRANSPORT = prove
     ASM SET_TAC[];
     X_GEN_TAC `y:B` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(s:B->A) y IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE; SUBSET; IN_IMAGE];
+     [ASM_SMT_TAC[CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE; SUBSET; IN_IMAGE];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(s:B->A) y`] MOI_SMB_COVER) THEN
@@ -1057,7 +1057,7 @@ let MOI_SMB_CBALL_BOUNDARY_CHART = prove
        `moi_smb_capinv (moi_smb_cap ((p:real^3->real^3) x)) = p x`
       SUBST1_TAC THENL
        [MATCH_MP_TAC MOI_SMB_CAP_LEFT_INVERSE THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION; IN_CBALL_0];
+        ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION; IN_CBALL_0];
         ASM_REWRITE_TAC[]]]]);;
 
 (* ------------------------------------------------------------------------- *)

@@ -280,14 +280,14 @@ let MFD_PARAM_PRECOMPOSE = prove
   SUBGOAL_THEN `mfd_param top (atlas:((A->bool)#(A->real^N))->bool) t' (e:real^N->A)`
   MP_TAC THENL
    [MATCH_MP_TAC MFD_PARAM_RESTRICT THEN EXISTS_TAC `s:real^N->bool` THEN
-    ASM_MESON_TAC[diffeomorphism_on];
+    ASM_SMT_TAC[diffeomorphism_on];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e':A->real^N` STRIP_ASSUME_TAC o
     MATCH_MP MFD_PARAM_MAPS) THEN
   REWRITE_TAC[mfd_param] THEN EXISTS_TAC `(h':real^N->real^N) o (e':A->real^N)` THEN
   SUBGOAL_THEN `IMAGE ((e:real^N->A) o (h:real^N->real^N)) t = IMAGE e t'`
   SUBST1_TAC THENL
-   [REWRITE_TAC[IMAGE_o] THEN ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [REWRITE_TAC[IMAGE_o] THEN ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   MATCH_MP_TAC MFD_DIFFEO_COMPOSE THEN
   MAP_EVERY EXISTS_TAC
    [`euclidean:(real^N)topology`; `open_set_atlas (:real^N)`;
@@ -318,7 +318,7 @@ let MFD_SMOOTH_MAP_EQ = prove
    `{x | x IN FST c INTER W /\ (g:A->B) x IN FST(c':(B->bool)#(B->real^M))} =
     {x | x IN FST(c:(A->bool)#(A->real^N)) INTER W /\ (f:A->B) x IN FST c'}`
   SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
   EXISTS_TAC `SND(c':(B->bool)#(B->real^M)) o (f:A->B) o
@@ -617,13 +617,13 @@ let MFDG_IMMERSION_LOCAL = prove
                  `U:A->bool`; `phi:A->real^N`] SMOOTH_MANIFOLD_ATLAS_CHART) THEN
   ASM_REWRITE_TAC[] THEN REPEAT(DISCH_THEN STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(Fm:A->B) x IN topspace top'` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `?V psi. (V,psi) IN (atlas':((B->bool)#(B->real^N))->bool) /\
                         (Fm:A->B) x IN V`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[smooth_manifold_atlas]; ALL_TAC] THEN
+   [ASM_SMT_TAC[smooth_manifold_atlas]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top':B topology`; `atlas':((B->bool)#(B->real^N))->bool`;
                  `V:B->bool`; `psi:B->real^N`] CHART_INV) THEN
   MP_TAC(ISPECL [`top':B topology`; `atlas':((B->bool)#(B->real^N))->bool`;
@@ -821,7 +821,7 @@ let SMT_HEADLINE_FROM_DIFFEOMORPHIC = prove
             ==> mfd_diffeomorphic top atlas
                   (subtopology euclidean (sphere(vec 0,&1))) sphere3_atlas)
         ==> POINCARE_SMOOTH_STATEMENT u`,
-  MESON_TAC[SMT_HEADLINE_FROM_CONVERSION; SMT_POINCARE_CONVERSION]);;
+  SMT_TAC[SMT_HEADLINE_FROM_CONVERSION; SMT_POINCARE_CONVERSION]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Re-capping a ball (M1, SMT_GLUE_BALL_STATEMENT) from Smale's              *)
@@ -952,8 +952,8 @@ let SMT_GLUE_BALL_GEN = prove
       MAP_EVERY EXISTS_TAC
        [`atlasY:((B->bool)#(B->real^3))->bool`; `ball(vec 0:real^3,&2)`] THEN
       ASM_REWRITE_TAC[OPEN_BALL; SUBSET_REFL];
-      ASM_MESON_TAC[MFD_PARAM_INJ];
-      ASM_MESON_TAC[MFD_PARAM_INJ]];
+      ASM_SMT_TAC[MFD_PARAM_INJ];
+      ASM_SMT_TAC[MFD_PARAM_INJ]];
     ALL_TAC] THEN
   SUBGOAL_THEN `ball(vec 0:real^3,s) SUBSET ball(vec 0,&2) /\
                 cball(vec 0:real^3,&1) SUBSET ball(vec 0,s)`
@@ -997,7 +997,7 @@ let SMT_GLUE_BALL_GEN = prove
     FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_SIMP_TAC[] THEN
     CONV_TAC SYM_CONV THEN USE_THEN "coll2" MATCH_MP_TAC THEN
     REWRITE_TAC[annulus; IN_ELIM_THM] THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[IN_BALL_0]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[IN_BALL_0]] THEN
     REWRITE_TAC[GSYM REAL_NOT_LE; GSYM IN_CBALL_0] THEN DISCH_TAC THEN
     UNDISCH_TAC `~(?x'. (b:real^3->A) x = b x' /\ x' IN cball(vec 0,&1))` THEN
     REWRITE_TAC[] THEN EXISTS_TAC `x:real^3` THEN ASM_REWRITE_TAC[];
@@ -1508,7 +1508,7 @@ let SMT_S3_BALL_COMPLEMENT = prove
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_UNIV];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x. norm((Q:real^3->real^3) x) = norm x` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`(Psi:real^4->real^4) o stereo3_s_inv`; `Q:real^3->real^3`] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [(* the new ball chart *)
@@ -1539,7 +1539,7 @@ let SMT_S3_BALL_COMPLEMENT = prove
         EXISTS_TAC `w:real^3` THEN
         SUBGOAL_THEN `norm(w:real^3) <= &1` ASSUME_TAC THENL
          [UNDISCH_TAC `(Q:real^3->real^3) w = z` THEN
-          DISCH_THEN(SUBST_ALL_TAC o SYM) THEN ASM_MESON_TAC[];
+          DISCH_THEN(SUBST_ALL_TAC o SYM) THEN ASM_SMT_TAC[];
           ALL_TAC] THEN
         ASM_REWRITE_TAC[] THEN
         SUBGOAL_THEN `(b:real^3->real^4) w IN sphere(vec 0,&1)` ASSUME_TAC THENL
@@ -1842,7 +1842,7 @@ let SMT_SPHERE_SUM_INNER = prove
   MP_TAC(ISPECL [`Q:real^3->real^3`; `Q':real^3->real^3`; `&1`]
     SMT_NORM_PRESERVING_BALL) THEN
   ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION]; STRIP_TAC] THEN
   (* the composite parametrization of X2 *)
   SUBGOAL_THEN
    `mfd_diffeo euclidean (open_set_atlas (:real^3)) (ball(vec 0,&1))

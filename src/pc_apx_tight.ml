@@ -1247,7 +1247,7 @@ let APX_TS_MDL_INV = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP APX_TS_MDL_TAU) THEN
   STRIP_ASSUME_TAC APX_TS_NUM THEN
   SUBGOAL_THEN `&0 <= kappa` ASSUME_TAC THENL
-   [ASM_MESON_TAC[apx_ts_mdl]; ALL_TAC] THEN
+   [ASM_SMT_TAC[apx_ts_mdl]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [REWRITE_TAC[GSYM REAL_NOT_LE] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`apx_sval((psi:real^3->real^3) v)`; `c:real`; `kappa:real`; `&1 / &200`;
@@ -2106,11 +2106,11 @@ let APX_TS_DATA = prove
   DISCH_THEN(X_CHOOSE_TAC `xk:A`) THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `rfs_neck_dom dl`;
                  `(e:num->real^3->A) j`] MFD_PARAM_MAPS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `ej:A->real^3` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `rfs_neck_dom dl`;
                  `(e:num->real^3->A) k`] MFD_PARAM_MAPS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `ek:A->real^3` STRIP_ASSUME_TAC) THEN
   MAP_EVERY EXISTS_TAC [`ek:A->real^3`; `ej:A->real^3`; `xk:A`; `xj:A`] THEN
   ASM_REWRITE_TAC[] THEN
@@ -2134,7 +2134,7 @@ let APX_TS_DATA = prove
       UNDISCH_TAC `(z1:real^3) IN apx_slab (--inv(&64 * dl)) (inv(&64 * dl))` THEN
       REWRITE_TAC[APX_SLAB_SVAL] THEN REAL_ARITH_TAC;
       UNDISCH_TAC `(x1:real^3) IN sphere(vec 0,&1)` THEN REWRITE_TAC[IN_SPHERE_0];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&500 <= inv(&2 * dl) /\ inv(&2 * dl) < inv dl /\ &0 < dl`
   STRIP_ASSUME_TAC THENL
@@ -2181,12 +2181,12 @@ let APX_TS_DATA = prove
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                    `rfs_neck_dom dl`; `rfs_neck_dom dl`; `(e:num->real^3->A) j`;
                    `(e:num->real^3->A) k`; `ej:A->real^3`] APX_PARAM_TRANSITION) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o CONJUNCT1 o CONJUNCT2) THEN ASM_REWRITE_TAC[] THEN
     DISCH_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN
     EXISTS_TAC `{v | v IN rfs_neck_dom dl /\ (e:num->real^3->A) k v IN IMAGE (e j) (rfs_neck_dom dl)}` THEN
     ASM_REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `v:real^3` THEN DISCH_TAC THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "IMAGE")) (concl th) &&
       can (find_term (fun t -> t = `apx_slab (--Tm) Tm:real^3->bool`)) (concl th))) THEN
@@ -2204,7 +2204,7 @@ let APX_TS_DATA = prove
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
         can (find_term (fun t -> t = `ei:A->real^3`)) (concl th))) THEN
       EXISTS_TAC `(e:num->real^3->A) j` THEN ASM_REWRITE_TAC[] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> is_forall(concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "IMAGE")) (concl th) &&
         can (find_term (fun t -> t = `apx_slab (--Tm) Tm:real^3->bool`)) (concl th))) THEN
@@ -2218,7 +2218,7 @@ let APX_TS_DATA = prove
        [DISCH_TAC THEN UNDISCH_TAC `norm(x1:real^3) = &1` THEN ASM_REWRITE_TAC[NORM_0] THEN
         REAL_ARITH_TAC; ALL_TAC] THEN
       ASM_SIMP_TAC[APX_SVAL_UNIT] THEN ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(phi:real^3->real^3) x1 = z1` ASSUME_TAC THENL
    [EXPAND_TAC "phi" THEN ASM_SIMP_TAC[o_THM]; ALL_TAC] THEN
@@ -2253,7 +2253,7 @@ let APX_TS_DATA = prove
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `sg:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "al"))) THEN
   SUBGOAL_THEN `!v. v IN apx_slab (--Tm) Tm ==> ~((phi:real^3->real^3) v = vec 0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `&2 * apx_sval(z1:real^3) < Tm` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC `&2 * inv(&64 * dl)` THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2304,7 +2304,7 @@ let APX_TS_DATA = prove
       EXISTS_TAC `(e:num->real^3->A) k v` THEN CONJ_TAC THENL
        [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
         SUBGOAL_THEN `(e:num->real^3->A) k v = e j ((phi:real^3->real^3) v)` SUBST1_TAC THENL
-         [ASM_MESON_TAC[]; MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]]];
+         [ASM_SMT_TAC[]; MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[]]];
       ASM_REAL_ARITH_TAC;
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -2317,7 +2317,7 @@ let APX_TS_DATA = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
      [MP_TAC(SPEC `(phi:real^3->real^3) z0` APX_TS_SVAL0) THEN ASM_SIMP_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `rfs_neck (top,atlas) (g:A->real^3^3) (&2 * dl) xk ((e:num->real^3->A) k) /\
                 rfs_neck (top,atlas) (g:A->real^3^3) (&2 * dl) xj ((e:num->real^3->A) j)`
@@ -2717,7 +2717,7 @@ let APX_TS_PRODUCT = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `apx_tsh (top,atlas) (g:A->real^3^3) dl J (e:num->real^3->A) P j k` THEN
     REWRITE_TAC[apx_tsh; apx_rg0] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    MESON_TAC[rfs_neck;
+    SMT_TAC[rfs_neck;
               ASSUME `rfs_neck (top,atlas) (g:A->real^3^3) dl xk ((e:num->real^3->A) k)`;
               ASSUME `rfs_neck (top,atlas) (g:A->real^3^3) dl xj ((e:num->real^3->A) j)`];
     ALL_TAC] THEN
@@ -3266,7 +3266,7 @@ let APX_TS_GLUE2 = prove
   SUBGOAL_THEN `(!x. x IN s1 ==> (e:real^3->A) x = e1 x) /\ (!x. x IN s2 ==> e x = e2 x)`
   STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "e" THEN CONJ_TAC THEN X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN
-    COND_CASES_TAC THEN ASM_MESON_TAC[];
+    COND_CASES_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC `e:real^3->A` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC MFD_PARAM_UNION THEN
@@ -3277,10 +3277,10 @@ let APX_TS_GLUE2 = prove
       EXISTS_TAC `y:real^3` THEN
       SUBGOAL_THEN `(y:real^3) IN s1` ASSUME_TAC THENL
        [FIRST_X_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `x:real^3` THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[];
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[];
+        ASM_SMT_TAC[]];
       DISCH_THEN(X_CHOOSE_THEN `x:real^3` STRIP_ASSUME_TAC) THEN
-      CONJ_TAC THEN EXISTS_TAC `x:real^3` THEN ASM_MESON_TAC[]];
+      CONJ_TAC THEN EXISTS_TAC `x:real^3` THEN ASM_SMT_TAC[]];
     X_GEN_TAC `x:real^3` THEN REWRITE_TAC[IN_UNION] THEN STRIP_TAC THEN ASM_SIMP_TAC[]]);;
 
 (* The far piece: x |-> e((L / |x|) gg(x / |x|)) parametrizes the annulus  *)
@@ -3327,7 +3327,7 @@ let APX_TS_PIECE_C = prove
   MP_TAC(ISPECL [`gg:real^3->real^3`; `L:real`; `x:real^3`] APX_TS_EC_FACTS) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[sphere_diffeo];
+     [ASM_SMT_TAC[sphere_diffeo];
       REWRITE_TAC[GSYM NORM_EQ_0] THEN ASM_REAL_ARITH_TAC];
     DISCH_THEN(fun th -> REWRITE_TAC[CONJUNCT2(CONJUNCT2(CONJUNCT2 th))])]);;
 
@@ -3584,9 +3584,9 @@ let APX_TS_G_LEVELS = prove
      [EXPAND_TAC "W" THEN FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o C MATCH_MP (ASSUME `(v:real^3) IN W`)) THEN STRIP_TAC THEN
     SUBGOAL_THEN `(Ek:real^3->A) v = (Ej:real^3->A) z` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(ek:A->real^3)((Ej:real^3->A) z) = v` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
     REWRITE_TAC[apx_ts_F] THEN
     MP_TAC(ISPECL [`phi:real^3->real^3`; `apx_ts_wa tau`; `apx_ts_wb tau`;
@@ -3693,7 +3693,7 @@ let APX_TS_G_PARAM = prove
     REPEAT CONJ_TAC THENL
      [ASM_REWRITE_TAC[];
       REWRITE_TAC[apx_slab; OPEN_ANNULUS];
-      REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_param top atlas Bs ((E0:real^3->A) o (h':real^3->real^3))` ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_PARAM_PRECOMPOSE THEN
@@ -3703,7 +3703,7 @@ let APX_TS_G_PARAM = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x. x IN apx_slab (&0) l32 ==> (F0:A->real)((Ek:real^3->A) x) = apx_sval x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!x. x IN Bs ==> (F0:A->real)(((E0:real^3->A) o (h':real^3->real^3)) x) = apx_sval x`
   ASSUME_TAC THENL
    [X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
@@ -3757,7 +3757,7 @@ let APX_TS_G_PARAM = prove
    [X_GEN_TAC `x:real^3` THEN REWRITE_TAC[APX_SLAB_SVAL] THEN STRIP_TAC THEN
     EXPAND_TAC "eC" THEN REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`gg:real^3->real^3`; `L:real`; `x:real^3`] APX_TS_EC_FACTS) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[sphere_diffeo]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[sphere_diffeo]; ALL_TAC] THEN
     ABBREV_TAC `z = (L / norm x) % (gg:real^3->real^3)(inv(norm x) % x)` THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `z:real^3` o check (fun th ->
@@ -3797,7 +3797,7 @@ let APX_TS_G_PARAM = prove
     EXPAND_TAC "eC" THEN REWRITE_TAC[] THEN AP_TERM_TAC THEN
     MP_TAC(ISPECL [`gg:real^3->real^3`; `apx_ts_b c tau`; `(h':real^3->real^3) x`]
       APX_TS_FAR_EQ) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[sphere_diffeo]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[sphere_diffeo]; ALL_TAC] THEN
     DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[] THEN
     AP_THM_TAC THEN AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     EXPAND_TAC "L" THEN AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
@@ -3965,7 +3965,7 @@ let APX_TS_GLUE = prove
   SUBGOAL_THEN `!u:real^3. u IN sphere(vec 0,&1)
                 ==> gg u IN sphere(vec 0,&1) /\ gg' u IN sphere(vec 0,&1) /\
                     gg'(gg u) = u /\ gg(gg' u) = u`
-  ASSUME_TAC THENL [ASM_MESON_TAC[sphere_diffeo]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[sphere_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^3. y IN apx_slab (--l32) (sb + l32)
                 ==> ~(apx_ts_h0 (&3 / &2) (&1 / &20) y = vec 0) /\
                     apx_sval(apx_ts_h0 (&3 / &2) (&1 / &20) y) = l32 + &1 / &20 * apx_sval y`
@@ -4056,7 +4056,7 @@ let APX_TS_GLUE = prove
      [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     SUBGOAL_THEN `(v:real^3) IN apx_slab (&0) l32` ASSUME_TAC THENL
      [ASM_REWRITE_TAC[APX_SLAB_SVAL] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[APX_SLAB_SVAL] THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   ASM_CASES_TAC `dd - l2 < (F1:real^3->real) v` THENL
@@ -4089,7 +4089,7 @@ let APX_TS_GLUE = prove
           can (find_term (fun t -> t = `E:real^3->A`)) (concl th)
         then REWRITE_TAC[MATCH_MP th (ASSUME `(x:real^3) IN apx_slab (dd - l2) dd`)]
         else failwith "no") THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       ASM_REWRITE_TAC[APX_SLAB_SVAL] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `(Ek:real^3->A) v IN IMAGE (E0:real^3->A)
@@ -4638,13 +4638,13 @@ let APX_TS_THIRD = prove
   SUBGOAL_THEN `annulus (&1 / &2) (&2) SUBSET rfs_neck_dom dl /\
                 sphere(vec 0:real^3,&1) SUBSET rfs_neck_dom dl` STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `annulus (&1 / &2) (&2) SUBSET rfs_neck_dom dl` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SUBSET_TRANS THEN
     EXISTS_TAC `annulus (&1 / &2) (&2):real^3->bool` THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[SUBSET; IN_SPHERE_0; annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN `(Rm:real^3->bool) SUBSET rfs_neck_dom dl` ASSUME_TAC THENL
-   [EXPAND_TAC "Rm" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "Rm" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!v:real^3 t. v IN Rm /\ &1 < t * norm v /\ t <= &1 ==> t % v IN Rm` ASSUME_TAC THENL
    [EXPAND_TAC "Rm" THEN EXPAND_TAC "W" THEN REWRITE_TAC[IN_ELIM_THM] THEN
     REPEAT STRIP_TAC THEN
@@ -4656,7 +4656,7 @@ let APX_TS_THIRD = prove
   (* the third sphere is a section of e_k *)
   SUBGOAL_THEN `?yk ym. rfs_neck (top,atlas) (g:A->real^3^3) dl yk ((e:num->real^3->A) k) /\
                         rfs_neck (top,atlas) g dl ym (e m)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE ((e:num->real^3->A) m) (sphere(vec 0,&1)) SUBSET
                 IMAGE (e k) (rfs_neck_dom dl)` ASSUME_TAC THENL
    [MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `Q:A->bool` THEN ASM_REWRITE_TAC[] THEN
@@ -4698,7 +4698,7 @@ let APX_TS_THIRD = prove
     SUBGOAL_THEN `(u:real^3->real) x % x = v` (fun th -> ASM_REWRITE_TAC[th]) THEN
     SUBGOAL_THEN `(u:real^3->real) x % x IN rfs_neck_dom dl /\ (v:real^3) IN rfs_neck_dom dl`
     STRIP_ASSUME_TAC THENL [ASM_SIMP_TAC[] THEN ASM SET_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x:real^3. x IN sphere(vec 0,&1) ==> &2 <= u x` ASSUME_TAC THENL
    [X_GEN_TAC `x:real^3` THEN DISCH_TAC THEN
@@ -4729,7 +4729,7 @@ let APX_TS_THIRD = prove
           REWRITE_TAC[SUBSET; IN_SPHERE_0; annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC]];
       ALL_TAC] THEN
     MATCH_MP_TAC(SET_RULE `!a b x. DISJOINT a b ==> (x:A) IN a /\ x IN b ==> F`) THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x:real^3. x IN sphere(vec 0,&1)
                 ==> &0 < u x /\ u x <= exp(inv dl / sqrt(&2)) /\ u x % x IN Rm`

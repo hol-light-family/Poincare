@@ -249,7 +249,7 @@ let MOI_S3TM_STAR = prove
   ABBREV_TAC `K = {s | ?t. t IN c /\ (v:real^N) IN t /\ s face_of t}` THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [lf_simplicial_complex]) THEN
   SUBGOAL_THEN `!t:real^N->bool. t IN c ==> convex t /\ polytope t` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_FM3_LF_CONVEX; MOI_FM3_LF_POLYTOPE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_FM3_LF_CONVEX; MOI_FM3_LF_POLYTOPE]; ALL_TAC] THEN
   SUBGOAL_THEN `(K:(real^N->bool)->bool) SUBSET c` ASSUME_TAC THENL
    [EXPAND_TAC "K" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[];
     ALL_TAC] THEN
@@ -258,7 +258,7 @@ let MOI_S3TM_STAR = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `moi_sta_open_star c (v:real^N) SUBSET UNIONS K` ASSUME_TAC THENL
    [REWRITE_TAC[moi_sta_open_star; SUBSET; IN_ELIM_THM; IN_UNIONS] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open_in (subtopology euclidean (UNIONS c)) (moi_sta_open_star c (v:real^N))`
   ASSUME_TAC THENL [ASM_SIMP_TAC[MOI_STA_OPEN_STAR_OPEN]; ALL_TAC] THEN
@@ -277,7 +277,7 @@ let MOI_S3TM_STAR = prove
           EXISTS_TAC `{s | s IN c /\ ~(s INTER {v:real^N} = {})}` THEN
           ASM_REWRITE_TAC[] THEN SET_TAC[];
           REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
-          MATCH_MP_TAC FINITE_POLYTOPE_FACES THEN ASM_MESON_TAC[]];
+          MATCH_MP_TAC FINITE_POLYTOPE_FACES THEN ASM_SMT_TAC[]];
         EXPAND_TAC "K" THEN
         REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE; IN_ELIM_THM] THEN
         MESON_TAC[]];
@@ -307,7 +307,7 @@ let MOI_S3TM_STAR_CHART = prove
   MP_TAC(ISPECL [`UNIONS {s | ?t. t IN c /\ (v:real^N) IN t /\ s face_of t}`;
                  `UNIONS c:real^N->bool`;
                  `moi_sta_open_star c (v:real^N)`; `y:real^N`] MOI_S3TM_CHART_TRANSFER) THEN
-  ASM_REWRITE_TAC[] THEN MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN SMT_TAC[]);;
 
 (* Under charts on |c|, the points of the open star have charts in the      *)
 (* closed star.                                                             *)
@@ -732,9 +732,9 @@ let MOI_S3TM_VERTEX_LINK_LF = prove
     DISCH_THEN(X_CHOOSE_THEN `t':real^N->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `t':real^N->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [EXISTS_TAC `t':real^N->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[FACE_OF_REFL; MOI_FM3_LF_CONVEX]];
+       [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[FACE_OF_REFL; MOI_FM3_LF_CONVEX]];
       MP_TAC(ISPECL [`t:real^N->bool`; `s:real^N->bool`] FACE_OF_IMP_SUBSET) THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SUBSET_TRANS]];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET_TRANS]];
     REPEAT STRIP_TAC THEN MATCH_MP_TAC MOI_S8TB_PUNCT THEN ASM_REWRITE_TAC[];
     X_GEN_TAC `a:real^N` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`K:(real^N->bool)->bool`; `w:real^N`; `a:real^N`]
@@ -879,7 +879,7 @@ let MOI_S3TM_BD_NO_R2_LF = prove
    [REWRITE_TAC[GSYM MOI_FSA_CARD_EQ_1] THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `K:(real^N->bool)->bool` THEN
     ASM_SIMP_TAC[MOI_SCF_SC_FINITE] THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(t:real^N->bool) IN c /\ aff_dim t = &2 /\ e SUBSET t /\
                 (!t'. t' IN c /\ aff_dim t' = &2 /\ e SUBSET t' ==> t' = t)`
@@ -1071,13 +1071,13 @@ let MOI_S3TM_NONR2_BD_LF = prove
   SUBGOAL_THEN `(v:real^N) IN s'` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_S8TA_OPEN_STAR_IN THEN
     MAP_EVERY EXISTS_TAC [`c:(real^N->bool)->bool`; `z:real^N`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `~(aff_dim(s':real^N->bool) = &0)` ASSUME_TAC THENL
    [REWRITE_TAC[AFF_DIM_EQ_0] THEN DISCH_THEN(X_CHOOSE_THEN `a:real^N` SUBST_ALL_TAC) THEN
     UNDISCH_TAC `(z:real^N) IN relative_interior {a}` THEN
     UNDISCH_TAC `(v:real^N) IN {a}` THEN
-    REWRITE_TAC[RELATIVE_INTERIOR_SING; IN_SING] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[RELATIVE_INTERIOR_SING; IN_SING] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(s':real^N->bool) SUBSET surface_boundary c` MP_TAC THENL
    [USE_THEN "nv" MATCH_MP_TAC THEN EXISTS_TAC `z:real^N` THEN ASM_REWRITE_TAC[] THEN
@@ -1309,7 +1309,7 @@ let POLY_DISK = prove
     MOI_S3TM_DISK_TRI) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `FINITE (m:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_SCF_SC_FINITE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_SCF_SC_FINITE]; ALL_TAC] THEN
   SUBGOAL_THEN `connected (IMAGE (f:real^2->real^N) (sphere(vec 0,&1))) /\
                 ~(IMAGE (f:real^2->real^N) (sphere(vec 0,&1)) = {})`
   STRIP_ASSUME_TAC THENL
@@ -1388,7 +1388,7 @@ let PL_TORUS_COMPLEX = prove
   EXISTS_TAC `m:(real^N->bool)->bool` THEN
   SUBGOAL_THEN `FINITE (m:(real^N->bool)->bool) /\ lf_simplicial_complex m`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_SIMPLICIAL_COMPLEX_LF]; ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^N. y IN t ==> moi_s28_locally_r2 t y` ASSUME_TAC THENL
    [MATCH_MP_TAC MOI_S8TO_PL_TORUS_R2 THEN
     MAP_EVERY EXISTS_TAC [`f:real^(2,2)finite_sum->real^N`;

@@ -27,7 +27,7 @@ let P2CC_DV_UPPER = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [p2cg_dsys]) THEN
   SUBGOAL_THEN `norm(z:real^3) < rho(NUMFST a) /\ norm(z':real^3) < rho(NUMFST a)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[P2CG_CBALL_NORM; P2CG_RHO_POS]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[P2CG_CBALL_NORM; P2CG_RHO_POS]; ALL_TAC] THEN
   MATCH_MP_TAC P2CG_REAL_LIM_LE1 THEN
   MAP_EVERY EXISTS_TAC
    [`\k. p2cg_dk (top:num->A topology) atlas (h:num->A->real^3^3) (yc:num->num->num->A)
@@ -162,7 +162,7 @@ let P2CC_NET_COVER = prove
   SUBGOAL_THEN `vec 0 IN cball(vec 0:real^3,rho(NUMFST p2cc_a0) / &2) /\
                 norm(z:real^3) < rho(NUMFST b)` STRIP_ASSUME_TAC THENL
    [MP_TAC(ISPECL (p2cg_std @ [`p2cc_a0`]) P2CG_CENTRE_CBALL) THEN
-    ASM_MESON_TAC[P2CG_CBALL_NORM; P2CG_RHO_POS];
+    ASM_SMT_TAC[P2CG_CBALL_NORM; P2CG_RHO_POS];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:num->A topology`; `atlas:num->((A->bool)#(A->real^3))->bool`;
                  `h:num->A->real^3^3`; `yc:num->num->num->A`; `rho:num->real`;
@@ -199,7 +199,7 @@ let P2CC_NET_COVER = prove
        [MP_TAC(ISPECL (p2cg_std @ [`k:num`; `p2cc_a0`; `vec 0:real^3`; `b:num`; `z:real^3`])
                       P2CG_DK_JOIN) THEN
         ASM_REWRITE_TAC[NORM_0] THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[P2CG_RHO_POS]; ALL_TAC] THEN
+        ANTS_TAC THENL [ASM_SMT_TAC[P2CG_RHO_POS]; ALL_TAC] THEN
         ASM_REWRITE_TAC[];
         UNDISCH_TAC `abs(p2cg_dk (top:num->A topology) atlas (h:num->A->real^3^3)
                            (yc:num->num->num->A) k p2cc_a0 (vec 0) b z -
@@ -491,7 +491,7 @@ let P2CC_LOCAL_STEP = prove
                     (p2cl_metric (p2cg_dm rho) kp Gl) (gamma:real->real^3) (&0) (&1)` THEN
   ABBREV_TAC `ch = p2cl_chart (p2cg_dm rho) (kp:num->real^3->real^3) c` THEN
   SUBGOAL_THEN `&0 < rho(NUMFST c)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P2CG_RHO_POS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P2CG_RHO_POS]; ALL_TAC] THEN
   SUBGOAL_THEN `(z:real^3) IN p2cg_dm rho c` ASSUME_TAC THENL
    [REWRITE_TAC[p2cg_dm; IN_BALL_0] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `SND(ch:(real^3->bool)#(real^3->real^3)) (gamma(&0)) = z /\
@@ -893,7 +893,7 @@ let P2CC_CBALL_SUBLEVEL = prove
                 P2CC_MANIFOLD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REWRITE_TAC[SUBSET; mfd_cball; IN_ELIM_THM] THEN X_GEN_TAC `q:real^3` THEN STRIP_TAC THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p2cl_top (p2cg_dm rho) (kp:num->real^3->real^3)`;
                  `p2cl_atlas (p2cg_dm rho) (kp:num->real^3->real^3)`;
                  `p2cl_metric (p2cg_dm rho) (kp:num->real^3->real^3) Gl`;

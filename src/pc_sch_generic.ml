@@ -644,7 +644,7 @@ let SCH3_CRIT_GRAPH = prove
   SUBGOAL_THEN `(sigma:real^2->real^3) y IN sphere(vec 0,&1)` ASSUME_TAC THENL
    [ASM_MESON_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(sigma:real^2->real^3) y IN annulus (&1 / &2) (&2)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(sigma:real^2->real^3) differentiable at y /\
                 (\z. lift((psi:real^2->real) z)) differentiable at y /\
                 (g:real^3->real^3) differentiable at (sigma y)`
@@ -665,7 +665,7 @@ let SCH3_CRIT_GRAPH = prove
    [X_GEN_TAC `h:real^2` THEN
     MP_TAC(ISPECL [`g:real^3->real^3`; `sigma:real^2->real^3`; `psi:real^2->real`;
                    `D:real^2->bool`; `y:real^2`; `h:real^2`] SCH3_GRAPH_CHAIN) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_THEN(SUBST1_TAC o SYM)] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_THEN(SUBST1_TAC o SYM)] THEN
     MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`;
                    `(sigma:real^2->real^3) y`] SCH3_CONORMAL) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(fun th -> REWRITE_TAC[CONJUNCT1(CONJUNCT2 th)]) THEN
@@ -1122,7 +1122,7 @@ let SCH3_CRIT_ISOLATED = prove
     SPEC_TAC(`sch3_unormal (g:real^3->real^3) t`,`b:real^3`) THEN
     REPEAT GEN_TAC THEN REPEAT DISCH_TAC THEN
     REPEAT(FIRST_X_ASSUM(DISJ_CASES_THEN SUBST_ALL_TAC)) THEN
-    ASM_MESON_TAC[SCH3_E3_FAR];
+    ASM_SMT_TAC[SCH3_E3_FAR];
     ALL_TAC] THEN
   SUBGOAL_THEN `r % (s:real^3) = r % t` MP_TAC THENL
    [SUBGOAL_THEN `(G:real^3->real^3)(sch3_cone (g:real^3->real^3) (r % s)) = r % s /\
@@ -1182,7 +1182,7 @@ let SCH3_CONORMAL_GRAPH = prove
   SUBGOAL_THEN `(sigma:real^2->real^3) y IN sphere(vec 0,&1)` ASSUME_TAC THENL
    [ASM_MESON_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(sigma:real^2->real^3) y IN annulus (&1 / &2) (&2)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(sigma:real^2->real^3) differentiable at y /\
                 (\z. lift((psi:real^2->real) z)) differentiable at y /\
                 (g:real^3->real^3) differentiable at (sigma y)`
@@ -1195,7 +1195,7 @@ let SCH3_CONORMAL_GRAPH = prove
   X_GEN_TAC `h:real^2` THEN
   MP_TAC(ISPECL [`g:real^3->real^3`; `sigma:real^2->real^3`; `psi:real^2->real`;
                  `D:real^2->bool`; `y:real^2`; `h:real^2`] SCH3_GRAPH_CHAIN) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_THEN(SUBST1_TAC o SYM)] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_THEN(SUBST1_TAC o SYM)] THEN
   MP_TAC(ISPECL [`g:real^3->real^3`; `g':real^3->real^3`;
                  `(sigma:real^2->real^3) y`] SCH3_CONORMAL) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(fun th -> REWRITE_TAC[CONJUNCT1(CONJUNCT2 th)]) THEN
@@ -1290,7 +1290,7 @@ let SCH3_NONDEG_FROM_CONE = prove
   ABBREV_TAC `x0 = vector[(g:real^3->real^3) t$1; g t$2]:real^2` THEN
   SUBGOAL_THEN `&0 < r` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(t:real^3) IN sphere(vec 0,&1)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SCH3_CRIT_IN_SPHERE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SCH3_CRIT_IN_SPHERE]; ALL_TAC] THEN
   SUBGOAL_THEN `!y. y IN D ==> (sigma:real^2->real^3) y IN annulus (&1 / &2) (&2)`
   ASSUME_TAC THENL
    [ASM_MESON_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET]; ALL_TAC] THEN
@@ -1304,7 +1304,7 @@ let SCH3_NONDEG_FROM_CONE = prove
   SUBGOAL_THEN `smooth_map_on D (m:real^2->real^3)` ASSUME_TAC THENL
    [EXPAND_TAC "m" THEN MATCH_MP_TAC SCH3_SV_COMPOSE THEN
     EXISTS_TAC `annulus (&1 / &2) (&2):real^3->bool` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SCH3_UNORMAL_SMOOTH];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SCH3_UNORMAL_SMOOTH];
     ALL_TAC] THEN
   SUBGOAL_THEN `(m:real^2->real^3) x0 = basis 3 \/ m x0 = --(basis 3)` ASSUME_TAC THENL
    [EXPAND_TAC "m" THEN ASM_REWRITE_TAC[] THEN
@@ -1341,7 +1341,7 @@ let SCH3_NONDEG_FROM_CONE = prove
    [EXPAND_TAC "Dc" THEN REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `annulus (&1 / &2) (&2):real^3->bool` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SCH3_CONE_SMOOTH];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SCH3_CONE_SMOOTH];
     ALL_TAC] THEN
   (* (ii): differentiate m12 + m3 grad phi = 0 *)
   SUBGOAL_THEN
@@ -1429,7 +1429,7 @@ let SCH3_NONDEG_FROM_CONE = prove
   SUBGOAL_THEN `linear(H:real^2->real^2) /\ linear(Dc:real^3->real^3) /\
                 linear(Ds:real^2->real^3) /\ linear(Dm:real^2->real^3)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SCH4_HAS_DERIVATIVE_IMP_LINEAR]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SCH4_HAS_DERIVATIVE_IMP_LINEAR]; ALL_TAC] THEN
   ASM_SIMP_TAC[MATRIX_WORKS] THEN
   REWRITE_TAC[TAUT `~(~p /\ q) <=> q ==> p`] THEN DISCH_TAC THEN
   SUBGOAL_THEN `(Dm:real^2->real^3) h = vec 0` ASSUME_TAC THENL
@@ -1457,7 +1457,7 @@ let SCH3_NONDEG_FROM_CONE = prove
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
       EXISTS_TAC `annulus (&1 / &2) (&2):real^3->bool` THEN
-      ASM_MESON_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET];
+      ASM_SMT_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET];
       MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
       EXISTS_TAC `D:real^2->bool` THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
@@ -1469,7 +1469,7 @@ let SCH3_NONDEG_FROM_CONE = prove
    [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `annulus (&1 / &2) (&2):real^3->bool` THEN
-    ASM_MESON_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET];
+    ASM_SMT_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET];
     ALL_TAC] THEN
   FIRST_ASSUM(fun th -> REWRITE_TAC[MATCH_MP LINEAR_0 th]) THEN
   REWRITE_TAC[CART_EQ; DIMINDEX_2; DIMINDEX_3; FORALL_2; FORALL_3; VECTOR_3;
@@ -1558,7 +1558,7 @@ let SCH3_GRAPH_EXISTS = prove
       MAP_EVERY EXISTS_TAC [`annulus (&1 / &2) (&2):real^3->bool`;
                             `IMAGE (g:real^3->real^3) (annulus (&1 / &2) (&2))`;
                             `g':real^3->real^3`] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[sch_neck];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[sch_neck];
       ALL_TAC] THEN
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     X_GEN_TAC `s:real^3` THEN REWRITE_TAC[IN_IMAGE] THEN
@@ -1568,7 +1568,7 @@ let SCH3_GRAPH_EXISTS = prove
       STRIP_ASSUME_TAC THENL
        [CONJ_TAC THENL [ASM_MESON_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET]; ASM SET_TAC[]];
         ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `?z:real^3. z IN U /\ (Psi:real^3->real^3) z = u` STRIP_ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
@@ -1579,7 +1579,7 @@ let SCH3_GRAPH_EXISTS = prove
       REWRITE_TAC[CART_EQ; DIMINDEX_3; FORALL_3; VECTOR_3] THEN
       FIRST_X_ASSUM((fun th -> REWRITE_TAC[GSYM th]) o check (fun th ->
         concl th = `norm((Psi:real^3->real^3) z) pow 2 = (z:real^3)$3`)) THEN
-      ASM_MESON_TAC[REAL_POW_ONE];
+      ASM_SMT_TAC[REAL_POW_ONE];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]]);;
 
@@ -1940,7 +1940,7 @@ let SCH3_DG_LIPSCHITZ = prove
   SUBGOAL_THEN `&0 <= (b:num->real) 1 * norm(y - x0:real^2) /\
                 &0 <= (b:num->real) 2 * norm(y - x0:real^2)` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    ASM_MESON_TAC[REAL_LT_IMP_LE; NORM_POS_LE];
+    ASM_SMT_TAC[REAL_LT_IMP_LE; NORM_POS_LE];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `norm(h:real^2) * ((b:num->real) 1 * norm(y - x0:real^2)) +
@@ -2483,7 +2483,7 @@ let SCH3_W_DERIV = prove
       MATCH_MP_TAC REAL_LE_RMUL THEN
       REWRITE_TAC[NORM_POS_LE] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `C * norm(y - x0:real^2) pow 2` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REWRITE_TAC[NORM_POS_LE];
       MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -2497,7 +2497,7 @@ let SCH3_W_DERIV = prove
       MATCH_MP_TAC(REAL_ARITH `&0 < e /\ abs x <= b ==> abs(e - x) <= e + b`) THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `C * norm(y - x0:real^2) pow 3` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REWRITE_TAC[NORM_POS_LE]];
     MATCH_MP_TAC REAL_EQ_IMP_LE THEN
@@ -2855,7 +2855,7 @@ let SCH3_LOCAL_2D = prove
   SUBGOAL_THEN `ball(x0:real^2,&3 * rho) SUBSET D` ASSUME_TAC THENL
    [MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `cball(x0:real^2,r1)` THEN
     ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET; IN_BALL; IN_CBALL] THEN
-    ASM_MESON_TAC[REAL_LT_IMP_LE; REAL_LT_TRANS];
+    ASM_SMT_TAC[REAL_LT_IMP_LE; REAL_LT_TRANS];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y:real^2. y IN ball(x0,&3 * rho)
@@ -3276,7 +3276,7 @@ let SCH3_SHEAR_FN = prove
      `norm(x:real^1) <= a /\ norm(y:real^1) <= b ==> norm(x + y) <= a + b`) THEN
     REWRITE_TAC[NORM_MUL] THEN CONJ_TAC THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
     REWRITE_TAC[REAL_ABS_POS; NORM_POS_LE] THEN REPEAT CONJ_TAC THENL
-     [EXPAND_TAC "beta" THEN REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_ARITH
+     [EXPAND_TAC "beta" THEN REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_ARITH
        `&0 <= x /\ x <= &1 ==> abs x <= &1`];
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `eta * norm(vector[(h:real^3)$1; h$2]:real^2)` THEN
@@ -3702,7 +3702,7 @@ let SCH3_STEP_CRIT_EQ = prove
   DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN DISCH_TAC THEN
   SUBGOAL_THEN `vector[(y:real^2)$1; y$2; (psi1:real^2->real) y]:real^3 =
                 vector[(x0:real^2)$1; x0$2; psi1 x0]` MP_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SIMP_TAC[CART_EQ; DIMINDEX_2; DIMINDEX_3; FORALL_2; FORALL_3; VECTOR_3] THEN
   MESON_TAC[]);;
 
@@ -3734,7 +3734,7 @@ let SCH3_STEP_R0 = prove
     X_GEN_TAC `t:real^3` THEN STRIP_TAC THEN
     SUBGOAL_THEN `~((g:real^3->real^3) t = g t0)` ASSUME_TAC THENL
      [SUBGOAL_THEN `!x:real^3. x IN annulus (&1 / &2) (&2) ==> g'((g:real^3->real^3) x) = x`
-      ASSUME_TAC THENL [ASM_MESON_TAC[SCH4_NECK_FACTS]; ALL_TAC] THEN
+      ASSUME_TAC THENL [ASM_SMT_TAC[SCH4_NECK_FACTS]; ALL_TAC] THEN
       SUBGOAL_THEN `(t:real^3) IN annulus (&1 / &2) (&2) /\ (t0:real^3) IN annulus (&1 / &2) (&2)`
       STRIP_ASSUME_TAC THENL
        [ASM_MESON_TAC[SCH4_SPHERE_SUBSET_ANNULUS; SUBSET; SCH3_CRIT_IN_SPHERE]; ALL_TAC] THEN
@@ -4332,7 +4332,7 @@ let SCH3_MORSE_INDUCT = prove
     UNDISCH_TAC `{t | sch_crit (g:real^3->real^3) t /\ ~sch3_good g t} = {}` THEN
     REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY; sch_morse] THEN
     REWRITE_TAC[TAUT `~(p /\ ~q) <=> (p ==> q)`; sch3_good] THEN DISCH_TAC THEN
-    USE_THEN "fin" (fun th -> REWRITE_TAC[th]) THEN ASM_MESON_TAC[];
+    USE_THEN "fin" (fun th -> REWRITE_TAC[th]) THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
   REWRITE_TAC[IN_ELIM_THM] THEN

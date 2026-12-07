@@ -1388,7 +1388,7 @@ let P2C_STD_ASSEMBLY = prove
     CONJ_TAC THENL [EXISTS_TAC `Gs:real->real^3->real^3^3` THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`te:real`; `G:real->real^3->real^3^3`] THEN DISCH_TAC THEN
     SUBGOAL_THEN `te = &1 /\ !t x. &0 <= t /\ t < &1 ==> (G:real->real^3->real^3^3) t x = Gs t x`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     FIRST_X_ASSUM(MP_TAC o check (is_imp o concl) o SPEC `G:real->real^3->real^3^3`) THEN
     ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC; DISCH_THEN ACCEPT_TAC];
@@ -1411,7 +1411,7 @@ let P2C_STD_ASSEMBLY = prove
     ASM_REWRITE_TAC[] THEN
     MAP_EVERY X_GEN_TAC [`G:real->real^3->real^3^3`; `t:real`; `x:real^3`] THEN
     STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     REWRITE_TAC[P2_PROP_12_31_STATEMENT] THEN
     MAP_EVERY X_GEN_TAC [`g0:real^3->real^3^3`; `A0:real`] THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`g0:real^3->real^3^3`; `A0:real`]) THEN
@@ -1420,7 +1420,7 @@ let P2C_STD_ASSEMBLY = prove
     EXISTS_TAC `c:real` THEN ASM_REWRITE_TAC[] THEN
     MAP_EVERY X_GEN_TAC [`G:real->real^3->real^3^3`; `t:real`; `x:real^3`] THEN
     STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     REWRITE_TAC[P2C_THM_12_32_STATEMENT] THEN EXISTS_TAC `eps0:real` THEN
     ASM_REWRITE_TAC[] THEN
     MAP_EVERY X_GEN_TAC [`g0:real^3->real^3^3`; `A0:real`; `eps:real`] THEN STRIP_TAC THEN
@@ -1432,7 +1432,7 @@ let P2C_STD_ASSEMBLY = prove
     ASM_REWRITE_TAC[] THEN
     MAP_EVERY X_GEN_TAC [`G:real->real^3->real^3^3`; `x:real^3`; `t:real`] THEN
     STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 (* ------------------------------------------------------------------------- *)
 (* MT Thm 11.19 from its two halves: Lemma 11.21 (Omega open, the limit      *)
 (* metric) and Lemma 11.23 in the maximal extension.                         *)
@@ -1525,7 +1525,7 @@ let P2C_LEMMA_11_2_FROM_DB = prove
    [DISCH_TAC THEN
     MP_TAC(ISPECL [`hs:(A)rfs_history`; `t0:real`; `t':real`] P2C_HISTORY_SLAB_RIGHT) THEN
     ANTS_TAC THENL
-     [ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `s1:real` STRIP_ASSUME_TAC) THEN
     UNDISCH_TAC `p2c_regular_view (rfs_view (hs:(A)rfs_history))` THEN
     REWRITE_TAC[p2c_regular_view] THEN
@@ -1559,7 +1559,7 @@ let P2C_LEMMA_11_2_FROM_DB = prove
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_strong_canonical (rfs_view hs) C eps (x:A) t U` THEN
     REWRITE_TAC[rfs_view; rfs_strong_canonical; rfs_canonical_nbhd; rfs_strong_neck;
-                rfs_evolving_neck] THEN MESON_TAC[];
+                rfs_evolving_neck] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&1 < C` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (rfs_top_at (hs:(A)rfs_history) t) (rfs_atlas_at hs t) /\

@@ -101,7 +101,7 @@ let P2CO_SL_QF0 = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o C MP (ASSUME `(y:B) IN K`) o SPEC `y:B`)) THEN
   DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(y:B) IN (W:num->B->bool) n /\ y IN topspace top` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]];
+   [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET]];
     ALL_TAC] THEN
   USE_THEN "dif" (X_CHOOSE_TAC `psi:A->B` o SPEC `n:num`) THEN
   SUBGOAL_THEN
@@ -198,7 +198,7 @@ let P2CO_SL_QF0 = prove
                  CONJUNCT2 o CONJUNCT2) THEN
       ASM_REWRITE_TAC[] THEN
       ASM_CASES_TAC `u:real^3 = vec 0` THEN ASM_REWRITE_TAC[DOT_LZERO; REAL_LE_REFL] THEN
-      ASM_MESON_TAC[REAL_LT_IMP_LE]]]);;
+      ASM_SMT_TAC[REAL_LT_IMP_LE]]]);;
 
 let P2CO_VBALL = prove
  (`!(V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3))
@@ -331,7 +331,7 @@ let P2CO_IMAGE_IN_BALL = prove
        [USE_THEN "join" MATCH_MP_TAC THEN
         MATCH_MP_TAC(SET_RULE `!s t (z:B). z IN s /\ s SUBSET t ==> z IN t`) THEN
         EXISTS_TAC `(W:num->B->bool) m` THEN ASM_REWRITE_TAC[] THEN
-        MATCH_MP_TAC OPEN_IN_SUBSET THEN ASM_MESON_TAC[];
+        MATCH_MP_TAC OPEN_IN_SUBSET THEN ASM_SMT_TAC[];
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`rfs_vtop ((V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#

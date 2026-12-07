@@ -139,7 +139,7 @@ let HAS_VECTOR_DERIVATIVE_PARAMETRIC_INTEGRAL = prove
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `t:real^1` THEN STRIP_TAC THEN
   SUBGOAL_THEN `segment[t0:real^1,t] SUBSET interval[c,d]` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`c:real^1`; `d:real^1`] CONVEX_INTERVAL) THEN
-    REWRITE_TAC[CONVEX_CONTAINS_SEGMENT] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[CONVEX_CONTAINS_SEGMENT] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!s. s IN interval[a,b]
@@ -698,7 +698,7 @@ let NSPA_MVT_STEP = prove
         ==> linear((G':real^(M,P)finite_sum->real^(M,P)finite_sum->real^N)
                    (pastecart x t))`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN
    `linear((G':real^(M,P)finite_sum->real^(M,P)finite_sum->real^N)
            (pastecart w0 t))`
@@ -791,7 +791,7 @@ let NSPA_HAS_DERIVATIVE_PARAM_INTEGRAL = prove
    `!z. z IN W
         ==> linear((G':real^(M,P)finite_sum->real^(M,P)finite_sum->real^N) z)`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN `(G:real^(M,P)finite_sum->real^N) continuous_on W`
   ASSUME_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_AT_IMP_CONTINUOUS_ON THEN
@@ -889,13 +889,13 @@ let NSPA_HAS_DERIVATIVE_PARAM_INTEGRAL = prove
     MATCH_MP_TAC NSPA_MVT_STEP THEN CONJ_TAC THENL
      [X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
       SUBGOAL_THEN `pastecart (x:real^M) (t:real^P) IN W` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ASM_SIMP_TAC[]];
+       [ASM_SMT_TAC[]; ASM_SIMP_TAC[]];
       MAP_EVERY X_GEN_TAC [`x:real^M`; `h:real^M`] THEN DISCH_TAC THEN
       SUBGOAL_THEN `dist(x:real^M,w0) < d /\ x IN cball(w0,r)`
       STRIP_ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `pastecart (x:real^M) (t:real^P) IN W /\
                     pastecart (w0:real^M) (t:real^P) IN W`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC
        `norm(vectorize(matrix
@@ -2685,7 +2685,7 @@ let PDE_COMMUTATOR_BOUND = prove
   ASSUME_TAC THENL
    [ASM_CASES_TAC `n = 0` THENL
      [SUBGOAL_THEN `REVERSE (t:num list) = []` SUBST1_TAC THENL
-       [ASM_MESON_TAC[LENGTH_EQ_NIL]; ALL_TAC] THEN
+       [ASM_SMT_TAC[LENGTH_EQ_NIL]; ALL_TAC] THEN
       REWRITE_TAC[iterated_partial; VECTOR_SUB_REFL; NORM_0] THEN
       ASM_SIMP_TAC[REAL_LE_MUL; PDE_JETN_POS];
       ALL_TAC] THEN

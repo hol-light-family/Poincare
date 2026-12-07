@@ -82,7 +82,7 @@ let MOI_S3T3_FF_MEMBER = prove
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THEN USE_THEN "proc" MATCH_MP_TAC THEN X_GEN_TAC `m:num` THEN DISCH_TAC THEN
     USE_THEN "N" (MP_TAC o SPECL [`m:num`; `i:int`]) THEN ASM_SIMP_TAC[];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 let MOI_S3T3_FF_STATE = prove
  (`!(g:real^3->real^3) v pp dd s2 e f.

@@ -140,7 +140,7 @@ let MOI_FTB_CELL_INTERIOR = prove
       `(x:real^3) IN derived_dual_cell t l v`)))) THEN
     DISCH_THEN(X_CHOOSE_THEN `h:(real^3->bool)->bool` STRIP_ASSUME_TAC) THEN
     MATCH_MP_TAC MOI_FTB_CHAIN_OFF_LINK THEN EXISTS_TAC `h:(real^3->bool)->bool` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MOI_BAR_LF_SIMPLICIAL_COMPLEX];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MOI_BAR_LF_SIMPLICIAL_COMPLEX];
     ALL_TAC] THEN
   MATCH_MP_TAC MOI_FM3_INTERIOR_VIA_STAR THEN
   MAP_EVERY EXISTS_TAC [`v:real^3`; `S:real^3->bool`; `p:real^3->real^3`;
@@ -173,8 +173,8 @@ let MOI_FTB_CELL_INTERIOR = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `x:real^3 = y` SUBST_ALL_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
-  ASM_MESON_TAC[]);;
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
+  ASM_SMT_TAC[]);;
 
 (* The tube lies in the interior of UNIONS t. *)
 let MOI_FTB_NBHD_INTERIOR = prove

@@ -183,7 +183,7 @@ let P2AL_SWIN_SETUP = prove
   SUBGOAL_THEN
    `p2al_lwa (V:p2alv) tt (&0) (sqrt(tt - a0)) W0 a0 tt U0 (phi0:A->real^N) (:real^N)
       (\Z. pastecart (phi0 x) (&2 % Z))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP P2AL_LWIN_FACTS) THEN
   DISCH_THEN(MP_TAC o SPECL [`Z0:real^N`; `&0`] o CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
   ASM_REWRITE_TAC[IN_UNIV] THEN
@@ -272,7 +272,7 @@ let P2AL_WIN_TG_CONT = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e:real` STRIP_ASSUME_TAC o CONJUNCT1 o CONJUNCT2 o CONJUNCT2) THEN
   SUBGOAL_THEN `open(IMAGE (phi:A->real^N) (U INTER W))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_lsmooth]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_lsmooth]; ALL_TAC] THEN
   MATCH_MP_TAC CONTINUOUS_TRANSFORM_AT THEN
   EXISTS_TAC `\v. vsum(1..dimindex(:N))
                     (\i. (sndcart(p2al_lfl (V:p2alv) tt s1 r W b' U (phi:A->real^N) Phi Z0
@@ -351,7 +351,7 @@ let P2AL_LTIL_LIM0 = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL
    [UNDISCH_TAC `(Z0:real^N) IN p2a_Ldom (V:p2alv) tt (x:A) b` THEN
-    REWRITE_TAC[p2a_Ldom; IN_ELIM_THM; p2a_Lgeod_from; p2a_Lgeod] THEN MESON_TAC[];
+    REWRITE_TAC[p2a_Ldom; IN_ELIM_THM; p2a_Lgeod_from; p2a_Lgeod] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt b` ASSUME_TAC THENL [ASM_SIMP_TAC[SQRT_POS_LT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `x:A`; `b:real`; `Z0:real^N`] P2AL_LSINT_CONT) THEN
@@ -426,11 +426,11 @@ let P2AL_SWIN_GW0 = prove
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
   SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL
    [UNDISCH_TAC `(Z0:real^N) IN p2a_Ldom (V:p2alv) tt (x:A) b` THEN
-    REWRITE_TAC[p2a_Ldom; IN_ELIM_THM; p2a_Lgeod_from; p2a_Lgeod] THEN MESON_TAC[];
+    REWRITE_TAC[p2a_Ldom; IN_ELIM_THM; p2a_Lgeod_from; p2a_Lgeod] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt (&0) (sqrt(tt - a0)) W0 a0 tt U0 (phi0:A->real^N) (:real^N)
                   (\Z. pastecart (phi0 x) (&2 % Z))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   SUBGOAL_THEN
    `p2al_lin (V:p2alv) tt (&0) (sqrt(tt - a0)) W0 tt U0 (phi0:A->real^N)
       (\Z. pastecart (phi0 x) (&2 % Z)) Z0 (&0)`
@@ -704,7 +704,7 @@ let P2AL_GF_DERIV_LOCAL = prove
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `s1:real`; `r:real`; `W:A->bool`; `a':real`;
                  `b':real`; `U:A->bool`; `phi:A->real^N`; `N:real^N->bool`;
                  `Phi:real^N->real^(N,N)finite_sum`; `Z:real^N`; `s0:real`] P2AL_WIN_DETNZ_NBHD) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e2:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `s0 < sqrt b` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LT_RSQRT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -717,7 +717,7 @@ let P2AL_GF_DERIV_LOCAL = prove
   CONV_TAC SYM_CONV THEN BETA_TAC THEN MATCH_MP_TAC P2AL_GF_EQ THEN
   MAP_EVERY EXISTS_TAC [`b:real`; `a':real`; `N:real^N->bool`] THEN
   SUBGOAL_THEN `&0 <= s1` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `sqrt b pow 2` THEN CONJ_TAC THENL
      [MATCH_MP_TAC REAL_POW_LT2 THEN REWRITE_TAC[ARITH_EQ] THEN ASM_REAL_ARITH_TAC;

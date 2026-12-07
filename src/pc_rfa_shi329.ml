@@ -122,7 +122,7 @@ let RFA_BARRIER_FIRST0 = prove
   REPEAT GEN_TAC THEN
   INTRO_TAC "oU cK KU st psc psp psz Fc Fct Bpos init t1a t1b z1U psz1 bad" THEN
   SUBGOAL_THEN `(z1:real^N) IN Kc` ASSUME_TAC THENL
-   [ASM_MESON_TAC[REAL_LT_REFL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[REAL_LT_REFL]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`interval[lift sigma,lift tau] PCROSS (Kc:real^N->bool)`;
     `\w. (psi:real^N->real)(sndcart w) pow 2 *
@@ -183,7 +183,7 @@ let RFA_BARRIER_FIRST0 = prove
   (LABEL_TAC "before") THENL
    [REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `(z:real^N) IN Kc` ASSUME_TAC THENL
-     [ASM_MESON_TAC[REAL_LT_REFL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[REAL_LT_REFL]; ALL_TAC] THEN
     REWRITE_TAC[GSYM REAL_NOT_LE] THEN DISCH_TAC THEN
     USE_THEN "min" (MP_TAC o SPEC `pastecart (lift t) (z:real^N)`) THEN
     ANTS_TAC THENL
@@ -1303,7 +1303,7 @@ let RFA_SLOC_STEP0 = prove
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
      (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "FH"))))) THEN
     SUBGOAL_THEN `norm(z:real^N) < rho` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_BALL_0]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_BALL_0]; ALL_TAC] THEN
     SUBGOAL_THEN
      `!s z. a <= s /\ s <= t1 /\ norm z < rho
             ==> lrm_deriv_norm2 0 ((G:real->real^N->real^N^N) s) z <= (A:num->real) 0`
@@ -1377,9 +1377,9 @@ let RFA_SLOC_STEP0 = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `z:real^N` THEN STRIP_TAC THEN
     SUBGOAL_THEN `norm(z:real^N) < rho` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_BALL_0]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_BALL_0]; ALL_TAC] THEN
     SUBGOAL_THEN `metric_field (ball(vec 0,rho)) ((G:real->real^N->real^N^N) a)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[rfa_lfrom]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[rfa_lfrom]; ALL_TAC] THEN
     SUBGOAL_THEN
      `&0 <= lrm_deriv_norm2 (m - 1) ((G:real->real^N->real^N^N) a) z /\
       &0 <= lrm_deriv_norm2 m ((G:real->real^N->real^N^N) a) z /\
@@ -1499,7 +1499,7 @@ let RFA_EXPFLOW_LRICCI_GEN = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [ricci_flow_on]) THEN
   SUBGOAL_THEN `invertible(E:real^N^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFA_FRAME_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFA_FRAME_INVERTIBLE]; ALL_TAC] THEN
   MATCH_MP_TAC RFA_LRICCI_FLOW_UNION THEN ASM_REWRITE_TAC[OPEN_BALL] THEN
   X_GEN_TAC `w0:real^N` THEN REWRITE_TAC[IN_BALL_0] THEN DISCH_TAC THEN
   SUBGOAL_THEN
@@ -1668,7 +1668,7 @@ let RFA_EXPFLOW_LFROM = prove
    [MATCH_MP_TAC RFA_EXPFLOW_LRICCI_GEN THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   X_GEN_TAC `w0:real^N` THEN REWRITE_TAC[IN_BALL_0] THEN DISCH_TAC THEN
   SUBGOAL_THEN `invertible(E:real^N^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFA_FRAME_INVERTIBLE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFA_FRAME_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(E:real^N^N) ** w0 IN mfd_exp_dom (top,atlas) ((g:real->A->real^N^N) a) p`
   ASSUME_TAC THENL
@@ -1860,7 +1860,7 @@ let RFA_MFD_SHI_STEP0 = prove
   SUBGOAL_THEN `open_in top (R:A->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "R" THEN MATCH_MP_TAC MFD_BALL_OPEN THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!z:A. z IN R ==> z IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:A) IN R` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!z. mfd_joinable (top,atlas) (y:A) z /\
@@ -1869,7 +1869,7 @@ let RFA_MFD_SHI_STEP0 = prove
    [X_GEN_TAC `z:A` THEN STRIP_TAC THEN EXPAND_TAC "R" THEN
     UNDISCH_TAC `(y:A) IN mfd_ball (top,atlas) ((g:real->A->real^N^N) a) x r2` THEN
     REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN STRIP_TAC THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(g:real->A->real^N^N) a`; `x:A`; `y:A`; `z:A`] MFD_DIST_TRIANGLE) THEN
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;

@@ -803,29 +803,29 @@ let STDS_MOD_FIELD = prove
       REWRITE_TAC[OPEN_BALL; IN_BALL_0; o_THM] THEN CONJ_TAC THENL
        [SIMP_TAC[STDS_MOD_NEAR]; ALL_TAC] THEN
       MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `(:real^3)` THEN
-      REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[metric_field];
+      REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[metric_field];
       EXISTS_TAC `{y:real^3 | r1 / &2 < norm y}` THEN
       REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+       [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
       CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       MATCH_MP_TAC SMOOTH_MAP_ON_EQ_OPEN THEN
       EXISTS_TAC `(vectorize:real^3^3->real^(3,3)finite_prod) o
                   stds_mform (stds_mA h g0 r1) (stds_mB h r1)` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
       CONJ_TAC THENL
        [REWRITE_TAC[IN_ELIM_THM; o_THM] THEN REPEAT STRIP_TAC THEN
         AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN MATCH_MP_TAC STDS_MOD_FORM THEN
         ASM_REWRITE_TAC[];
-        ASM_MESON_TAC[metric_field]]];
+        ASM_SMT_TAC[metric_field]]];
     X_GEN_TAC `x:real^3` THEN ASM_CASES_TAC `norm(x:real^3) < r1` THENL
-     [ASM_SIMP_TAC[STDS_MOD_NEAR] THEN ASM_MESON_TAC[metric_field; IN_UNIV];
+     [ASM_SIMP_TAC[STDS_MOD_NEAR] THEN ASM_SMT_TAC[metric_field; IN_UNIV];
       SUBGOAL_THEN `stds_mod h g0 r1 x = stds_mform (stds_mA h g0 r1) (stds_mB h r1) x`
       SUBST1_TAC THENL
        [MATCH_MP_TAC STDS_MOD_FORM THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
         ALL_TAC] THEN
       SUBGOAL_THEN `(x:real^3) IN {y:real^3 | r1 / &2 < norm y}` MP_TAC THENL
        [REWRITE_TAC[IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      ASM_MESON_TAC[metric_field]]]);;
+      ASM_SMT_TAC[metric_field]]]);;
 
 let STDS_MOD_ROTM = prove
  (`!h g0 r1. stds_rgood h /\ stds_rotm g0 /\ &0 < r1
@@ -1372,7 +1372,7 @@ let STDS_MOD_SEC_BOUND = prove
 let STDS_STD_ROTM = prove
  (`!g0 A0. p3_std_initial g0 A0 ==> stds_rotm g0`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[stds_rotm] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[P3S_STD_METRIC_FIELD]; ASM_MESON_TAC[p3_std_initial]]);;
+   [ASM_MESON_TAC[P3S_STD_METRIC_FIELD]; ASM_SMT_TAC[p3_std_initial]]);;
 
 let STDS_NC_SCALE = prove
  (`!g0 A0 A1. p3_std_nc g0 A1 =
@@ -2073,7 +2073,7 @@ let STDS_RESTART = prove
   SUBGOAL_THEN `&0 < K /\ stds_mK Kh F1 <= K` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "K" THEN REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field (:real^3) h` ASSUME_TAC THENL
-   [ASM_MESON_TAC[stds_rgood; STDS_RT_METRIC_FIELD]; ALL_TAC] THEN
+   [ASM_SMT_TAC[stds_rgood; STDS_RT_METRIC_FIELD]; ALL_TAC] THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `h:real^3->real^3^3`; `Kh:real`;
                 `F1:real`] STDS_RES_SETUP) THEN
   ASM_REWRITE_TAC[] THEN
@@ -2232,7 +2232,7 @@ let STDS_RESTART = prove
     ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
     ASM_REWRITE_TAC[TOPSPACE_EUCLIDEAN; IN_UNIV] THEN CONJ_TAC THENL
      [MATCH_MP_TAC REAL_LE_MUL THEN ASM_SIMP_TAC[REAL_LT_IMP_LE];
-      ASM_MESON_TAC[stds_rgood]];
+      ASM_SMT_TAC[stds_rgood]];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`s:real`; `y:real^3`; `u:real^3`; `v:real^3`] THEN STRIP_TAC THEN
   MP_TAC(ISPECL
@@ -2289,7 +2289,7 @@ let STDS_RFF_TRANSLATE = prove
     CONJ_TAC THENL
      [MATCH_MP_TAC RFB_ATLAS_IMAGE_OPEN THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
-      ASM_MESON_TAC[ricci_flow_on];
+      ASM_SMT_TAC[ricci_flow_on];
       REAL_ARITH_TAC];
     REPEAT STRIP_TAC THEN REWRITE_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP] THEN
     REWRITE_TAC[REAL_MUL_LID; GSYM real_sub] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
@@ -2317,7 +2317,7 @@ let STDS_RFF_JETS_LEFT = prove
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "U" THEN MATCH_MP_TAC RFB_ATLAS_IMAGE_OPEN THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
-    ASM_MESON_TAC[ricci_flow_from; ricci_flow_on];
+    ASM_SMT_TAC[ricci_flow_from; ricci_flow_on];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!t y. a <= t /\ t < b /\ y IN U
@@ -2372,7 +2372,7 @@ let STDS_GLUE = prove
   REPEAT STRIP_TAC THEN
   ABBREV_TAC `G' = \t. if t < t1 then (G:real->real^3->real^3^3) t else H (t - t1)` THEN
   SUBGOAL_THEN `&0 < dl` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) t1
                   (G':real->real^3->real^3^3)` ASSUME_TAC THENL
    [MATCH_MP_TAC PDE_RFF_CONG THEN EXISTS_TAC `G:real->real^3->real^3^3` THEN
@@ -2397,7 +2397,7 @@ let STDS_GLUE = prove
   MP_TAC(ISPECL [`(:real^3)`; `(:3)`] PDE_GLUE) THEN REWRITE_TAC[PDE_GLUE_STATEMENT] THEN
   DISCH_THEN MATCH_MP_TAC THEN EXISTS_TAC `t1:real` THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`cc:(real^3->bool)#(real^3->real^3)`; `K:real^3->bool`;
                        `l:num list`; `e:real`] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`euclidean:(real^3)topology`; `open_set_atlas (:real^3)`; `&0`; `te:real`;
@@ -2440,15 +2440,15 @@ let STDS_GS_BASICS = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[stds_gs_hyps] THEN STRIP_TAC THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`] STDS_GS_FLOW) THEN
   ASM_REWRITE_TAC[p3_std_flow] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[p3_partial_std]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[p3_partial_std]; ALL_TAC] THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN CONJ_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[p3_partial_std]] THEN
+   [ALL_TAC; ASM_SMT_TAC[p3_partial_std]] THEN
   REWRITE_TAC[stds_rotm] THEN CONJ_TAC THENL
    [REWRITE_TAC[GSYM STDS_RIEM_UNIV_EQ] THEN
     UNDISCH_TAC `p3_partial_std g0 (stds_tm g0) (stds_gs g0)` THEN
     REWRITE_TAC[p3_partial_std; ricci_flow_from; ricci_flow_on] THEN STRIP_TAC THEN
     ASM_CASES_TAC `t = &0` THENL
-     [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[p3_std_initial];
+     [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[p3_std_initial];
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     REPEAT STRIP_TAC THEN MATCH_MP_TAC STDS_GS_SO3 THEN EXISTS_TAC `A0:real` THEN
     ASM_REWRITE_TAC[]]);;
@@ -2482,7 +2482,7 @@ let STDS_GS_UNIF = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) (stds_tm g0)
                   (stds_gs g0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_partial_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_partial_std]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. &0 <= t /\ t < stds_tm g0
                     ==> riemannian_metric (open_set_atlas (:real^3)) (stds_gs g0 t)`
   ASSUME_TAC THENL
@@ -2513,7 +2513,7 @@ let STDS_GS_UNIF = prove
     `sqrt(exp(--(&2 * (Cr * K0) * T')) * p3s_rad_b g0 (&1))`] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC SQRT_POS_LT THEN MATCH_MP_TAC REAL_LT_MUL THEN
-    REWRITE_TAC[REAL_EXP_POS_LT] THEN ASM_MESON_TAC[P3S_ROT_AB];
+    REWRITE_TAC[REAL_EXP_POS_LT] THEN ASM_SMT_TAC[P3S_ROT_AB];
     ALL_TAC] THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN CONJ_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -2526,7 +2526,7 @@ let STDS_GS_UNIF = prove
     ALL_TAC] THEN
   REWRITE_TAC[stds_mFh; REAL_MUL_LID] THEN MATCH_MP_TAC SQRT_MONO_LE THEN
   SUBGOAL_THEN `&0 < p3s_rad_b g0 (&1)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P3S_ROT_AB]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P3S_ROT_AB]; ALL_TAC] THEN
   USE_THEN "EQV" (MP_TAC o SPECL [`t:real`; `&1 % basis 1:real^3`; `basis 2:real^3`]) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o CONJUNCT1) THEN ASM_REWRITE_TAC[GSYM p3s_rad_b] THEN
@@ -2557,7 +2557,7 @@ let STDS_GS_SEC_NONNEG = prove
     (CONJUNCTS_THEN2 (LABEL_TAC "rc") (LABEL_TAC "un")))))) THEN
   SUBGOAL_THEN `ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) (stds_tm g0)
                   (stds_gs g0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_partial_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_partial_std]; ALL_TAC] THEN
   (* one restart *)
   SUBGOAL_THEN
    `!Kh F1 t1.
@@ -2634,7 +2634,7 @@ let STDS_GS_SEC_NONNEG = prove
   (* induction on the number of steps *)
   MAP_EVERY X_GEN_TAC [`t:real`; `x:real^3`; `u:real^3`; `v:real^3`] THEN STRIP_TAC THEN
   ASM_CASES_TAC `t = &0` THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `t:real`] STDS_GS_UNIF) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `Kh:real` (X_CHOOSE_THEN `F1:real` STRIP_ASSUME_TAC)) THEN
@@ -2651,7 +2651,7 @@ let STDS_GS_SEC_NONNEG = prove
    [INDUCT_TAC THENL
      [REWRITE_TAC[REAL_MUL_LZERO] THEN REPEAT STRIP_TAC THEN
       SUBGOAL_THEN `s = &0` SUBST_ALL_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[p3_std_initial];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[p3_std_initial];
       ALL_TAC] THEN
     X_GEN_TAC `s:real` THEN STRIP_TAC THEN
     ASM_CASES_TAC `s <= &k * (dl / &2)` THENL

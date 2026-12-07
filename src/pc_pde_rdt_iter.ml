@@ -236,7 +236,7 @@ let RDT_MNORM2_CBOUND = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ASM_REWRITE_TAC[] THEN STRIP_TAC] THEN
   SUBGOAL_THEN `metric_field U (metric_local atlas ((cs:num->(A->bool)#(A->real^N)) i)
                                   (h:A->real^N^N))`
-  ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) i`; `(psi:num->A->real) i`;
                  `(ks:num->real^N->bool) i`] RDT_CUTOFF_CHART) THEN
@@ -516,7 +516,7 @@ let RDT_MLIN_SOL_SYM = prove
    [UNDISCH_TAC `pde_mlin_sol (top,atlas) a b k h f v0 (v:real->A->real^N^N)` THEN
     REWRITE_TAC[pde_mlin_sol] THEN STRIP_TAC THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC RDT_TFAM_TRANSP THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[PDM_CHART_OPEN_C];
+      ASM_SMT_TAC[PDM_CHART_OPEN_C];
       ASM_SIMP_TAC[];
       ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`t:real`; `x:A`; `i:num`; `j:num`] THEN STRIP_TAC THEN
@@ -585,13 +585,13 @@ let RDT_PREF_POS = prove
       (X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC) MP_TAC)) THEN
     ASM_REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `z:real^N` STRIP_ASSUME_TAC) THEN
     MAP_EVERY EXISTS_TAC [`i:num`; `z:real^N`] THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[INTERIOR_SUBSET; SUBSET];
+    ASM_SMT_TAC[INTERIOR_SUBSET; SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `(cs:num->(A->bool)#(A->real^N)) i IN atlas /\
                 (z:real^N) IN IMAGE (SND(cs i)) (FST(cs i))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN FST((cs:num->(A->bool)#(A->real^N)) i)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_INV_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_INV_C]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   ABBREV_TAC `J = matrix(chart_jac ((cs:num->(A->bool)#(A->real^N)) i)
@@ -635,7 +635,7 @@ let RDT_RIEM_FROM_LOCAL = prove
   X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN
   SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) z IN FST c /\
                 chart_inv c z IN topspace top`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[PDM_CHART_INV_C; PDM_CHART_OPEN_C; SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[PDM_CHART_INV_C; PDM_CHART_OPEN_C; SUBSET]; ALL_TAC] THEN
   CONJ_TAC THENL
    [REWRITE_TAC[GSYM(REWRITE_RULE[FUN_EQ_THM] RDT_METRIC_LOCAL_TRANSP)] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -836,7 +836,7 @@ let RDT_STEP_GRONWALL = prove
   EXISTS_TAC `C:real` THEN ASM_REWRITE_TAC[] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN
   SUBGOAL_THEN `pde_tfam_from atlas a b (u:real->A->real^N^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[pde_mlin_sol]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pde_mlin_sol]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= pde_mnorm2 atlas n0 cs psi s ((u:real->A->real^N^N) a)` ASSUME_TAC THENL
    [MATCH_MP_TAC PDE_ME_MNORM2_POS THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `ks:num->real^N->bool`] THEN
@@ -1121,7 +1121,7 @@ let RDT_BALL_INV = prove
   SUBGOAL_THEN
    `pde_tfam_from atlas a (a + tau) (v:real->A->real^N^N) /\
     (!x. x IN topspace top ==> v a x = (g0:A->real^N^N) x)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[pde_mlin_sol]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[pde_mlin_sol]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
    `pde_tfam_from atlas a (a + tau)

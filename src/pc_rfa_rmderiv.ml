@@ -465,7 +465,7 @@ let RFA_LDGAMMA_INSERT = prove
                           (lnabla 2 (G t) (lric2 (G t)))) tf y u))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   ABBREV_TAC `gi = matrix_inv((G:real->real^N->real^N^N) t y)` THEN
   REWRITE_TAC[rfa_gact] THEN
   REWRITE_TAC[GSYM SUM_NEG; GSYM SUM_ADD_NUMSEG; GSYM SUM_SUB_NUMSEG] THEN
@@ -607,7 +607,7 @@ let RFA_DGAMMA_TERM = prove
     ALL_TAC] THEN
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `U:real^N->bool`; `a:real`; `b:real`;
                  `G:real->real^N->real^N^N`; `tf:real^N->(num->real^N)->real`;
                  `t:real`; `y:real^N`; `u:num->real^N`] RFA_LDGAMMA_INSERT) THEN
@@ -733,7 +733,7 @@ let RFA_COMMUTE_SUMMAND = prove
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "hp") (CONJUNCTS_THEN2 (LABEL_TAC "hk")
     (CONJUNCTS_THEN2 (LABEL_TAC "hn") STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `U:real^N->bool`; `G:real^N->real^N^N`;
                  `tf:real^N->(num->real^N)->real`] LRG_LNABLA_ITER_FIELD) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -1102,7 +1102,7 @@ let RFA_LBILIN_ON_SMOOTH = prove
    (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "agr"))) THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:num`; `p:num`; `q:num`;
     `B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
        (real^N->(num->real^N)->real)->real^N->(num->real^N)->real`]
@@ -1173,7 +1173,7 @@ let RFA_LBILIN_ON_NABLA = prove
     ALL_TAC] THEN
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MATCH_MP_TAC EQ_TRANS THEN
   EXISTS_TAC `lnabla k (G:real^N->real^N^N)
                 ((B:(real^N->real^N^N)->(real^N->(num->real^N)->real)->
@@ -1344,7 +1344,7 @@ let RFA_A9_FIELDS = prove
                    (!u. smooth_map_on U (\x. lift(lnabla_iter 4 j (G s) (lrm4 (G s)) x u)))`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) s)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) s`]
          LRM4_TENSOR_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1656,7 +1656,7 @@ let RFA_LRM_DERIV_EVOLUTION = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(LABEL_TAC "tt" o MATCH_MP RFA_A9_FIELDS) THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   USE_THEN "ev" (MP_TAC o SPECL [`U:real^N->bool`; `a:real`; `b:real`;
     `G:real->real^N->real^N^N`; `t:real`; `y:real^N`; `u:num->real^N`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1692,7 +1692,7 @@ let RFA_TNORM2_DERIV = prove
                                     (Tf t) z u)) y) (atreal t)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   REWRITE_TAC[RFA_LTNORM2_LTC] THEN
   MP_TAC(ISPECL
    [`k:num`; `\s. matrix_inv((G:real->real^N->real^N^N) s y)`;
@@ -1862,7 +1862,7 @@ let RFA_LRM_DERIV_NORM2_EVOLUTION = prove
                        `G:real->real^N->real^N^N`; `t:real`; `y:real^N`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   FIRST_ASSUM(LABEL_TAC "tt" o MATCH_MP RFA_A9_FIELDS) THEN
   SUBGOAL_THEN
    `!j. ltensor_field (4 + j) U (lnabla_iter 4 (j) ((G:real->real^N->real^N^N) t) (lrm4 (G t))) /\ (!u. smooth_map_on U (\x. lift((lnabla_iter 4 (j) ((G:real->real^N->real^N^N) t) (lrm4 (G t))) x u)))`

@@ -794,7 +794,7 @@ let MFP_PIECE_GLUE = prove
     MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
     SUBGOAL_THEN `(b:A->real) x = &1 /\ b x = &0` MP_TAC THENL
      [CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF] THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+      ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       REAL_ARITH_TAC];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
@@ -818,7 +818,7 @@ let MFP_PIECE_GLUE = prove
         MAP_EVERY EXISTS_TAC [`top:A topology`; `W:A->bool`] THEN ASM_REWRITE_TAC[];
         X_GEN_TAC `x:A` THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
         ASM_REWRITE_TAC[IN_DIFF] THEN ASM SET_TAC[]];
-      REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN ASM_SMT_TAC[]];
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN REWRITE_TAC[mfp_glue] THEN
     SUBGOAL_THEN `(b:A->real) x = &1` SUBST1_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -977,7 +977,7 @@ let MFP_MIDDLE_FIELD = prove
     MP_TAC(ISPECL [`O:A->A->bool`; `M:A->bool`; `Vs:(A->bool)->bool`]
       FINITE_SUBSET_IMAGE) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
-    X_GEN_TAC `Fs:A->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    X_GEN_TAC `Fs:A->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!c. c IN atlas
@@ -1156,7 +1156,7 @@ let MFP_FIELD_NECKS = prove
         can (find_term ((=) `L0:A->bool`)) (concl th) && is_forall (concl th) &&
         can (find_term ((=) `V1:A->real^N`)) (concl th))) THEN
       REWRITE_TAC[IN_DIFF] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ASM SET_TAC[]];
+       [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ASM SET_TAC[]];
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
         can (find_term ((=) `C1:A->bool`)) (concl th) && is_forall (concl th) &&
         can (find_term (fun t -> is_const t && fst(dest_const t) = "mfp_push")) (concl th))) THEN
@@ -1389,7 +1389,7 @@ let MFP_RADIAL_FLOW = prove
     MFL_FLOW_CURVE) THEN
   REWRITE_TAC[DROP_VEC; REAL_EXP_0; VECTOR_MUL_LID; SUBSET_UNIV; IN_ELIM_THM] THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC MFP_RADIAL_CURVE THEN ASM_MESON_TAC[mfl_hyp]);;
+  MATCH_MP_TAC MFP_RADIAL_CURVE THEN ASM_SMT_TAC[mfl_hyp]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The function f grows with unit speed along integral curves in the region *)
@@ -1405,7 +1405,7 @@ let MFP_CURVE_LOCAL_BALL = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma:real^1->A`; `L:real^1->bool`; `O:A->bool`]
     MFL_OPEN_IN_CURVE_PREIMAGE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[mfl_curve]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[mfl_curve]; ALL_TAC] THEN
   REWRITE_TAC[OPEN_IN_CONTAINS_BALL] THEN
   DISCH_THEN(MP_TAC o SPEC `r:real^1` o CONJUNCT2) THEN
   ASM_REWRITE_TAC[IN_ELIM_THM] THEN MATCH_MP_TAC MONO_EXISTS THEN
@@ -1448,7 +1448,7 @@ let MFP_LEVEL_DERIV = prove
       can (find_term ((=) `chart_inv (c:(A->bool)#(A->real^N))`)) (concl th) &&
       is_forall (concl th) && not (can (find_term (fun t -> is_const t && fst(dest_const t) = "IMAGE")) (concl th)))) THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_BALL] THEN
-    ASM_MESON_TAC[DIST_SYM];
+    ASM_SMT_TAC[DIST_SYM];
     ALL_TAC] THEN
   UNDISCH_TAC `mfp_level (atlas:((A->bool)#(A->real^N))->bool) f (V:A->real^N) R` THEN
   REWRITE_TAC[mfp_level] THEN
@@ -1503,7 +1503,7 @@ let MFP_LEVEL_CURVE = prove
    `?k. !t. t IN L ==> lift((f:A->real)((gamma:real^1->A) t)) - t = k`
   STRIP_ASSUME_TAC THENL
    [MATCH_MP_TAC HAS_DERIVATIVE_ZERO_CONSTANT THEN CONJ_TAC THENL
-     [REWRITE_TAC[GSYM IS_INTERVAL_CONVEX_1] THEN ASM_MESON_TAC[mfl_curve]; ALL_TAC] THEN
+     [REWRITE_TAC[GSYM IS_INTERVAL_CONVEX_1] THEN ASM_SMT_TAC[mfl_curve]; ALL_TAC] THEN
     X_GEN_TAC `t:real^1` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `t:real^1`) THEN ASM_REWRITE_TAC[has_vector_derivative] THEN
     DISCH_TAC THEN
@@ -1556,7 +1556,7 @@ let MFP_SLAB_FLOW = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   ABBREV_TAC `S = {x:A | x IN W /\ a <= f x /\ f x <= b}` THEN
   SUBGOAL_THEN `(p:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `\t:real. (V:A->real^N)`; `(:real^1)`; `K:A->bool`;
                  `vec 0:real^1`; `t:real^1`; `p:A`] MFL_FLOW_EXISTS) THEN
@@ -1568,7 +1568,7 @@ let MFP_SLAB_FLOW = prove
     EXISTS_TAC `t:real^1` THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!r. r IN segment[vec 0:real^1,t] ==> (g:real^1->A) r IN topspace top`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFL_CURVE_IN]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFL_CURVE_IN]; ALL_TAC] THEN
   SUBGOAL_THEN `closed_in top (S:A->bool)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[COMPACT_IN_IMP_CLOSED_IN]; ALL_TAC] THEN
   (* local intervals inside the segment *)
@@ -1621,7 +1621,7 @@ let MFP_SLAB_FLOW = prove
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [MATCH_MP_TAC MFL_CURVE_SUBSET THEN EXISTS_TAC `segment[vec 0:real^1,t]` THEN
         ASM_REWRITE_TAC[];
-        REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[]];
+        REWRITE_TAC[IN_INTER] THEN ASM_SMT_TAC[]];
       ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `r':real^1`) THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -1650,7 +1650,7 @@ let MFP_SLAB_FLOW = prove
        [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
          [MATCH_MP_TAC MFL_CURVE_SUBSET THEN EXISTS_TAC `segment[vec 0:real^1,t]` THEN
           ASM_REWRITE_TAC[];
-          REWRITE_TAC[IN_INTER] THEN ASM_MESON_TAC[]];
+          REWRITE_TAC[IN_INTER] THEN ASM_SMT_TAC[]];
         ALL_TAC] THEN
       DISCH_THEN(MP_TAC o SPEC `r':real^1`) THEN ASM_REWRITE_TAC[] THEN
       UNDISCH_TAC `~((r:real^1) IN segment[vec 0,t] /\ (g:real^1->A) r IN W /\
@@ -2038,7 +2038,7 @@ let MFP_TRANSFER_SMOOTH = prove
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `u:real^N` THEN DISCH_TAC THEN
   REWRITE_TAC[o_THM] THEN
   SUBGOAL_THEN `(Fm:A->A)((p0:real^N->A) u) IN IMAGE (p1:real^N->A) s1` MP_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `w:real^N` STRIP_ASSUME_TAC) THEN
   ASM_SIMP_TAC[]);;
 

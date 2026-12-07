@@ -138,7 +138,7 @@ let FILL = prove
   (LABEL_TAC "far") THENL
    [X_GEN_TAC `p:real^3` THEN REPEAT STRIP_TAC THEN
     USE_THEN "wit" (MP_TAC o C MATCH_MP (ASSUME `(p:real^3) IN k'`)) THEN
-    ASM_MESON_TAC[REAL_NOT_LE];
+    ASM_SMT_TAC[REAL_NOT_LE];
     ALL_TAC] THEN
   SUBGOAL_THEN `!q:real^3. q IN k' ==> norm q < R + &1` (LABEL_TAC "kb") THENL
    [X_GEN_TAC `q:real^3` THEN DISCH_TAC THEN
@@ -185,7 +185,7 @@ let FILL = prove
     SUBGOAL_THEN `?x:real^3. x IN fs /\ y IN ball(x,(r:real^3->real) x)`
     STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `cc SUBSET UNIONS (IMAGE (\x:real^3. ball(x,(r:real^3->real) x)) fs)` THEN
-      REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `(x:real^3) IN cc` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     USE_THEN "pa" (MP_TAC o C MATCH_MP (ASSUME `(x:real^3) IN cc`)) THEN
@@ -193,7 +193,7 @@ let FILL = prove
       (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "gx"))))) THEN
     SUBGOAL_THEN `(x:real^3) IN path_image ((g:real^3->real^1->real^3) x) /\
                   (z0:real^3) IN path_image (g x)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
     SUBGOAL_THEN `dl <= (r:real^3->real) x` ASSUME_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
     EXISTS_TAC `(segment[x,y] UNION path_image ((g:real^3->real^1->real^3) x)) UNION
@@ -312,7 +312,7 @@ let CELL_341 = prove
           can (find_term ((=) `h:real^N->real^3`)) (concl th) &&
           is_forall (concl th))) THEN
         ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
-        ASM_MESON_TAC[]]];
+        ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `f0:real^3->real^3` (X_CHOOSE_THEN `g0:real^3->real^3`
     STRIP_ASSUME_TAC)) THEN
@@ -327,7 +327,7 @@ let CELL_341 = prove
     SUBGOAL_THEN `(gg:real^N->real^3) x IN k0 /\ gg y IN k0` STRIP_ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(gg:real^N->real^3) x = gg y` MP_TAC THENL
-     [ASM_MESON_TAC[]; ASM_MESON_TAC[]];
+     [ASM_SMT_TAC[]; ASM_SMT_TAC[]];
     X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
     SUBGOAL_THEN `(gg:real^N->real^3) x IN k0` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
@@ -654,7 +654,7 @@ let MARKER = prove
           can (find_term ((=) `f:real^N->real^3`)) (concl th) && is_forall (concl th) &&
           not (can (find_term ((=) `h:real^N->real^3`)) (concl th)))) THEN
         ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       REWRITE_TAC[o_THM] THEN REPEAT STRIP_TAC THEN
       SUBGOAL_THEN `(ff:real^3->real^N) x = ff y` MP_TAC THENL
        [FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
@@ -662,7 +662,7 @@ let MARKER = prove
           not (can (find_term ((=) `f:real^N->real^3`)) (concl th)) &&
           not (can (find_term ((=) `e:real`)) (concl th)))) THEN
         ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
-        ASM_MESON_TAC[]]];
+        ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (f:real^N->real^3) s = IMAGE (f o (ff:real^3->real^N)) k0` SUBST1_TAC THENL
    [ASM_REWRITE_TAC[IMAGE_o]; ALL_TAC] THEN
@@ -701,14 +701,14 @@ let MARKER = prove
                  `y0:real^3`] BORSUK_MAP_ESSENTIAL_BOUNDED_COMPONENT) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`(h:real^N->real^3) o (ff:real^3->real^N)`; `frontier k0:real^3->bool`;
                  `y0:real^3`] MOI_S5M_BORSUK_TRANSFER) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET]; ASM_MESON_TAC[SUBSET]];
+     [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET]; ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   DISCH_THEN SUBST1_TAC THEN DISCH_TAC THEN
   (* the close homotopy on the frontier *)
@@ -717,8 +717,8 @@ let MARKER = prove
                  `y0:real^3`; `e:real`] MOI_S5M_HOMOTOPIC_CLOSE) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+     [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
       X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
         can (find_term ((=) `f:real^N->real^3`)) (concl th) && is_forall (concl th) &&
@@ -758,9 +758,9 @@ let MARKER = prove
                  `y0:real^3`] MOI_S5M_BORSUK_TRANSFER) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
-      ASM_MESON_TAC[SUBSET];
-      REWRITE_TAC[IN_IMAGE] THEN ASM_MESON_TAC[]];
+     [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
+      ASM_SMT_TAC[SUBSET];
+      REWRITE_TAC[IN_IMAGE] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`IMAGE ((f:real^N->real^3) o (ff:real^3->real^N)) (frontier k0)`;
@@ -768,8 +768,8 @@ let MARKER = prove
   ANTS_TAC THENL
    [CONJ_TAC THENL
      [MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
-      REWRITE_TAC[IN_IMAGE] THEN ASM_MESON_TAC[]];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
+      REWRITE_TAC[IN_IMAGE] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   SUBGOAL_THEN `~((y0:real^3) IN IMAGE ((f:real^N->real^3) o (ff:real^3->real^N))

@@ -1126,7 +1126,7 @@ let RDT_COEF_INT_T = prove
   SUBGOAL_THEN
    `metric_field U (metric_local atlas ((cs:num->(A->bool)#(A->real^N)) i) (g:A->real^N^N)) /\
     metric_field U (metric_local atlas (cs i) (h:A->real^N^N))`
-  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) i`; `(TH:num->A->real) i`;
                  `(KT:num->real^N->bool) i`; `g:A->real^N^N`] RDT_PIECE) THEN
@@ -1338,7 +1338,7 @@ let RDT_FORCING_T = prove
   SUBGOAL_THEN
    `metric_field U (metric_local atlas ((cs:num->(A->bool)#(A->real^N)) i) (g:A->real^N^N)) /\
     metric_field U (metric_local atlas (cs i) (h:A->real^N^N))`
-  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [EXPAND_TAC "U" THEN ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) i`; `(TH:num->A->real) i`;
                  `(KT:num->real^N->bool) i`; `g:A->real^N^N`] RDT_PIECE) THEN

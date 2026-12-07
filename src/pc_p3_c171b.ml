@@ -968,7 +968,7 @@ let P3H_CAP_TO_HIST_C = prove
     can (find_term (fun t -> is_const t && fst(dest_const t) = "mfd_param")) (concl th))) THEN
   DISCH_THEN(X_CHOOSE_TAC `Phi':A->real^3`) THEN
   SUBGOAL_THEN `open_in euclidean (U:real^3->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_cap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_cap]; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_diffeo euclidean (open_set_atlas (:real^3)) U (top:A topology)
                            (atlas:((A->bool)#(A->real^3))->bool)
                            (IMAGE (Phi:real^3->A) U) Phi Phi'` ASSUME_TAC THENL
@@ -1012,9 +1012,9 @@ let P3H_CAP_TO_HIST_C = prove
      [CONJ_TAC THENL
        [MATCH_MP_TAC LRG_METRIC_FIELD_SCALE THEN ASM_REWRITE_TAC[] THEN EXPAND_TAC "P" THEN
         MATCH_MP_TAC APX_RFS_PULLBACK_FIELD THEN EXISTS_TAC `top:A topology` THEN
-        ASM_REWRITE_TAC[mfd_param] THEN ASM_MESON_TAC[];
+        ASM_REWRITE_TAC[mfd_param] THEN ASM_SMT_TAC[];
         MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3)` THEN
-        ASM_REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[mfd_diffeo; OPEN_IN_EUCLIDEAN]];
+        ASM_REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[mfd_diffeo; OPEN_IN_EUCLIDEAN]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`rfs_kreg delta`; `W:real^3->bool`; `G0:real^3->real^3^3`;
                    `\z:real^3. inv(h pow 2) %% (P:real^3->real^3^3) z`; `Rq:real`; `y:real^3`]
@@ -1103,7 +1103,7 @@ let P3H_EXPOSED_AT = prove
    [REWRITE_TAC[ARITH_RULE `1 <= k <=> ~(k = 0)`] THEN DISCH_TAC THEN
     UNDISCH_TAC `hs_time (hs:(A)rfs_history) k = ts` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `hs_time (hs:(A)rfs_history) 0 = &0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ASM_REAL_ARITH_TAC];
+     [ASM_SMT_TAC[rfs_history_ok]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`k:num`] THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
@@ -1112,11 +1112,11 @@ let P3H_EXPOSED_AT = prove
    `rfs_event_ok (hs_top hs (k - 1),hs_atlas hs (k - 1)) (hs_metric hs (k - 1))
                  (hs_time hs k) (hs_top hs k,hs_atlas hs k) (hs_metric hs k)
                  (hs_event (hs:(A)rfs_history) k)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
   SUBGOAL_THEN `k - 1 <= hs_count (hs:(A)rfs_history) /\ (k - 1) + 1 = k` STRIP_ASSUME_TAC
   THENL [ASM_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (hs_top hs (k - 1)) (hs_atlas (hs:(A)rfs_history) (k - 1))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
   SUBGOAL_THEN `(W:A->bool) SUBSET topspace(hs_top (hs:(A)rfs_history) (k - 1))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC P3H_CAPFREE_RETAINED THEN
@@ -1140,7 +1140,7 @@ let P3H_EXPOSED_AT = prove
   USE_THEN "contra" (MP_TAC o SPEC `hs_time (hs:(A)rfs_history) (k - 1)`) THEN
   REWRITE_TAC[] THEN CONJ_TAC THENL
    [SUBGOAL_THEN `hs_time (hs:(A)rfs_history) (k - 1) < hs_time hs ((k - 1) + 1)` MP_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   X_GEN_TAC `s:real` THEN STRIP_TAC THEN ASM_CASES_TAC `s:real = ts` THENL
    [FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_REWRITE_TAC[];
@@ -1166,7 +1166,7 @@ let P3H_STD_DIST_LT_OPEN = prove
                 mfd_ball (euclidean,open_set_atlas (:real^3)) g0 (vec 0) m` SUBST1_TAC THENL
    [REWRITE_TAC[EXTENSION; mfd_ball; IN_ELIM_THM; P2C_RAD_JOINABLE; p3_std_dist]; ALL_TAC] THEN
   REWRITE_TAC[GSYM OPEN_IN_EUCLIDEAN] THEN MATCH_MP_TAC MFD_BALL_OPEN THEN
-  REWRITE_TAC[P2C_EUCLID_FACTS] THEN ASM_MESON_TAC[p3_std_initial]);;
+  REWRITE_TAC[P2C_EUCLID_FACTS] THEN ASM_SMT_TAC[p3_std_initial]);;
 
 let P3H_FRESH_CAPCASE = prove
  (`P2_THM_12_32_STATEMENT /\ P2_THM_12_5_STATEMENT /\ P2_PROP_12_31_STATEMENT /\
@@ -1963,7 +1963,7 @@ let P3H_RESTRICT_QF = prove
                    `(U:A->bool,phi:A->real^N)`;
                    `chart_at (atlas:((A->bool)#(A->real^N))->bool) (z:A)`; `z:A`]
                   GRGE_CHART_JAC_INVERTIBLE) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[CHART_AT]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[CHART_AT]; SIMP_TAC[]];
     ALL_TAC] THEN
   X_GEN_TAC `w:real^N` THEN
   SUBGOAL_THEN `(J:real^N^N) ** (matrix_inv J ** w) = w` ASSUME_TAC THENL
@@ -2273,7 +2273,7 @@ let P3H_NONCOLL_STEP = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC LIM_OPEN_VOLUME THEN
     EXISTS_TAC `topspace(rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) ts)` THEN
-    ASM_REWRITE_TAC[GSYM compact_space] THEN ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_REWRITE_TAC[GSYM compact_space] THEN ASM_SMT_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   ABBREV_TAC `vts = mfd_volume (rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) ts,rfs_vatlas V ts) (rfs_vmetric V ts)
                      (mfd_ball (rfs_vtop V s,rfs_vatlas V s) (rfs_vmetric V s) x rho)` THEN
@@ -2405,7 +2405,7 @@ let P3H_NONCOLL_CLOSED = prove
     SUBGOAL_THEN `open_in (rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) ts)
                     (mfd_ball (rfs_vtop V ts,rfs_vatlas V ts) (rfs_vmetric V ts) x r)`
     ASSUME_TAC THENL [MATCH_MP_TAC MFD_BALL_OPEN THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   EXISTS_TAC `vB:real` THEN CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= vB` ASSUME_TAC THENL
@@ -2680,7 +2680,7 @@ let P3H_171_SMALLBALL = prove
   ASM_CASES_TAC `T1:real = ts` THENL
    [DISJ2_TAC THEN
     MP_TAC(ISPECL [`hs:(A)rfs_history`; `W:A->bool`; `ts:real`] P3H_EXPOSED_AT) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `k:num` (X_CHOOSE_THEN `j:num` STRIP_ASSUME_TAC)) THEN
     MAP_EVERY EXISTS_TAC [`k:num`; `j:num`] THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
     ALL_TAC] THEN
@@ -3680,7 +3680,7 @@ let P3H_171_REGION = prove
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[rfs_view; rfs_vtop] THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[P3H_TOPSPACE_TIME_POS]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[P3H_TOPSPACE_TIME_POS]; ALL_TAC] THEN
   REWRITE_TAC[GSYM rfs_view] THEN
   MP_TAC(ISPEC `u:A->bool` P3H_RM_FROM_R) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN

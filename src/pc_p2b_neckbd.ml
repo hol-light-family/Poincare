@@ -1099,8 +1099,8 @@ let P2BN_NECK_NONCOLL = prove
               <= (&1 + eps) * (&2 / norm y pow 2 * (w dot w))`
   (LABEL_TAC "qf") THENL
    [REPEAT GEN_TAC THEN DISCH_TAC THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[P2BN_CYL_QF_BOUNDS]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[P2BN_CYL_QF_BOUNDS]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[P2BN_CYL_QF_BOUNDS]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[P2BN_CYL_QF_BOUNDS]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                    `g:A->real^3^3`; `eps:real`; `(e:real^3->A) z0`; `e:real^3->A`;
                    `y:real^3`; `w:real^3`] APX_NECK_C0_BOUNDS) THEN
@@ -1474,7 +1474,7 @@ let P2BN_NECK_SCALAR = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o REWRITE_RULE[rfs_close_fam; IN_ELIM_THM])))) THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "cl"))) THEN
-  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `Q = rfs_vscalar (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                  (real->A->real^3^3)) t x` THEN
   ABBREV_TAC `u = t + s / Q` THEN

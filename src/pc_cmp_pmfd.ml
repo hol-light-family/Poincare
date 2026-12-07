@@ -162,7 +162,7 @@ let CMPW_PSI_SMOOTH = prove
       U INTER {w | (E ** w) IN {v | v IN mfd_exp_dom (top,atlas) g x /\
                                    mfd_exp (top,atlas) g x v IN FST c}}`
     SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; cmp_psi] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; cmp_psi] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MATCH_MP_TAC OPEN_INTER THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC CONTINUOUS_OPEN_PREIMAGE_UNIV THEN ASM_REWRITE_TAC[] THEN
@@ -173,7 +173,7 @@ let CMPW_PSI_SMOOTH = prove
   EXISTS_TAC `{v | v IN mfd_exp_dom (top,atlas) (g:A->real^N^N) x /\
                    mfd_exp (top,atlas) g x v IN FST (c:(A->bool)#(A->real^N))}` THEN
   ASM_SIMP_TAC[CMPW_LINEAR_SMOOTH] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; cmp_psi] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; cmp_psi] THEN ASM_SMT_TAC[]);;
 
 (* Psi is a local isometry from the pullback manifold into M. *)
 
@@ -392,7 +392,7 @@ let CMPW_GEO_ODE = prove
   MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_TRANSFORM_AT THEN
   EXISTS_TAC `\s. (v:real->real^N)(drop s)` THEN
   SUBGOAL_THEN `real_open (J:real->bool)` MP_TAC THENL
-   [ASM_MESON_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
+   [ASM_SMT_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
   REWRITE_TAC[real_open] THEN DISCH_THEN(MP_TAC o SPEC `t:real`) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `d:real` THEN ASM_REWRITE_TAC[] THEN
@@ -559,7 +559,7 @@ let CMPW_GROWTH = prove
     ASM_SIMP_TAC[OPEN_SET_ATLAS; RFB_OPEN_SET_RIEMANNIAN];
     ALL_TAC] THEN
   SUBGOAL_THEN `is_realinterval (J:real->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
+   [ASM_SMT_TAC[GEOL_GEODESIC_BASIC]; ALL_TAC] THEN
   SUBGOAL_THEN `real_interval[t0,t1] SUBSET (J:real->bool)` ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; IN_REAL_INTERVAL] THEN REPEAT STRIP_TAC THEN
     FIRST_ASSUM(MATCH_MP_TAC o REWRITE_RULE[is_realinterval]) THEN

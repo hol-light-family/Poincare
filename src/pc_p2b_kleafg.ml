@@ -90,7 +90,7 @@ let P2BKL_PRIM_HESS = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `transp(metric_local atlas (c:(A->bool)#(A->real^3)) (g:A->real^3^3) u) =
                 metric_local atlas c g u` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!z. z IN S
         ==> frechet_derivative (\x. lift((h:A->real)(chart_inv (c:(A->bool)#(A->real^3)) x))) (at z) =
@@ -106,9 +106,9 @@ let P2BKL_PRIM_HESS = prove
     MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `w:real^3` THEN AP_TERM_TAC THEN
     GEN_REWRITE_TAC LAND_CONV [DOT_SYM] THEN MATCH_MP_TAC P2BKF_SYM_DOT THEN
-    ASM_MESON_TAC[metric_field; SUBSET];
+    ASM_SMT_TAC[metric_field; SUBSET];
     ALL_TAC] THEN
-  SUBGOAL_THEN `(u:real^3) IN S` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(u:real^3) IN S` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(u:real^3) IN IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c)` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -138,7 +138,7 @@ let P2BKL_PRIM_HESS = prove
        [REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
         MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
         EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c)` THEN
-        ASM_MESON_TAC[metric_field];
+        ASM_SMT_TAC[metric_field];
         MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^3))) (FST c)`;
                        `mfd_vrep atlas (X:A->real^3) (c:(A->bool)#(A->real^3))`]
                SMOOTH_MAP_ON_HAS_DERIVATIVE) THEN
@@ -244,7 +244,7 @@ let P2BKL_JAC_TANGENT = prove
   SUBGOAL_THEN `invertible(transp(matrix(D:real^3->real^3)) ** (g:A->real^3^3) x ** matrix D)`
   ASSUME_TAC THENL
    [SUBGOAL_THEN `invertible((G:real^3->real^3^3)(lvs_iota z0))` MP_TAC THENL
-     [ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]; ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[LRG_METRIC_INVERTIBLE]; ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
@@ -252,7 +252,7 @@ let P2BKL_JAC_TANGENT = prove
     inv(sqrt(basis 3 dot (matrix_inv(transp(matrix(D:real^3->real^3)) ** (g:A->real^3^3) x **
                                      matrix D) ** basis 3))) %
     D(matrix_inv(transp(matrix D) ** g x ** matrix D) ** basis 3)`
-  SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[MATRIX_VECTOR_MUL_RMUL; DOT_RMUL; REAL_ENTIRE] THEN DISJ2_TAC THEN
   FIRST_ASSUM(fun th -> REWRITE_TAC[GSYM(MATCH_MP MATRIX_WORKS th)]) THEN
   REWRITE_TAC[P2BSS_CONG_DOT; MATRIX_VECTOR_MUL_ASSOC] THEN
@@ -618,7 +618,7 @@ let P2BKL_LEAF_JOINT = prove
       can (find_term (fun t -> is_const t && fst(dest_const t) = "open_in")) (concl th))) THEN
     ASM_SIMP_TAC[LVS_TOPSPACE] THEN
     SUBGOAL_THEN `lvs_set V (h:A->real) u SUBSET topspace top` MP_TAC THENL
-     [REWRITE_TAC[lvs_set; SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+     [REWRITE_TAC[lvs_set; SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       SET_TAC[]];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN
@@ -626,7 +626,7 @@ let P2BKL_LEAF_JOINT = prove
   REWRITE_TAC[FORALL_PASTECART; PASTECART_IN_PCROSS] THEN
   MAP_EVERY X_GEN_TAC [`t0:real^1`; `w0:real^2`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^2)) w0 IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `c' = chart_at (atlas:((A->bool)#(A->real^3))->bool)
                             (chart_inv (c:(A->bool)#(A->real^2)) w0)` THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -720,7 +720,7 @@ let P2BKL_LEAF_RICCI_FLOW = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "tt"))) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [ricci_flow_on]) THEN
   SUBGOAL_THEN `(V:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `lvs_set V (h:A->real) u SUBSET topspace top` ASSUME_TAC THENL
    [REWRITE_TAC[lvs_set] THEN ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `lvs_regular atlas V (h:A->real) u` ASSUME_TAC THENL
@@ -734,7 +734,7 @@ let P2BKL_LEAF_RICCI_FLOW = prove
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `p2bkg_prim atlas ((g:real->A->real^3^3)((a + b) / &2)) (X:A->real^3) V (h:A->real)` THEN
     REWRITE_TAC[p2bkg_prim] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!t x. a < t /\ t < b /\ x IN lvs_set V h u

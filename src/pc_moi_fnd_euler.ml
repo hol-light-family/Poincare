@@ -266,16 +266,16 @@ let MOI_FEU_RELATIVE_INTERIOR_HYPERPLANE_CELL = prove
       DISCH_THEN(MP_TAC o SPEC `h:real^N->bool`) THEN ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `h = {x:real^N | (c:(real^N->bool)->real^N) h dot x = d h}`
        (fun th -> GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [th]) THENL
-       [ASM_MESON_TAC[]; REWRITE_TAC[IN_ELIM_THM]];
+       [ASM_SMT_TAC[]; REWRITE_TAC[IN_ELIM_THM]];
       SUBGOAL_THEN `t = {x:real^N | (c:(real^N->bool)->real^N) t dot x = d t}`
-       SUBST1_TAC THENL [ASM_MESON_TAC[]; ASM_SIMP_TAC[IN_ELIM_THM]];
+       SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_SIMP_TAC[IN_ELIM_THM]];
       UNDISCH_TAC `!t:real^N->bool. t IN f ==> x IN t` THEN
       DISCH_THEN(MP_TAC o SPEC `h:real^N->bool`) THEN ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `h = {x:real^N | (a:(real^N->bool)->real^N) h dot x <= b h}`
        (fun th -> GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [th]) THENL
-       [ASM_MESON_TAC[]; REWRITE_TAC[IN_ELIM_THM]];
+       [ASM_SMT_TAC[]; REWRITE_TAC[IN_ELIM_THM]];
       SUBGOAL_THEN `t = {x:real^N | (a:(real^N->bool)->real^N) t dot x <= b t}`
-       SUBST1_TAC THENL [ASM_MESON_TAC[]; ASM_SIMP_TAC[IN_ELIM_THM]]];
+       SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_SIMP_TAC[IN_ELIM_THM]]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!x:real^N. x IN relative_interior s <=>
@@ -396,7 +396,7 @@ let MOI_FEU_EULER_SIMPLICIAL_COMPLEX = prove
       MP_TAC(ISPECL [`s:real^N->bool`; `x:real^N`]
         IN_RELATIVE_INTERIOR_OF_FACE) THEN
       ANTS_TAC THENL
-       [ASM_MESON_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
+       [ASM_SMT_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_THEN `f:real^N->bool` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `f:real^N->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [ASM_MESON_TAC[simplicial_complex];
@@ -460,7 +460,7 @@ let MOI_FEU_SUM_POWERSET_SIGN = prove
    [REWRITE_TAC[GSYM SUM_NEG] THEN MATCH_MP_TAC SUM_EQ THEN
     REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `w:A->bool` THEN DISCH_TAC THEN
     SUBGOAL_THEN `FINITE(w:A->bool) /\ ~((a:A) IN w)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[FINITE_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[FINITE_SUBSET; SUBSET]; ALL_TAC] THEN
     ASM_SIMP_TAC[CARD_CLAUSES; real_pow] THEN REAL_ARITH_TAC;
     REWRITE_TAC[REAL_ADD_RINV]]);;
 
@@ -511,7 +511,7 @@ let MOI_FEU_FACES_SUM_SIMPLEX = prove
     X_GEN_TAC `w:real^N->bool` THEN STRIP_TAC THEN
     SUBGOAL_THEN `~affine_dependent(w:real^N->bool) /\ FINITE w`
     STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[AFFINE_INDEPENDENT_SUBSET; FINITE_SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[AFFINE_INDEPENDENT_SUBSET; FINITE_SUBSET]; ALL_TAC] THEN
     ASM_SIMP_TAC[AFF_DIM_CONVEX_HULL; AFF_DIM_AFFINE_INDEPENDENT] THEN
     SUBGOAL_THEN `?m. CARD(w:real^N->bool) = SUC m` STRIP_ASSUME_TAC THENL
      [ASM_MESON_TAC[CARD_EQ_0; num_CASES]; ALL_TAC] THEN
@@ -624,7 +624,7 @@ let MOI_FEU_UNIONS_RELATIVE_INTERIORS = prove
     MP_TAC(ISPECL [`s:real^N->bool`; `x:real^N`]
       IN_RELATIVE_INTERIOR_OF_FACE) THEN
     ANTS_TAC THENL
-     [ASM_MESON_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
+     [ASM_SMT_TAC[simplicial_complex; SIMPLEX_IMP_CONVEX]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `f:real^N->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `f:real^N->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [ASM_MESON_TAC[simplicial_complex];
@@ -658,12 +658,12 @@ let MOI_FEU_COMPLEX_EULER_PL_HOMEOMORPHIC = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `FINITE (t:(real^M->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!x x'. x IN UNIONS c /\ x' IN UNIONS c /\
            (f:real^M->real^N) x = f x' ==> x = x'`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!s. s IN t
         ==> s SUBSET UNIONS c /\ convex s /\ polytope s /\
@@ -679,7 +679,7 @@ let MOI_FEU_COMPLEX_EULER_PL_HOMEOMORPHIC = prove
       DISCH_THEN(SUBST1_TAC o SYM) THEN ASM SET_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `polytope (s:real^M->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[simplicial_complex; SIMPLEX_IMP_POLYTOPE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[simplicial_complex; SIMPLEX_IMP_POLYTOPE]; ALL_TAC] THEN
     SUBGOAL_THEN `convex (s:real^M->bool)` ASSUME_TAC THENL
      [ASM_SIMP_TAC[POLYTOPE_IMP_CONVEX]; ALL_TAC] THEN
     SUBGOAL_THEN `linear ((L:(real^M->bool)->real^M->real^N) s) /\
@@ -702,7 +702,7 @@ let MOI_FEU_COMPLEX_EULER_PL_HOMEOMORPHIC = prove
       UNDISCH_TAC
        `!x x'. x IN UNIONS c /\ x' IN UNIONS c /\
                (f:real^M->real^N) x = f x' ==> x = x'` THEN
-      DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET]];
+      DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `UNIONS d =
@@ -710,7 +710,7 @@ let MOI_FEU_COMPLEX_EULER_PL_HOMEOMORPHIC = prove
                   {s:real^M->bool | s IN t /\ ~(s = {})})`
   ASSUME_TAC THENL
    [SUBGOAL_THEN `UNIONS d = IMAGE (f:real^M->real^N) (UNIONS c)`
-     SUBST1_TAC THENL [ASM_MESON_TAC[homeomorphism]; ALL_TAC] THEN
+     SUBST1_TAC THENL [ASM_SMT_TAC[homeomorphism]; ALL_TAC] THEN
     UNDISCH_TAC `UNIONS t = UNIONS (c:(real^M->bool)->bool)` THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
     FIRST_ASSUM(SUBST1_TAC o MATCH_MP MOI_FEU_UNIONS_RELATIVE_INTERIORS) THEN
@@ -730,7 +730,7 @@ let MOI_FEU_COMPLEX_EULER_PL_HOMEOMORPHIC = prove
     SUBGOAL_THEN `relative_interior i SUBSET UNIONS (c:(real^M->bool)->bool) /\
                   relative_interior j SUBSET UNIONS c`
     MP_TAC THENL
-     [ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
     UNDISCH_TAC
      `!x x'. x IN UNIONS c /\ x' IN UNIONS c /\
              (f:real^M->real^N) x = f x' ==> x = x'` THEN
@@ -1130,7 +1130,7 @@ let MOI_FEU_EULER_TORUS_MODEL = prove
   (LABEL_TAC "dis") THENL
    [REPEAT STRIP_TAC THEN
     MATCH_MP_TAC MOI_FEU_FACES_DISJOINT_RELATIVE_INTERIORS THEN
-    EXISTS_TAC `interval[--vec 1:real^2,vec 1]` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `interval[--vec 1:real^2,vec 1]` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!f:real^2->bool. f IN fs
@@ -1155,7 +1155,7 @@ let MOI_FEU_EULER_TORUS_MODEL = prove
      [REPEAT STRIP_TAC THEN REWRITE_TAC[DISJOINT_PCROSS] THEN DISJ2_TAC THEN
       USE_THEN "dis" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
-      MATCH_MP_TAC MOI_FEU_EULER_RELINT_PCROSS THEN ASM_MESON_TAC[]];
+      MATCH_MP_TAC MOI_FEU_EULER_RELINT_PCROSS THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   USE_THEN "sq" (fun th -> GEN_REWRITE_TAC (RATOR_CONV o RAND_CONV o
                                             LAND_CONV) [th]) THEN

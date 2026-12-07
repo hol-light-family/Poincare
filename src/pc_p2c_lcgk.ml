@@ -394,7 +394,7 @@ let P2GK_NCH_IN_BALL = prove
                mfd_ball ((top:num->A topology) k,(atlas:num->((A->bool)#(A->real^3))->bool) k)
                         ((h:num->A->real^3^3) k) ((x:num->A) k) (&(NUMFST a) + &1)` THEN
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
-  ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]);;
+  ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]);;
 
 let P2GK_IMAGE_U = prove
  (`!top atlas (h:num->A->real^3^3) x rho K N0 B NB P Nn yc sq D Gl kp (U:num->A->bool) j.
@@ -594,7 +594,7 @@ let P2GK_PIECE_LIFT = prove
     MP_TAC(ISPECL (p2cg_std @ [`a:num`; `(sq:num->num) n`]) P2GE_L_FACTS) THEN
     ASM_REWRITE_TAC[] THEN
     DISCH_THEN(MP_TAC o SPEC `p2ce_F (top:num->A topology) atlas (h:num->A->real^3^3) yc rho (kp:num->real^3->real^3) (p2ce_cs P j) ((sq:num->num) n) (P(j + 2)) ((kp:num->real^3->real^3) a w)` o CONJUNCT2) THEN
-    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[];
     USE_THEN "inW" (MP_TAC o SPEC `w:real^3`) THEN REWRITE_TAC[IN_CBALL_0] THEN
     ANTS_TAC THENL
      [UNDISCH_TAC `norm(w:real^3) < (rho:num->real) (SUC i) / &6` THEN REAL_ARITH_TAC;
@@ -901,7 +901,7 @@ let P2GK_NET_COVER32 = prove
      [REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
       SUBGOAL_THEN `p2cg_ctr (yc:num->num->num->A) k b = yc j k (NUMSND b)` (SUBST1_TAC o SYM) THENL
        [ASM_REWRITE_TAC[p2cg_ctr]; ALL_TAC] THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
       ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o SPECL [`j:num`; `k:num`; `NUMSND b`] o check (fun th ->
       is_forall (concl th) && can (find_term (fun t -> t = `&32`)) (concl th))) THEN
@@ -1437,7 +1437,7 @@ let P2GK_DEEP_CHART_AT = prove
   ANTS_TAC THENL [USE_THEN "dm" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `i:num` (X_CHOOSE_THEN `w':real^3` STRIP_ASSUME_TAC)) THEN
   MAP_EVERY EXISTS_TAC [`NUMPAIR (SUC (NUMFST a)) i`; `w':real^3`] THEN
-  ASM_REWRITE_TAC[NUMPAIR_DEST] THEN CONJ_TAC THENL [ASM_ARITH_TAC; ASM_MESON_TAC[]]);;
+  ASM_REWRITE_TAC[NUMPAIR_DEST] THEN CONJ_TAC THENL [ASM_ARITH_TAC; ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* A map near the identity in the CG chart (i,s) (the near-identity property *)
@@ -1504,7 +1504,7 @@ let P2GK_NEAR_BALL_IN = prove
   ASM_REWRITE_TAC[NUMPAIR_DEST] THEN
   DISCH_THEN(MP_TAC o SPEC `(Fm:real^3->A) ((kp:num->real^3->real^3) (NUMPAIR i s) w)` o
              CONJUNCT2) THEN
-  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[]);;
 
 (* Deep charts at a point in the pair form NUMPAIR i s with s < P i (the     *)
 (* form of the charts of p2gk_near3); the proof of P2GK_DEEP_CHART_AT.       *)
@@ -1559,5 +1559,5 @@ let P2GK_DEEP_PAIR_AT = prove
   REWRITE_TAC[NUMPAIR_DEST] THEN
   DISCH_THEN(X_CHOOSE_THEN `i:num` (X_CHOOSE_THEN `w':real^3` STRIP_ASSUME_TAC)) THEN
   MAP_EVERY EXISTS_TAC [`SUC i0`; `i:num`; `w':real^3`] THEN
-  ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_ARITH_TAC; ASM_MESON_TAC[]]);;
+  ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_ARITH_TAC; ASM_SMT_TAC[]]);;
 

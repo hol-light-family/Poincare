@@ -1411,7 +1411,7 @@ let P2BS_CHART_SOLITON = prove
   SUBGOAL_THEN `ricci_flow_on (top,atlas) (s - &1) (&1) (g:real->B->real^3^3)` ASSUME_TAC THENL
    [USE_THEN "rf" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:B topology) (atlas:((B->bool)#(B->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                  `c:(B->bool)#(B->real^3)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1425,7 +1425,7 @@ let P2BS_CHART_SOLITON = prove
   SUBGOAL_THEN `!t. s - &1 < t /\ t < &1 ==> riemannian_metric atlas ((g:real->B->real^3^3) t)`
   (LABEL_TAC "riem") THENL
    [UNDISCH_TAC `ricci_flow_on (top,atlas) (s - &1) (&1) (g:real->B->real^3^3)` THEN
-    REWRITE_TAC[ricci_flow_on] THEN MESON_TAC[];
+    REWRITE_TAC[ricci_flow_on] THEN SMT_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[DIMINDEX_3] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL

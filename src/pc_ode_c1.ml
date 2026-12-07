@@ -557,7 +557,7 @@ let ODE_VARSOL_BASIC = prove
                    `pastecart (t0:real^1) (h:real^N)`] ODE_MAXIMAL_SOLUTION) THEN
     ASM_REWRITE_TAC[PASTECART_IN_PCROSS; IN_UNIV; FSTCART_PASTECART;
                     SNDCART_PASTECART] THEN
-    STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[];
@@ -737,7 +737,7 @@ let ODE_C1_TUBE = prove
       EXISTS_TAC `ode_maxint (f:real^(1,N)finite_sum->real^N) D (pastecart t0 x1)` THEN
       ASM_REWRITE_TAC[] THEN
       FIRST_ASSUM(MP_TAC o MATCH_MP ODE_SOLUTION_CONTINUOUS) THEN REWRITE_TAC[];
-      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_MESON_TAC[SUBSET]];
+      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SMT_TAC[SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!t. t IN interval[a,b]
@@ -1292,7 +1292,7 @@ let ODE_FLOW_FIXED_TIME_DERIVATIVE = prove
   SUBGOAL_THEN
    `(\t. vectorize(matrix(\h. ode_varsol (f:real^(1,N)finite_sum->real^N) D t0 x1 t h)))
     continuous (at t1)`
-  MP_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; ALL_TAC] THEN
   REWRITE_TAC[continuous_at] THEN DISCH_THEN(MP_TAC o SPEC `e / &3`) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d2:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "r2"))) THEN
@@ -1575,7 +1575,7 @@ let ODE_FLOW_C1_FIXED_TIME = prove
       MP_TAC(ISPECL [`f:real^(1,N)finite_sum->real^N`; `D:real^(1,N)finite_sum->bool`;
                      `pastecart (t0:real^1) (sndcart(w:real^(1,N)finite_sum))`]
              ODE_MAXIMAL_SOLUTION) THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]];
     MATCH_MP_TAC CONTINUOUS_AT_IMP_CONTINUOUS_ON THEN
     X_GEN_TAC `w:real^(1,N)finite_sum` THEN
     EXPAND_TAC "W" THEN REWRITE_TAC[ODE_FIXED_TIME_DOMAIN] THEN STRIP_TAC THEN
@@ -1762,7 +1762,7 @@ let ODE_PARAM_C1 = prove
                                 D (pastecart (vec 0) x)}` THEN
   DISCH_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(h:real^Q->real^N) continuous_on H` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_IMP_CONTINUOUS_ON]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_IMP_CONTINUOUS_ON]; ALL_TAC] THEN
   SUBGOAL_THEN `open(ode_param_dom (g:real^(1,(N,Q)finite_sum)finite_sum->real^N) h D H)`
   ASSUME_TAC THENL
    [SUBGOAL_THEN
@@ -2041,7 +2041,7 @@ let ODE_PARAM_VARIATIONAL = prove
    [MP_TAC(ISPECL [`\s. sndcart((Z:real^1->real^(N,Q)finite_sum) s)`; `J:real^1->bool`]
            HAS_DERIVATIVE_ZERO_CONSTANT) THEN
     ANTS_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[IS_INTERVAL_CONVEX_1]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[IS_INTERVAL_CONVEX_1]; ALL_TAC] THEN
       X_GEN_TAC `s:real^1` THEN DISCH_TAC THEN MATCH_MP_TAC HAS_DERIVATIVE_AT_WITHIN THEN
       SUBGOAL_THEN `(\x:real^1. vec 0:real^Q) = (\x. drop x % vec 0)` SUBST1_TAC THENL
        [REWRITE_TAC[FUN_EQ_THM; VECTOR_MUL_RZERO]; ALL_TAC] THEN
@@ -2059,7 +2059,7 @@ let ODE_PARAM_VARIATIONAL = prove
       ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_TAC `c:real^Q`) THEN
-    SUBGOAL_THEN `c:real^Q = e` (fun th -> ASM_MESON_TAC[th]) THEN
+    SUBGOAL_THEN `c:real^Q = e` (fun th -> ASM_SMT_TAC[th]) THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `vec 0:real^1`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
     UNDISCH_TAC
@@ -2458,7 +2458,7 @@ let ODE_FLOW_AS_PARAM = prove
   REWRITE_TAC[VECTOR_ARITH `(t - c) + c:real^1 = t`] THEN
   DISCH_TAC THEN DISCH_THEN(MP_TAC o SPEC `t:real^1`) THEN
   ASM_CASES_TAC `(t:real^1) IN ode_maxint (f:real^(1,N)finite_sum->real^N) D z` THEN
-  ASM_SIMP_TAC[FSTCART_PASTECART] THEN ASM_MESON_TAC[]);;
+  ASM_SIMP_TAC[FSTCART_PASTECART] THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* C^1 dependence on (t, t0, x0) and the derivatives of the flow map        *)

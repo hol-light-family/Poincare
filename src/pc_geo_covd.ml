@@ -189,7 +189,7 @@ let MFD_COVD_CHART = prove
                  `t:real`] GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_INTER] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   (* the velocity in the preferred chart *)
@@ -395,7 +395,7 @@ let GEOC_DOT_DERIV = prove
                 differentiable at ((y:real->real^N) t)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`\s. (G:real^N->real^N^N)((y:real->real^N)(drop s))`;
@@ -427,7 +427,7 @@ let GEOC_DOT_DERIV = prove
          (at ((y:real->real^N) t)) (drop h % (y':real^N))) =
     drop h %% mderiv G (y t) y'`
   SUBST1_TAC THENL
-   [REWRITE_TAC[GSYM mderiv] THEN ASM_MESON_TAC[LRG_MDERIV_LINEAR];
+   [REWRITE_TAC[GSYM mderiv] THEN ASM_SMT_TAC[LRG_MDERIV_LINEAR];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `(y:real->real^N) t`;
                  `(a:real->real^N) t`; `y':real^N`; `(b:real->real^N) t`]
@@ -587,7 +587,7 @@ let GEOC_GEODESIC_VEL_REP = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `v:real->real^N` (LABEL_TAC "v")) THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `J:real->bool`;
                  `FST(c0:(A->bool)#(A->real^N))`; `t:real`] GEOL_CURVE_NEAR) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN
    `!s. s IN J /\ (gamma:real->A) s IN FST (c0:(A->bool)#(A->real^N))
@@ -617,7 +617,7 @@ let GEOC_GEODESIC_VEL_REP = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [X_GEN_TAC `r:real^1` THEN REWRITE_TAC[DIST_REAL; GSYM drop; LIFT_DROP] THEN
     DISCH_TAC THEN CONV_TAC SYM_CONV THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[];
+    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   USE_THEN "v" (fun th -> MP_TAC(SPEC `t:real` th)) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ASM_REWRITE_TAC[] THEN SIMP_TAC[]]);;
@@ -633,7 +633,7 @@ let MFD_GEODESIC_VEL_PARALLEL = prove
                  `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`; `t:real`]
     GEOC_GEODESIC_VEL_REP) THEN
   ASM_REWRITE_TAC[] THENL
-   [MESON_TAC[differentiable; has_vector_derivative];
+   [SMT_TAC[differentiable; has_vector_derivative];
     DISCH_THEN(fun th -> REWRITE_TAC[mfd_covd; MATCH_MP VECTOR_DERIVATIVE_AT th]) THEN
     VECTOR_ARITH_TAC]);;
 
@@ -672,7 +672,7 @@ let GEOC_CHART_CHANGE_VEL_NEAR = prove
       `!x:A. x IN FST (c:(A->bool)#(A->real^N))
              ==> chart_trans c c' (SND c x) = SND (c':(A->bool)#(A->real^N)) x`)
       (concl th))) THEN
-    SUBGOAL_THEN `abs(drop s - t) < d` (fun th -> ASM_MESON_TAC[th; IN_INTER]) THEN
+    SUBGOAL_THEN `abs(drop s - t) < d` (fun th -> ASM_SMT_TAC[th; IN_INTER]) THEN
     UNDISCH_TAC `dist(s:real^1,lift t) < d` THEN
     REWRITE_TAC[DIST_REAL; GSYM drop; LIFT_DROP];
     ALL_TAC] THEN
@@ -766,7 +766,7 @@ let GEOC_PAIR_CHART_OPEN = prove
    `(s:real^(1,1)finite_sum->bool) = t
     ==> open_in (top:(real^(1,1)finite_sum)topology) s ==> open_in top t`) THEN
   REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN
-  MESON_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP]);;
+  SMT_TAC[FSTCART_PASTECART; SNDCART_PASTECART; LIFT_DROP]);;
 
 (* Near a point of an open set of pairs, the coordinate lines stay in it. *)
 
@@ -813,7 +813,7 @@ let GEOC_VEL_CHART2 = prove
               (at (pastecart (lift s) (lift t))) (pastecart (vec 0) (vec 1))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(f:real->real->A) s t IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFDM_CHART; OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFDM_CHART; OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(f:real->real->A) s t`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -824,7 +824,7 @@ let GEOC_VEL_CHART2 = prove
                  `FST(c:(A->bool)#(A->real^N)) INTER FST(c':(A->bool)#(A->real^N))`]
     GEOC_PAIR_CHART_OPEN) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC OPEN_IN_INTER THEN ASM_MESON_TAC[MFDM_CHART];
+   [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC OPEN_IN_INTER THEN ASM_SMT_TAC[MFDM_CHART];
     DISCH_TAC] THEN
   MP_TAC(ISPECL
    [`{pastecart (lift s) (lift t) | s IN S0 /\ t IN J /\
@@ -846,7 +846,7 @@ let GEOC_VEL_CHART2 = prove
                  (f:real->real->A) s t IN FST(d:(A->bool)#(A->real^N))}` THEN
     ASM_SIMP_TAC[GEOC_IN_PAIR_SET] THEN
     MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN EXISTS_TAC `top:A topology` THEN
-    ASM_MESON_TAC[MFDM_CHART];
+    ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\z. SND (c:(A->bool)#(A->real^N))
                         ((f:real->real->A) (drop(fstcart z)) (drop(sndcart z)))`;
@@ -872,7 +872,7 @@ let GEOC_VEL_CHART2 = prove
       REWRITE_TAC[IN_INTER] THEN SIMP_TAC[];
       ASM_REWRITE_TAC[mfd_vel] THEN
       REWRITE_TAC[GSYM VECTOR_DERIVATIVE_WORKS] THEN
-      ASM_MESON_TAC[differentiable; has_vector_derivative]];
+      ASM_SMT_TAC[differentiable; has_vector_derivative]];
     MATCH_MP_TAC VECTOR_DERIVATIVE_UNIQUE_AT THEN
     EXISTS_TAC `\r. SND (c:(A->bool)#(A->real^N)) ((f:real->real->A) s (drop r))` THEN
     EXISTS_TAC `lift t` THEN ASM_REWRITE_TAC[] THEN
@@ -888,7 +888,7 @@ let GEOC_VEL_CHART2 = prove
       REWRITE_TAC[IN_INTER] THEN SIMP_TAC[];
       ASM_REWRITE_TAC[mfd_vel] THEN
       REWRITE_TAC[GSYM VECTOR_DERIVATIVE_WORKS] THEN
-      ASM_MESON_TAC[differentiable; has_vector_derivative]]]);;
+      ASM_SMT_TAC[differentiable; has_vector_derivative]]]);;
 
 (* The symmetry lemma: D_s d_t f = D_t d_s f. *)
 
@@ -913,7 +913,7 @@ let MFD_COVD_SYMMETRY = prove
         `continuous_map (X,top:A topology) (h:real^(1,1)finite_sum->A)`) (concl th))) THEN
     REWRITE_TAC[TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; FSTCART_PASTECART; SNDCART_PASTECART;
                 LIFT_DROP] THEN
-    DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(f:real->real->A) s t`] CHART_AT) THEN
@@ -924,7 +924,7 @@ let MFD_COVD_SYMMETRY = prove
                     (f:real->real->A) s t IN FST(c0:(A->bool)#(A->real^N))}` THEN
   SUBGOAL_THEN `open (O0:real^(1,1)finite_sum->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "O0" THEN MATCH_MP_TAC GEOC_PAIR_CHART_OPEN THEN
-    EXISTS_TAC `top:A topology` THEN ASM_MESON_TAC[MFDM_CHART];
+    EXISTS_TAC `top:A topology` THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN `pastecart (lift s) (lift t) IN (O0:real^(1,1)finite_sum->bool)`
   ASSUME_TAC THENL [EXPAND_TAC "O0" THEN ASM_REWRITE_TAC[GEOC_IN_PAIR_SET]; ALL_TAC] THEN

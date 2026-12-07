@@ -413,7 +413,7 @@ let WANL_DD_GRAD_BOUND_SCALAR = prove
       MP_TAC(C MATCH_MP (ASSUME `(x:real^N) IN ball(a,rho)`)
                (ASSUME `!x. x IN ball(a:real^N,rho) ==> llap (\y:real^N. mat 1) Hs x = &0`)) THEN
       USE_THEN "hM" (MP_TAC o SPEC `x:real^N`) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
       ABBREV_TAC `LG = llap (\z:real^N. mat 1) Gs x` THEN
       ABBREV_TAC `LH = llap (\z:real^N. mat 1) Hs x` THEN REAL_ARITH_TAC;
       X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN
@@ -442,9 +442,9 @@ let WANL_DD_GRAD_BOUND_SCALAR = prove
       REAL_ARITH_TAC;
       ALL_TAC] THEN
     SUBGOAL_THEN `(z:real^N) IN ball(a,rho)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN `(z:real^N) IN cball(a,rho)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]; ALL_TAC] THEN
     (* the barrier part *)
     SUBGOAL_THEN
      `abs((Hs:real^N->real) z - Gs z) <= M / (&2 * &(dimindex(:N))) * (&3 * rho) * dl`
@@ -481,7 +481,7 @@ let WANL_DD_GRAD_BOUND_SCALAR = prove
           MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `cball(y:real^N,dl / &2)` THEN
           ASM_REWRITE_TAC[BALL_SUBSET_CBALL];
           REPEAT STRIP_TAC THEN USE_THEN "hL" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-          ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]];
+          ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]];
         DISCH_THEN(MP_TAC o SPEC `z:real^N`) THEN ASM_REWRITE_TAC[] THEN
         MATCH_MP_TAC(REAL_ARITH `y <= z ==> x <= y ==> x <= z`) THEN
         MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
@@ -693,7 +693,7 @@ let WANL_DD_HARM_VTEST = prove
       STRIP_TAC THEN
       SUBGOAL_THEN `wan_wd s i (H:real^N->real^K) x = partial_derivative i H x /\
                     wan_wd s i (Psi:real^N->real^K) x = partial_derivative i Psi x`
-      (fun th -> REWRITE_TAC[th]) THEN ASM_MESON_TAC[];
+      (fun th -> REWRITE_TAC[th]) THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MP_TAC(BETA_RULE(ISPECL
       [`s:real^N->bool`; `i:num`; `\x. partial_derivative i (H:real^N->real^K) x`;
@@ -1754,7 +1754,7 @@ let WANL_DD_PARTIAL_L2 = prove
     ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
     REWRITE_TAC[NORM_POW_2] THEN MATCH_MP_TAC CONTINUOUS_ON_LIFT_DOT2 THEN
     MATCH_MP_TAC(TAUT `a ==> a /\ a`) THEN MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
-    EXISTS_TAC `ball(a:real^2,r)` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `ball(a:real^2,r)` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`\k x. if x IN ball(a:real^2,(t:num->real) k) then (Fq:real^2->real^1) x else vec 0`;
                  `Fq:real^2->real^1`; `ball(a:real^2,r)`] MONOTONE_CONVERGENCE_INCREASING) THEN
@@ -1872,7 +1872,7 @@ let WAN_DIRICHLET_DISC = prove
       MATCH_MP_TAC LSPACE_CONST THEN REWRITE_TAC[MEASURABLE_BALL];
       X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN REWRITE_TAC[NORM_LIFT] THEN
       MATCH_MP_TAC(REAL_ARITH `x <= b ==> x <= abs b`) THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET]];
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN `wan_w120 (ball(a,r)) (\x. (h:real^2->real^K) x - g x)` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`(:2)`; `(:K)`] WAN_W120_CONT) THEN

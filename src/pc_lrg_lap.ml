@@ -192,7 +192,7 @@ let LRG_COMPOSE_DERIV = prove
                  `h':real^N->real^N`; `x:real^N`] LRG_DIFFEO_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
   REWRITE_TAC[o_THM] THEN
   MP_TAC(BETA_RULE(ISPECL [`h:real^N->real^N`; `\z. lift((f:real^N->real) z)`;
                            `x:real^N`; `v:real^N`]
@@ -425,7 +425,7 @@ let LGRAD2_PULLBACK = prove
                  `h':real^N->real^N`; `y:real^N`] LRG_DIFFEO_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `linear(frechet_derivative (\z. lift((f:real^N->real) z))
                               (at ((h:real^N->real^N) y)))`
@@ -552,7 +552,7 @@ let LLAP_PULLBACK = prove
     MAP_EVERY EXISTS_TAC [`U:real^N->bool`; `U':real^N->bool`;
                           `h':real^N->real^N`] THEN
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[LRG_METRIC_INVERTIBLE];
+    ASM_SMT_TAC[LRG_METRIC_INVERTIBLE];
     ALL_TAC] THEN
   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REWRITE_TAC[COND_RAND] THEN
   MP_TAC(ISPECL

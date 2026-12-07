@@ -94,7 +94,7 @@ let MOI_S3CF_INESS_EMPTY = prove
                 MOI_S3CF_EVENS_SPLIT) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   REWRITE_TAC[moi_s32_inessc; moi_s32_essc; EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN
-  ASM_REWRITE_TAC[IN_UNION] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[IN_UNION] THEN ASM_SMT_TAC[]);;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -752,7 +752,7 @@ let MOI_S3CF_GLUE_CAPS = prove
    [USE_THEN "comp" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `~(J:real^3->bool = {}) /\ J SUBSET surface_boundary cc0 /\ connected J`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_COMPONENTS_NONEMPTY; IN_COMPONENTS_SUBSET; IN_COMPONENTS_CONNECTED];
+   [ASM_SMT_TAC[IN_COMPONENTS_NONEMPTY; IN_COMPONENTS_SUBSET; IN_COMPONENTS_CONNECTED];
     ALL_TAC] THEN
   SUBGOAL_THEN `(J:real^3->bool) INTER UNIONS jj = {}` ASSUME_TAC THENL
    [GEN_REWRITE_TAC I [EXTENSION] THEN REWRITE_TAC[IN_INTER; IN_UNIONS; NOT_IN_EMPTY] THEN
@@ -768,7 +768,7 @@ let MOI_S3CF_GLUE_CAPS = prove
                    `J':real^3->bool`] COMPONENTS_EQ) THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `~(J:real^3->bool = J')` (fun th -> REWRITE_TAC[th]) THENL
-     [DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `(y:real^3) IN J` THEN UNDISCH_TAC `(y:real^3) IN J'` THEN SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `UNIONS (IMAGE (cap:(real^3->bool)->(real^3->bool)) jj) INTER cap J = {}`
@@ -783,7 +783,7 @@ let MOI_S3CF_GLUE_CAPS = prove
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [UNDISCH_TAC `jj SUBSET (ic:(real^3->bool)->bool)` THEN
         UNDISCH_TAC `(J':real^3->bool) IN jj` THEN SET_TAC[];
-        DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[]];
+        DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[]];
       ALL_TAC] THEN
     UNDISCH_TAC `(y:real^3) IN (cap:(real^3->bool)->(real^3->bool)) J` THEN
     UNDISCH_TAC `(y:real^3) IN (cap:(real^3->bool)->(real^3->bool)) J'` THEN SET_TAC[];
@@ -814,7 +814,7 @@ let MOI_S3CF_GLUE_CAPS = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `!b:real^3->bool. b IN components (surface_boundary L) /\ ~(b INTER J = {})
                                  ==> b SUBSET J` ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_COMPONENTS_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_COMPONENTS_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`e:(real^3->bool)->bool`; `L:(real^3->bool)->bool`; `J:real^3->bool`]
                 MOI_S6G_SURF_GLUE_BODY) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[SUBSET_REFL]; ALL_TAC] THEN
@@ -1013,7 +1013,7 @@ let MOI_S3CF_TORUS_COMPLEX = prove
     ASM_SIMP_TAC[COMPACT_IMP_CLOSED];
     DISCH_THEN(X_CHOOSE_THEN `t:(real^3->bool)->bool` STRIP_ASSUME_TAC)] THEN
   SUBGOAL_THEN `FINITE (t:(real^3->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   MP_TAC(ISPEC `t:(real^3->bool)->bool` SURF_LOCAL) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1285,7 +1285,7 @@ let MOI_S3CF_COPY_ESSENTIAL = prove
     STRIP_TAC] THEN
   SUBGOAL_THEN `!b:real^3->bool. b IN components (surface_boundary L) /\ ~(b INTER J1' = {})
                                  ==> b SUBSET J1'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_COMPONENTS_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_COMPONENTS_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `!b:real^3->bool. b IN components (surface_boundary A) /\ ~(b INTER J1' = {})
                                  ==> b SUBSET J1'` ASSUME_TAC THENL
    [ASM_REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN REPEAT STRIP_TAC THEN
@@ -1731,7 +1731,7 @@ let MOI_S3CF_TORUS_COUNT = prove
         MAP_EVERY X_GEN_TAC [`j:real^3->bool`; `d:real^3->bool`] THEN STRIP_TAC THEN
         USE_THEN "inE" (fun th -> MP_TAC(EQ_MP (SPEC `j:real^3->bool` th)
           (ASSUME `(j:real^3->bool) IN E0`))) THEN
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       ALL_TAC] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `complex_euler (e:(real^3->bool)->bool) =
@@ -2007,7 +2007,7 @@ let MOI_S3CF_MEMBER_TYPE = prove
     STRIP_ASSUME_TAC)) THEN
   MATCH_MP_TAC ANNULUS_FROM_HOLED THEN
   MAP_EVERY EXISTS_TAC [`f:real^2->real^3`; `h:real^3->real^2`] THEN
-  ASM_MESON_TAC[IN_COMPONENTS_CONNECTED; IN_COMPONENTS_NONEMPTY; COMPONENTS_NONOVERLAP;
+  ASM_SMT_TAC[IN_COMPONENTS_CONNECTED; IN_COMPONENTS_NONEMPTY; COMPONENTS_NONOVERLAP;
                 DISJOINT]);;
 
 let moi_s3cf_top_conjuncts =

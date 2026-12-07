@@ -36,7 +36,7 @@ let RFA_HESS_METRIC_RM = prove
                    ==> drop(frechet_derivative (\x. lift(f x)) (at y)
                               (lriemann G y a b c)) = &0`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `f:real^N->real`] LRG_DF_TENSOR_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   ABBREV_TAC `Tf = \z (w:num->real^N). drop(frechet_derivative (\x. lift((f:real^N->real) x)) (at z) (w 1))` THEN
@@ -70,7 +70,7 @@ let RFA_HESS_METRIC_PARALLEL_FALSE = prove
      ==> F`,
   REPEAT GEN_TAC THEN
   INTRO_TAC "mf fsm vsm yU dim hess par perp unit" THEN
-  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ABBREV_TAC `D = \z w. drop(frechet_derivative (\x. lift((f:real^N->real) x)) (at z) w)` THEN
   SUBGOAL_THEN `!z. z IN U ==> linear (\w. lift((D:real^N->real^N->real) z w))` (LABEL_TAC "lin") THENL
    [REPEAT STRIP_TAC THEN EXPAND_TAC "D" THEN REWRITE_TAC[LIFT_DROP; ETA_AX] THEN
@@ -171,7 +171,7 @@ let RFA_HESS_METRIC_PARALLEL_FALSE = prove
       MP_TAC(ISPECL [`U:real^N->bool`; `G:real^N->real^N^N`; `\z:real^N. (w:real^N)`]
              LRG_SMOOTH_MATVEC) THEN
       REWRITE_TAC[SMOOTH_MAP_ON_CONST] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[metric_field];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[metric_field];
       ALL_TAC] THEN
     MP_TAC(ISPECL
      [`\z. (D:real^N->real^N->real) z ((V:real^N->real^N) z)`;
@@ -479,7 +479,7 @@ let RFA_HESS_CHART_TRANS = prove
   SUBGOAL_THEN `(W:real^N->bool) SUBSET IMAGE (psi:A->real^N) V1 /\ (W':real^N->bool) SUBSET IMAGE (phi:A->real^N) U1`
   STRIP_ASSUME_TAC THENL [MAP_EVERY EXPAND_TAC ["W"; "W'"] THEN SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(U1:A->bool) SUBSET topspace top /\ (V1:A->bool) SUBSET topspace top`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field (IMAGE (psi:A->real^N) V1) (metric_local atlas (V1,psi) (g:A->real^N^N))`
   ASSUME_TAC THENL
    [UNDISCH_TAC `riemannian_metric atlas (g:A->real^N^N)` THEN
@@ -496,7 +496,7 @@ let RFA_HESS_CHART_TRANS = prove
      [ASM SET_TAC[]; SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (W:real^N->bool) (\y. lift((f:A->real)(chart_inv (V1,psi) y)))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[SMOOTH_MAP_ON_SUBSET]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[SMOOTH_MAP_ON_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`W:real^N->bool`; `\y. (f:A->real)(chart_inv (V1:A->bool,psi:A->real^N) y)`]
          LRG_DF_TENSOR_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -604,7 +604,7 @@ let RFA_HESS_METRIC_CHART = prove
                  `U1:A->bool`; `phi:A->real^N`] SMOOTH_MANIFOLD_ATLAS_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   (* reduce to a pair of vectors *)
   SUBGOAL_THEN `smooth_map_on (IMAGE (phi:A->real^N) U1)
                   (\y. lift((f:A->real)(chart_inv (U1,phi) y)))`
@@ -684,7 +684,7 @@ let RFA_HESS_METRIC_DF_NONZERO = prove
   REPEAT GEN_TAC THEN INTRO_TAC "mf yU hess" THEN
   MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
   DISCH_THEN(ASSUME_TAC o REWRITE_RULE[NOT_EXISTS_THM; DE_MORGAN_THM]) THEN
-  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `!y w. y IN U ==> drop(frechet_derivative (\x. lift((f:real^N->real) x)) (at y) w) = &0`
   (LABEL_TAC "zero") THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
   USE_THEN "hess" (MP_TAC o SPECL [`y0:real^N`; `\m:num. basis 1:real^N`]) THEN
@@ -732,7 +732,7 @@ let RFA_CONE_POINT = prove
    [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   ABBREV_TAC `x = chart_inv (c:(A->bool)#(A->real^3)) y` THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g0:A->real^3^3`;
                  `f:A->real`; `c:(A->bool)#(A->real^3)`] RFA_HESS_METRIC_CHART) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -751,7 +751,7 @@ let RFA_CONE_POINT = prove
     DISCH_THEN(MP_TAC o C MATCH_MP (ASSUME `(c:(A->bool)#(A->real^3)) IN atlas`)) THEN
     REWRITE_TAC[o_DEF] THEN
     SUBGOAL_THEN `FST c INTER topspace top = FST(c:(A->bool)#(A->real^3))` SUBST1_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SET_RULE `!s t:A->bool. s SUBSET t ==> s INTER t = s`];
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SET_RULE `!s t:A->bool. s SUBSET t ==> s INTER t = s`];
       ALL_TAC] THEN
     EXPAND_TAC "U" THEN REWRITE_TAC[];
     ALL_TAC] THEN
@@ -764,7 +764,7 @@ let RFA_CONE_POINT = prove
   SUBGOAL_THEN `linear(L:real^3->real^1)` ASSUME_TAC THENL
    [EXPAND_TAC "L" THEN MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^3->bool` THEN
-    ASM_MESON_TAC[metric_field];
+    ASM_SMT_TAC[metric_field];
     ALL_TAC] THEN
   ABBREV_TAC `n = matrix_inv((G:real^3->real^3^3) y) **
                   ((lambda k. drop((L:real^3->real^1)(basis k))):real^3)` THEN
@@ -894,7 +894,7 @@ let RFA_GRAD_FIELD_SMOOTH = prove
            (\y. matrix_inv(G y) **
                 ((lambda k. drop(frechet_derivative (\z. lift(f z)) (at y) (basis k))):real^N))`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MATCH_MP_TAC LRG_SMOOTH_MATVEC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC LRG_SMOOTH_MATRIX_INV THEN ASM_REWRITE_TAC[] THEN
     CONJ_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
@@ -925,7 +925,7 @@ let RFA_CONE_POS_FALSE = prove
   REPEAT GEN_TAC THEN INTRO_TAC "conn a0 flow lam fsm hess rpos xM" THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 riemannian_metric atlas ((g:real->A->real^3^3) (&0))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `x:A`] CHART_AT) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   ABBREV_TAC `c = chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A)` THEN
@@ -953,7 +953,7 @@ let RFA_CONE_POS_FALSE = prove
     DISCH_THEN(MP_TAC o C MATCH_MP (ASSUME `(c:(A->bool)#(A->real^3)) IN atlas`)) THEN
     REWRITE_TAC[o_DEF] THEN
     SUBGOAL_THEN `FST c INTER topspace top = FST(c:(A->bool)#(A->real^3))` SUBST1_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SET_RULE `!s t:A->bool. s SUBSET t ==> s INTER t = s`];
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SET_RULE `!s t:A->bool. s SUBSET t ==> s INTER t = s`];
       ALL_TAC] THEN
     EXPAND_TAC "U" THEN REWRITE_TAC[];
     ALL_TAC] THEN
@@ -977,10 +977,10 @@ let RFA_CONE_POS_FALSE = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN
       MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^3->bool` THEN
-      ASM_MESON_TAC[metric_field];
+      ASM_SMT_TAC[metric_field];
       ALL_TAC] THEN
     UNDISCH_TAC `(nf:real^3->real^3) y0 = vec 0` THEN EXPAND_TAC "nf" THEN
-    DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[DOT_LZERO] THEN ASM_MESON_TAC[];
+    DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[DOT_LZERO] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* the point y0 *)
   SUBGOAL_THEN `!z. z IN U /\ ~((nf:real^3->real^3) z = vec 0)
@@ -1008,7 +1008,7 @@ let RFA_CONE_POS_FALSE = prove
   ANTS_TAC THENL [EXPAND_TAC "U" THEN ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   ABBREV_TAC `x0 = chart_inv (c:(A->bool)#(A->real^3)) y0` THEN
   SUBGOAL_THEN `(x0:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   (* lambda = 0 on (a,0] x M *)
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `&0`;
                  `g:real->A->real^3^3`; `x0:A`] RFA_SECMIN_ZERO_UPTO) THEN
@@ -1048,7 +1048,7 @@ let RFA_CONE_POS_FALSE = prove
   ABBREV_TAC `N0 = {y:real^3 | y IN U /\ &0 < lpcurv (G:real^3->real^3^3) y (\m. b0) /\
                                ~((nf:real^3->real^3) y = vec 0)}` THEN
   SUBGOAL_THEN `open(N0:real^3->bool) /\ N0 SUBSET U /\ (y0:real^3) IN N0` STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN `open(U:real^3->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [SUBGOAL_THEN `open(U:real^3->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [SUBGOAL_THEN
        `N0 = {y:real^3 | y IN U /\ (\y. lift(lpcurv (G:real^3->real^3^3) y (\m. b0))) y IN
@@ -1145,7 +1145,7 @@ let RFA_P2B_REQ_CONE = prove
   STRIP_TAC THEN MAP_EVERY X_GEN_TAC [`t:real`; `x:A`; `u:real^3`; `v:real^3`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t x. a < t /\ t <= &0 /\ x IN topspace top
                       ==> &0 <= mfd_sec_min (atlas:((A->bool)#(A->real^3))->bool)
                                             ((g:real->A->real^3^3) t) x`
@@ -1179,6 +1179,6 @@ let RFA_P2B_REQ_CONE = prove
      [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POS] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
       ASM_REWRITE_TAC[REAL_LE_REFL];
       MATCH_MP_TAC RFA_SCALAR_GE_6SECMIN THEN EXISTS_TAC `top:A topology` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[rfs_flow_upto]];
-    ASM_MESON_TAC[]]);;
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[rfs_flow_upto]];
+    ASM_SMT_TAC[]]);;
 

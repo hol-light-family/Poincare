@@ -765,7 +765,7 @@ let PDE_ME_COMM_TORUS_BOUND = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `Ap:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o SPEC `&0`) THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-    REWRITE_TAC[pde_fcoeff; pde_fbnd] THEN MESON_TAC[];
+    REWRITE_TAC[pde_fcoeff; pde_fbnd] THEN SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `K = (&(CARD(pde_index_lists s (:N))) * &2 pow s) pow 2 * Ap * M *
                   (&3 * &(dimindex(:N)) pow 2 + &(dimindex(:N)))` THEN
@@ -972,7 +972,7 @@ let PDE_ME_TRANSPLANT_COMM = prove
   SUBGOAL_THEN `!z:real^N. lam / &4 < norm z ==> ~(z IN Lp)` ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN UNDISCH_TAC `(Lp:real^N->bool) SUBSET ball(vec 0,lam / &4)` THEN
     REWRITE_TAC[SUBSET; IN_BALL_0] THEN DISCH_THEN(MP_TAC o SPEC `z:real^N`) THEN
-    ASM_MESON_TAC[REAL_LT_ANTISYM];
+    ASM_SMT_TAC[REAL_LT_ANTISYM];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `smooth_map_on (:real^N) (pdm_transplant lam (\z. lift((psi:real^N->real) z))) /\
@@ -1036,7 +1036,7 @@ let PDE_ME_TRANSPLANT_COMM = prove
   ABBREV_TAC `Z = IMAGE (\x:real^N. lam % x + --(lam % inv(&2) % vec 1))
                         (interval(--(&1 / &4) % vec 1,(&1 + &1 / &4) % vec 1))` THEN
   SUBGOAL_THEN `(z0:real^N) IN Z` ASSUME_TAC THENL
-   [EXPAND_TAC "z0" THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "z0" THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`Z:real^N->bool`;
     `\z:real^N. lam pow 2 %% (AT:real^N->real^N^N) (inv lam % z + inv(&2) % vec 1)`;
@@ -1050,7 +1050,7 @@ let PDE_ME_TRANSPLANT_COMM = prove
     (SUBGOAL_THEN
       `inv lam % z + inv(&2) % vec 1 IN
        interval(--(&1 / &4) % vec 1:real^N,(&1 + &1 / &4) % vec 1)`
-     ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
+     ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
     MP_TAC(ISPECL [`lam:real`; `z:real^N`] PDE_MT_DILATE_INV) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     W(fun (asl,w) -> MP_TAC(PART_MATCH (lhand o rand) PDM_TRANSPLANT_EQ (lhand w))) THEN
@@ -1307,9 +1307,9 @@ let PDE_ME_THETA_EXISTS = prove
     (* support *)
     X_GEN_TAC `x:A` THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:A) IN L` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_DIFF]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_DIFF]; ALL_TAC] THEN
     REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `SND(c:(A->bool)#(A->real^N)) x` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ASM SET_TAC[]];
+    CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ASM SET_TAC[]];
     (* openness *)
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `FST(c:(A->bool)#(A->real^N))`; `SND(c:(A->bool)#(A->real^N))`;
@@ -1419,7 +1419,7 @@ let PDE_ME_CNORM_CONT = prove
                  `R:real`; `l:num list`] PDE_ME_CHART_NORM_CONT) THEN
   REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
   REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-  ASM_MESON_TAC[REAL_NOT_LE]);;
+  ASM_SMT_TAC[REAL_NOT_LE]);;
 
 (* ========================================================================= *)
 (* The energy inequality in one chart.  For a solution v with zero initial   *)
@@ -1974,7 +1974,7 @@ let PDE_ME_CE_DYNAMIC = prove
                                 `u:real->real^N->real^(N,N)finite_prod`] o check (fun th ->
     can (find_term (fun t -> is_const t && fst(dest_const t) = "pde_tsol")) (concl th) &&
     is_forall (concl th))) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `t - a:real`) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; DISCH_TAC] THEN
   SUBGOAL_THEN `a <= t /\ t < b` STRIP_ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2046,7 +2046,7 @@ let PDE_ME_CE_DYNAMIC = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN
     UNDISCH_TAC `kp SUBSET ball(vec 0:real^N,lam / &4)` THEN
     REWRITE_TAC[SUBSET; IN_BALL_0] THEN
-    ASM_MESON_TAC[REAL_LT_ANTISYM];
+    ASM_SMT_TAC[REAL_LT_ANTISYM];
     ALL_TAC] THEN
   (* the bound for the transplanted forcing *)
   SUBGOAL_THEN
@@ -2107,7 +2107,7 @@ let PDE_ME_CE_DYNAMIC = prove
         REPEAT STRIP_TAC THEN EXPAND_TAC "FF" THEN REWRITE_TAC[] THEN
         FIRST_X_ASSUM MATCH_MP_TAC THEN
         UNDISCH_TAC `kt SUBSET ball(vec 0:real^N,lam / &4)` THEN
-        REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_MESON_TAC[REAL_LT_ANTISYM];
+        REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_SMT_TAC[REAL_LT_ANTISYM];
         X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN EXPAND_TAC "FF" THEN
         SUBGOAL_THEN `(z:real^N) IN IMAGE (SND c) (FST (c:(A->bool)#(A->real^N)))`
           (fun th -> REWRITE_TAC[th]) THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -2141,7 +2141,7 @@ let PDE_ME_CE_DYNAMIC = prove
       CONJ_TAC THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THENL
        [UNDISCH_TAC `kp SUBSET ball(vec 0:real^N,lam / &4)`;
         UNDISCH_TAC `kt SUBSET ball(vec 0:real^N,lam / &4)`] THEN
-      REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_MESON_TAC[REAL_LT_ANTISYM];
+      REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_SMT_TAC[REAL_LT_ANTISYM];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `smooth_map_on (:real^N)
@@ -2153,7 +2153,7 @@ let PDE_ME_CE_DYNAMIC = prove
       REPEAT STRIP_TAC THEN
       SUBGOAL_THEN `~((z:real^N) IN kp)` (fun th -> ASM_SIMP_TAC[th; LIFT_NUM]) THEN
       UNDISCH_TAC `kp SUBSET ball(vec 0:real^N,lam / &4)` THEN
-      REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_MESON_TAC[REAL_LT_ANTISYM];
+      REWRITE_TAC[SUBSET; IN_BALL_0] THEN ASM_SMT_TAC[REAL_LT_ANTISYM];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `smooth_map_on (:real^N) (pdm_transplant lam (P1:real^N->real^(N,N)finite_prod)) /\
@@ -2531,7 +2531,7 @@ let PDE_ME_COVER_ENLARGE = prove
    `?L. !i. i < n0 ==> compact_in top (L i) /\ L i SUBSET FST((cs:num->(A->bool)#(A->real^N)) i) /\
                        !x:A. ~(x IN L i) ==> (psi:num->A->real) i x = &0`
   STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[GSYM SKOLEM_THM; RIGHT_EXISTS_IMP_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[GSYM SKOLEM_THM; RIGHT_EXISTS_IMP_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   EXISTS_TAC `\i. (ks:num->real^N->bool) i UNION
                   IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) ((L:num->A->bool) i)` THEN
   REWRITE_TAC[] THEN
@@ -2581,7 +2581,7 @@ let PDE_ME_COVER_ENLARGE = prove
         ASM_SIMP_TAC[] THEN ASM SET_TAC[];
         ASM SET_TAC[]]];
     MAP_EVERY X_GEN_TAC [`i:num`; `x:A`] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `(x:A) IN (L:num->A->bool) i` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(x:A) IN (L:num->A->bool) i` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `(cs:num->(A->bool)#(A->real^N)) i`] PDM_CHART_INV_C) THEN
     ASM_SIMP_TAC[] THEN STRIP_TAC THEN REWRITE_TAC[IN_IMAGE] THEN
@@ -3118,7 +3118,7 @@ let PDE_ME_MLIN_SOL_SUB = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC PDE_ML_TFAM_SLICE THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `a:real`; `b:real`] THEN
-    ASM_MESON_TAC[pde_mlin_sol];
+    ASM_SMT_TAC[pde_mlin_sol];
     ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[pde_mlin_sol]) THEN REWRITE_TAC[pde_mlin_sol] THEN
   REPEAT CONJ_TAC THENL
@@ -3313,7 +3313,7 @@ let PDE_MLIN_UNIQUE = prove
    [REWRITE_TAC[PDM_TENSOR_SMOOTH_EQ] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `a:real`; `b:real`;
                    `\t x. (v:real->A->real^N^N) t x - w t x`; `t:real`] PDE_ML_TFAM_SLICE) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[pde_mlin_sol];
+    ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[pde_mlin_sol];
     ALL_TAC] THEN
   (* the energy estimate with s = 0 up to (t + b) / 2 *)
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `n0:num`;
@@ -3336,7 +3336,7 @@ let PDE_MLIN_UNIQUE = prove
   DISCH_THEN(X_CHOOSE_THEN `i:num` (X_CHOOSE_THEN `V:A->bool` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `(psi:num->A->real) i x = &1` ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN IMAGE (chart_inv ((cs:num->(A->bool)#(A->real^N)) i)) (ks i)`
-  MP_TAC THENL [ASM_MESON_TAC[REAL_ARITH `~(&1 = &0)`]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_SMT_TAC[REAL_ARITH `~(&1 = &0)`]; ALL_TAC] THEN
   REWRITE_TAC[IN_IMAGE] THEN
   DISCH_THEN(X_CHOOSE_THEN `y:real^N` (CONJUNCTS_THEN2 (ASSUME_TAC o SYM) ASSUME_TAC)) THEN
   MP_TAC(ASSUME `pde_cover (top:A topology,atlas:((A->bool)#(A->real^N))->bool) n0
@@ -3349,7 +3349,7 @@ let PDE_MLIN_UNIQUE = prove
   SUBGOAL_THEN `(y:real^N) IN IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i))`
   ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN FST((cs:num->(A->bool)#(A->real^N)) i) /\ SND(cs i) x = y`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   (* the chart norms of the difference vanish *)
   SUBGOAL_THEN
    `!j. j < n0

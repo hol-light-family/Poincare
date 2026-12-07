@@ -435,7 +435,7 @@ let ATOP_OCOVER_TOPSPACE = prove
       (X_CHOOSE_THEN `c:((num->real)->A)frag->bool` STRIP_ASSUME_TAC))) THEN
     MP_TAC(ISPECL [`dimindex(:N)`; `top:A topology`; `v:A->bool`; `k:A->bool`;
                    `c:((num->real)->A)frag->bool`] ATOP_OCOVER_SHEET_BASIC) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o MATCH_MP ATOP_OCOVER_BASIC_OPEN o
                CONJ (ASSUME `hausdorff_space(top:A topology)`) o
                CONJ (ASSUME `locally_euclidean_space (:N) (top:A topology)`)) THEN
@@ -688,7 +688,7 @@ let ATOP_OCOVER_TWO_SHEETS = prove
      [FIRST_X_ASSUM(DISJ_CASES_THEN SUBST1_TAC) THEN ASM_SIMP_TAC[GROUP_INV];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `(y:A) IN k` ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    SUBGOAL_THEN `(y:A) IN k` ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -703,7 +703,7 @@ let ATOP_OCOVER_TWO_SHEETS = prove
    [REWRITE_TAC[IN_DISJOINT; EXISTS_PAIR_THM; FORALL_PAIR_THM; ATOP_IN_GRAPH;
                 NOT_EXISTS_THM] THEN
     MAP_EVERY X_GEN_TAC [`y:A`; `a:((num->real)->A)frag->bool`] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `(y:A) IN k` ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    SUBGOAL_THEN `(y:A) IN k` ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o C MATCH_MP (ASSUME `(y:A) IN k`) o
                 SPECL [`&(dimindex(:N)):int`; `y:A`]) THEN
     REWRITE_TAC[GROUP_ISOMORPHISM] THEN
@@ -712,7 +712,7 @@ let ATOP_OCOVER_TWO_SHEETS = prove
       `group_inv(relative_homology_group
                    (&(dimindex(:N)),top,topspace top DIFF (k:A->bool))) g`] o
       CONJUNCT2 o CONJUNCT2) THEN
-    ASM_SIMP_TAC[GROUP_INV] THEN ASM_MESON_TAC[];
+    ASM_SIMP_TAC[GROUP_INV] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   EXISTS_TAC
    `{IMAGE (\y. y,hom_induced (&(dimindex(:N))) (top,topspace top DIFF k)
@@ -730,7 +730,7 @@ let ATOP_OCOVER_TWO_SHEETS = prove
     MAP_EVERY X_GEN_TAC [`y:A`; `a:((num->real)->A)frag->bool`] THEN
     ASM_CASES_TAC `(y:A) IN v` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(y:A) IN k /\ y IN topspace top` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN EQ_TAC THENL
      [STRIP_TAC THEN ASM_SIMP_TAC[GROUP_INV];
       DISCH_TAC THEN
@@ -749,11 +749,11 @@ let ATOP_OCOVER_TWO_SHEETS = prove
          [FIRST_ASSUM(MP_TAC o C MATCH_MP (ASSUME `(y:A) IN k`) o
                       SPECL [`&(dimindex(:N)):int`; `y:A`]) THEN
           SIMP_TAC[GROUP_ISOMORPHISM];
-          ASM_MESON_TAC[homology_local_orientation]];
+          ASM_SMT_TAC[homology_local_orientation]];
         ALL_TAC] THEN
       USE_THEN "key" (MP_TAC o SPECL [`c:((num->real)->A)frag->bool`; `y:A`]) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[]];
     MATCH_MP_TAC ATOP_OCOVER_BASIC_OPEN THEN
     REPEAT CONJ_TAC THENL
      [ASM_REWRITE_TAC[]; ASM_REWRITE_TAC[];
@@ -769,7 +769,7 @@ let ATOP_OCOVER_TWO_SHEETS = prove
                      (&(dimindex(:N)),top,topspace top DIFF (k:A->bool))) g`) THEN
       REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[]];
     GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 SUBST1_TAC (K ALL_TAC)) THEN
-    ASM_MESON_TAC[DISJOINT_SYM];
+    ASM_SMT_TAC[DISJOINT_SYM];
     MATCH_MP_TAC ATOP_OCOVER_SHEET_HOMEOMORPHIC THEN
     USE_THEN "ok" (MP_TAC o SPEC `g:((num->real)->A)frag->bool`) THEN
     REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[];
@@ -835,7 +835,7 @@ let ATOP_SECTION_ORIENTATION = prove
     (X_CHOOSE_THEN `c:((num->real)->A)frag->bool` STRIP_ASSUME_TAC))) THEN
   MP_TAC(ISPECL [`dimindex(:N)`; `top:A topology`; `v:A->bool`; `k:A->bool`;
                  `c:((num->real)->A)frag->bool`] ATOP_OCOVER_SHEET_BASIC) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN DISCH_TAC THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN DISCH_TAC THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP ATOP_OCOVER_BASIC_OPEN o
               CONJ (ASSUME `hausdorff_space(top:A topology)`) o
               CONJ (ASSUME `locally_euclidean_space (:N) (top:A topology)`)) THEN

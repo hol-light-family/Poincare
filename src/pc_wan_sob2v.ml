@@ -127,7 +127,7 @@ let WAN_COV_COMPOSE = prove
                     (q:real^N->real^K)((Phi:real^N->real^N)(Psi x))) =
     integral S (\y. abs(det(jacobian Psi (at y))) % q y)`
   ASSUME_TAC THENL [MATCH_MP_TAC INTEGRAL_EQ THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let WAN_WEIGHT_ABS_INT = prove
  (`!(w:real^N->real) (q:real^N->real^K) S C.
@@ -462,7 +462,7 @@ let WAN_DIFFEO_WEIGHTED_LIMIT = prove
     ASM_SIMP_TAC[SUBSET_REFL; VECTOR_MUL_LZERO] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     MATCH_MP_TAC WAN_WEIGHT_ABS_INT THEN EXISTS_TAC `M:real` THEN
     ASM_SIMP_TAC[LEBESGUE_MEASURABLE_COMPACT] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [GEN_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
@@ -556,11 +556,11 @@ let WAN_DIFFEO_WPD = prove
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
      [GEN_TAC THEN MATCH_MP_TAC WAN_CONT_COMPACT_LSPACE2 THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       REPEAT GEN_TAC THEN MATCH_MP_TAC WAN_CONT_COMPACT_LSPACE2 THEN
       ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
-      ASM_MESON_TAC[wan_l2loc];
-      ASM_MESON_TAC[wan_l2loc]];
+      ASM_SMT_TAC[wan_l2loc];
+      ASM_SMT_TAC[wan_l2loc]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!n. integral t (\x. wan_dpart i phi x %
@@ -763,7 +763,7 @@ let WAN_W12_DIFFEO = prove
     CONJ_TAC THENL
      [MP_TAC(ISPEC `frechet_derivative (Phi:real^N->real^N) (at x)` ONORM) THEN
       ANTS_TAC THENL
-       [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN ASM_MESON_TAC[differentiable];
+       [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN ASM_SMT_TAC[differentiable];
         SIMP_TAC[]];
       ASM_SIMP_TAC[NORM_BASIS; REAL_MUL_RID]];
     MATCH_MP_TAC WAN_DIFFEO_LSPACE2 THEN
@@ -935,7 +935,7 @@ let WAN_DIR_CONFORMAL_2D = prove
                (\j. (frechet_derivative Phi (at x) (basis i))$j % wan_wd s j u (Phi x)))}` THEN
     REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC WAN_WD_UNIQUE THEN ASM_SIMP_TAC[];
-      REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN MESON_TAC[];
+      REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN SMT_TAC[];
       MATCH_MP_TAC WAN_LSPACE2_SQNORM_INTEGRABLE THEN ASM_SIMP_TAC[WAN_WD_WORKS; ETA_AX]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`t:real^2->bool`; `\x. (u:real^2->real^K)((Phi:real^2->real^2) x)`;
@@ -968,7 +968,7 @@ let WAN_DIR_CONFORMAL_2D = prove
      `?c. transp(matrix(frechet_derivative (Phi:real^2->real^2) (at x))) **
           matrix(frechet_derivative Phi (at x)) = c %% mat 1`
     (X_CHOOSE_TAC `c:real`) THENL
-     [REWRITE_TAC[GSYM jacobian] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [REWRITE_TAC[GSYM jacobian] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`frechet_derivative (Phi:real^2->real^2) (at x)`; `c:real`;
                    `\j. wan_wd s j (u:real^2->real^K) ((Phi:real^2->real^2) x)`]
                   WAN_CONFORMAL_CHAIN_POINT) THEN
@@ -982,7 +982,7 @@ let WAN_DIR_CONFORMAL_2D = prove
    [ASM SET_TAC[]; ALL_TAC] THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[LEBESGUE_MEASURABLE_OPEN; HAS_DERIVATIVE_AT_WITHIN] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       DISJ1_TAC THEN MATCH_MP_TAC WAN_NONNEG_ABS_INTEGRABLE THEN
       SIMP_TAC[SUM_POS_LE_NUMSEG; REAL_LE_POW_2] THEN
       REWRITE_TAC[LIFT_SUM; o_DEF] THEN MATCH_MP_TAC INTEGRABLE_VSUM THEN

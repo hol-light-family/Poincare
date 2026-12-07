@@ -885,7 +885,7 @@ let SCH5_HCHART_SWAP = prove
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC SCH5_LINEAR_INVOLUTION_DIFFEO THEN ASM_REWRITE_TAC[OPEN_BALL];
     SUBGOAL_THEN `(sw:real^2->real^2) (vec 0) = vec 0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[LINEAR_0]; ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[LINEAR_0]; ASM_REWRITE_TAC[]];
     MAP_EVERY X_GEN_TAC [`u:real^2`; `z:real`] THEN REWRITE_TAC[IN_BALL_0] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`(sw:real^2->real^2) u`; `z:real`] o check (fun th ->
       is_forall(concl th) && can (find_term ((=) `s:real^3->bool`)) (concl th))) THEN

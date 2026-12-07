@@ -1900,7 +1900,7 @@ let P2AJ_GOOD_INT = prove
                  `Y:real^1->real^N`; `p:real`; `p':real`; `sa:real`; `sb:real`]
                 P2AJ_GOOD_LINT) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[real_integrable_on]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[real_integrable_on]; ALL_TAC] THEN
   FIRST_ASSUM(SUBST1_TAC o MATCH_MP REAL_INTEGRAL_UNIQUE) THEN
   ASM_REWRITE_TAC[]);;
 

@@ -2620,7 +2620,7 @@ let BEL_UE_EN_SUM_W = prove
         ASM_MESON_TAC[BEL_UE_SMOOTH];
         REWRITE_TAC[bel_en; bel_ue] THEN MATCH_MP_TAC BEL_TT_L2 THEN
         MAP_EVERY EXISTS_TAC [`rho:real`; `rho:real`] THEN
-        ASM_MESON_TAC[BEL_UE_SMOOTH]];
+        ASM_SMT_TAC[BEL_UE_SMOOTH]];
       ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `N:num`) THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC(REAL_ARITH `a <= b ==> x <= a ==> x <= b`) THEN
@@ -2652,12 +2652,12 @@ let BEL_UE_EN_SUM_W = prove
   REWRITE_TAC[] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN X_GEN_TAC `n:num` THENL
      [MATCH_MP_TAC BEL_EN_POS THEN EXISTS_TAC `rho:real` THEN
-      ASM_MESON_TAC[BEL_UE_SMOOTH];
+      ASM_SMT_TAC[BEL_UE_SMOOTH];
       REWRITE_TAC[bel_ue] THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`mu:complex->complex`; `bel_ue (mu:complex->complex) e n`;
                                     `rho:real`; `rho:real`; `k:real`]) THEN
       REWRITE_TAC[bel_fn] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_MESON_TAC[BEL_UE_SMOOTH];
+      ASM_SMT_TAC[BEL_UE_SMOOTH];
       REWRITE_TAC[REAL_ARITH `r * K * x = K * r * x`; SUM_LMUL] THEN
       MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN
@@ -3025,8 +3025,8 @@ let BEL_SERIES_HAS_DERIVATIVE = prove
   SUBGOAL_THEN `(\w. infsum (from 0) (\n. (uu:num->complex->complex) n w)) = G`
   SUBST1_TAC THENL
    [REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `w:complex` THEN
-    MATCH_MP_TAC INFSUM_UNIQUE THEN ASM_MESON_TAC[];
-    ASM_MESON_TAC[]]);;
+    MATCH_MP_TAC INFSUM_UNIQUE THEN ASM_SMT_TAC[];
+    ASM_SMT_TAC[]]);;
 
 let bel_sumbd = new_definition
  `bel_sumbd (uu:num->complex->complex) <=>
@@ -3116,7 +3116,7 @@ let BEL_SERIES_HAS_DERIVATIVE_SUMBD = prove
   MP_TAC(ISPECL [`uu:num->complex->complex`; `a0:num->real`; `a1:num->real`;
                  `a2:num->real`; `B0:real`; `B1:real`; `B2:real`]
                 BEL_SERIES_HAS_DERIVATIVE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[bel_sumbd]; SIMP_TAC[]]);;
+  ANTS_TAC THENL [ASM_SMT_TAC[bel_sumbd]; SIMP_TAC[]]);;
 
 let BEL_SERIES_PD = prove
  (`!uu:num->complex->complex i z.
@@ -3151,7 +3151,7 @@ let BEL_SERIES_CD = prove
     MAP_EVERY X_GEN_TAC [`a:num->real`; `B:real`] THEN STRIP_TAC THEN
     MATCH_MP_TAC BEL_SERIES_CONT THEN MAP_EVERY EXISTS_TAC [`a:num->real`; `B:real`] THEN
     ASM_REWRITE_TAC[] THEN GEN_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS THEN
-    ASM_MESON_TAC[bel_sumbd];
+    ASM_SMT_TAC[bel_sumbd];
     ALL_TAC] THEN
   REPEAT STRIP_TAC THEN REWRITE_TAC[CONTINUOUSLY_DIFFERENTIABLE_UNIV] THEN
   EXISTS_TAC
@@ -3279,21 +3279,21 @@ let BEL_UE_SUMBD = prove
     `c * B`] THEN
   REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [GEN_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC BEL_EN_POS THEN EXISTS_TAC `rho:real` THEN ASM_MESON_TAC[BEL_UE_SMOOTH];
+    MATCH_MP_TAC BEL_EN_POS THEN EXISTS_TAC `rho:real` THEN ASM_SMT_TAC[BEL_UE_SMOOTH];
     GEN_TAC THEN REWRITE_TAC[SUM_LMUL] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
     ASM_SIMP_TAC[];
     MAP_EVERY X_GEN_TAC [`n:num`; `z:complex`] THEN
     MP_TAC(ISPECL [`rho:real`; `iterated_partial l (bel_ue (mu:complex->complex) e n)`;
                    `z:complex`] BEL_SUP_EN) THEN
     ANTS_TAC THENL
-     [MATCH_MP_TAC BEL_SUPP_ITERATED_PARTIAL THEN ASM_MESON_TAC[BEL_UE_SMOOTH];
+     [MATCH_MP_TAC BEL_SUPP_ITERATED_PARTIAL THEN ASM_SMT_TAC[BEL_UE_SMOOTH];
       ALL_TAC] THEN
     REWRITE_TAC[REAL_MUL_ASSOC] THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC(REAL_ARITH `y <= z ==> x <= y ==> x <= z`) THEN
     MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`l:num list`; `2`; `rho:real`; `bel_ue (mu:complex->complex) e n`]
                   BEL_EN_ITERATED) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[BEL_UE_SMOOTH]; REWRITE_TAC[]]]);;
+    ANTS_TAC THENL [ASM_SMT_TAC[BEL_UE_SMOOTH]; REWRITE_TAC[]]]);;
 
 (* The Cauchy and Beurling transforms of a series.                           *)
 
@@ -3390,7 +3390,7 @@ let BEL_CT_SERIES = prove
   MP_TAC(ISPECL [`uu:num->complex->complex`; `a:num->real`; `B:real`] BEL_MTEST) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(ASSUME_TAC o CONJUNCT2) THEN
   SUBGOAL_THEN `!n. (uu:num->complex->complex) n continuous_on (:complex)` ASSUME_TAC THENL
-   [GEN_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS THEN ASM_MESON_TAC[bel_sumbd];
+   [GEN_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS THEN ASM_SMT_TAC[bel_sumbd];
     ALL_TAC] THEN
   ABBREV_TAC `H = \w. infsum (from 0) (\n. (uu:num->complex->complex) n w)` THEN
   SUBGOAL_THEN `(H:complex->complex) continuous_on (:complex) /\ bel_supp R H`
@@ -3873,7 +3873,7 @@ let BEL_FSOL_DZ_EXP = prove
                     bel_supp rho (bel_nsol mu mu)` STRIP_ASSUME_TAC THENL
        [CONJ_TAC THENL
          [MATCH_MP_TAC BEL_NSOL_SMOOTH THEN ASM_MESON_TAC[];
-          MATCH_MP_TAC BEL_NSOL_SUPP THEN ASM_MESON_TAC[]];
+          MATCH_MP_TAC BEL_NSOL_SUPP THEN ASM_SMT_TAC[]];
         ALL_TAC] THEN
       MP_TAC(ISPEC `bel_nsol (mu:complex->complex) mu` BEL_SMOOTH_WIRTINGER) THEN
       MP_TAC(ISPECL [`rho:real`; `bel_nsol (mu:complex->complex) mu`] BEL_SUPP_WIRTINGER) THEN
@@ -4650,7 +4650,7 @@ let BEL_JFAM_BOUND = prove
     ALL_TAC] THEN
   REPEAT GEN_TAC THEN SIMP_TAC[BEL_JFAM_SUC; OPEN_UNIV; DIMINDEX_2] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`rho:real`; `ff:real->complex->complex`] BEL_JFAM_BOUND0) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[BEL_JFAM_0]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[BEL_JFAM_0]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `M0:real` (LABEL_TAC "M0")) THEN
   SUBGOAL_THEN
    `!i. 1 <= i /\ i <= 2
@@ -4661,7 +4661,7 @@ let BEL_JFAM_BOUND = prove
   MP_TAC THENL
    [REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `rho:real` THEN
     ASM_SIMP_TAC[] THEN REPEAT STRIP_TAC THEN MATCH_MP_TAC BEL_SUPP_PD THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[BEL_JFAM_0];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[BEL_JFAM_0];
     ALL_TAC] THEN
   DISCH_THEN(fun th -> MP_TAC(SPEC `1` th) THEN MP_TAC(SPEC `2` th)) THEN
   REWRITE_TAC[ARITH] THEN
@@ -4814,10 +4814,10 @@ let BEL_JFAM_CT = prove
   REWRITE_TAC[OPEN_UNIV] THEN CONJ_TAC THENL
    [REPEAT STRIP_TAC THEN CONV_TAC SYM_CONV THEN AP_THM_TAC THEN
     MATCH_MP_TAC BEL_CT_PARTIAL THEN EXISTS_TAC `rho:real` THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[BEL_JFAM_0];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[BEL_JFAM_0];
     FIRST_X_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `rho:real` THEN ASM_SIMP_TAC[] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC BEL_SUPP_PD THEN ASM_SIMP_TAC[] THEN
-    ASM_MESON_TAC[BEL_JFAM_0]]);;
+    ASM_SMT_TAC[BEL_JFAM_0]]);;
 
 (* The Beurling transform and the Neumann series of a family.                 *)
 
@@ -6004,14 +6004,14 @@ let BEL_POLE = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC BEL_POLE_INJ THEN
     MAP_EVERY EXISTS_TAC [`(K:real->complex->complex) t`; `C0:real`; `R0:real`] THEN
-    REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN ASM_MESON_TAC[];
+    REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `t:real` THEN DISCH_TAC THEN REPEAT CONJ_TAC THENL
      [ASM_SIMP_TAC[];
       MATCH_MP_TAC HOLOMORPHIC_INJECTIVE_IMP_REGULAR THEN
-      ASM_SIMP_TAC[OPEN_BALL] THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_SIMP_TAC[OPEN_BALL] THEN ASM_SMT_TAC[];
+      ASM_SMT_TAC[]];
     MATCH_MP_TAC BEL_HOLO_JFAM THEN ASM_SIMP_TAC[OPEN_BALL] THEN
     MATCH_MP_TAC BEL_POLE_JCONT THEN ASM_REWRITE_TAC[]]);;
 
@@ -7867,7 +7867,7 @@ let BEL_H_P = prove
   DISCH_THEN(MP_TAC o SPEC `t:real` o CONJUNCT1 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
   ASM_REWRITE_TAC[homeomorphism; IN_UNIV] THEN STRIP_TAC THEN
   SUBGOAL_THEN `!z. ~(z = Cx(&0)) ==> ~(bel_K2 (G:real->real^3->real^3^3) t z = Cx(&0))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ASM_CASES_TAC `u = Cx(&0)` THENL
    [ASM_REWRITE_TAC[bel_h; BEL_P_ZERO; bel_pole]; ALL_TAC] THEN
   REWRITE_TAC[bel_h] THEN
@@ -7933,7 +7933,7 @@ let BEL_H_BIJ = prove
   ASM_CASES_TAC `y1 = --(basis 3):real^3` THEN ASM_CASES_TAC `y2 = --(basis 3):real^3` THENL
    [ASM_REWRITE_TAC[]; ASM_MESON_TAC[]; ASM_MESON_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `y1 = stereo2_s_inv(stereo2_s y1) /\ y2 = stereo2_s_inv(stereo2_s y2)`
-  (CONJUNCTS_THEN SUBST_ALL_TAC) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  (CONJUNCTS_THEN SUBST_ALL_TAC) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   AP_TERM_TAC THEN
   UNDISCH_TAC `bel_h (G:real->real^3->real^3^3) t (stereo2_s_inv (stereo2_s y1)) = x` THEN
   UNDISCH_TAC `bel_h (G:real->real^3->real^3^3) t (stereo2_s_inv (stereo2_s y2)) = x` THEN
@@ -8165,7 +8165,7 @@ let BEL_H_CONF_Q = prove
                 bel_X1 (G:real->real^3->real^3^3) t o bel_K2 G t` ASSUME_TAC THENL
    [EXPAND_TAC "Hn" THEN REWRITE_TAC[FUN_EQ_THM; o_THM] THEN
     SIMP_TAC[BEL_NZ_ON_SPHERE; STEX_STEREO2_S_INV_IN; IN_DELETE; BEL_H_Q] THEN
-    MESON_TAC[STEX_STEREO2_S_INV_IN; IN_DELETE; BEL_NZ_ON_SPHERE; BEL_H_Q];
+    SMT_TAC[STEX_STEREO2_S_INV_IN; IN_DELETE; BEL_NZ_ON_SPHERE; BEL_H_Q];
     ALL_TAC] THEN
   MP_TAC(SPEC `G:real->real^3->real^3^3` BEL_STEP2) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) (CONJUNCTS_THEN2 (LABEL_TAC "jk2")

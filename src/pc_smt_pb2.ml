@@ -269,7 +269,7 @@ let SMT_RETURN_LOOP = prove
     SUBGOAL_THEN `~((g:real^1->real^N) (vec 0) = g (vec 1))` ASSUME_TAC THENL
      [UNDISCH_TAC `pathstart (g:real^1->real^N) = a` THEN
       UNDISCH_TAC `pathfinish (g:real^1->real^N) = vf_rflow v TT a` THEN
-      REWRITE_TAC[pathstart; pathfinish] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[pathstart; pathfinish] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     USE_THEN "ginj" (MP_TAC o SPECL [`x:real^1`; `y:real^1`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -812,7 +812,7 @@ let SMT_SHIFTED_AVOIDS = prove
       SUBGOAL_THEN `s <= TT - eps` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       USE_THEN "sep" (MP_TAC o SPECL [`z0:real^2`; `z0 + d % w:real^2`]) THEN
       ANTS_TAC THENL
-       [REWRITE_TAC[IN_IMAGE; IN_REAL_INTERVAL] THEN ASM_MESON_TAC[];
+       [REWRITE_TAC[IN_IMAGE; IN_REAL_INTERVAL] THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       REWRITE_TAC[dist; VECTOR_ARITH `z0 - (z0 + d % w):real^2 = --(d % w)`;
                   NORM_NEG; NORM_MUL] THEN
@@ -1367,7 +1367,7 @@ let SMT_RETURN_DISK = prove
     DISJ1_TAC THEN
     MP_TAC(ISPECL [`v:real^2->real^2`; `a:real^2`; `TT:real`; `b:real^2`; `w:real^2`]
       SMT_RETURN_FORWARD) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* the other side: backward invariance from the reversed field *)
   DISJ2_TAC THEN

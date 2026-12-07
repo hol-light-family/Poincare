@@ -109,13 +109,13 @@ let P2FL_CHART_PUNCTURED = prove
    [EXPAND_TAC "Bp" THEN REWRITE_TAC[EXTENSION; IN_IMAGE; IN_DELETE; IN_ELIM_THM] THEN
     X_GEN_TAC `w:real^N` THEN EQ_TAC THENL
      [DISCH_THEN(X_CHOOSE_THEN `x:A` STRIP_ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
-      DISCH_TAC THEN UNDISCH_TAC `~(x:A = y)` THEN REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      DISCH_TAC THEN UNDISCH_TAC `~(x:A = y)` THEN REWRITE_TAC[] THEN ASM_SMT_TAC[];
       STRIP_TAC THEN
       SUBGOAL_THEN `(w:real^N) IN IMAGE (phi:A->real^N) U` ASSUME_TAC THENL
        [ASM SET_TAC[]; ALL_TAC] THEN
       EXISTS_TAC `chart_inv (U:A->bool,phi:A->real^N) w` THEN ASM_SIMP_TAC[] THEN
       DISCH_TAC THEN UNDISCH_TAC `~(w:real^N = phi(y:A))` THEN REWRITE_TAC[] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(Bp:A->bool) SUBSET U` ASSUME_TAC THENL
    [EXPAND_TAC "Bp" THEN SET_TAC[]; ALL_TAC] THEN
@@ -430,7 +430,7 @@ let P2FL_NECK_SPHERE_DIST = prove
          sqrt(&1 + eps) * inv(sqrt(mfd_scalar atlas g x0)) * (sqrt(&2) * pi)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `(u:real^3) IN rfs_neck_dom eps /\ (w:real^3) IN rfs_neck_dom eps`
   STRIP_ASSUME_TAC THENL
    [ASM_MESON_TAC[APX_UNIT_SPHERE_NECK_DOM; SUBSET]; ALL_TAC] THEN
@@ -462,7 +462,7 @@ let P2FL_NECK_GEO_POINT = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(SPEC `eps:real` P2FL_NECK_CONSTS) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) x0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `l = inv(sqrt(mfd_scalar atlas (g:B->real^3^3) x0))` THEN
   SUBGOAL_THEN `&0 < l` ASSUME_TAC THENL
    [EXPAND_TAC "l" THEN MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN
@@ -508,7 +508,7 @@ let P2FL_NECK_GEO_POINT = prove
   REWRITE_TAC[IN_IMAGE] THEN MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `w:real^3` THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `abs(apx_sval (w:real^3)) < inv eps` ASSUME_TAC THENL
-   [ASM_MESON_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
+   [ASM_SMT_TAC[APX_SVAL_NECK_DOM]; ALL_TAC] THEN
   (* upper bound for the distance gives the lower bound for sval *)
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `eps:real`; `x0:B`; `e:real^3->B`; `u0:real^3`; `w:real^3`]
@@ -570,7 +570,7 @@ let P2FL_NECK_SAME_SIDE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(SPEC `eps:real` P2FL_NECK_CONSTS) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) x0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `l = inv(sqrt(mfd_scalar atlas (g:B->real^3^3) x0))` THEN
   SUBGOAL_THEN `&0 < l` ASSUME_TAC THENL
    [EXPAND_TAC "l" THEN MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN
@@ -769,7 +769,7 @@ let P2FL_GEO_TAIL = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(SPEC `eps:real` P2FL_NECK_CONSTS) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) x0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `l = inv(sqrt(mfd_scalar atlas (g:B->real^3^3) x0))` THEN
   SUBGOAL_THEN `&0 < l` ASSUME_TAC THENL
    [EXPAND_TAC "l" THEN MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN
@@ -823,7 +823,7 @@ let P2FL_GEO_TAIL = prove
                  `y:B`; `v:real^3`; `L:real`; `t:real`] P2FL_MIN_GEO_PT) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `mfd_geo (top,atlas) (g:B->real^3^3) y v t = (e:real^3->B) u` SUBST1_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   STRIP_TAC THEN DISCH_TAC THEN ASM_REAL_ARITH_TAC);;
 
 (* The dichotomy. *)
@@ -852,7 +852,7 @@ let P2FL_NECK_TWO_GEO = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(SPEC `eps:real` P2FL_NECK_CONSTS) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) x0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `l = inv(sqrt(mfd_scalar atlas (g:B->real^3^3) x0))` THEN
   SUBGOAL_THEN `&0 < l` ASSUME_TAC THENL
    [EXPAND_TAC "l" THEN MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN
@@ -881,7 +881,7 @@ let P2FL_NECK_TWO_GEO = prove
                     ((e:real^3->B) u2) (e u1) /\
                   mfd_dist (top,atlas) (g:B->real^3^3) (e u2) (e u1) =
                   mfd_dist (top,atlas) g (e u1) (e u2)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM]; ALL_TAC] THEN
+     [ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                    `y:B`; `(e:real^3->B) u1`; `(e:real^3->B) u2`] MFD_DIST_TRIANGLE) THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
@@ -934,14 +934,14 @@ let P2FL_NECK_TWO_GEO = prove
       `x0:B`; `p0:B`; `q0:B`; `w1:real^3`; `w2:real^3`;
       `IMAGE (mfd_geo (top,atlas) (g:B->real^3^3) y v1) (real_interval[st,L1])`;
       `IMAGE (mfd_geo (top,atlas) (g:B->real^3^3) y v2) (real_interval[st,L2])`] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ONCE_REWRITE_TAC[P2FL_APX_SEPARATES_SYM] THEN
     MATCH_MP_TAC P2FL_NECK_OPP_SEP THEN
     MAP_EVERY EXISTS_TAC [`atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`; `eps:real`;
       `x0:B`; `p0:B`; `q0:B`; `w2:real^3`; `w1:real^3`;
       `IMAGE (mfd_geo (top,atlas) (g:B->real^3^3) y v2) (real_interval[st,L2])`;
       `IMAGE (mfd_geo (top,atlas) (g:B->real^3^3) y v1) (real_interval[st,L1])`] THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Lemmas for MT Claim 11.15 at one time: in a connected noncompact slice a  *)
@@ -974,7 +974,7 @@ let P2FL_NECK_OR_CAP = prove
     DISJ2_TAC THEN EXISTS_TAC `Y:A->bool` THEN ASM_REWRITE_TAC[];
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [rfs_c_component]);
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [rfs_round_component])] THEN
-  STRIP_TAC THEN ASM_MESON_TAC[P2FL_COMPONENT_COMPACT]);;
+  STRIP_TAC THEN ASM_SMT_TAC[P2FL_COMPONENT_COMPACT]);;
 
 (* The middle annulus lies in the neck domain (the same fact as             *)
 (* APX_A25_MID_NECK_DOM of pc_apx_a25, whose load closure is much larger).   *)
@@ -1016,7 +1016,7 @@ let P2FL_NECK_SEP = prove
   REWRITE_TAC[mfd_neck_chart] THEN MATCH_MP_TAC MFD_PARAM_RESTRICT THEN
   EXISTS_TAC `rfs_neck_dom eps` THEN REWRITE_TAC[OPEN_ANNULUS] THEN
   CONJ_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
-  MATCH_MP_TAC P2FL_MID_NECK_DOM THEN ASM_MESON_TAC[rfs_neck]);;
+  MATCH_MP_TAC P2FL_MID_NECK_DOM THEN ASM_SMT_TAC[rfs_neck]);;
 
 (* Cap facts: R > 0 on U and R(w2) < C R(w1) for w1, w2 in U. *)
 
@@ -1134,7 +1134,7 @@ let P2FL_CLAIM_11_15_NECK = prove
   SUBGOAL_THEN `&1 <= sqrt C` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_RSQRT THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < r` ASSUME_TAC THENL
    [FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th -> rand(concl th) = `r:real`)) THEN
     MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_REWRITE_TAC[];
@@ -1178,7 +1178,7 @@ let P2FL_CLAIM_11_15_NECK = prove
   SUBGOAL_THEN `(y:B) IN IMAGE (e:real^3->B) (sphere(vec 0,&1)) /\
                 &45 * r <= mfd_dist (top,atlas) (g:B->real^3^3) y xl /\
                 &45 * r <= mfd_dist (top,atlas) (g:B->real^3^3) y z` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[rfs_neck]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[rfs_neck]; ASM_REAL_ARITH_TAC]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `eps:real`; `y:B`; `e:real^3->B`;
                  `(e:real^3->B) (&3 / &4 % basis 1)`; `(e:real^3->B) (&4 / &3 % basis 1)`;
@@ -1234,7 +1234,7 @@ let P2FL_CLAIM_11_15_CAP = prove
   SUBGOAL_THEN `(y:B) IN U /\ (z':B) IN U` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(z':B) IN IMAGE (e':real^3->B) (sphere(vec 0,&1))` MP_TAC THENL
-     [ASM_MESON_TAC[rfs_neck]; ASM SET_TAC[]];
+     [ASM_SMT_TAC[rfs_neck]; ASM SET_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) y /\ &0 < mfd_scalar atlas g z'`
   STRIP_ASSUME_TAC THENL

@@ -1700,7 +1700,7 @@ let LEVEL1_HEP = prove
     SIMP_TAC[HEP_EXTENSION_BOTTOM];
     MAP_EVERY X_GEN_TAC [`x:num->real`; `l:real`] THEN STRIP_TAC THEN
     (SUBGOAL_THEN `simplex_min 1 x = &0` ASSUME_TAC THENL
-      [MATCH_MP_TAC SIMPLEX_MIN_ZERO THEN ASM_MESON_TAC[ARITH_RULE `0 <= 1 /\ 1 <= 1`];
+      [MATCH_MP_TAC SIMPLEX_MIN_ZERO THEN ASM_SMT_TAC[ARITH_RULE `0 <= 1 /\ 1 <= 1`];
        ALL_TAC] THEN
      W(MP_TAC o PART_MATCH (lhand o rand) HEP_EXTENSION_SIDE o lhand o snd) THEN
      ANTS_TAC THENL
@@ -2206,7 +2206,7 @@ let HUR_PI2_CLASS_TRIVIAL = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `a:A`; `gam:A->real->A`; `s:(num->real)->A`]
                   HUR_RHO2) THEN
-    ASM_MESON_TAC[EDGECONST_SIMPLEX_IMP_SINGULAR];
+    ASM_SMT_TAC[EDGECONST_SIMPLEX_IMP_SINGULAR];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC
     `frag_extend (frag_of o hur_rho3 (top,a) (gam:A->real->A)) w`) THEN

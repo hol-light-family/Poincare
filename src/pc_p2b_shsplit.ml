@@ -110,7 +110,7 @@ let P2BSS_YF_CHART = prove
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `\x:A. lift(f x)`;
@@ -226,7 +226,7 @@ let P2BSS_DH_CHART = prove
   REWRITE_TAC[] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [REPEAT STRIP_TAC THEN MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN
-      ASM_MESON_TAC[SMOOTH_MAP_ON_DIFFERENTIABLE];
+      ASM_SMT_TAC[SMOOTH_MAP_ON_DIFFERENTIABLE];
       REPEAT STRIP_TAC THEN
       MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)`;
                      `\y. lift((f:A->real)(chart_inv (c:(A->bool)#(A->real^N)) y))`;
@@ -252,7 +252,7 @@ let P2BSS_DH_CHART = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `linear(frechet_derivative (\y. lift((f:A->real)(chart_inv (c:(A->bool)#(A->real^N)) y))) (at u))`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN ASM_MESON_TAC[SMOOTH_MAP_ON_DIFFERENTIABLE];
+   [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN ASM_SMT_TAC[SMOOTH_MAP_ON_DIFFERENTIABLE];
     ALL_TAC] THEN
   ASM_SIMP_TAC[LINEAR_NEG] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`; `f:A->real`;
@@ -353,7 +353,7 @@ let P2BSS_H_SMOOTH = prove
           (concl th))) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     AP_TERM_TAC THEN REWRITE_TAC[SET_RULE `(s:A->bool) INTER t = s <=> s SUBSET t`] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   UNDISCH_TAC `mfd_smooth (atlas:((A->bool)#(A->real^N))->bool)
@@ -364,7 +364,7 @@ let P2BSS_H_SMOOTH = prove
   MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
   AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN
   REWRITE_TAC[SET_RULE `(s:A->bool) INTER t = s <=> s SUBSET t`] THEN
-  ASM_MESON_TAC[MFDM_CHART; OPEN_IN_SUBSET]);;
+  ASM_SMT_TAC[MFDM_CHART; OPEN_IN_SUBSET]);;
 
 (* The differential of h in a chart: dh = g(Y,.). *)
 
@@ -407,7 +407,7 @@ let P2BSS_H_HESS = prove
   SUBGOAL_THEN `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c INTER topspace top) =
                 IMAGE (SND c) (FST c)` ASSUME_TAC THENL
    [AP_TERM_TAC THEN REWRITE_TAC[SET_RULE `(s:A->bool) INTER t = s <=> s SUBSET t`] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2b_parallel_on] o check (fun th ->
     can (find_term (fun t -> is_const t && fst(dest_const t) = "p2b_parallel_on")) (concl th))) THEN
@@ -462,7 +462,7 @@ let P2BSS_H_HESS = prove
        [REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
         MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
         EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
-        ASM_MESON_TAC[metric_field];
+        ASM_SMT_TAC[metric_field];
         MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)`;
                        `mfd_vrep atlas (Y:A->real^N) (c:(A->bool)#(A->real^N))`]
                SMOOTH_MAP_ON_HAS_DERIVATIVE) THEN
@@ -489,7 +489,7 @@ let P2BSS_H_HESS = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN `transp(metric_local atlas (c:(A->bool)#(A->real^N)) (g:A->real^N^N) u) =
                 metric_local atlas c g u` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   FIRST_ASSUM(fun th -> REWRITE_TAC[MATCH_MP P2BKF_SYM_DOT th]) THEN
   REWRITE_TAC[DOT_LNEG; DOT_RNEG; MATRIX_VECTOR_MUL_RNEG] THEN REAL_ARITH_TAC);;
 
@@ -539,7 +539,7 @@ let P2BSS_G_AT = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`; `x:A`]
          METRIC_LOCAL_AT) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-  ASM_MESON_TAC[metric_field; LRG_METRIC_INVERTIBLE]);;
+  ASM_SMT_TAC[metric_field; LRG_METRIC_INVERTIBLE]);;
 
 (* Regularity of every level set of h. *)
 
@@ -630,7 +630,7 @@ let P2BSS_VDIFF_CHAIN = prove
      ==> ((g o f) has_vector_derivative g' f') (at x)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[has_vector_derivative] THEN STRIP_TAC THEN
   SUBGOAL_THEN `linear (g':real^M->real^P)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN `(\x:real^1. drop x % (g':real^M->real^P) f') = g' o (\x. drop x % f')`
   SUBST1_TAC THENL
    [REWRITE_TAC[FUN_EQ_THM; o_THM] THEN ASM_SIMP_TAC[LINEAR_CMUL];
@@ -762,7 +762,7 @@ let P2BSS_H_PHI = prove
      p2b_parallel_on atlas g (topspace top) Y /\
      (!x. x IN topspace top ==> Y x dot (g x ** Y x) = &1) /\ y IN topspace top
      ==> p2bss_h atlas f Y (p2bkf_phi (top,atlas) g Y r y) = p2bss_h atlas f Y y + r`,
-  REWRITE_TAC[p2bkf_phi] THEN MESON_TAC[P2BSS_H_ORBIT]);;
+  REWRITE_TAC[p2bkf_phi] THEN SMT_TAC[P2BSS_H_ORBIT]);;
 
 (* Continuity of h. *)
 
@@ -773,7 +773,7 @@ let P2BSS_H_CONTINUOUS = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[CONTINUOUS_MAP_EQ_LIFT; o_DEF] THEN
   MATCH_MP_TAC GRGE_MFD_SMOOTH_CONTINUOUS THEN
   EXISTS_TAC `atlas:((A->bool)#(A->real^N))->bool` THEN
-  ASM_MESON_TAC[P2BSS_H_SMOOTH; p2b_shrinker]);;
+  ASM_SMT_TAC[P2BSS_H_SMOOTH; p2b_shrinker]);;
 
 (* The projection along the flow onto the level set h = s0. *)
 
@@ -1121,7 +1121,7 @@ let P2BSS_JAC_TANGENT = prove
   SUBGOAL_THEN `invertible(transp(matrix(D:real^3->real^3)) ** (g:A->real^3^3) x ** matrix D)`
   ASSUME_TAC THENL
    [SUBGOAL_THEN `invertible((G:real^3->real^3^3)(lvs_iota z0))` MP_TAC THENL
-     [ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]; ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[LRG_METRIC_INVERTIBLE]; ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
@@ -1129,7 +1129,7 @@ let P2BSS_JAC_TANGENT = prove
     inv(sqrt(basis 3 dot (matrix_inv(transp(matrix(D:real^3->real^3)) ** (g:A->real^3^3) x **
                                      matrix D) ** basis 3))) %
     D(matrix_inv(transp(matrix D) ** g x ** matrix D) ** basis 3)`
-  SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[MATRIX_VECTOR_MUL_RMUL; DOT_RMUL; REAL_ENTIRE] THEN DISJ2_TAC THEN
   FIRST_ASSUM(fun th -> REWRITE_TAC[GSYM(MATCH_MP MATRIX_WORKS th)]) THEN
   REWRITE_TAC[P2BSS_CONG_DOT; MATRIX_VECTOR_MUL_ASSOC] THEN
@@ -1349,7 +1349,7 @@ let P2BSS_REXPF_DERIV0 = prove
      rfa_eqon U (lnabla 1 G (rfa_sh_df pf)) (\y u. inv(&2) * lmetric2 G y u - lric2 G y u)
      ==> ((\w. lift(lscalar G w * exp(--(pf w)))) has_derivative (\v. vec 0)) (at z)`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `open(U:real^2->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  SUBGOAL_THEN `open(U:real^2->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\w. lift(lscalar (G:real^2->real^2^2) w)) has_derivative
      frechet_derivative (\x. lift(lscalar G x)) (at z)) (at z)`
@@ -1539,7 +1539,7 @@ let P2BSS_LEVEL_ROUND = prove
                  `f:A->real`; `Y:A->real^3`; `s0:real`; `x:A`] P2BSS_LEVEL_SCALAR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN `mfd_scalar atlas (g:A->real^3^3) x = C * exp((f:A->real) x)` SUBST1_TAC THENL
-   [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `&0 < a ==> &0 < a / &2`) THEN
   ASM_SIMP_TAC[REAL_LT_MUL; REAL_EXP_POS_LT]);;
 
@@ -1628,7 +1628,7 @@ let P2BSS_LRIC_SEC3 = prove
     EXISTS_TAC `U:real^3->bool` THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!a. ~(a = vec 0) ==> &0 < a dot ((G:real^3->real^3^3) y ** a)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!e. e dot ((G:real^3->real^3^3) y ** e) = &1
         ==> &0 <= lscalar G y /\ &0 <= lricci G y e e /\ lricci G y e e <= lscalar G y / &2`
@@ -1810,8 +1810,8 @@ let P2BSS_LEVEL_COMPACT = prove
       ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[];
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
+      ASM_SMT_TAC[];
       REPEAT STRIP_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `y:A`) THEN ASM_REWRITE_TAC[] THEN
       DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `w:real^3`)) THEN
@@ -1846,7 +1846,7 @@ let P2BSS_LEVEL_COMPACT = prove
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `C * exp((f:A->real) x) <= K0` MP_TAC THENL
      [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `mfd_scalar atlas (g:A->real^3^3) x` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[REAL_LE_REFL]; ASM_SIMP_TAC[]];
+      CONJ_TAC THENL [ASM_SMT_TAC[REAL_LE_REFL]; ASM_SIMP_TAC[]];
       ALL_TAC] THEN
     DISCH_TAC THEN
     SUBGOAL_THEN `(f:A->real) x = log(exp(f x))` SUBST1_TAC THENL
@@ -2150,7 +2150,7 @@ let P2BSS_GS_EXP_INJ = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `norm(v:real^2) = norm(w:real^2)` ASSUME_TAC THENL
    [SUBGOAL_THEN `tan(norm(v:real^2)) = tan(norm(w:real^2))` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC(REAL_ARITH `(x < y ==> a < b) /\ (y < x ==> b < a) ==> a = b ==> x = y`) THEN
     CONJ_TAC THEN DISCH_TAC THEN MATCH_MP_TAC TAN_MONO_LT THEN
     MP_TAC(ISPEC `v:real^2` NORM_POS_LE) THEN MP_TAC(ISPEC `w:real^2` NORM_POS_LE) THEN
@@ -2190,7 +2190,7 @@ let P2BSS_GS_EXP_PARAM = prove
       EXISTS_TAC `mfd_exp_dom (euclidean,open_set_atlas (:real^2)) p2bss_gs (vec 0)` THEN
       ASM_REWRITE_TAC[];
       REWRITE_TAC[IN_BALL_0] THEN REPEAT STRIP_TAC THEN
-      MATCH_MP_TAC P2BSS_GS_EXP_INJ THEN ASM_MESON_TAC[P2BSS_GS_EXP];
+      MATCH_MP_TAC P2BSS_GS_EXP_INJ THEN ASM_SMT_TAC[P2BSS_GS_EXP];
       ALL_TAC] THEN
     REWRITE_TAC[IN_BALL_0] THEN MAP_EVERY X_GEN_TAC [`v:real^2`; `h:real^2`] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`euclidean:(real^2)topology`; `open_set_atlas (:real^2)`; `p2bss_gs`;
@@ -2471,7 +2471,7 @@ let P2BSS_LISOM_COMPOSE = prove
   SUBGOAL_THEN `continuous_map (subtopology top W,top'') ((h:B->C) o (f:A->B))` ASSUME_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN EXISTS_TAC `subtopology top' (W':B->bool)` THEN
     ASM_REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_smooth_map (atlas:((A->bool)#(A->real^N))->bool)
                                 (atlas'':((C->bool)#(C->real^N))->bool) W ((h:B->C) o (f:A->B))`
@@ -2629,7 +2629,7 @@ let P2BSS_CARTAN_PAIR = prove
    [EXPAND_TAC "D" THEN MATCH_MP_TAC GEOI_DIFF_LINEAR THEN
     MAP_EVERY EXISTS_TAC [`euclidean:(real^2)topology`; `top:B topology`; `(:real^2)`] THEN
     REWRITE_TAC[P2BSS_GS_FACTS; GSYM OPEN_IN; OPEN_UNIV; IN_UNIV] THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[mfd_local_isometry];
+    ASM_SMT_TAC[mfd_local_isometry];
     ALL_TAC] THEN
   SUBGOAL_THEN `(FS:real^2->B) (--Cx(&1)) IN topspace top` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`euclidean:(real^2)topology`; `open_set_atlas (:real^2)`; `p2bss_gs`;
@@ -3866,7 +3866,7 @@ let P2BSS_E_GRAM = prove
     ASM_REWRITE_TAC[OPEN_IN_TOPSPACE];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN N` ASSUME_TAC THENL
-   [EXPAND_TAC "x" THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "x" THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `topspace top:A->bool`;
                  `p2bss_h atlas f (Y:A->real^3)`; `s0:real`; `x:A`] LVS_JAC_FACTS) THEN
   ASM_REWRITE_TAC[OPEN_IN_TOPSPACE] THEN STRIP_TAC THEN
@@ -3883,7 +3883,7 @@ let P2BSS_E_GRAM = prove
     MAP_EVERY EXISTS_TAC [`euclidean:(real^2)topology`; `subtopology top (N:A->bool)`;
                           `(:real^2)`] THEN
     ASM_REWRITE_TAC[P2BSS_GS_FACTS; IN_UNIV] THEN
-    ASM_MESON_TAC[mfd_local_isometry];
+    ASM_SMT_TAC[mfd_local_isometry];
     ALL_TAC] THEN
   ASM_SIMP_TAC[GSYM MATRIX_WORKS] THEN
   REWRITE_TAC[P2BSS_CONG_DOT] THEN
@@ -4378,7 +4378,7 @@ let P2BSS_P_LISOM = prove
       REWRITE_TAC[p2bss_p; o_THM] THEN X_GEN_TAC `w:real^3` THEN
       EXPAND_TAC "Zn" THEN SIMP_TAC[IN_ELIM_THM]];
     ALL_TAC] THEN
-  SUBGOAL_THEN `(y:real^3) IN Ze1` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(y:real^3) IN Ze1` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`Ze1:real^3->bool`;
                         `(p2bss_psi (top,atlas) (g:A->real^3^3) (Y:A->real^3) FN o p2bss_theta c) o
                          p2bss_qinv`] THEN
@@ -4905,7 +4905,7 @@ let P2BSS_FIX_ID = prove
      [MATCH_MP_TAC GEOI_DIFF_LINEAR THEN
       MAP_EVERY EXISTS_TAC [`subtopology euclidean {y:real^3 | ~(y = vec 0)}`; `top:A topology`;
                             `{y:real^3 | ~(y = vec 0)}`] THEN
-      ASM_SIMP_TAC[OPEN_SET_ATLAS; IN_ELIM_THM] THEN ASM_MESON_TAC[mfd_local_isometry];
+      ASM_SIMP_TAC[OPEN_SET_ATLAS; IN_ELIM_THM] THEN ASM_SMT_TAC[mfd_local_isometry];
       MATCH_MP_TAC GEOH_LISOM_DET THEN
       MAP_EVERY EXISTS_TAC [`subtopology euclidean {y:real^3 | ~(y = vec 0)}`; `p2bss_g0 q`;
                             `top:A topology`; `g:A->real^3^3`; `{y:real^3 | ~(y = vec 0)}`] THEN
@@ -4970,7 +4970,7 @@ let P2BSS_FIBRE_ORTHO = prove
      [MATCH_MP_TAC GEOI_DIFF_LINEAR THEN
       MAP_EVERY EXISTS_TAC [`subtopology euclidean {y:real^3 | ~(y = vec 0)}`; `top:A topology`;
                             `{y:real^3 | ~(y = vec 0)}`] THEN
-      ASM_SIMP_TAC[OPEN_SET_ATLAS; IN_ELIM_THM] THEN ASM_MESON_TAC[mfd_local_isometry];
+      ASM_SIMP_TAC[OPEN_SET_ATLAS; IN_ELIM_THM] THEN ASM_SMT_TAC[mfd_local_isometry];
       REWRITE_TAC[INVERTIBLE_DET_NZ] THEN MATCH_MP_TAC GEOH_LISOM_DET THEN
       MAP_EVERY EXISTS_TAC [`subtopology euclidean {y:real^3 | ~(y = vec 0)}`; `p2bss_g0 q`;
                             `top:A topology`; `g:A->real^3^3`; `{y:real^3 | ~(y = vec 0)}`] THEN
@@ -5104,7 +5104,7 @@ let P2BSS_FIBRE = prove
                               `open_set_atlas {y:real^3 | ~(y = vec 0)}`; `p2bss_g0 q`;
                               `{y:real^3 | ~(y = vec 0)}`] THEN
         ASM_SIMP_TAC[P2BSS_ORTHO_LISOM; IN_ELIM_THM] THEN
-        REPEAT STRIP_TAC THEN ASM_MESON_TAC[P2BSS_ORTHO_MDIFF];
+        REPEAT STRIP_TAC THEN ASM_SMT_TAC[P2BSS_ORTHO_MDIFF];
         MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                        `q:real`; `Qm:real^3^3`; `p:real^3->A`; `y1:real^3`] P2BSS_P_ORTHO_DIFF) THEN
         ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[ETA_AX]];
@@ -5122,7 +5122,7 @@ let P2BSS_FIBRE = prove
   DISJ2_TAC THEN
   FIRST_X_ASSUM(MP_TAC o REWRITE_RULE[NOT_EXISTS_THM; DE_MORGAN_THM]) THEN DISCH_TAC THEN
   SUBGOAL_THEN `!v:real^3. (Qm:real^3^3) ** v = v ==> v = vec 0` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(SPEC `Qm:real^3^3` P2BSS_ORTHO3_ANTI) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `v:real^3` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(Qm:real^3^3) ** Qm = mat 1` ASSUME_TAC THENL
@@ -5373,7 +5373,7 @@ let P2BSS_OR_DERIV = prove
    [X_GEN_TAC `w:real^N` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
     CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET]) THEN
-    REWRITE_TAC[IN_BALL] THEN ASM_MESON_TAC[DIST_SYM];
+    REWRITE_TAC[IN_BALL] THEN ASM_SMT_TAC[DIST_SYM];
     MATCH_MP_TAC DIFF_CHAIN_AT THEN ASM_REWRITE_TAC[o_THM] THEN
     MP_TAC(ISPECL [`subtopology top (W:A->bool)`;
                    `restrict_atlas (atlas:((A->bool)#(A->real^N))->bool) W UNION O`;
@@ -5579,9 +5579,9 @@ let P2BSS_OR_FLIP = prove
     DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN EXISTS_TAC `d:real` THEN
     ASM_REWRITE_TAC[o_THM] THEN CONJ_TAC THENL
      [X_GEN_TAC `w:real^N` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `(w:real^N) IN S` (fun th -> ASM_MESON_TAC[th]) THEN
+      SUBGOAL_THEN `(w:real^N) IN S` (fun th -> ASM_SMT_TAC[th]) THEN
       SUBGOAL_THEN `(w:real^N) IN Sc` MP_TAC THENL
-       [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[DIST_SYM]; ALL_TAC] THEN
+       [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[DIST_SYM]; ALL_TAC] THEN
       EXPAND_TAC "Sc" THEN SIMP_TAC[IN_ELIM_THM];
       MATCH_MP_TAC DIFF_CHAIN_AT THEN ASM_SIMP_TAC[] THEN
       EXPAND_TAC "ng" THEN MATCH_MP_TAC HAS_DERIVATIVE_LINEAR THEN
@@ -5591,7 +5591,7 @@ let P2BSS_OR_FLIP = prove
   SUBGOAL_THEN `linear(frechet_derivative (SND(c:(A->bool)#(A->real^N)) o (p:real^N->A))
                                           (at (--y)))` ASSUME_TAC THENL
    [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN REWRITE_TAC[differentiable] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `linear(ng:real^N->real^N)` ASSUME_TAC THENL
    [EXPAND_TAC "ng" THEN REWRITE_TAC[MATRIX_VECTOR_MUL_LINEAR]; ALL_TAC] THEN
@@ -5951,7 +5951,7 @@ let P2BSS_P_PARAM = prove
    [MAP_EVERY X_GEN_TAC [`v:real^3`; `w:real^3`] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`v:real^3`; `w:real^3`] o
       check (fun th -> can (find_term ((=) `(p:real^3->A) y`)) (concl th) && is_forall(concl th))) THEN
-    ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN ASM_MESON_TAC[];
+    ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`v:real^3`; `h:real^3`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `~((v:real^3) = vec 0)` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -5970,7 +5970,7 @@ let P2BSS_P_PARAM = prove
      [MATCH_MP_TAC GEOI_DIFF_LINEAR THEN
       MAP_EVERY EXISTS_TAC [`subtopology euclidean {y:real^3 | ~(y = vec 0)}`; `top:A topology`;
                             `{y:real^3 | ~(y = vec 0)}`] THEN
-      ASM_SIMP_TAC[OPEN_SET_ATLAS; IN_ELIM_THM] THEN ASM_MESON_TAC[mfd_local_isometry];
+      ASM_SIMP_TAC[OPEN_SET_ATLAS; IN_ELIM_THM] THEN ASM_SMT_TAC[mfd_local_isometry];
       MATCH_MP_TAC GEOH_LISOM_DET THEN
       MAP_EVERY EXISTS_TAC [`subtopology euclidean {y:real^3 | ~(y = vec 0)}`; `p2bss_g0 q`;
                             `top:A topology`; `g:A->real^3^3`; `{y:real^3 | ~(y = vec 0)}`] THEN

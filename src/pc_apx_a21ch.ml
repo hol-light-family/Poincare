@@ -141,7 +141,7 @@ let APXH_CASE_I = prove
   DISCH_THEN(X_CHOOSE_THEN `k:num` (X_CHOOSE_THEN `x:int->A` (X_CHOOSE_THEN `e:int->real^3->A`
     STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `apx_chain (top,atlas) (g:A->real^3^3) eps {i:int | &0 <= i /\ i <= &k} x e`
-  ASSUME_TAC THENL [ASM_MESON_TAC[apx_balanced]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[apx_balanced]; ALL_TAC] THEN
   ABBREV_TAC `CU = apx_chain_union eps {i:int | &0 <= i /\ i <= &k} (e:int->real^3->A)` THEN
   SUBGOAL_THEN `~((X:A->bool) INTER (U0 UNION CU) = {})` ASSUME_TAC THENL
    [MAP_EVERY UNDISCH_TAC [`~DISJOINT (X:A->bool) (top closure_of Y0)`;

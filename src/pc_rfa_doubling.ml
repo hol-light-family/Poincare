@@ -171,7 +171,7 @@ let RFA_RMD2_DOUBLING = prove
   SUBGOAL_THEN `ricci_flow_on (top:A topology,atlas) a b (g:real->A->real^N^N) /\
                 smooth_manifold_atlas top atlas /\ a < b`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   ABBREV_TAC `Cp = C + &1` THEN
   SUBGOAL_THEN `&0 < Cp /\ C <= Cp` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "Cp" THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN

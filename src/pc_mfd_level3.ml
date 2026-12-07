@@ -363,7 +363,7 @@ let LVS_CHRISTOFFEL_SPLIT = prove
    `transp((G:real^3->real^3^3)(lvs_iota z)) = G(lvs_iota z) /\
     (!v. ~(v = vec 0) ==> &0 < v dot (G(lvs_iota z) ** v))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   ABBREV_TAC `G0 = (G:real^3->real^3^3)(lvs_iota z)` THEN
   SUBGOAL_THEN `invertible(G0:real^3^3)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[LVS_POSDEF_INVERTIBLE]; ALL_TAC] THEN
@@ -453,7 +453,7 @@ let LVS_DERIV_SLICE = prove
    [MATCH_MP_TAC LRG_FRECHET_DERIVATIVE_EQ_OPEN THEN
     EXISTS_TAC `{x:real^2 | lvs_iota x IN S}` THEN
     ASM_REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC LVS_OPEN_IOTA_PREIMAGE THEN ASM_MESON_TAC[metric_field];
+     [MATCH_MP_TAC LVS_OPEN_IOTA_PREIMAGE THEN ASM_SMT_TAC[metric_field];
       ALL_TAC] THEN
     X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN EXPAND_TAC "Fn" THEN
     REWRITE_TAC[o_THM] THEN AP_TERM_TAC THEN
@@ -497,7 +497,7 @@ let LVS_QUAD_SLICE = prove
    `transp((G:real^3->real^3^3)(lvs_iota z)) = G(lvs_iota z) /\
     (!v. ~(v = vec 0) ==> &0 < v dot (G(lvs_iota z) ** v))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `invertible((G:real^3->real^3^3)(lvs_iota z))` ASSUME_TAC THENL
    [ASM_SIMP_TAC[LVS_POSDEF_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -671,7 +671,7 @@ let LVS_G33_FACTS = prove
   SUBGOAL_THEN
    `transp((G:real^3->real^3^3) y) = G y /\
     (!v. ~(v = vec 0) ==> &0 < v dot (G y ** v))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `invertible((G:real^3->real^3^3) y)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[LVS_POSDEF_INVERTIBLE]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -751,7 +751,7 @@ let LVS_SLICE_FRAMES = prove
                  `inv(sqrt g33) % (nu:real^3)`] RFA_ORTHO3_MATRIX) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[ARITH] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LRG_METRIC_SYM]; ALL_TAC] THEN
     REWRITE_TAC[MATRIX_VECTOR_MUL_RMUL; DOT_RMUL; DOT_LMUL] THEN
     ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[REAL_ARITH `a * a * b = (a * a) * b`; GSYM REAL_INV_MUL] THEN

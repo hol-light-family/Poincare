@@ -403,7 +403,7 @@ let RFA_LRM_SECTIONAL_BOUND = prove
   X_GEN_TAC `p:num->num` THEN DISCH_TAC THEN BETA_TAC THEN REWRITE_TAC[lrm4] THEN
   SUBGOAL_THEN
    `!m. 1 <= m /\ m <= 4 ==> 1 <= (p:num->num) m /\ p m <= dimindex(:N)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[LRG_INDEX_TUPLES_RANGE]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[LRG_INDEX_TUPLES_RANGE]; ALL_TAC] THEN
   SUBGOAL_THEN
    `abs((transp(S:real^N^N) ** basis((p:num->num) 3)) dot
         ((G:real^N->real^N^N) y **

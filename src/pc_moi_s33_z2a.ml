@@ -188,7 +188,7 @@ let MOI_S3ZA_COBOUNDARY = prove
                   {v | v IN w /\ v IN e /\ {v} IN c}` SUBST1_TAC THENL
      [SET_TAC[]; ALL_TAC] THEN
     ASM_CASES_TAC `(e:real^N->bool) IN c /\ aff_dim e = &1` THEN ASM_REWRITE_TAC[] THENL
-     [ASM_MESON_TAC[]; ASM SET_TAC[]];
+     [ASM_SMT_TAC[]; ASM SET_TAC[]];
     DISCH_THEN(X_CHOOSE_THEN `w:real^N->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `w:real^N->bool` THEN X_GEN_TAC `e:real^N->bool` THEN STRIP_TAC THEN
     FIRST_X_ASSUM(SUBST1_TAC o check (fun th -> is_eq (concl th) &&
@@ -218,7 +218,7 @@ let MOI_S3ZA_TRI_VERTEX_EDGES = prove
     SUBGOAL_THEN `{u:real^N} face_of t` MP_TAC THENL
      [SUBGOAL_THEN `{u:real^N} = {u} INTER t` SUBST1_TAC THENL
        [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[simplicial_complex];
+      ASM_SMT_TAC[simplicial_complex];
       ALL_TAC] THEN
     ASM_SIMP_TAC[FACE_OF_SING; EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
     REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY];
@@ -234,7 +234,7 @@ let MOI_S3ZA_TRI_VERTEX_EDGES = prove
       EXISTS_TAC `{v:real^N,p}` THEN REWRITE_TAC[] THEN ASM SET_TAC[];
       ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[simplicial_complex];
+     [ASM_SMT_TAC[simplicial_complex];
       REWRITE_TAC[AFF_DIM_SEGMENT] THEN COND_CASES_TAC THEN ASM_MESON_TAC[];
       ASM_MESON_TAC[FACE_OF_IMP_SUBSET];
       REWRITE_TAC[ENDS_IN_SEGMENT]];
@@ -259,11 +259,11 @@ let MOI_S3ZA_TRI_VERTEX_EDGES = prove
       STRIP_TAC THENL
        [MP_TAC(SPEC `q:real^N` (ASSUME
           `!u:real^N. {u} IN c /\ u IN t ==> u = v \/ u = a \/ u = b`)) THEN
-        ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN STRIP_TAC THEN ASM_MESON_TAC[];
+        ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN STRIP_TAC THEN ASM_SMT_TAC[];
         MP_TAC(SPEC `p:real^N` (ASSUME
           `!u:real^N. {u} IN c /\ u IN t ==> u = v \/ u = a \/ u = b`)) THEN
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
-        ASM_MESON_TAC[SEGMENT_SYM]];
+        ASM_SMT_TAC[SEGMENT_SYM]];
       STRIP_TAC THEN FIRST_X_ASSUM SUBST1_TAC THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> can (term_match []
         `!p:real^N. p = a \/ p = b ==> P p`) (concl th))) THEN
@@ -274,7 +274,7 @@ let MOI_S3ZA_TRI_VERTEX_EDGES = prove
   COND_CASES_TAC THENL [ALL_TAC; CONV_TAC NUM_REDUCE_CONV] THEN
   UNDISCH_TAC `{v:real^N,a} = {v,b}` THEN
   REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN
-  DISCH_THEN(MP_TAC o SPEC `a:real^N`) THEN ASM_MESON_TAC[]);;
+  DISCH_THEN(MP_TAC o SPEC `a:real^N`) THEN ASM_SMT_TAC[]);;
 
 (* delta^1 o delta^0 = 0: coboundaries are cocycles.                         *)
 
@@ -296,7 +296,7 @@ let MOI_S3ZA_D1_D0 = prove
   MP_TAC THENL
    [ALL_TAC;
     MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN AP_TERM_TAC THEN
-    REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN MESON_TAC[]] THEN
+    REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN SMT_TAC[]] THEN
   MATCH_MP_TAC(REWRITE_RULE[] (ISPECL
    [`\x:real^N y:real^N->bool. {x} IN c /\ x IN y`] MOI_FZ2_DOUBLE_EVEN)) THEN
   REPEAT CONJ_TAC THENL
@@ -350,7 +350,7 @@ let MOI_S3ZA_D0_KERNEL = prove
     SUBST1_TAC THENL
      [UNDISCH_TAC `{u:real^N | {u} IN c /\ u IN segment[x,y]} = {x,y}` THEN
       REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INSERT; NOT_IN_EMPTY] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ASM_REWRITE_TAC[CARD_SING] THEN CONV_TAC NUM_REDUCE_CONV];
     STRIP_TAC THEN ASM_REWRITE_TAC[MOI_FZ2_PM_EMPTY; moi_s3za_d0] THEN
     REWRITE_TAC[moi_fz2_pm; EXTENSION; NOT_IN_EMPTY; IN_ELIM_THM] THEN
@@ -584,7 +584,7 @@ let MOI_S3ZA_D1_PAIRS = prove
       ASM_REWRITE_TAC[] THEN
       ABBREV_TAC `e = (t:real^N->bool) INTER t'` THEN
       SUBGOAL_THEN `(e:real^N->bool) IN c` ASSUME_TAC THENL
-       [EXPAND_TAC "e" THEN ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+       [EXPAND_TAC "e" THEN ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
       SUBGOAL_THEN `~(t:real^N->bool = t')` ASSUME_TAC THENL
        [DISCH_TAC THEN UNDISCH_TAC `aff_dim(e:real^N->bool) = &1` THEN
         EXPAND_TAC "e" THEN UNDISCH_TAC `aff_dim(t':real^N->bool) = &2` THEN
@@ -622,10 +622,10 @@ let MOI_S3ZA_D1_PAIRS = prove
       ASM_CASES_TAC `(t:real^N->bool) = t1` THENL
        [UNDISCH_TAC `{t:real^N->bool,t'} IN G` THEN ASM_REWRITE_TAC[];
         SUBGOAL_THEN `{t1:real^N->bool,t} IN G` ASSUME_TAC THENL
-         [ASM_MESON_TAC[]; ALL_TAC] THEN
+         [ASM_SMT_TAC[]; ALL_TAC] THEN
         SUBGOAL_THEN `{t1:real^N->bool,t'} = moi_fz2_sd {t1,t} {t,t'}` SUBST1_TAC THENL
          [GEN_REWRITE_TAC I [EXTENSION] THEN
-          REWRITE_TAC[MOI_FZ2_IN_SD; IN_INSERT; NOT_IN_EMPTY] THEN ASM_MESON_TAC[];
+          REWRITE_TAC[MOI_FZ2_IN_SD; IN_INSERT; NOT_IN_EMPTY] THEN ASM_SMT_TAC[];
           FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> can (term_match []
             `!u v:(real^N->bool)->bool. u IN G /\ v IN G ==> moi_fz2_sd u v IN G`)
             (concl th))) THEN
@@ -634,7 +634,7 @@ let MOI_S3ZA_D1_PAIRS = prove
   DISCH_THEN(MP_TAC o AP_TERM `\s:(real^N->bool)->bool. (t2:real^N->bool) IN s`) THEN
   REWRITE_TAC[IN_ELIM_THM] THEN
   UNDISCH_TAC `(t2:real^N->bool) IN {t | t IN c /\ aff_dim t = &2}` THEN
-  REWRITE_TAC[IN_ELIM_THM] THEN SIMP_TAC[] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[IN_ELIM_THM] THEN SIMP_TAC[] THEN ASM_SMT_TAC[]);;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -695,7 +695,7 @@ let MOI_S3ZA_H1_COUNT = prove
       MOI_FZ2_KERNEL_IMAGE_POW) THEN
     ASM_SIMP_TAC[MOI_S3ZA_D0_SD] THEN
     SIMP_TAC[CARD_CLAUSES; FINITE_INSERT; FINITE_EMPTY; IN_INSERT; NOT_IN_EMPTY] THEN
-    COND_CASES_TAC THENL [ASM_MESON_TAC[]; ARITH_TAC];
+    COND_CASES_TAC THENL [ASM_SMT_TAC[]; ARITH_TAC];
     ALL_TAC] THEN
   (* classes *)
   SUBGOAL_THEN `B SUBSET (Z:((real^N->bool)->bool)->bool)` ASSUME_TAC THENL
@@ -712,7 +712,7 @@ let MOI_S3ZA_H1_COUNT = prove
    [X_GEN_TAC `z:(real^N->bool)->bool` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `z:(real^N->bool)->bool`]
       MOI_S3ZA_COBOUNDARY) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN SUBST1_TAC THEN EXPAND_TAC "B" THEN EXPAND_TAC "V" THEN
     REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC[];
     ALL_TAC] THEN
@@ -738,7 +738,7 @@ let MOI_S3ZA_H1_COUNT = prove
       EXPAND_TAC "B" THEN REPEAT STRIP_TAC THEN MATCH_MP_TAC MOI_FZ2_IMAGE_SD THEN
       ASM_REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
        [REPEAT STRIP_TAC THEN MATCH_MP_TAC MOI_FZ2_POW_SD THEN ASM_REWRITE_TAC[];
-        ASM_MESON_TAC[MOI_S3ZA_D0_SD]];
+        ASM_SMT_TAC[MOI_S3ZA_D0_SD]];
       X_GEN_TAC `z:(real^N->bool)->bool` THEN DISCH_TAC THEN
       REWRITE_TAC[moi_s33_z2class] THEN GEN_REWRITE_TAC I [EXTENSION] THEN
       X_GEN_TAC `y:(real^N->bool)->bool` THEN REWRITE_TAC[IN_ELIM_THM] THEN

@@ -201,7 +201,7 @@ let HMRM_GEN_LINE = prove
                       Pg(w x + e % phi x))}`
   ASSUME_TAC THENL
    [MATCH_MP_TAC HMD_EQ_IMP_NULL THEN BETA_TAC THEN REPEAT STRIP_TAC THEN
-    CONV_TAC SYM_CONV THEN ASM_MESON_TAC[];
+    CONV_TAC SYM_CONV THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `wan_w12 s (\x. closest_point S ((w:real^2->real^K) x + e % phi x))`
   ASSUME_TAC THENL
@@ -248,7 +248,7 @@ let HMRM_GEN_LINE = prove
     ASM_CASES_TAC `(x:real^2) IN s` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(w:real^2->real^K) x + e % phi x IN cm_tube S d1` ASSUME_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
-    ASM_SIMP_TAC[] THEN MESON_TAC[];
+    ASM_SIMP_TAC[] THEN SMT_TAC[];
     ALL_TAC] THEN
   CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
   CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
@@ -296,7 +296,7 @@ let HMRM_GEN_LINE = prove
      `wan_wd s i (\x. closest_point S ((w:real^2->real^K) x + e % phi x)) x =
       jacobian (closest_point S) (at (w x + e % phi x)) **
       (wan_wd s i w x + e % partial_derivative i phi x)`
-    SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[hmrm_q];
     ALL_TAC] THEN
   CONJ_TAC THENL
@@ -575,7 +575,7 @@ let HMRM_FIRST_VARIATION_W12 = prove
      [ASM_REWRITE_TAC[] THEN
       REPEAT STRIP_TAC THEN USE_THEN "TB" (MP_TAC o SPECL [`e:real`; `x:real^2`]) THEN
       ASM_SIMP_TAC[REAL_LT_IMP_LE];
-      MESON_TAC[]];
+      SMT_TAC[]];
     ALL_TAC] THEN
   ABBREV_TAC
    `FF' = \i e x.
@@ -673,7 +673,7 @@ let HMRM_FIRST_VARIATION_W12 = prove
     SUBGOAL_THEN
      `jacobian (closest_point S) (at ((w:real^2->real^K) x)) ** wan_wd s i w x =
       wan_wd s i w x`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     EXPAND_TAC "FF'" THEN
     REWRITE_TAC[VECTOR_MUL_LZERO; VECTOR_ADD_RID; hmrm_eld] THEN
     SIMP_TAC[CLOSEST_POINT_SELF; ASSUME `(w:real^2->real^K) x IN S`;
@@ -770,7 +770,7 @@ let HMRM_WD_LOCAL = prove
   SUBGOAL_THEN `wan_wd t i (u:real^N->real^K) = wan_wd t i v` ASSUME_TAC THENL
    [MATCH_MP_TAC HMD_WD_AE THEN MATCH_MP_TAC HMD_EQ_IMP_NULL THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
-  REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN ASM_SMT_TAC[]);;
 
 (* The G-energy density of a W^{1,2} map: absolutely integrable.           *)
 
@@ -858,7 +858,7 @@ let HMRM_MIN_LOCAL = prove
                   ==> cm_gen G s' w <= cm_gen G s' (\x. closest_point S (w x + e % phi x))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `wan_w12 s (w:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`] HMRM_PG) THEN
   ASM_REWRITE_TAC[] THEN
@@ -958,7 +958,7 @@ let HMRM_MIN_LOCAL = prove
       SUBGOAL_THEN
        `wan_wd s i (\x. closest_point S ((w:real^2->real^K) x + e % phi x)) x =
         wan_wd s i w x`
-      SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_SIMP_TAC[]];
     REAL_ARITH_TAC]);;
 
@@ -987,7 +987,7 @@ let HMRM_CONT_MIN_WHARMONIC = prove
      ==> cm_wharmonic S G s w`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `wan_w12 s (w:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
   ASM_REWRITE_TAC[cm_wharmonic] THEN
   MAP_EVERY X_GEN_TAC [`phi:real^2->real^K`; `s':real^2->bool`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(s':real^2->bool) SUBSET s` ASSUME_TAC THENL

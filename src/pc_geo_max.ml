@@ -133,7 +133,7 @@ let GEOM_GEODESIC_GLUE = prove
                  `FST(c:(A->bool)#(A->real^N))`; `t:real`] GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[MFDM_CHART]; ASM_MESON_TAC[]];
+     [ASM_SMT_TAC[MFDM_CHART]; ASM_SMT_TAC[]];
     DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC)] THEN
   (* on a common ball the two chart velocities agree *)
   SUBGOAL_THEN
@@ -145,7 +145,7 @@ let GEOM_GEODESIC_GLUE = prove
    [X_GEN_TAC `s:real` THEN REWRITE_TAC[REAL_LT_MIN] THEN STRIP_TAC THEN
     SUBGOAL_THEN
      `s IN J /\ (G:real->A) s = gamma s /\ gamma s IN FST (c:(A->bool)#(A->real^N))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]] THEN
     SUBGOAL_THEN
      `mfd_vel (atlas:((A->bool)#(A->real^N))->bool) (G:real->A) s =
       mfd_vel atlas gamma s`
@@ -153,7 +153,7 @@ let GEOM_GEODESIC_GLUE = prove
      [MATCH_MP_TAC GEOM_VEL_LOCAL THEN EXISTS_TAC `d1 - abs(s - t)` THEN
       CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       X_GEN_TAC `r:real` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `abs(r - t) < d1` (fun th -> ASM_MESON_TAC[th]) THEN
+      SUBGOAL_THEN `abs(r - t) < d1` (fun th -> ASM_SMT_TAC[th]) THEN
       ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     CONV_TAC SYM_CONV THEN MATCH_MP_TAC GEOL_CHART_VEL_EQ THEN
@@ -163,7 +163,7 @@ let GEOM_GEODESIC_GLUE = prove
   FIRST_X_ASSUM(MP_TAC o SPEC `t:real` o check (fun th -> can (term_match []
     `!t. t IN J /\ (gamma:real->A) t IN FST (c:(A->bool)#(A->real^N)) ==> P t`)
     (concl th))) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; STRIP_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN
    `chart_jac (chart_at atlas ((gamma:real->A) t)) c (gamma t)
               (mfd_vel atlas (G:real->A) t) =
@@ -259,7 +259,7 @@ let GEOM_MAXINT_FACTS = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN EXPAND_TAC "G" THEN REWRITE_TAC[] THEN
     SUBGOAL_THEN `?J':real->bool. J' IN fam /\ t IN J'` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SELECT_RULE) THEN STRIP_TAC THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -270,7 +270,7 @@ let GEOM_MAXINT_FACTS = prove
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `real_interval(--e,e) IN fam` ASSUME_TAC THENL
    [EXPAND_TAC "fam" THEN REWRITE_TAC[IN_ELIM_THM; IN_REAL_INTERVAL] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[]];
+    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   CONJ_TAC THENL
    [REWRITE_TAC[IN_UNIONS] THEN EXISTS_TAC `real_interval(--e,e)` THEN
@@ -280,14 +280,14 @@ let GEOM_MAXINT_FACTS = prove
    [MATCH_MP_TAC GEOM_GEODESIC_GLUE THEN
     EXISTS_TAC `gam:(real->bool)->real->A` THEN ASM_SIMP_TAC[] THEN
     MATCH_MP_TAC GEOM_UNIONS_INTERVAL THEN EXISTS_TAC `&0` THEN
-    ASM_MESON_TAC[GEOL_GEODESIC_BASIC];
+    ASM_SMT_TAC[GEOL_GEODESIC_BASIC];
     SUBGOAL_THEN `&0 IN real_interval(--e,e)` ASSUME_TAC THENL
      [REWRITE_TAC[IN_REAL_INTERVAL] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     TRANS_TAC EQ_TRANS
      `mfd_vel (atlas:((A->bool)#(A->real^N))->bool)
               ((gam:(real->bool)->real->A) (real_interval(--e,e))) (&0)` THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
     MATCH_MP_TAC GEOM_VEL_LOCAL THEN EXISTS_TAC `e:real` THEN
     ASM_REWRITE_TAC[REAL_SUB_RZERO] THEN X_GEN_TAC `s:real` THEN DISCH_TAC THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_REAL_INTERVAL] THEN

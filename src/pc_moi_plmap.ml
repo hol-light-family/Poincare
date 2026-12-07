@@ -206,7 +206,7 @@ let PL_MAP_ON_SUBSET = prove
     SUBGOAL_THEN `?k:real^M->bool. k IN c /\ z IN k` STRIP_ASSUME_TAC THENL
      [MP_TAC(ASSUME `s INTER u SUBSET UNIONS (c:(real^M->bool)->bool)`) THEN
       REWRITE_TAC[SUBSET; IN_INTER; IN_UNIONS] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_MESON_TAC[SUBSET];
+      ASM_SMT_TAC[SUBSET];
       ALL_TAC] THEN
     SUBGOAL_THEN `?k':real^M->bool. k' IN d /\ z IN k'` STRIP_ASSUME_TAC THENL
      [MP_TAC(ASSUME `t INTER v SUBSET UNIONS (d:(real^M->bool)->bool)`) THEN
@@ -339,7 +339,7 @@ let PL_MAP_ON_COMPOSE = prove
    [MP_TAC(ISPECL [`f:real^M->real^N`; `x:real^M`; `s:real^M->bool`]
       CONTINUOUS_WITHIN_OPEN) THEN
     MATCH_MP_TAC(TAUT `p /\ (q ==> r) ==> (p <=> q) ==> r`) THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN];
+     [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN];
       DISCH_THEN(MP_TAC o SPEC `v:real^N->bool`) THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   EXISTS_TAC `{k INTER {z | (L:(real^M->bool)->real^M->real^N) k z + Y k IN m} |
@@ -365,7 +365,7 @@ let PL_MAP_ON_COMPOSE = prove
     CONJ_TAC THENL
      [MAP_EVERY EXISTS_TAC [`k:real^M->bool`; `m:real^N->bool`] THEN
       ASM_REWRITE_TAC[];
-      REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_SMT_TAC[]];
     REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `q:real^M->bool` THEN
     DISCH_THEN(X_CHOOSE_THEN `k:real^M->bool` (X_CHOOSE_THEN `m:real^N->bool`
       (CONJUNCTS_THEN2 STRIP_ASSUME_TAC SUBST1_TAC))) THEN
@@ -384,7 +384,7 @@ let PL_MAP_ON_COMPOSE = prove
       SUBGOAL_THEN
        `(g:real^N->real^P) ((L:(real^M->bool)->real^M->real^N) k z + Y k) =
         (L':(real^N->bool)->real^N->real^P) m (L k z + Y k) + Y' m`
-      SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_SIMP_TAC[LINEAR_ADD] THEN REWRITE_TAC[VECTOR_ADD_ASSOC]]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -722,7 +722,7 @@ let PL_MAP_ON_HOMEOMORPHISM_INVERSE = prove
    [MP_TAC(ISPECL [`g:real^N->real^M`; `y:real^N`; `t:real^N->bool`]
       CONTINUOUS_WITHIN_OPEN) THEN
     MATCH_MP_TAC(TAUT `p /\ (q ==> r) ==> (p <=> q) ==> r`) THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN];
+     [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN];
       DISCH_THEN(MP_TAC o SPEC `u:real^M->bool`) THEN ASM_REWRITE_TAC[] THEN
       MESON_TAC[]];
     ALL_TAC] THEN
@@ -740,7 +740,7 @@ let PL_MAP_ON_HOMEOMORPHISM_INVERSE = prove
       ASM SET_TAC[];
       ALL_TAC] THEN
     EXISTS_TAC `k:real^M->bool` THEN ASM_REWRITE_TAC[IN_IMAGE] THEN
-    EXISTS_TAC `(g:real^N->real^M) w` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `(g:real^N->real^M) w` THEN ASM_SMT_TAC[];
     X_GEN_TAC `k:real^M->bool` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `k:real^M->bool`) THEN ASM_REWRITE_TAC[] THEN
     STRIP_TAC THEN REPEAT CONJ_TAC THENL
@@ -760,20 +760,20 @@ let PL_MAP_ON_HOMEOMORPHISM_INVERSE = prove
        [ASM_SIMP_TAC[POLYTOPE_IMP_CONVEX] THEN
         MAP_EVERY X_GEN_TAC [`a:real^M`; `b:real^M`] THEN STRIP_TAC THEN
         SUBGOAL_THEN `(f:real^M->real^N) a = f b` MP_TAC THENL
-         [ASM_MESON_TAC[]; ALL_TAC] THEN
+         [ASM_SMT_TAC[]; ALL_TAC] THEN
         DISCH_THEN(MP_TAC o AP_TERM `g:real^N->real^M`) THEN
-        ASM_MESON_TAC[SUBSET];
+        ASM_SMT_TAC[SUBSET];
         ALL_TAC] THEN
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `l':real^N->real^M` THEN
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y':real^M` THEN
       STRIP_TAC THEN ASM_REWRITE_TAC[FORALL_IN_IMAGE] THEN
       X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(g:real^N->real^M) (f x) = x` SUBST1_TAC THENL
-       [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       SUBGOAL_THEN `(f:real^M->real^N) x =
                     (L:(real^M->bool)->real^M->real^N) k x +
                     (Y:(real^M->bool)->real^N) k` SUBST1_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
       ASM_REWRITE_TAC[]]]);;
 

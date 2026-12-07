@@ -68,13 +68,13 @@ let GEOT_PARALLEL_UNIQUE = prove
   ASSUME_TAC THENL
    [EXPAND_TAC "Z" THEN REWRITE_TAC[mfd_parallel] THEN CONJ_TAC THENL
      [MATCH_MP_TAC CMPG_FIELD_DIFF_LIN THEN EXISTS_TAC `top:A topology` THEN
-      ASM_MESON_TAC[mfd_parallel];
+      ASM_SMT_TAC[mfd_parallel];
       X_GEN_TAC `s:real` THEN DISCH_TAC THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`;
                      `Y1:real->real^N`; `Y2:real->real^N`; `&1`; `--(&1)`; `s:real`]
         CMPG_COVD_LIN) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[mfd_parallel]; DISCH_THEN SUBST1_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[mfd_parallel]; DISCH_THEN SUBST1_TAC] THEN
       RULE_ASSUM_TAC(REWRITE_RULE[mfd_parallel]) THEN
       ASM_SIMP_TAC[VECTOR_MUL_RZERO; VECTOR_ADD_LID]];
     ALL_TAC] THEN
@@ -179,7 +179,7 @@ let GEOT_FIELD_DIFF_CHART = prove
                  `t:real`] GEOL_CURVE_NEAR) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_INTER] THEN REPEAT CONJ_TAC THEN
-    TRY(MATCH_MP_TAC OPEN_IN_INTER) THEN ASM_MESON_TAC[MFDM_CHART];
+    TRY(MATCH_MP_TAC OPEN_IN_INTER) THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   MATCH_MP_TAC DIFFERENTIABLE_TRANSFORM_AT THEN
@@ -222,12 +222,12 @@ let GEOT_FIELD_DIFF_CHART = prove
     `lift t`] GEOL_FRECHET_ALONG) THEN
   REWRITE_TAC[LIFT_DROP] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_MESON_TAC[IN_INTER];
+     [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_SMT_TAC[IN_INTER];
       MATCH_MP_TAC GEOC_C1_HAS_VD_AT THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                             `K:real->bool`] THEN ASM_SIMP_TAC[];
       REWRITE_TAC[GSYM VECTOR_DERIVATIVE_WORKS] THEN ASM_SIMP_TAC[]];
-    REWRITE_TAC[has_vector_derivative] THEN MESON_TAC[]]);;
+    REWRITE_TAC[has_vector_derivative] THEN SMT_TAC[]]);;
 
 (* Continuity of the coefficients -christoffel(y)(v,.) along a curve. *)
 
@@ -334,7 +334,7 @@ let GEOT_LOCAL_EXISTS = prove
   STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `gamma:real->A`; `J:real->bool`;
                  `FST(c:(A->bool)#(A->real^N))`; `beta:real`] GEOL_CURVE_NEAR) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   MAP_EVERY EXISTS_TAC [`beta - d / &2`; `beta + d / &2`] THEN
   REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
@@ -387,7 +387,7 @@ let GEOT_LOCAL_EXISTS = prove
                    `gamma:real->A`; `a:real`; `b:real`; `c:(A->bool)#(A->real^N)`;
                    `drop r`] GRGD_C1_CHART_HAS_VD) THEN
     ASM_REWRITE_TAC[LIFT_DROP] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_MESON_TAC[GRGD_DROP_IN_REAL_INTERVAL];
+    ASM_SMT_TAC[GRGD_DROP_IN_REAL_INTERVAL];
     ALL_TAC] THEN
   SUBGOAL_THEN `(yc:real^1->real^N) continuous_on interval[lift a,lift b]` ASSUME_TAC THENL
    [REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
@@ -409,7 +409,7 @@ let GEOT_LOCAL_EXISTS = prove
   ASSUME_TAC THENL
    [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN X_GEN_TAC `r:real^1` THEN DISCH_TAC THEN
     EXPAND_TAC "yc" THEN REWRITE_TAC[] THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
-    ASM_MESON_TAC[GRGD_DROP_IN_REAL_INTERVAL];
+    ASM_SMT_TAC[GRGD_DROP_IN_REAL_INTERVAL];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)`; `G:real^N->real^N^N`;
                  `yc:real^1->real^N`; `vc:real^1->real^N`; `interval[lift a,lift b]`]
@@ -528,8 +528,8 @@ let GEOT_LOCAL_EXISTS = prove
     ASM_REWRITE_TAC[REAL_OPEN_REAL_INTERVAL] THEN REPEAT CONJ_TAC THENL
      [REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `real_interval(a,b)` THEN
-      ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
+      ASM_SMT_TAC[];
       X_GEN_TAC `t:real` THEN DISCH_TAC THEN
       MATCH_MP_TAC DIFFERENTIABLE_TRANSFORM_AT THEN
       EXISTS_TAC `u:real^1->real^N` THEN
@@ -539,7 +539,7 @@ let GEOT_LOCAL_EXISTS = prove
        [X_GEN_TAC `r:real^1` THEN REWRITE_TAC[DIST_REAL; GSYM drop; LIFT_DROP] THEN
         DISCH_TAC THEN CONV_TAC SYM_CONV THEN REWRITE_TAC[] THEN
         GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM LIFT_DROP] THEN
-        USE_THEN "rep" MATCH_MP_TAC THEN ASM_MESON_TAC[];
+        USE_THEN "rep" MATCH_MP_TAC THEN ASM_SMT_TAC[];
         REWRITE_TAC[differentiable] THEN
         USE_THEN "uat" (fun th -> MP_TAC(MATCH_MP th
           (ASSUME `t IN real_interval(a,b)`))) THEN
@@ -558,8 +558,8 @@ let GEOT_LOCAL_EXISTS = prove
     CONJ_TAC THENL
      [REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `real_interval(a,b)` THEN
-      ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET] THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET] THEN ASM_SMT_TAC[];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `vector_derivative
@@ -579,7 +579,7 @@ let GEOT_LOCAL_EXISTS = prove
       X_GEN_TAC `r:real^1` THEN REWRITE_TAC[DIST_REAL; GSYM drop; LIFT_DROP] THEN
       DISCH_TAC THEN REWRITE_TAC[] THEN
       GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM LIFT_DROP] THEN
-      USE_THEN "rep" MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      USE_THEN "rep" MATCH_MP_TAC THEN ASM_SMT_TAC[];
       MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN
       USE_THEN "uat" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -593,7 +593,7 @@ let GEOT_LOCAL_EXISTS = prove
     SUBGOAL_THEN `(\r. SND (c:(A->bool)#(A->real^N)) ((gamma:real->A)(drop r))) = yc`
     SUBST1_TAC THENL [EXPAND_TAC "yc" THEN REWRITE_TAC[]; ALL_TAC] THEN
     USE_THEN "yvd" MATCH_MP_TAC THEN REWRITE_TAC[GRGD_IN_INTERVAL_LIFT] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   USE_THEN "rep" (fun th -> REWRITE_TAC[MATCH_MP th
     (MATCH_MP (ASSUME `!t. t IN real_interval(a,b) ==> t IN real_interval[a,b]`)
@@ -613,7 +613,7 @@ let GEOT_LOCAL_EXISTS = prove
       UNDISCH_TAC `IMAGE (yc:real^1->real^N) (interval[lift a,lift b]) SUBSET
                    IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)` THEN
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN DISCH_THEN MATCH_MP_TAC THEN
-      REWRITE_TAC[GRGD_IN_INTERVAL_LIFT] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[GRGD_IN_INTERVAL_LIFT] THEN ASM_SMT_TAC[];
       SIMP_TAC[bilinear; ETA_AX]];
     ALL_TAC] THEN
   ASM_SIMP_TAC[MATRIX_WORKS; VECTOR_ADD_LINV] THEN DISCH_TAC THEN
@@ -624,7 +624,7 @@ let GEOT_LOCAL_EXISTS = prove
      (\t. chart_jac (c:(A->bool)#(A->real^N))
             (chart_at (atlas:((A->bool)#(A->real^N))->bool) (gamma t)) (gamma t)
             ((u:real^1->real^N)(lift t))) t`]) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT2) THEN
   UNDISCH_TAC
    `mfd_field_rep atlas (gamma:real->A)
@@ -849,7 +849,7 @@ let GEOT_GLOBAL_EXISTS = prove
                                  x IN real_interval[a,b] ==> x IN J`) THEN
         REWRITE_TAC[IN_REAL_INTERVAL] THEN DISCH_TAC THEN
         REPEAT CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-        ASM_MESON_TAC[REAL_LE_REFL];
+        ASM_SMT_TAC[REAL_LE_REFL];
         ALL_TAC] THEN
       SUBGOAL_THEN `min a a' IN (J:real->bool) /\ max b b' IN J` STRIP_ASSUME_TAC THENL
        [REWRITE_TAC[real_min; real_max] THEN

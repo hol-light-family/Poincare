@@ -199,10 +199,10 @@ let P2BPF_PAR_PULLBACK_LOCAL = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2b_parallel_on] o check (fun th ->
     can (find_term (fun t -> is_const t && fst(dest_const t) = "p2b_parallel_on")) (concl th))) THEN
   SUBGOAL_THEN `(f:A->B) x0 IN topspace top'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
   SUBGOAL_THEN `?c1. c1 IN atlas' /\ (f:A->B) x0 IN FST (c1:(B->bool)#(B->real^N))`
   (X_CHOOSE_THEN `c1:(B->bool)#(B->real^N)` STRIP_ASSUME_TAC) THENL
-   [ASM_MESON_TAC[CHART_AT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CHART_AT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `c:(A->bool)#(A->real^N)`]
          MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -225,7 +225,7 @@ let P2BPF_PAR_PULLBACK_LOCAL = prove
    [X_GEN_TAC `u:real^N` THEN REWRITE_TAC[IN_IMAGE; IN_ELIM_THM; IN_INTER] THEN
     DISCH_THEN(X_CHOOSE_THEN `x:A` (CONJUNCTS_THEN2 SUBST1_TAC STRIP_ASSUME_TAC)) THEN
     SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `top':B topology`;
                    `atlas':((B->bool)#(B->real^N))->bool`; `W:A->bool`; `f:A->B`;
                    `c:(A->bool)#(A->real^N)`; `c1:(B->bool)#(B->real^N)`; `x:A`] GEOI_DIFF_CHART) THEN
@@ -300,7 +300,7 @@ let P2BPF_PAR_PULLBACK = prove
      (!y. y IN W ==> mfd_differential atlas atlas' f y (Z y) = X'(f y))
      ==> p2b_parallel_on atlas (mfd_pullback_metric atlas atlas' f g') W Z`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `open_in top (W:A->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+  SUBGOAL_THEN `open_in top (W:A->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   REWRITE_TAC[p2b_parallel_on] THEN CONJ_TAC THENL
    [X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_LOCAL THEN CONJ_TAC THENL
@@ -308,7 +308,7 @@ let P2BPF_PAR_PULLBACK = prove
                      `FST(c:(A->bool)#(A->real^N))`; `SND(c:(A->bool)#(A->real^N))`;
                      `FST(c:(A->bool)#(A->real^N)) INTER (W:A->bool)`] CHART_IMAGE_OPEN) THEN
       ASM_REWRITE_TAC[PAIR; INTER_SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
-      MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFDM_CHART];
+      MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFDM_CHART];
       X_GEN_TAC `u0:real^N` THEN REWRITE_TAC[IN_IMAGE; IN_INTER] THEN
       DISCH_THEN(X_CHOOSE_THEN `x0:A` (CONJUNCTS_THEN2 SUBST1_TAC STRIP_ASSUME_TAC)) THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `top':B topology`;
@@ -425,7 +425,7 @@ let P2BPF_PULLED_FIELD = prove
               !a. p2b_parallel_on atlas (mfd_pullback_metric atlas atlas' f g') W (\y. a % zf y)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (W':B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!y. y IN W
         ==> linear(mfd_differential (atlas:((A->bool)#(A->real^N))->bool)
@@ -524,13 +524,13 @@ let P2BPF_CHART_COVER = prove
      [ASM_SIMP_TAC[FORALL_IN_IMAGE] THEN REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN
       X_GEN_TAC `x:B` THEN DISCH_TAC THEN EXISTS_TAC `x:B` THEN
       SUBGOAL_THEN `(x:B) IN topspace top` (fun th -> ASM_SIMP_TAC[th]) THEN
-      ASM_MESON_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET];
+      ASM_SMT_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `V:(B->bool)->bool` STRIP_ASSUME_TAC) THEN
     MP_TAC(ISPECL [`P:B->B->bool`; `topspace (top:B topology)`; `V:(B->bool)->bool`]
            FINITE_SUBSET_IMAGE) THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
-    X_GEN_TAC `Fk:B->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    X_GEN_TAC `Fk:B->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     DISCH_THEN(MP_TAC o REWRITE_RULE[SKOLEM_THM]) THEN
     DISCH_THEN(X_CHOOSE_THEN `Fs:num->B->bool` STRIP_ASSUME_TAC)] THEN
   SUBGOAL_THEN `COUNTABLE(UNIONS {(Fs:num->B->bool) k | k IN (:num)}) /\
@@ -544,12 +544,12 @@ let P2BPF_CHART_COVER = prove
       is_neg(concl th))) THEN
     SUBGOAL_THEN `?k. (x0:B) IN (W:num->B->bool) k` (X_CHOOSE_TAC `k:num`) THENL
      [UNDISCH_TAC `UNIONS {(W:num->B->bool) k | k IN (:num)} = topspace top` THEN
-      REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `(x0:B) IN top closure_of (W:num->B->bool) k` ASSUME_TAC THENL
      [MATCH_MP_TAC(SET_RULE `!s t x:B. x IN s /\ s SUBSET t ==> x IN t`) THEN
       EXISTS_TAC `(W:num->B->bool) k` THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_MESON_TAC[OPEN_IN_SUBSET];
+      MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_SMT_TAC[OPEN_IN_SUBSET];
       ALL_TAC] THEN
     FIRST_X_ASSUM(STRIP_ASSUME_TAC o SPEC `k:num`) THEN
     SUBGOAL_THEN `?y:B. y IN (Fs:num->B->bool) k` (X_CHOOSE_TAC `y:B`) THENL
@@ -557,7 +557,7 @@ let P2BPF_CHART_COVER = prove
       UNDISCH_TAC `(x0:B) IN top closure_of (W:num->B->bool) k` THEN
       REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN MESON_TAC[];
       REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN
-      MAP_EVERY EXISTS_TAC [`y:B`; `(Fs:num->B->bool) k`] THEN ASM_MESON_TAC[]];
+      MAP_EVERY EXISTS_TAC [`y:B`; `(Fs:num->B->bool) k`] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPEC `UNIONS {(Fs:num->B->bool) k | k IN (:num)}` COUNTABLE_AS_IMAGE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `en:num->B`) THEN
@@ -580,12 +580,12 @@ let P2BPF_CHART_COVER = prove
   X_GEN_TAC `x:B` THEN DISCH_TAC THEN
   SUBGOAL_THEN `?k. (x:B) IN (W:num->B->bool) k` (X_CHOOSE_TAC `k:num`) THENL
    [UNDISCH_TAC `UNIONS {(W:num->B->bool) k | k IN (:num)} = topspace top` THEN
-    REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:B) IN top closure_of (W:num->B->bool) k` ASSUME_TAC THENL
    [MATCH_MP_TAC(SET_RULE `!s t x:B. x IN s /\ s SUBSET t ==> x IN t`) THEN
     EXISTS_TAC `(W:num->B->bool) k` THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_MESON_TAC[OPEN_IN_SUBSET];
+    MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_SMT_TAC[OPEN_IN_SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `?y:B. y IN (Fs:num->B->bool) k /\ x IN (P:B->B->bool) y` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(x:B) IN top closure_of (W:num->B->bool) k` THEN
@@ -596,7 +596,7 @@ let P2BPF_CHART_COVER = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `?i. (en:num->B) i = y` (X_CHOOSE_THEN `i:num` (SUBST_ALL_TAC o SYM)) THENL
    [SUBGOAL_THEN `(y:B) IN UNIONS {(Fs:num->B->bool) k | k IN (:num)}` MP_TAC THENL
-     [REWRITE_TAC[IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN ASM_SMT_TAC[];
       ASM_REWRITE_TAC[IN_IMAGE; IN_UNIV] THEN MESON_TAC[]];
     ALL_TAC] THEN
   EXISTS_TAC `i:num` THEN
@@ -732,7 +732,7 @@ let P2BPF_REP_DERIV = prove
                    `FST(c:(A->bool)#(A->real^N))`; `SND(c:(A->bool)#(A->real^N))`;
                    `FST(c:(A->bool)#(A->real^N)) INTER (W:A->bool)`] CHART_IMAGE_OPEN) THEN
     ASM_REWRITE_TAC[PAIR; INTER_SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
-    MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFDM_CHART];
+    MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFDM_CHART];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c INTER W)`;
                  `mfd_vrep atlas (X:A->real^N) c`] SMOOTH_MAP_ON_HAS_DERIVATIVE) THEN
@@ -768,7 +768,7 @@ let P2BPF_UNIT_PULL = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `(y:A) IN topspace top /\ (f:A->B) y IN topspace top'` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN ASM_MESON_TAC[mfd_diffeo; OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
+   [CONJ_TAC THEN ASM_SMT_TAC[mfd_diffeo; OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `top':B topology`;
                  `atlas':((B->bool)#(B->real^N))->bool`; `W:A->bool`; `W':B->bool`;
                  `f:A->B`; `f':B->A`; `y:A`] P2BPL_DIFF_SURJ) THEN
@@ -994,7 +994,7 @@ let P2BPF_CHART_EST = prove
     CONJ_TAC THENL
      [X_GEN_TAC `u:real^3` THEN DISCH_TAC THEN MATCH_MP_TAC P2BPF_REP_DERIV THEN
       MAP_EVERY EXISTS_TAC [`top:B topology`; `(W:num->B->bool) n`] THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET];
+      ASM_SMT_TAC[BALL_SUBSET_CBALL; SUBSET];
       ALL_TAC] THEN
     CONJ_TAC THENL
      [X_GEN_TAC `u:real^3` THEN DISCH_TAC THEN MATCH_MP_TAC P2BPF_REP_BOUND THEN
@@ -1014,8 +1014,8 @@ let P2BPF_CHART_EST = prove
   REPEAT CONJ_TAC THENL
    [ASM_SIMP_TAC[REAL_LT_IMP_LE];
     MATCH_MP_TAC REAL_LE_MUL THEN ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN ASM_REAL_ARITH_TAC;
-    ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`n:num`; `u:real^3`; `v:real^3`] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `n:num` o check (fun th ->
       is_forall(concl th) && can (find_term ((=) `N1:num`)) (concl th) &&
@@ -1050,7 +1050,7 @@ let P2BPF_CHART_EST = prove
           `norm(mfd_vrep atlas ((Zf:num->B->real^3) n) (c:(B->bool)#(B->real^3)) w)`] THEN
         ASM_SIMP_TAC[NORM_POS_LE]];
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* Unit length passes to the limit, and the inverse of the representative    *)
@@ -1168,7 +1168,7 @@ let P2BPF_FIELDS = prove
                      `FST(c:(B->bool)#(B->real^3))`; `SND(c:(B->bool)#(B->real^3))`;
                      `FST(c:(B->bool)#(B->real^3)) INTER (W:num->B->bool) n`] CHART_IMAGE_OPEN) THEN
       ASM_REWRITE_TAC[PAIR; INTER_SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
-      MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFDM_CHART];
+      MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFDM_CHART];
       MATCH_MP_TAC IMAGE_SUBSET THEN SET_TAC[]];
     MATCH_MP_TAC P2BPL_PULLBACK_METRIC_FIELD THEN
     MAP_EVERY EXISTS_TAC
@@ -1416,7 +1416,7 @@ let P2BPF_PIECE = prove
     X_GEN_TAC `n:num` THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
     SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `y:B`] CHART_AT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
@@ -1463,7 +1463,7 @@ let P2BPF_UNIFORM_PIECE = prove
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `K:num` THEN DISCH_TAC THEN
   MAP_EVERY X_GEN_TAC [`n:num`; `y:B`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^N))->bool`; `y:B`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `SND (c:(B->bool)#(B->real^N)) y IN cball(p,r)` ASSUME_TAC THENL
@@ -1578,7 +1578,7 @@ let P2BPL_LIMIT_FIELD = prove
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `W:num->B->bool`]
          P2BPF_CHART_COVER) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `cs:num->(B->bool)#(B->real^3)` (X_CHOOSE_THEN `ps:num->real^3`
     (X_CHOOSE_THEN `rs:num->real` (CONJUNCTS_THEN2 (LABEL_TAC "cs") (LABEL_TAC "cov"))))) THEN
   (* the estimates on each chart ball *)
@@ -1681,7 +1681,7 @@ let P2BPL_LIMIT_FIELD = prove
     DISCH_THEN(X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `{x | x IN FST ((cs:num->(B->bool)#(B->real^3)) i) /\ SND (cs i) x IN ball((ps:num->real^3) i,(rs:num->real) i)}` THEN
     USE_THEN "pc" (STRIP_ASSUME_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
     MATCH_MP_TAC P2BPF_PARALLEL_ON_EQ THEN
     MAP_EVERY EXISTS_TAC [`top:B topology`; `\x. chart_jac ((cs:num->(B->bool)#(B->real^3)) i) (chart_at atlas x) x ((gl:num->real^3->real^3) i (SND (cs i) x))`] THEN
     ASM_REWRITE_TAC[IN_ELIM_THM] THEN X_GEN_TAC `x:B` THEN STRIP_TAC THEN
@@ -1708,7 +1708,7 @@ let P2BPL_LIMIT_FIELD = prove
       DISCH_THEN(X_CHOOSE_THEN `V0:(B->bool)->bool` STRIP_ASSUME_TAC) THEN
       MP_TAC(ISPECL [`\i. {x | x IN FST ((cs:num->(B->bool)#(B->real^3)) i) /\ SND (cs i) x IN ball((ps:num->real^3) i,(rs:num->real) i)}`; `(:num)`; `V0:(B->bool)->bool`] FINITE_SUBSET_IMAGE) THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `Fi:num->bool` THEN
-      STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]];
+      STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!i. cball((ps:num->real^3) i,(rs:num->real) i) SUBSET IMAGE (SND ((cs:num->(B->bool)#(B->real^3)) i)) (FST (cs i))`
   ASSUME_TAC THENL
@@ -1754,7 +1754,7 @@ let P2BPL_LIMIT_FIELD = prove
                     SND (cs i) y IN ball((ps:num->real^3) i,(rs:num->real) i)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(K:B->bool) SUBSET UNIONS (IMAGE (\i. {x | x IN FST ((cs:num->(B->bool)#(B->real^3)) i) /\ SND (cs i) x IN ball((ps:num->real^3) i,(rs:num->real) i)}) Fi)` THEN
-    REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; UNIONS_IMAGE; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(Ku:num->num) i <= Kmax` ASSUME_TAC THENL
    [USE_THEN "kmax" MATCH_MP_TAC THEN MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];

@@ -437,7 +437,7 @@ let P2CJ_LTNORM2_BOUND = prove
     REWRITE_TAC[REAL_ABS_POS] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     MAP_EVERY UNDISCH_TAC [`(i:num->num) IN index_tuples k (:N)`;
                            `(j:num->num) IN index_tuples k (:N)`] THEN
-    REWRITE_TAC[index_tuples; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[index_tuples; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `abs((tf:real^N->(num->real^N)->real) y (\m. basis(i m))) <= C /\
                 abs(tf y (\m. basis(j m))) <= C`

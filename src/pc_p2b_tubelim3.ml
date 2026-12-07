@@ -1137,7 +1137,7 @@ let P2BTL_ZK = prove
        [UNDISCH_TAC `(P:B) IN (W:num->B->bool) m` THEN
         UNDISCH_TAC `(W:num->B->bool) m SUBSET W k` THEN SET_TAC[];
         ASM_SIMP_TAC[]];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     SUBGOAL_THEN `((gamma:num->real->A) ((sub:num->num) k) tau) IN Tw` ASSUME_TAC THENL
      [EXPAND_TAC "Tw" THEN REWRITE_TAC[IN_UNION] THEN DISJ2_TAC THEN
       MATCH_MP_TAC FUN_IN_IMAGE THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN ASM_REAL_ARITH_TAC;
@@ -1308,10 +1308,10 @@ let P2BTL_LIM_CHAIN = prove
   SUBGOAL_THEN `!K. ?z. z IN X /\ K <= mfd_scalar atlas (g:B->real^3^3) z` (LABEL_TAC "unb") THENL
    [X_GEN_TAC `K:real` THEN USE_THEN "zs" (X_CHOOSE_THEN `Z:B->bool` STRIP_ASSUME_TAC o SPEC `K:real`) THEN
     EXISTS_TAC `z:B` THEN ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `(Z:B->bool) SUBSET X` (fun th -> ASM_MESON_TAC[th; SUBSET]) THEN
+    SUBGOAL_THEN `(Z:B->bool) SUBSET X` (fun th -> ASM_SMT_TAC[th; SUBSET]) THEN
     EXPAND_TAC "X" THEN MATCH_MP_TAC CONNECTED_COMPONENT_OF_MAXIMAL THEN
     ASM_REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN
-    EXPAND_TAC "NC" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    EXPAND_TAC "NC" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* APXN_GROW2 *)
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
@@ -1529,13 +1529,13 @@ let P2BTL_CUT_DIST = prove
    `smooth_manifold_atlas (rfs_vtop ((V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
        (real->A->real^3^3)) ((sub:num->num) k)) (&0)) (rfs_vatlas (V ((sub:num->num) k)) (&0)) /\
     riemannian_metric (rfs_vatlas (V ((sub:num->num) k)) (&0)) (rfs_vmetric (V ((sub:num->num) k)) (&0))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `mfd_joinable (rfs_vtop ((V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
        (real->A->real^3^3)) ((sub:num->num) k)) (&0),rfs_vatlas (V ((sub:num->num) k)) (&0))
        ((phi:num->B->A) k y) ((gamma:num->real->A) ((sub:num->num) k) ((s0:num->real) ((sub:num->num) k)))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL
     [`rfs_vtop ((V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
         (real->A->real^3^3)) ((sub:num->num) k)) (&0)`;
@@ -1873,7 +1873,7 @@ let P2BTL_PAIR_DIST = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) (x2:A) ((f1:real^3->A) yq)`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `(&1 - &1 / &100) * inv(sqrt(mfd_scalar atlas (g:A->real^3^3) x2)) *
                 (inv(&3 * eps) - abs(apx_sval(y2:real^3))) <=
                 mfd_dist (top,atlas) g x2 ((f1:real^3->A) yq)`
@@ -1888,7 +1888,7 @@ let P2BTL_PAIR_DIST = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `x2:A`; `x1:A`; `(f1:real^3->A) yq`] MFD_DIST_TRIANGLE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `x2:A`; `x1:A`] MFD_DIST_SYM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN DISCH_TAC THEN
@@ -2035,7 +2035,7 @@ let P2BTL_CHAIN_PAIR = prove
     SUBGOAL_THEN `(e:int->real^3->B) i yq = e j z` ASSUME_TAC THENL
      [SUBGOAL_THEN `(e:int->real^3->B) i yq IN W /\ (e:int->real^3->B) j z IN W`
       STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     UNDISCH_TAC `DISJOINT (IMAGE ((e:int->real^3->B) j) (rfs_neck_dom (&2 * eps)))
                    (IMAGE (e i) (apx_slab (--inv(&2 * eps)) (--inv(&2 * &2 * eps))))` THEN
@@ -2059,7 +2059,7 @@ let P2BTL_CHAIN_PAIR = prove
     SUBGOAL_THEN `(e:int->real^3->B) j yr = e i z` ASSUME_TAC THENL
      [SUBGOAL_THEN `(e:int->real^3->B) j yr IN W /\ (e:int->real^3->B) i z IN W`
       STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     UNDISCH_TAC `DISJOINT (IMAGE ((e:int->real^3->B) i) (rfs_neck_dom (&2 * eps)))
                    (IMAGE (e j) (apx_slab (inv(&2 * &2 * eps)) (inv(&2 * eps))))` THEN
@@ -2068,7 +2068,7 @@ let P2BTL_CHAIN_PAIR = prove
     REWRITE_TAC[] THEN CONJ_TAC THENL
      [EXISTS_TAC `z:real^3` THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
       EXISTS_TAC `yr:real^3` THEN ASM_REWRITE_TAC[]];
-    ASM_MESON_TAC[MFD_JOINABLE_SYM]]);;
+    ASM_SMT_TAC[MFD_JOINABLE_SYM]]);;
 
 let P2BTL_ARC_POINT = prove
  (`!u:A->bool.
@@ -2264,11 +2264,11 @@ let P2BTL_SUM_AT_K = prove
      [MP_TAC(ISPECL [`top':A topology`; `atlas':((A->bool)#(A->real^3))->bool`; `g':A->real^3^3`;
                      `(phi:B->A) ((x:int->B)(&i))`; `(c:real->A) ((tt:num->real) i)`;
                      `(phi:B->A) ((x:int->B)(&j))`] MFD_DIST_TRIANGLE) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]; ALL_TAC] THEN
       MP_TAC(ISPECL [`top':A topology`; `atlas':((A->bool)#(A->real^3))->bool`; `g':A->real^3^3`;
                      `(c:real->A) ((tt:num->real) i)`; `(c:real->A) ((tt:num->real) j)`;
                      `(phi:B->A) ((x:int->B)(&j))`] MFD_DIST_TRIANGLE) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ALL_TAC] THEN
       MP_TAC(ISPECL [`top':A topology`; `atlas':((A->bool)#(A->real^3))->bool`; `g':A->real^3^3`;
                      `(c:real->A) ((tt:num->real) j)`; `(phi:B->A) ((x:int->B)(&j))`]
                     MFD_DIST_SYM) THEN
@@ -2609,7 +2609,7 @@ let P2BTL_LIM_SUMMABLE = prove
      `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`; `zl:B`;
      `W:num->B->bool`; `phi:num->B->A`;
      `Vl:(real->B topology)#(real->((B->bool)#(B->real^3))->bool)#(real->B->real^3^3)`; `k:num`; `(x:int->B)(&i)`; `(x:int->B)(&j)`]) P2BTL_CUT_DIST) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]]];
+      ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]]];
     ALL_TAC] THEN
   ABBREV_TAC `S' = sum(0..n) (\i. inv(sqrt(mfd_scalar (rfs_vatlas ((V:num->(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) ((sub:num->num) k)) (&0))
                      (rfs_vmetric (V ((sub:num->num) k)) (&0)) ((phi:num->B->A) k ((x:int->B)(&i))))))` THEN

@@ -337,7 +337,7 @@ let MOI_S6F_PL_FILL_SA = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[FINITE_UNION; IN_UNION] THEN
     X_GEN_TAC `k:real^3->bool` THEN STRIP_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       MP_TAC(ASSUME `simplicial_complex (c:(real^3->bool)->bool)`) THEN
       REWRITE_TAC[simplicial_complex] THEN
       DISCH_THEN(MP_TAC o SPEC `k:real^3->bool` o CONJUNCT1 o CONJUNCT2) THEN
@@ -367,7 +367,7 @@ let MOI_S6F_PL_FILL_SA = prove
       UNDISCH_TAC `IMAGE (ff:real^2->real^3) std_triangle SUBSET interior (UNIONS P)` THEN
       SET_TAC[];
       REWRITE_TAC[UNION_SUBSET] THEN ASM_REWRITE_TAC[UNIONS_SUBSET] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REMOVE_THEN "ul" (K ALL_TAC) THEN
   SUBGOAL_THEN `~(l:(real^3->bool)->bool = {})` ASSUME_TAC THENL

@@ -362,7 +362,7 @@ let P2AO_VERT_EXT = prove
                   rfs_L_length hs tt gamma' (b + D) <=
                   rfs_L_length hs tt gamma b + sqrt(b + D) * Rmax * D + e`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[rfs_L_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[rfs_L_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `p2a_bsmooth (rfs_view (hs:(A)rfs_history)) x tt` ASSUME_TAC THENL
    [MATCH_MP_TAC P2AO_HIST_BSMOOTH THEN
     MAP_EVERY EXISTS_TAC [`r:real`; `dt:real`] THEN ASM_REWRITE_TAC[] THEN
@@ -430,7 +430,7 @@ let P2AO_JCURVE_GEN = prove
                      (inv(sb - s1) * (drop v - s1)) % (p - phi(gamma(s1 pow 2))))
                 s1 sb`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `sqrt b pow 2 = b /\ &0 < sqrt b` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POW_2; SQRT_POS_LT; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `s1 pow 2 < b` ASSUME_TAC THENL
@@ -558,7 +558,7 @@ let P2AO_LX_USC_ST_ADM = prove
                                    p2a_L_length V tt gamma' (tt - s) <=
                                    p2a_L_length V tt gamma b + e`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt b /\ sqrt b pow 2 = b` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POS_LT; SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   (* the region chart at the end point *)
@@ -656,7 +656,7 @@ let P2AO_LX_USC_ST_ADM = prove
   SUBGOAL_THEN `p2a_L_integrand (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                    (real->A->real^N^N)) tt gamma b
                 real_integrable_on real_interval[&0,b]` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   MP_TAC(ISPECL [`p2a_L_integrand (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                      (real->A->real^N^N)) tt gamma b`;
                  `&0`; `b:real`; `b:real`; `b:real`; `eta:real`]
@@ -1006,7 +1006,7 @@ let P2AO_LX_USC_ST_ADM = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `gamma':real->A` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `gamma':real->A` THEN REPEAT CONJ_TAC THENL
-   [ASM_REWRITE_TAC[]; ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC]);;
+   [ASM_REWRITE_TAC[]; ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC]);;
 
 (* (a), view form. *)
 
@@ -1092,7 +1092,7 @@ let P2AO_LX_USC_ST = prove
                         ==> (?gamma'. rfs_L_adm hs tt x (tt - s) gamma' /\ gamma'(tt - s) = q') /\
                             rfs_Lx hs tt x (tt - s) q' <= rfs_Lx hs tt x b q + e`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[rfs_L_adm]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[rfs_L_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `p2a_bsmooth (rfs_view (hs:(A)rfs_history)) x tt` ASSUME_TAC THENL
    [MATCH_MP_TAC P2AO_HIST_BSMOOTH THEN
     MAP_EVERY EXISTS_TAC [`r:real`; `dt:real`] THEN ASM_REWRITE_TAC[] THEN

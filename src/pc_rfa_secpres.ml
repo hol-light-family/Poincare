@@ -112,12 +112,12 @@ let RFA_FLOW_FROM_METRICS = prove
          (!t. a <= t /\ t < b ==> riemannian_metric atlas (g t))`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   SUBGOAL_THEN `ricci_flow_on (top,atlas) a b (g:real->A->real^N^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   UNDISCH_TAC `ricci_flow_on (top,atlas) a b (g:real->A->real^N^N)` THEN
   REWRITE_TAC[ricci_flow_on] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN ASM_CASES_TAC `t:real = a` THENL
-   [ASM_MESON_TAC[ricci_flow_from];
+   [ASM_SMT_TAC[ricci_flow_from];
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC]);;
 
 let RFA_P2C_REQ_SEC_PRESERVED = prove
@@ -176,7 +176,7 @@ let RFA_P2_THM_4_23 = prove
       MATCH_MP_TAC RFA_CMAP_RESTRICT_TU THEN EXISTS_TAC `b:real` THEN
       ASM_REWRITE_TAC[REAL_LE_REFL] THEN
       MATCH_MP_TAC RFA_SECMIN_CONTINUOUS_GEN THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[ricci_flow_from]];
+      ASM_SMT_TAC[ricci_flow_from]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`subtopology (top:A topology) U`;
                  `\x. mfd_sec_min (atlas:((A->bool)#(A->real^3))->bool)

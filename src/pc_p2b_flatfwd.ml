@@ -387,7 +387,7 @@ let P2BFF_SCALAR_EVOL_LE = prove
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) atlas /\
                 riemannian_metric atlas ((g:real->A->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(g:real->A->real^N^N) t`; `x:A`; `K:real`] P2BFF_MFD_SCALAR_BOUNDS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -449,7 +449,7 @@ let P2BFF_FIRST_ZERO_TIME = prove
                  (!t x. t1 <= t /\ t < t0 /\ x IN K ==> Fw t x < &0)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(K:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[compact_in]; ALL_TAC] THEN
+   [ASM_SMT_TAC[compact_in]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `K:A->bool`; `t1:real`; `t2:real`;
                  `{(t,x) | t IN real_interval[t1,t2] /\ (x:A) IN K /\ &0 <= (Fw:real->A->real) t x}`]
                 P2BFF_FIRST_BAD_TIME) THEN
@@ -727,7 +727,7 @@ let P2BFF_SPACE_STEP = prove
      ==> A * rfa_lap atlas g f x <= E * C`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`]
          CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -874,7 +874,7 @@ let P2BFF_W_CONT = prove
                 eta * exp(L * (FST z - t1)) * psi (FST z) (SND z))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^N))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MATCH_MP_TAC CONTINUOUS_MAP_REAL_SUB THEN CONJ_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_MAP_REAL_MUL THEN CONJ_TAC THENL
      [MP_TAC(ISPECL [`subtopology (top:A topology) K`; `real_interval[t1,t2]`;
@@ -1041,7 +1041,7 @@ let P2BFF_COMP_NEG = prove
               eta * exp(L * (t - t1)) * (psi:real->A->real) t y < &0`
   (LABEL_TAC "far") THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC P2BFF_W_NEG_FAR THEN EXISTS_TAC `K:real` THEN
-    SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "rb" (MP_TAC o SPECL [`t:real`; `y:A`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
@@ -1060,7 +1060,7 @@ let P2BFF_COMP_NEG = prove
               {y | mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) x0 y}`
   ASSUME_TAC THENL
    [REWRITE_TAC[closed_in] THEN CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       MATCH_MP_TAC GRGD_JOINABLE_COMPLEMENT_OPEN THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1085,12 +1085,12 @@ let P2BFF_COMP_NEG = prove
        [`a:real`; `b:real`;
         `{y | mfd_joinable (top:A topology,atlas:((A->bool)#(A->real^3))->bool) x0 y}`] THEN
       ASM_REWRITE_TAC[INTER_SUBSET] THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       X_GEN_TAC `y:A` THEN REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN STRIP_TAC THEN
       REWRITE_TAC[REAL_SUB_REFL; REAL_MUL_RZERO; REAL_NEG_0; REAL_EXP_0; REAL_MUL_LID] THEN
       SUBGOAL_THEN `mfd_scalar (atlas:((A->bool)#(A->real^3))->bool)
                                ((g:real->A->real^3^3) t1) (y:A) = &0` SUBST1_TAC THENL
-       [USE_THEN "r0" MATCH_MP_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+       [USE_THEN "r0" MATCH_MP_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `&1 <= (psi:real->A->real) t1 y` ASSUME_TAC THENL
        [USE_THEN "psi1" MATCH_MP_TAC THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
         ASM_REAL_ARITH_TAC;
@@ -1115,7 +1115,7 @@ let P2BFF_COMP_NEG = prove
       MATCH_MP_TAC REAL_LT_IMP_LE THEN USE_THEN "far" MATCH_MP_TAC THEN
       ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  SUBGOAL_THEN `(xs:A) IN topspace top` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(xs:A) IN topspace top` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric (atlas:((A->bool)#(A->real^3))->bool)
                                   ((g:real->A->real^3^3) ts)` ASSUME_TAC THENL
    [USE_THEN "rmet" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
@@ -1261,7 +1261,7 @@ let P2BFF_COMP_ZERO = prove
                 "upper"] THEN
   MAP_EVERY X_GEN_TAC [`t:real`; `x:A`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= mfd_scalar (atlas:((A->bool)#(A->real^3))->bool)
                                  ((g:real->A->real^3^3) t) x`
   ASSUME_TAC THENL

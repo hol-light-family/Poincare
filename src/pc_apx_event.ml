@@ -943,9 +943,9 @@ let APX_CONNECTED_REMOVE = prove
     REWRITE_TAC[NOT_EXISTS_THM] THEN X_GEN_TAC `t:A->bool` THEN
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `j:num` STRIP_ASSUME_TAC)
                                ASSUME_TAC) THEN
-    ASM_CASES_TAC `j:num = i` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASM_CASES_TAC `j:num = i` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "D" (MP_TAC o SPECL [`i:num`; `j:num`]) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN
     USE_THEN "Q" (MP_TAC o SPEC `j:num`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     ASM SET_TAC[];
@@ -994,7 +994,7 @@ let APX_CONNECTED_REMOVE = prove
     ASM_CASES_TAC `(x:A) IN P` THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `?i. i IN ix /\ (x:A) IN (kc:num->A->bool) i` STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `~((x:A) IN P)` THEN USE_THEN "P" SUBST1_TAC THEN
-      REWRITE_TAC[IN_DIFF; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[IN_DIFF; IN_UNIONS; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     USE_THEN "Q" (MP_TAC o SPEC `i:num`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -1034,7 +1034,7 @@ let APX_CONNECTED_REMOVE = prove
         UNDISCH_TAC `j:num = i` THEN DISCH_THEN SUBST_ALL_TAC THEN
         ASM SET_TAC[];
         USE_THEN "D" (MP_TAC o SPECL [`i:num`; `j:num`]) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_TAC] THEN ASM SET_TAC[]]];
+        ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN ASM SET_TAC[]]];
     USE_THEN "P" (fun th -> MP_TAC th) THEN ASM SET_TAC[];
     USE_THEN "P" (fun th -> MP_TAC th) THEN ASM SET_TAC[]]);;
 
@@ -1249,7 +1249,7 @@ let APX_CUTCAP_PIECE = prove
                                `ball(vec 0:real^3,&2)`; `(cp:num->real^3->A) i`]
                               MFD_PARAM_INJ) THEN
           ASM_REWRITE_TAC[IN_BALL_0] THEN
-          REPEAT CONJ_TAC THEN TRY(ASM_REAL_ARITH_TAC) THEN ASM_MESON_TAC[];
+          REPEAT CONJ_TAC THEN TRY(ASM_REAL_ARITH_TAC) THEN ASM_SMT_TAC[];
           ASM_REAL_ARITH_TAC];
         USE_THEN "dQ" (MP_TAC o SPECL [`i:num`; `j:num`]) THEN
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -1527,7 +1527,7 @@ let APX_CUTCAP_PIECE = prove
    [MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
      [GEN_REWRITE_TAC I [SUBSET] THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(y:A) IN topspace topX` ASSUME_TAC THENL
-       [ASM_MESON_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET]; ALL_TAC] THEN
       REWRITE_TAC[IN_UNION] THEN
       ASM_CASES_TAC `(y:A) IN mfd_cut_spheres J e` THENL
        [DISJ2_TAC THEN
@@ -2058,7 +2058,7 @@ let APX_CUT_SUBDIFFEO = prove
                    `\x:A. x`; `\x:A. x`; `V:A->bool`] MFD_DIFFEO_RESTRICT) THEN
     ASM_REWRITE_TAC[IMAGE_ID];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`V:A->bool`; `V:A->bool`] APX_DIFFEO_SUBSPACE) THEN
   REWRITE_TAC[APX_DIFFEO_SUBSPACE_STATEMENT] THEN
@@ -2234,7 +2234,7 @@ let APX_PIECES_EMPTY_CASE = prove
       ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
       ALL_TAC] THEN
     RULE_ASSUM_TAC(REWRITE_RULE[rfs_c_component]) THEN
-    REWRITE_TAC[rfs_listed_piece] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[rfs_listed_piece] THEN ASM_SMT_TAC[];
     SUBGOAL_THEN `W:A->bool = U` SUBST_ALL_TAC THENL
      [MP_TAC(ISPECL [`topX:A topology`; `W:A->bool`; `U:A->bool`]
                     CONNECTED_COMPONENTS_OF_OVERLAP) THEN
@@ -3008,7 +3008,7 @@ let APX_SLICE_CANONICAL = prove
   UNDISCH_TAC `rfs_strong_canonical (rfs_view (hs:(A)rfs_history)) C eps x t U` THEN
   REWRITE_TAC[rfs_view; rfs_strong_canonical; rfs_strong_neck; rfs_evolving_neck;
               rfs_canonical_nbhd] THEN
-  ASM_REWRITE_TAC[] THEN MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN SMT_TAC[]);;
 
 (* E1 from its leaves. *)
 

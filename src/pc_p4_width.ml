@@ -272,7 +272,7 @@ let P4_S2_JAC_CHART = prove
             jacobian (\z. phi(u(inv(norm z) % z))) (at y)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(u:real^3->A) y IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P4_S2_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P4_S2_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(SPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                 `(u:real^3->A) y`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -299,7 +299,7 @@ let P4_S2_JAC_CHART = prove
      [X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
       MATCH_MP_TAC CHART_TRANS_AT THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     MATCH_MP_TAC DIFF_CHAIN_AT THEN
     ASM_REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
@@ -361,7 +361,7 @@ let P4_SWEEP_SLICE_CONT = prove
    [REWRITE_TAC[CONTINUOUS_MAP_PAIRWISE; o_DEF; CONTINUOUS_MAP_ID] THEN
     REWRITE_TAC[CONTINUOUS_MAP_CONST; TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY] THEN
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[p4_sweepout]]);;
+    ASM_SMT_TAC[p4_sweepout]]);;
 
 let P4_SWEEP_C1 = prove
  (`!top atlas (sigma:real^3->real->A) (U:A->bool) (phi:A->real^N).
@@ -400,11 +400,11 @@ let P4_SWEEP_C1 = prove
     `f':real^(3,1)finite_sum->real^(3,1)finite_sum->real^N` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `f':real^(3,1)finite_sum->real^(3,1)finite_sum->real^N` THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[has_derivative]] THEN
+   [ALL_TAC; ASM_SMT_TAC[has_derivative]] THEN
   MAP_EVERY X_GEN_TAC [`y:real^3`; `t:real`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `continuous_map (subtopology euclidean (sphere(vec 0,&1)),top)
                                (\y. (sigma:real^3->real->A) y t)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[P4_SWEEP_SLICE_CONT]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[P4_SWEEP_SLICE_CONT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `\y. (sigma:real^3->real->A) y t`; `U:A->bool`; `phi:A->real^N`;
                  `U:A->bool`; `phi:A->real^N`; `y:real^3`] P4_RADIAL_BALL) THEN
@@ -446,7 +446,7 @@ let P4_SWEEP_C1 = prove
     ASM_SIMP_TAC[P4_SPHERE_NONZERO; P4_RADIAL_FIX];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_BALL; IN_ELIM_THM; FSTCART_PASTECART;
                 SNDCART_PASTECART; LIFT_DROP] THEN
-    ASM_MESON_TAC[DIST_SYM]]);;
+    ASM_SMT_TAC[DIST_SYM]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Continuity of matrix expressions (through vectorize) and of e2.          *)
@@ -577,7 +577,7 @@ let P4_SWEEP_CONTK = prove
   MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
   EXISTS_TAC `prod_topology (subtopology euclidean (sphere(vec 0:real^3,&1)))
                             (subtopology euclideanreal (real_interval[&0,&1]))` THEN
-  CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[p4_sweepout]] THEN
+  CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[p4_sweepout]] THEN
   REWRITE_TAC[CONTINUOUS_MAP_PAIRWISE; o_DEF; FST; SND] THEN CONJ_TAC THENL
    [REWRITE_TAC[CONTINUOUS_MAP_EUCLIDEAN2; ETA_AX] THEN
     SIMP_TAC[LINEAR_CONTINUOUS_ON; LINEAR_FSTCART] THEN
@@ -604,7 +604,7 @@ let P4_SWEEP_GRAM_CONT = prove
                  (subtopology euclidean (sphere(vec 0,&1) PCROSS interval[vec 0,vec 1]),
                   top)
                  (\x. (sigma:real^3->real->A) (fstcart x) (drop(sndcart x)))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[P4_SWEEP_CONTK]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[P4_SWEEP_CONTK]; ALL_TAC] THEN
   SUBGOAL_THEN `(sigma:real^3->real->A) (fstcart x0) (drop(sndcart x0)) IN topspace top`
   ASSUME_TAC THENL
    [FIRST_ASSUM(MP_TAC o MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE) THEN
@@ -690,7 +690,7 @@ let P4_SWEEP_GRAM_CONT = prove
                      (sphere(vec 0:real^3,&1) PCROSS interval[vec 0:real^1,vec 1])`;
                    `top:A topology`; `U:A->bool`] OPEN_IN_CONTINUOUS_MAP_PREIMAGE) THEN
     ASM_REWRITE_TAC[TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
-    DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
+    DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x0:real^(3,1)finite_sum) IN W /\ W SUBSET S` STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["W"; "S"] THEN
@@ -718,8 +718,8 @@ let P4_SWEEP_GRAM_CONT = prove
                   P4_S2_GRAM_CHART) THEN
     BETA_TAC THEN ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC P4_SWEEP_SLICE_CONT THEN ASM_MESON_TAC[];
-        REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[]];
+       [MATCH_MP_TAC P4_SWEEP_SLICE_CONT THEN ASM_SMT_TAC[];
+        REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[]];
       DISCH_THEN SUBST1_TAC] THEN
     MAP_EVERY EXPAND_TAC ["H"; "J"] THEN BETA_TAC THEN REWRITE_TAC[jacobian] THEN
     FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP FRECHET_DERIVATIVE_AT) THEN
@@ -890,7 +890,7 @@ let P4_SWEEP_TRDENSITY_CONT = prove
     X_GEN_TAC `x:real^(3,1)finite_sum` THEN DISCH_TAC THEN
     MATCH_MP_TAC P4_TRDENSITY_BOUND THEN BETA_TAC THEN
     SUBGOAL_THEN `(sigma:real^3->real->A) (fstcart x) (drop(sndcart x)) IN topspace top`
-    ASSUME_TAC THENL [ASM_MESON_TAC[P4_SWEEP_IN_TOPSPACE]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[P4_SWEEP_IN_TOPSPACE]; ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN MATCH_MP_TAC P4_RIEMANNIAN_PSD THEN ASM_MESON_TAC[];
     ALL_TAC] THEN
   X_GEN_TAC `x:real^(3,1)finite_sum` THEN STRIP_TAC THEN
@@ -1341,7 +1341,7 @@ let P4_SLAB_C1_LOCAL = prove
   MATCH_MP_TAC CONTINUOUS_TRANSFORM_WITHIN THEN
   EXISTS_TAC `\x. (g':real^(3,1)finite_sum->real^(3,1)finite_sum->real^N) x h` THEN
   EXISTS_TAC `&1` THEN ASM_SIMP_TAC[REAL_LT_01] THEN
-  ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]);;
+  ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]);;
 
 (* Composition of a map C^1 within s with a smooth map on an open set. *)
 
@@ -1427,7 +1427,7 @@ let P4_SWEEP_CONTD = prove
   MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
   EXISTS_TAC `prod_topology (subtopology euclidean (sphere(vec 0:real^3,&1)))
                             (subtopology euclideanreal (real_interval[&0,&1]))` THEN
-  CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[p4_sweepout]] THEN
+  CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[p4_sweepout]] THEN
   REWRITE_TAC[CONTINUOUS_MAP_PAIRWISE; o_DEF; FST; SND] THEN CONJ_TAC THENL
    [REWRITE_TAC[CONTINUOUS_MAP_EUCLIDEAN2] THEN CONJ_TAC THENL
      [SUBGOAL_THEN `(\x:real^(3,1)finite_sum. inv(norm(fstcart x)) % fstcart x) =
@@ -1574,7 +1574,7 @@ let P4_SWEEP_PUSH_C1 = prove
      [MATCH_MP_TAC P4_SWEEP_PUSH_PIECE_OPEN THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                             `top':B topology`; `W:A->bool`] THEN
-      ASM_MESON_TAC[GRGD_ATLAS_CHART];
+      ASM_SMT_TAC[GRGD_ATLAS_CHART];
       MATCH_MP_TAC P4_SWEEP_PIECE_OPEN THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`] THEN
       ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART]];
@@ -1637,12 +1637,12 @@ let P4_SWEEPOUT_PUSH = prove
     MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
     EXISTS_TAC `subtopology top (W:A->bool)` THEN
     ASM_REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[p4_sweepout];
+     [ASM_SMT_TAC[p4_sweepout];
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; TOPSPACE_PROD_TOPOLOGY; FORALL_PAIR_THM;
                   IN_CROSS; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY;
                   TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY] THEN
       ASM_SIMP_TAC[]];
-    ASM_MESON_TAC[p4_sweepout];
+    ASM_SMT_TAC[p4_sweepout];
     X_GEN_TAC `c':(B->bool)#(B->real^M)` THEN DISCH_TAC THEN
     MATCH_MP_TAC P4_SWEEP_PUSH_C1 THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -1684,10 +1684,10 @@ let P4_S2_JAC_PUSH = prove
             p4_s2_jac atlas u y`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[p4_s2_jac] THEN BETA_TAC THEN
   SUBGOAL_THEN `(u:real^3->A) y IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P4_S2_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P4_S2_IN_TOPSPACE]; ALL_TAC] THEN
   SUBGOAL_THEN `continuous_map (subtopology euclidean (sphere(vec 0,&1)),top')
                                (\y. (f:A->B)((u:real^3->A) y))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[P4_S2_COMPOSE_CONT]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[P4_S2_COMPOSE_CONT]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:A->B)((u:real^3->A) y) IN topspace top'` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top':B topology`; `\y. (f:A->B)((u:real^3->A) y)`; `y:real^3`]
                   P4_S2_IN_TOPSPACE) THEN
@@ -1844,7 +1844,7 @@ let P4_PINCH_DENSITY = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p4_pinch_map]) THEN
   SUBGOAL_THEN `continuous_map (subtopology topX X,topY) (p:A->B)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]; ALL_TAC] THEN
   ABBREV_TAC `x = (sigma:real^3->real->A) y t` THEN
   SUBGOAL_THEN `(x:A) IN X /\ x IN topspace topX /\ (p:A->B) x IN topspace topY`
   STRIP_ASSUME_TAC THENL
@@ -1926,7 +1926,7 @@ let P4_PINCH_AREA = prove
     ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p4_pinch_map]) THEN
   SUBGOAL_THEN `continuous_map (subtopology topX X,topY) (p:A->B)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!y t. y IN sphere(vec 0,&1) /\ t IN real_interval[&0,&1]
           ==> (p:A->B)((sigma:real^3->real->A) y t) IN Y`
@@ -2034,7 +2034,7 @@ let P4_ESSENTIAL_HOMEO = prove
                 GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY) THEN
   REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
   DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
-  ASM_MESON_TAC[GROUP_ID]);;
+  ASM_SMT_TAC[GROUP_ID]);;
 
 (* Gram matrices of slices are preserved by isometries. *)
 
@@ -2094,7 +2094,7 @@ let P4_ISOMETRY_GRAM = prove
   REPEAT STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP GRGD_ISOMETRY_FACTS) THEN
   SUBGOAL_THEN `!y. y IN sphere(vec 0,&1) ==> (u:real^3->A) y IN topspace top`
-  ASSUME_TAC THENL [ASM_MESON_TAC[P4_S2_IN_TOPSPACE]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[P4_S2_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `top':B topology`; `atlas':((B->bool)#(B->real^N))->bool`;
                  `topspace top:A->bool`; `f:A->B`; `u:real^3->A`; `y:real^3`]
@@ -2115,7 +2115,7 @@ let P4_ISOMETRY_HOMEO = prove
         mfd_isometry (top,atlas) g (top',atlas') g' f f'
         ==> homeomorphic_map (top,top') f`,
   REPEAT GEN_TAC THEN REWRITE_TAC[mfd_isometry; mfd_diffeo; SUBTOPOLOGY_TOPSPACE] THEN
-  MESON_TAC[HOMEOMORPHIC_MAPS_MAP]);;
+  SMT_TAC[HOMEOMORPHIC_MAPS_MAP]);;
 
 let P4_ISOMETRY_SWEEP = prove
  (`!top atlas (g:A->real^N^N) top' atlas' (g':B->real^N^N) f f'
@@ -2446,7 +2446,7 @@ let P4_CHART_PIECES = prove
   DISCH_THEN(MP_TAC o SPEC `IMAGE (O:A->A->bool) (topspace top)`) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[FORALL_IN_IMAGE; SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `V:(A->bool)->bool` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`O:A->A->bool`; `topspace top:A->bool`; `V:(A->bool)->bool`]
@@ -2717,7 +2717,7 @@ let P4_RF_PIECE = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     REWRITE_TAC[riemannian_metric; metric_field] THEN
     DISCH_THEN(MP_TAC o SPEC `(U:A->bool,phi:A->real^3)`) THEN
-    ASM_REWRITE_TAC[FST; SND] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[FST; SND] THEN ASM_SMT_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `m:real` STRIP_ASSUME_TAC)] THEN
   EXISTS_TAC `(M1 + M2) / m` THEN CONJ_TAC THENL
    [MATCH_MP_TAC REAL_LE_DIV THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2726,7 +2726,7 @@ let P4_RF_PIECE = prove
   SUBGOAL_THEN `(phi:A->real^3) x IN IMAGE phi U /\ (x:A) IN topspace top`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL [MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
-                    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]];
+                    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]];
     ALL_TAC] THEN
   ABBREV_TAC `J = matrix(chart_jac (chart_at (atlas:((A->bool)#(A->real^3))->bool) (x:A))
                                    (U,phi) x)` THEN
@@ -2841,7 +2841,7 @@ let P4_RF_PIECE = prove
     EXISTS_TAC `\xi. v dot ((g:real->A->real^3^3) xi x ** v)` THEN
     EXISTS_TAC `min (t - a) (b - t)` THEN
     SUBGOAL_THEN `a <= t /\ t <= t1` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_REAL_INTERVAL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_REAL_INTERVAL]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [ASM_REAL_ARITH_TAC;
       X_GEN_TAC `xi:real` THEN DISCH_TAC THEN EXPAND_TAC "psi" THEN BETA_TAC THEN
@@ -2905,7 +2905,7 @@ let P4_RF_UNIFORM = prove
                             <= C * (s - t) pow 2 * (v dot (g t x ** v)))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`]
                 P4_CHART_PIECES) THEN
   ASM_REWRITE_TAC[] THEN
@@ -3035,7 +3035,7 @@ let P4_RF_RICCI_LOCAL = prove
     EXISTS_TAC `interval(lift a,lift b) PCROSS IMAGE (SND c) (FST (c:(A->bool)#(A->real^N)))` THEN
     ASM_REWRITE_TAC[PASTECART_IN_PCROSS; IN_INTERVAL_1; LIFT_DROP] THEN
     MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_INTERVAL] THEN
-    ASM_MESON_TAC[GRGD_ATLAS_CHART];
+    ASM_SMT_TAC[GRGD_ATLAS_CHART];
     ALL_TAC] THEN
   ABBREV_TAC `x = chart_inv (c:(A->bool)#(A->real^N)) w` THEN
   SUBGOAL_THEN `(x:A) IN FST(c:(A->bool)#(A->real^N)) /\ SND c x = w /\ x IN topspace top`
@@ -3043,7 +3043,7 @@ let P4_RF_RICCI_LOCAL = prove
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN EXPAND_TAC "x" THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[GRGD_ATLAS_CHART; SUBSET];
+    ASM_SIMP_TAC[] THEN ASM_SMT_TAC[GRGD_ATLAS_CHART; SUBSET];
     ALL_TAC] THEN
   ABBREV_TAC `M = matrix(chart_jac (c:(A->bool)#(A->real^N))
                                    (chart_at atlas (x:A)) x)` THEN
@@ -3152,7 +3152,7 @@ let P4_RF_RICCI_CONT = prove
          IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_INTERVAL] THEN
-    ASM_MESON_TAC[GRGD_ATLAS_CHART];
+    ASM_SMT_TAC[GRGD_ATLAS_CHART];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(\w. frechet_derivative
@@ -3578,7 +3578,7 @@ let P4_AREA_TAYLOR = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas top (atlas:((A->bool)#(A->real^3))->bool) /\
                 ricci_flow_on (top,atlas) a b (g:real->A->real^3^3)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `t IN real_interval[a,t1] /\ t + h IN real_interval[a,t1] /\
                 a < t /\ t < b /\ t <= t + h`
   STRIP_ASSUME_TAC THENL

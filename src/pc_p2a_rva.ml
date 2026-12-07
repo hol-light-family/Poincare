@@ -29,7 +29,7 @@ let P2AV_LSINT_ZERO = prove
   REPEAT GEN_TAC THEN DISCH_THEN(MP_TAC o MATCH_MP P2A_LGEO_PROP) THEN
   ABBREV_TAC `gamma = p2a_Lgeo (V:p2alv) tt (x:A) Z b` THEN
   REWRITE_TAC[p2a_Lgeod_from] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_Lgeod]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_Lgeod]; ALL_TAC] THEN
   SUBGOAL_THEN
    `vector_derivative
       (\v. SND(chart_at (p2a_vatlas (V:p2alv) tt) (x:A)) ((gamma:real->A)(drop v pow 2)))
@@ -118,8 +118,8 @@ let P2AV_SWIN_DENS_LIM = prove
   ABBREV_TAC `Phi = \Z:real^N. pastecart ((phi:A->real^N) x) (&2 % Z)` THEN
   POP_ASSUM(fun th -> RULE_ASSUM_TAC(REWRITE_RULE[th]) THEN ASSUME_TAC th) THEN
   SUBGOAL_THEN `p2al_lwa (V:p2alv) tt (&0) r W a tt U (phi:A->real^N) (:real^N) Phi`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p2al_wok]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < r` ASSUME_TAC THENL [ASM_MESON_TAC[p2al_lwa]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p2al_wok]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < r` ASSUME_TAC THENL [ASM_SMT_TAC[p2al_lwa]; ALL_TAC] THEN
   FIRST_ASSUM(MP_TAC o CONJUNCT1 o MATCH_MP P2AL_LWIN_FACTS) THEN
   REWRITE_TAC[p2a_lsmooth] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`V:p2alv`; `tt:real`; `&0`; `r:real`; `W:A->bool`; `a:real`; `tt:real`;
@@ -150,7 +150,7 @@ let P2AV_SWIN_DENS_LIM = prove
                   P2A_REGION_SLICE) THEN
     ASM_REWRITE_TAC[REAL_LE_REFL] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(x:A) IN topspace(p2a_vtop (V:p2alv) tt)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`p2a_vtop (V:p2alv) tt`; `p2a_vatlas (V:p2alv) tt`; `x:A`] CHART_AT) THEN
     ASM_REWRITE_TAC[FST] THEN STRIP_TAC THEN
     REWRITE_TAC[p2a_rlocal; p2a_rmetric; ETA_AX] THEN

@@ -252,7 +252,7 @@ let PDG_PULLBACK_FLOW_DOT = prove
   MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
   REWRITE_TAC[llie] THEN MATCH_MP_TAC PDG_LLIE_DOT_ALG THEN
   MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN REWRITE_TAC[differentiable] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* Matrix entries as dot products with basis vectors.                       *)
 
@@ -1942,7 +1942,7 @@ let PDG_GAUGE_CANCEL = prove
                  (metric_local atlas c ((gb:real->A->real^N^N) t)) /\
     metric_field (IMAGE (SND c) (FST c)) (metric_local atlas c (h:A->real^N^N))`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+   [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(matrify:real^(N,N)finite_prod->real^N^N)
       (frechet_derivative ((vectorize:real^N^N->real^(N,N)finite_prod) o
@@ -1990,7 +1990,7 @@ let PDG_GAUGE_CANCEL = prove
   ANTS_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN
     EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
-    ASM_SIMP_TAC[PDE_LDETURCK_SMOOTH] THEN ASM_MESON_TAC[metric_field];
+    ASM_SIMP_TAC[PDE_LDETURCK_SMOOTH] THEN ASM_SMT_TAC[metric_field];
     DISCH_THEN SUBST1_TAC] THEN
   REWRITE_TAC[pde_lrdt; ETA_AX; PDG_ADD_NEG_CANCEL]);;
 

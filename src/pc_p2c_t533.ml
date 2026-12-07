@@ -60,7 +60,7 @@ let P2CP_APPROX_CURV = prove
                            mfd_sectional atlasX gX (f y) u' v' / q`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `open_in (top:B topology) W` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
    [SUBGOAL_THEN `(W:B->bool) SUBSET topspace top` MP_TAC THENL
      [MATCH_MP_TAC OPEN_IN_SUBSET THEN ASM_REWRITE_TAC[]; ASM SET_TAC[]];
@@ -123,7 +123,7 @@ let P2CP_APPROX_CURV = prove
       SIMP_TAC[IMAGE_CLAUSES];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`D:real^3->real^3`; `{vec 0:real^3,p,r}`] COLLINEAR_LINEAR_IMAGE_EQ) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]];
     ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`(D:real^3->real^3) u`; `(D:real^3->real^3) v`] THEN
   CONJ_TAC THENL [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN

@@ -186,7 +186,7 @@ let CMPRF_EXP_CHART_LIMIT = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
-  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[]);;
 
 let CMPRF_MIN_LIMIT = prove
  (`!top atlas (g:A->real^N^N) (p:A) c0 (y:num->real^N) (w:num->real^N) y0 w0.
@@ -250,7 +250,7 @@ let CMPRF_MIN_LIMIT = prove
        [MATCH_MP_TAC LINEAR_CONTINUOUS_ON THEN REWRITE_TAC[LINEAR_FSTCART];
         MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `U:real^N->bool` THEN
         CONJ_TAC THENL
-         [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_MESON_TAC[metric_field];
+         [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_SMT_TAC[metric_field];
           REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; FORALL_IN_PCROSS; FSTCART_PASTECART] THEN
           SIMP_TAC[]]];
       DISCH_THEN(MP_TAC o SPECL [`\n. pastecart ((y:num->real^N) n) ((w:num->real^N) n)`;
@@ -440,11 +440,11 @@ let CMPRF_LOCAL_CHART = prove
   SUBGOAL_THEN `open (U:real^N->bool) /\ (vectorize o (G:real^N->real^N^N)) continuous_on U`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[metric_field];
-      MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_MESON_TAC[metric_field]];
+     [ASM_SMT_TAC[metric_field];
+      MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_SMT_TAC[metric_field]];
     ALL_TAC] THEN
   SUBGOAL_THEN `?r0. &0 < r0 /\ cball(y0:real^N,r0) SUBSET U` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_CONTAINS_CBALL]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_CONTAINS_CBALL]; ALL_TAC] THEN
   SUBGOAL_THEN `(y0:real^N) IN cball(y0,r0)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[CENTRE_IN_CBALL; REAL_LT_IMP_LE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`G:real^N->real^N^N`; `cball(y0:real^N,r0)`] CMPRF_FAMILY_LOWER) THEN
@@ -731,7 +731,7 @@ let CMPRF_LOCAL = prove
                    `g:A->real^N^N`; `c0:(A->bool)#(A->real^N)`; `x:A`] CMPRF_JAC_FACTS) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `x:A`] GEOG_G_SYM_POS) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -744,7 +744,7 @@ let CMPRF_LOCAL = prove
     USE_THEN "Mb" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[IN_ELIM_THM] THEN MAP_EVERY X_GEN_TAC [`x:A`; `w:real^N`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN `&0 <= mfd_dist (top,atlas) (g:A->real^N^N) x p` ASSUME_TAC THENL
      [MATCH_MP_TAC MFD_DIST_POS_LE THEN ASM_REWRITE_TAC[] THEN
       SUBST1_TAC(SYM(ASSUME `mfd_exp (top,atlas) (g:A->real^N^N) x w = p`)) THEN
@@ -841,15 +841,15 @@ let CMPRF_COVER = prove
     GEN_REWRITE_RULE I [compact_in] o check (fun th -> concl th = `compact_in top (K:A->bool)`)) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[FORALL_IN_IMAGE] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[]; REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[]];
+     [ASM_SMT_TAC[]; REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `V:(A->bool)->bool` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`NN:A->A->bool`; `K:A->bool`; `V:(A->bool)->bool`] FINITE_SUBSET_IMAGE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `Fs:A->bool` STRIP_ASSUME_TAC) THEN
   MAP_EVERY EXISTS_TAC [`Fs:A->bool`; `CC:A->A->bool`] THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   UNDISCH_TAC `(K:A->bool) SUBSET UNIONS V` THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_MESON_TAC[SUBSET]);;
+  REWRITE_TAC[SUBSET; IN_UNIONS; EXISTS_IN_IMAGE] THEN ASM_SMT_TAC[SUBSET]);;
 
 let CMPRF_TERM_SMOOTH = prove
  (`!top atlas (chi:A->real) c c' (v:real^N) L.
@@ -952,7 +952,7 @@ let CMPRF_TERM_SMOOTH = prove
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC OPEN_IN_DIFF THEN
     ASM_REWRITE_TAC[OPEN_IN_TOPSPACE];
     REWRITE_TAC[IN_IMAGE; IN_INTER; IN_DIFF] THEN EXISTS_TAC `P0:A` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN EXISTS_TAC `\y:real^N. vec 0:real^N` THEN
     REWRITE_TAC[SMOOTH_MAP_ON_CONST] THEN
     REWRITE_TAC[IN_IMAGE; IN_INTER; IN_DIFF] THEN X_GEN_TAC `y:real^N` THEN
@@ -1065,7 +1065,7 @@ let CMPRF_GLUE_SMOOTH = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `FST(c':(A->bool)#(A->real^N)) SUBSET topspace top /\
                 (W:A->bool) SUBSET topspace top` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   ABBREV_TAC `R = \y:real^N. vsum Fs (\x:A. (chi:A->A->real) x (chart_inv c' y) %
        chart_jac (chart_at atlas x) c' (chart_inv c' y) ((vv:A->real^N) x))` THEN
   SUBGOAL_THEN `open(IMAGE (SND (c':(A->bool)#(A->real^N))) (FST c' INTER W))`
@@ -1240,7 +1240,7 @@ let CMPRF_GLUE = prove
                           ==> Z x dot (g x ** v) <= --c * mfd_tnorm g x v`,
   INTRO_TAC "!top atlas g p K Fs vv UU cc MM chi LL VV; haus smooth riem comp ptop Kj fin ne Fst cov data" THEN
   MP_TAC(ISPECL [`Fs:A->bool`; `cc:A->real`; `MM:A->real`] CMPRF_FINITE_BOUNDS) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `c0:real` (X_CHOOSE_THEN `M0:real` STRIP_ASSUME_TAC)) THEN
   ABBREV_TAC `Zp = \y:A. vsum Fs (\x:A. (chi:A->A->real) x y %
                         chart_jac (chart_at atlas x) (chart_at atlas y) y ((vv:A->real^N) x))` THEN

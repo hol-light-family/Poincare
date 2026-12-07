@@ -1511,18 +1511,18 @@ let CMW_UNIF_SEQ = prove
   DISCH_THEN(X_CHOOSE_THEN `nn:num->num` (X_CHOOSE_THEN `xx:num->real^2` (LABEL_TAC "bad"))) THEN
   MP_TAC(ISPECL [`vec 0:real^2`; `&1`] COMPACT_CBALL) THEN REWRITE_TAC[compact] THEN
   DISCH_THEN(MP_TAC o SPEC `xx:num->real^2`) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `l:real^2` (X_CHOOSE_THEN `r:num->num` STRIP_ASSUME_TAC)) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP MONOTONE_BIGGER) THEN
   SUBGOAL_THEN `!k. k <= (nn:num->num) ((r:num->num) k)` ASSUME_TAC THENL
-   [GEN_TAC THEN TRANS_TAC LE_TRANS `(r:num->num) k` THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [GEN_TAC THEN TRANS_TAC LE_TRANS `(r:num->num) k` THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `((\k. (FF:real->real->real^2->real^N) (sn((nn:num->num)((r:num->num) k)))
             (tn(nn(r k))) ((xx:num->real^2)(r k))) --> FF s t l) sequentially`
   ASSUME_TAC THENL
    [USE_THEN "sc" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `!k. (xx:num->real^2)((r:num->num) k) IN cball(vec 0,&1)`
-     (fun th -> REWRITE_TAC[th]) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     (fun th -> REWRITE_TAC[th]) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [MP_TAC(ISPECL [`\n. lift((sn:num->real) n)`; `lift s`;
                      `\k. (nn:num->num)((r:num->num) k)`] CMW_LIM_GE) THEN
@@ -1542,7 +1542,7 @@ let CMW_UNIF_SEQ = prove
       `\k. (xx:num->real^2)((r:num->num) k)`]) THEN
     REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[LIM_CONST] THEN
     SUBGOAL_THEN `!k. (xx:num->real^2)((r:num->num) k) IN cball(vec 0,&1)`
-     (fun th -> REWRITE_TAC[th]) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     (fun th -> REWRITE_TAC[th]) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     UNDISCH_TAC `(((xx:num->real^2) o (r:num->num)) --> l) sequentially` THEN
     REWRITE_TAC[o_DEF];
     ALL_TAC] THEN
@@ -1958,7 +1958,7 @@ let CMW_REP_WORKS = prove
   MP_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o SPECL
      [`vec 0:real^2`; `&1`; `cmw_dat (W:real^3->real->real^K) R t s`]) THEN
-    ASM_REWRITE_TAC[REAL_LT_01] THEN MESON_TAC[];
+    ASM_REWRITE_TAC[REAL_LT_01] THEN SMT_TAC[];
     DISCH_THEN(MP_TAC o SELECT_RULE) THEN REWRITE_TAC[GSYM cmw_rep]]);;
 
 let CMW_REP_EQ = prove
@@ -2293,9 +2293,9 @@ let CMW_SWEEP_FACTS = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[cm_sweep; cm_smap] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `basis 3 IN sphere(vec 0:real^3,&1)` ASSUME_TAC THENL
    [SIMP_TAC[IN_SPHERE_0; NORM_BASIS; DIMINDEX_3; ARITH]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (DISJ_CASES_THEN SUBST1_TAC)) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 let CMW_SWEEP_UNIF = prove
  (`!(W:real^3->real->real^K).
@@ -2526,7 +2526,7 @@ let CMW_V_CLOSE = prove
     MATCH_MP_TAC(REAL_ARITH `x < min delta b ==> x < b`) THEN
     USE_THEN "uc" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC `&2 / R` THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC CMW_NORTH_CAP THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_NOT_LT]] THEN
+    MATCH_MP_TAC CMW_NORTH_CAP THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_NOT_LT]] THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o check (is_conj o concl)) THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `W:real^3->real->real^K`;
                  `R:real`; `t:real`; `lam:real`; `Lam:real`] CMW_RDAT_FACTS) THEN
@@ -2545,8 +2545,8 @@ let CMW_V_CLOSE = prove
    [REPEAT CONJ_TAC THENL
      [USE_THEN "ins" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[REAL_LE_TRANS];
-      ASM_MESON_TAC[REAL_LE_TRANS];
+      ASM_SMT_TAC[REAL_LE_TRANS];
+      ASM_SMT_TAC[REAL_LE_TRANS];
       X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN REWRITE_TAC[cmw_rdat] THEN
       MATCH_MP_TAC REAL_LT_IMP_LE THEN
       MATCH_MP_TAC(REAL_ARITH `x < min a (d / &2) ==> x < a`) THEN

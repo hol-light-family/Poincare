@@ -346,7 +346,7 @@ let MOI_S3S6_322_CORE = prove
   DISCH_THEN(X_CHOOSE_THEN `u1:real^3->bool` (X_CHOOSE_THEN `u2:real^3->bool`
     STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `IMAGE (psi:real^3->real^3) moi_s32_cyl = c1 UNION c2` ASSUME_TAC THENL
-   [ASM_MESON_TAC[homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN
    `IMAGE (h:real^3->real^3) (c1 UNION c2) = IMAGE (h o psi) moi_s32_cyl /\
     IMAGE h jj = IMAGE ((h:real^3->real^3) o (psi:real^3->real^3)) moi_s32_rim /\

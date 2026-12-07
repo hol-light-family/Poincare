@@ -29,7 +29,7 @@ let RFA_SF_LTPROD = prove
      metric_field U G /\ rfa_sf p U A /\ rfa_sf q U B ==> rfa_sf (p + q) U (ltprod p A B)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[rfa_sf] THEN STRIP_TAC THEN CONJ_TAC THENL
    [MATCH_MP_TAC RFA_LTPROD_FIELD THEN ASM_REWRITE_TAC[];
-    MATCH_MP_TAC RFA_LTPROD_SMOOTH THEN ASM_MESON_TAC[metric_field]]);;
+    MATCH_MP_TAC RFA_LTPROD_SMOOTH THEN ASM_SMT_TAC[metric_field]]);;
 
 let RFA_SF_LTPERM = prove
  (`!k s U (A:real^N->(num->real^N)->real).
@@ -59,7 +59,7 @@ let RFA_SF_ADD = prove
   REWRITE_TAC[rfa_sf] THEN REPEAT STRIP_TAC THENL
    [MATCH_MP_TAC RFA_TENSOR_FIELD_ADD THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[LIFT_ADD] THEN MATCH_MP_TAC SMOOTH_MAP_ON_ADD_OPEN THEN
-    ASM_MESON_TAC[metric_field]]);;
+    ASM_SMT_TAC[metric_field]]);;
 
 let RFA_SF_SUB = prove
  (`!k U (G:real^N->real^N^N) A B.
@@ -67,7 +67,7 @@ let RFA_SF_SUB = prove
   REWRITE_TAC[rfa_sf] THEN REPEAT STRIP_TAC THENL
    [MATCH_MP_TAC RFA_TENSOR_FIELD_SUB THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[LIFT_SUB] THEN MATCH_MP_TAC SMOOTH_MAP_ON_SUB_OPEN THEN
-    ASM_MESON_TAC[metric_field]]);;
+    ASM_SMT_TAC[metric_field]]);;
 
 let RFA_SF_CMUL = prove
  (`!k U (G:real^N->real^N^N) A c.
@@ -75,7 +75,7 @@ let RFA_SF_CMUL = prove
   REWRITE_TAC[rfa_sf] THEN REPEAT STRIP_TAC THENL
    [MATCH_MP_TAC RFA_TENSOR_FIELD_CMUL THEN ASM_REWRITE_TAC[];
     REWRITE_TAC[LIFT_CMUL] THEN MATCH_MP_TAC SMOOTH_MAP_ON_CMUL_OPEN THEN
-    ASM_MESON_TAC[metric_field]]);;
+    ASM_SMT_TAC[metric_field]]);;
 
 (* Base fields.                                                               *)
 
@@ -407,7 +407,7 @@ let RFA_LNE_ADD = prove
   REWRITE_TAC[rfa_sf; rfa_eqon] THEN REPEAT STRIP_TAC THEN
   MATCH_MP_TAC LRG_LNABLA_ADD THEN CONJ_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-  ASM_MESON_TAC[metric_field]);;
+  ASM_SMT_TAC[metric_field]);;
 
 let RFA_LNE_SUB = prove
  (`!k U (G:real^N->real^N^N) A B.
@@ -417,7 +417,7 @@ let RFA_LNE_SUB = prove
   REWRITE_TAC[rfa_sf; rfa_eqon] THEN REPEAT STRIP_TAC THEN
   MATCH_MP_TAC LRG_LNABLA_SUB THEN CONJ_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-  ASM_MESON_TAC[metric_field]);;
+  ASM_SMT_TAC[metric_field]);;
 
 let RFA_LNE_CMUL = prove
  (`!k U (G:real^N->real^N^N) A c.
@@ -426,7 +426,7 @@ let RFA_LNE_CMUL = prove
   REWRITE_TAC[rfa_sf; rfa_eqon] THEN REPEAT STRIP_TAC THEN
   MATCH_MP_TAC LRG_LNABLA_CMUL THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_DIFFERENTIABLE THEN EXISTS_TAC `U:real^N->bool` THEN
-  ASM_MESON_TAC[metric_field]);;
+  ASM_SMT_TAC[metric_field]);;
 
 let RFA_LNE_METRIC = prove
  (`!U (G:real^N->real^N^N).
@@ -1105,7 +1105,7 @@ let RFA_FT_METRIC = prove
      ==> lmetric2 G y (rfa_ft S [i; j]) = if i = j then &1 else &0`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[lmetric2; RFA_FT_EL] THEN CONV_TAC NUM_REDUCE_CONV THEN
   REWRITE_TAC[EL_CONS; ARITH] THEN MATCH_MP_TAC RFA_GFRAME_ORTHO THEN
-  ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]);;
+  ASM_SMT_TAC[LRG_METRIC_INVERTIBLE]);;
 
 let RFA_CBIANCHI_EQON = prove
  (`!U (G:real^N->real^N^N).

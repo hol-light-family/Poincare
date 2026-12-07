@@ -97,7 +97,7 @@ let CMC_LIMIT_PD_BOUND = prove
   ASSUME_TAC THENL
    [GEN_TAC THEN USE_THEN "DOM" (MP_TAC o SPECL
       [`(w:num->real^2->real^K) j`; `K:real^2->bool`; `i:num`]) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `cmc_pen G K ((w:num->real^2->real^K) j)` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
@@ -106,7 +106,7 @@ let CMC_LIMIT_PD_BOUND = prove
       ASM_SIMP_TAC[LEBESGUE_MEASURABLE_UNIV; SUBSET_UNIV];
       MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`;
                      `(w:num->real^2->real^K) j`; `(:real^2)`] CMC_GDIR_PEN) THEN
-      ASM_SIMP_TAC[OPEN_UNIV] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN ASM_MESON_TAC[]];
+      ASM_SIMP_TAC[OPEN_UNIV] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(\x. partial_derivative i (b:real^2->real^K) x) IN lspace K (&2)`
   ASSUME_TAC THENL
@@ -326,7 +326,7 @@ let CMC_PUNCTURED_W12 = prove
     EXISTS_TAC `ball(x:real^2,r)` THEN REWRITE_TAC[BOUNDED_BALL] THEN SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (ball(x:real^2,r) DELETE x) (b:real^2->real^K)` ASSUME_TAC
-  THENL [ASM_MESON_TAC[SMOOTH_MAP_ON_SUBSET]; ALL_TAC] THEN
+  THENL [ASM_SMT_TAC[SMOOTH_MAP_ON_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`(:2)`; `(:K)`] WAN_W12_C1) THEN REWRITE_TAC[WAN_W12_C1_STATEMENT] THEN
   DISCH_THEN(MP_TAC o SPECL [`ball(x:real^2,r) DELETE x`; `b:real^2->real^K`]) THEN
   ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
@@ -334,7 +334,7 @@ let CMC_PUNCTURED_W12 = prove
    [UNDISCH_TAC `smooth_map_on (ball(x:real^2,r) DELETE x) (b:real^2->real^K)` THEN
     SIMP_TAC[smooth_map_on];
     SUBGOAL_THEN `?MS. !z:real^K. z IN S ==> norm z <= MS` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[COMPACT_IMP_BOUNDED; bounded]; ALL_TAC] THEN
+     [ASM_SMT_TAC[COMPACT_IMP_BOUNDED; bounded]; ALL_TAC] THEN
     MP_TAC(ISPECL [`ball(x:real^2,r) DELETE x`; `b:real^2->real^K`; `MS:real`]
                   CMC_BOUNDED_LNORM) THEN
     ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
@@ -451,7 +451,7 @@ let CMC_REMOVE_POINTS = prove
           ASM_REWRITE_TAC[];
           USE_THEN "H" (MP_TAC o SPEC `y:real^2`) THEN
           ANTS_TAC THENL [ASM_REWRITE_TAC[]; SIMP_TAC[]]];
-        SUBGOAL_THEN `(y:real^2) IN U` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+        SUBGOAL_THEN `(y:real^2) IN U` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
         MP_TAC(ISPEC `U:real^2->bool` OPEN_CONTAINS_BALL) THEN ASM_REWRITE_TAC[] THEN
         DISCH_THEN(MP_TAC o SPEC `y:real^2`) THEN ASM_REWRITE_TAC[] THEN
         MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `r:real` THEN STRIP_TAC THEN
@@ -467,21 +467,21 @@ let CMC_REMOVE_POINTS = prove
       X_GEN_TAC `y:real^2` THEN
       FIRST_X_ASSUM(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC o SPEC `y:real^2`) THEN
       EXISTS_TAC `ball(y:real^2,r)` THEN ASM_REWRITE_TAC[OPEN_BALL; CENTRE_IN_BALL] THEN
-      ASM_MESON_TAC[cm_harmonic];
+      ASM_SMT_TAC[cm_harmonic];
       CONJ_TAC THENL
        [X_GEN_TAC `y:real^2` THEN
         FIRST_X_ASSUM(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC o SPEC `y:real^2`) THEN
-        ASM_MESON_TAC[cm_harmonic; CENTRE_IN_BALL];
+        ASM_SMT_TAC[cm_harmonic; CENTRE_IN_BALL];
         X_GEN_TAC `y:real^2` THEN
         FIRST_X_ASSUM(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC o SPEC `y:real^2`) THEN
         EXISTS_TAC `r:real` THEN ASM_REWRITE_TAC[SUBSET_UNIV]]];
     ALL_TAC] THEN
   EXISTS_TAC `b':real^2->real^K` THEN REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     (* values in TT *)
     X_GEN_TAC `x:real^2` THEN ASM_CASES_TAC `(x:real^2) IN X` THENL
-     [ALL_TAC; ASM_MESON_TAC[]] THEN
+     [ALL_TAC; ASM_SMT_TAC[]] THEN
     MATCH_MP_TAC(ISPEC `at (x:real^2)` LIM_IN_CLOSED_SET) THEN
     EXISTS_TAC `b':real^2->real^K` THEN ASM_REWRITE_TAC[TRIVIAL_LIMIT_AT] THEN
     CONJ_TAC THENL
@@ -492,19 +492,19 @@ let CMC_REMOVE_POINTS = prove
          `!x:real^2. x IN X ==> ball(x,e / &2) DELETE x SUBSET U`)) THEN
         REWRITE_TAC[SUBSET; IN_DELETE; IN_BALL] THEN
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN MATCH_MP_TAC] THEN
-        CONJ_TAC THENL [ASM_MESON_TAC[DIST_SYM]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_SMT_TAC[DIST_SYM]; ALL_TAC] THEN
         DISCH_TAC THEN UNDISCH_TAC `&0 < dist(y:real^2,x)` THEN
         ASM_REWRITE_TAC[DIST_REFL; REAL_LT_REFL];
         ASM_SIMP_TAC[]];
       REWRITE_TAC[GSYM CONTINUOUS_AT] THEN
       SUBGOAL_THEN `(b':real^2->real^K) continuous_on (:real^2)` MP_TAC THENL
-       [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_MESON_TAC[cm_harmonic];
+       [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS_ON THEN ASM_SMT_TAC[cm_harmonic];
         SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV]]];
     (* L^2 partials *)
     X_GEN_TAC `i:num` THEN STRIP_TAC THEN MATCH_MP_TAC CMC_LSPACE_COFINITE THEN
     EXISTS_TAC `U:real^2->bool` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [REWRITE_TAC[ETA_AX] THEN MATCH_MP_TAC CMC_PD_CONTINUOUS THEN
-      ASM_MESON_TAC[cm_harmonic; OPEN_UNIV];
+      ASM_SMT_TAC[cm_harmonic; OPEN_UNIV];
       ALL_TAC] THEN
     SUBGOAL_THEN `(\x. partial_derivative i (b:real^2->real^K) x) IN lspace U (&2)`
     MP_TAC THENL

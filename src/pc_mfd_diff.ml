@@ -162,7 +162,7 @@ let MFDD_SMOOTH_MAP_EQ = prove
    `{x | x IN FST c INTER W /\ (g:A->B) x IN FST (c':(B->bool)#(B->real^M))} =
     {x | x IN FST (c:(A->bool)#(A->real^N)) INTER W /\ (f:A->B) x IN FST c'}`
   SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
   EXISTS_TAC `SND (c':(B->bool)#(B->real^M)) o (f:A->B) o

@@ -210,7 +210,7 @@ let GEOS_CHART_INV_DIFF = prove
     SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; GEOS_STEREO_S_INV_REP]; ALL_TAC] THEN
     MP_TAC(ISPECL [`--(basis 4):real^4`; `y:real^3`] GEOS_SIGMA_FACTS)] THEN
   REWRITE_TAC[GEOS_J_BASIS4; GEOS_BASIS4_DOT] THEN
-  MESON_TAC[has_derivative]);;
+  SMT_TAC[has_derivative]);;
 
 (* The inclusion of the sphere into real^4 in preferred charts. *)
 
@@ -741,7 +741,7 @@ let GEOS_VDERIV_CHAIN = prove
                  `Fm':real^M->real^N`; `t:real^1`] DIFF_CHAIN_AT) THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `linear(Fm':real^M->real^N)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN BINOP_TAC THEN
   REWRITE_TAC[FUN_EQ_THM; o_THM] THEN ASM_SIMP_TAC[LINEAR_CMUL]);;
 
@@ -791,7 +791,7 @@ let SPHERE3_EXP = prove
                    `round3_metric`; `q:real^4`] MFD_EXP_DOM) THEN
     ASM_REWRITE_TAC[GEOS_S3_BASIC] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(D:real^3->real^4) (vec 0) = vec 0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[LINEAR_0]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LINEAR_0]; ALL_TAC] THEN
     REWRITE_TAC[NORM_0; COS_0; VECTOR_MUL_RZERO; VECTOR_MUL_LID; VECTOR_ADD_RID];
     ALL_TAC] THEN
   ABBREV_TAC `r = norm((D:real^3->real^4) v)` THEN
@@ -818,7 +818,7 @@ let SPHERE3_EXP = prove
    [ASM_REWRITE_TAC[REAL_MUL_RZERO] THEN ASM_SIMP_TAC[GEOS_CIRCLE_VEL] THEN
     EXPAND_TAC "u" THEN
     SUBGOAL_THEN `linear(L:real^4->real^3)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+     [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
     ASM_SIMP_TAC[LINEAR_CMUL; VECTOR_MUL_ASSOC; REAL_MUL_RINV; REAL_LT_IMP_NZ;
                  VECTOR_MUL_LID];
     ALL_TAC] THEN
@@ -870,7 +870,7 @@ let GEOS_INJECTIVE_PARAM = prove
   SUBGOAL_THEN `!v. v IN U ==> (G:A->real^N) ((Fm:real^N->A) v) = v`
   (LABEL_TAC "left") THENL
    [EXPAND_TAC "G" THEN REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC SELECT_UNIQUE THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC SELECT_UNIQUE THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* the local pieces *)
   SUBGOAL_THEN
@@ -891,14 +891,14 @@ let GEOS_INJECTIVE_PARAM = prove
      [MATCH_MP_TAC IMAGE_SUBSET THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     X_GEN_TAC `y:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     CONJ_TAC THENL
      [UNDISCH_TAC `continuous_map (subtopology top (IMAGE (Fm:real^N->A) (V(v:real^N))),
                                   subtopology euclidean (V v)) ((E:real^N->A->real^N) v)` THEN
       REWRITE_TAC[continuous_map; TOPSPACE_SUBTOPOLOGY; TOPSPACE_EUCLIDEAN; INTER_UNIV;
                   IN_INTER] THEN
       DISCH_THEN(MATCH_MP_TAC o CONJUNCT1) THEN ASM_REWRITE_TAC[];
-      ASM_MESON_TAC[IN_INTER]];
+      ASM_SMT_TAC[IN_INTER]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!v y. v IN U /\ y IN IMAGE (Fm:real^N->A) (V v)
@@ -1094,14 +1094,14 @@ let GEOS_EXP_INJ = prove
     ALL_TAC] THEN
   ABBREV_TAC `r = norm((D:real^3->real^4) w)` THEN
   SUBGOAL_THEN `&0 < r /\ r < pi` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[NORM_POS_LE; REAL_LT_LE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[NORM_POS_LE; REAL_LT_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `~(sin r / r = &0)` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LT_IMP_NZ THEN MATCH_MP_TAC REAL_LT_DIV THEN
     ASM_SIMP_TAC[SIN_POS_PI];
     ALL_TAC] THEN
   SUBGOAL_THEN `cos r % q + (sin r / r) % (D:real^3->real^4) v =
                 cos r % q + (sin r / r) % D w`
-  MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[VECTOR_ARITH `a + x:real^N = a + y <=> x = y`] THEN
   ASM_REWRITE_TAC[VECTOR_MUL_LCANCEL]);;
 
@@ -1386,12 +1386,12 @@ let MFD_INJRAD_SPHERE3 = prove
   SUBGOAL_THEN `v0:real^3 = --v0` MP_TAC THENL
    [MP_TAC(ISPECL [`q:real^4`; `v0:real^3`] GEOS_EXP_ANTIPODAL) THEN
     MP_TAC(ISPECL [`q:real^4`; `--v0:real^3`] GEOS_EXP_ANTIPODAL) THEN
-    ASM_REWRITE_TAC[] THEN REPEAT DISCH_TAC THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN REPEAT DISCH_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[VECTOR_ARITH `v:real^N = --v <=> v = vec 0`] THEN DISCH_TAC THEN
   UNDISCH_TAC `norm((D:real^3->real^4) v0) = pi` THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(D:real^3->real^4) (vec 0) = vec 0` SUBST1_TAC THENL
-   [ASM_MESON_TAC[LINEAR_0]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LINEAR_0]; ALL_TAC] THEN
   REWRITE_TAC[NORM_0] THEN MP_TAC PI_POS THEN REAL_ARITH_TAC);;
 
 (* ========================================================================= *)

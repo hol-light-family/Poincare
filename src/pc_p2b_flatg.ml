@@ -836,13 +836,13 @@ let P2AU_FG_GEOD_QUAD = prove
      [MATCH_MP_TAC GEOL_GEODESIC_IN_TOPSPACE THEN
       MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                             `(:real)`] THEN
-      ASM_MESON_TAC[IN_UNIV];
+      ASM_SMT_TAC[IN_UNIV];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `gam:real->A`; `(:real)`; `t:real`; `&0`]
       MFD_GEODESIC_SPEED) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[IN_UNIV]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[IN_UNIV]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `(gam:real->A) t`] GEOD_TNORM_BASIC) THEN
@@ -861,12 +861,12 @@ let P2AU_FG_GEOD_QUAD = prove
    [CONJ_TAC THEN X_GEN_TAC `t:real` THENL
      [MATCH_MP_TAC P2AU_FG_PHI_D1 THEN
       MAP_EVERY EXISTS_TAC [`top:A topology`; `g:A->real^N^N`; `(:real)`] THEN
-      ASM_MESON_TAC[IN_UNIV];
+      ASM_SMT_TAC[IN_UNIV];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `f:A->real`; `gam:real->A`; `(:real)`; `t:real`]
       P2AU_FG_PHI_D2) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[IN_UNIV]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[IN_UNIV]; ALL_TAC] THEN
     MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     FIRST_X_ASSUM(STRIP_ASSUME_TAC o SPEC `t:real` o check (fun th ->
       is_forall(concl th) && p2au_fg_mentions "mfd_vel" th &&
@@ -1445,7 +1445,7 @@ let P2AU_FG_GRAD_EXP_DIR = prove
                  `SND (c:(A->bool)#(A->real^N)) ((E:real^N->A) v)`;
                  `(D:real^N->real^N) h`] P2AU_FG_DH_DOT) THEN
   REWRITE_TAC[] THEN ANTS_TAC THENL
-   [REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[]; DISCH_THEN SUBST1_TAC] THEN
+   [REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[]; DISCH_THEN SUBST1_TAC] THEN
   DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN `(h:real^N) dot ((g:A->real^N^N) p0 ** v) = v dot (g p0 ** h)`
   SUBST1_TAC THENL
@@ -1744,7 +1744,7 @@ let P2AU_FG_EXP_ISOMETRY = prove
   UNDISCH_TAC `mfd_local_isometry (euclidean,open_set_atlas (:real^N))
                  (\x:real^N. (g:A->real^N^N) p0) (top,atlas) g (:real^N)
                  (mfd_exp (top,atlas) g p0)` THEN
-  REWRITE_TAC[mfd_local_isometry; INTER_UNIV] THEN MESON_TAC[]);;
+  REWRITE_TAC[mfd_local_isometry; INTER_UNIV] THEN SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The Gaussian on (real^3, G0).  With G0 = S^T S and the                    *)

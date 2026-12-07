@@ -250,7 +250,7 @@ let CMPCR_CRITICAL_GEN = prove
           (inv(mfd_dist (top,atlas) g p (xs n)) % wv n) = wv n`
   (LABEL_TAC "unit") THENL
    [GEN_TAC THEN MATCH_MP_TAC CMPCR_UNIT THEN
-    EXISTS_TAC `top:A topology` THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    EXISTS_TAC `top:A topology` THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ABBREV_TAC `e = \n. inv(mfd_dist (top,atlas) (g:A->real^N^N) p ((xs:num->A) n)) %
                       (matrix_inv(E:real^N^N) ** (wv:num->real^N) n)` THEN
@@ -275,7 +275,7 @@ let CMPCR_CRITICAL_GEN = prove
   ABBREV_TAC `di = mfd_dist (top,atlas) (g:A->real^N^N) p ((xs:num->A) i)` THEN
   ABBREV_TAC `dj = mfd_dist (top,atlas) (g:A->real^N^N) p ((xs:num->A) j)` THEN
   SUBGOAL_THEN `&0 < di /\ &0 < dj` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "di" THEN EXPAND_TAC "dj" THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "di" THEN EXPAND_TAC "dj" THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `&2 * di <= dj` ASSUME_TAC THENL
    [EXPAND_TAC "di" THEN EXPAND_TAC "dj" THEN USE_THEN "grow" MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[];

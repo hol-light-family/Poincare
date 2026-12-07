@@ -1181,8 +1181,8 @@ let MOI_S4X_TC_BASIC = prove
     REWRITE_TAC[UNIONS_GSPEC] THEN
     UNDISCH_TAC `i < 4` THEN SET_TAC[];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   CONJ_TAC THENL
    [REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `closed((V:num->real^3->bool) i)` ASSUME_TAC THENL
@@ -1264,7 +1264,7 @@ let MOI_S4X_TC_PTS = prove
   REWRITE_TAC[UNIONS_GSPEC] THEN CONJ_TAC THEN
   GEN_REWRITE_TAC I [EXTENSION] THEN X_GEN_TAC `x:real^3` THEN
   REWRITE_TAC[IN_ELIM_THM; IN_UNION; IN_INTER] THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* The two arcs of each rim between its two face points, chosen once for   *)
 (* each splitting disk (symmetric in i, j).                                 *)
@@ -1298,7 +1298,7 @@ let MOI_S4X_RIMARCS = prove
                                         m < 4 /\ ~(m = i) /\ ~(m = j)}`
   MP_TAC THENL
    [REPEAT GEN_TAC THEN
-    ASM_CASES_TAC `i < 4 /\ j < 4 /\ ~(i = j)` THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+    ASM_CASES_TAC `i < 4 /\ j < 4 /\ ~(i = j)` THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
     FIRST_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[] o check (fun th -> is_conj(concl th) &&
       concl th = `i < 4 /\ j < 4 /\ ~(i = j)`)) THEN
     MP_TAC(SPECL [`i:num`; `j:num`] MOI_S4X_OTHER2) THEN ASM_REWRITE_TAC[] THEN
@@ -1659,7 +1659,7 @@ let MOI_S4X_UNIONS3 = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
   REWRITE_TAC[UNIONS_GSPEC] THEN CONJ_TAC THEN
   GEN_REWRITE_TAC I [EXTENSION] THEN X_GEN_TAC `x:real^3` THEN
-  REWRITE_TAC[IN_ELIM_THM; IN_UNION] THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[IN_ELIM_THM; IN_UNION] THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 
 let MOI_S4X_HEX_EXPAND = prove
  (`!V R D J C C' i j k l p q.
@@ -1817,7 +1817,7 @@ let MOI_S4X_HEX_SUBSET = prove
      ==> p SUBSET frontier(V i) /\ q SUBSET frontier(V i) /\ p SUBSET V i /\ q SUBSET V i`,
   REPEAT GEN_TAC THEN REWRITE_TAC[moi_s4x_hex; moi_s4x_tconf] THEN STRIP_TAC THEN
   SUBGOAL_THEN `frontier((V:num->real^3->bool) i) SUBSET V i` ASSUME_TAC THENL
-   [MATCH_MP_TAC FRONTIER_SUBSET_CLOSED THEN ASM_MESON_TAC[MOI_S4X_BALL]; ALL_TAC] THEN
+   [MATCH_MP_TAC FRONTIER_SUBSET_CLOSED THEN ASM_SMT_TAC[MOI_S4X_BALL]; ALL_TAC] THEN
   UNDISCH_TAC `frontier((V:num->real^3->bool) i) SUBSET V i` THEN
   UNDISCH_TAC `p UNION q UNION UNIONS {(V:num->real^3->bool) i INTER V m | m |
                                       m < 4 /\ ~(m = i)} = frontier (V i)` THEN
@@ -2274,7 +2274,7 @@ let MOI_S4X_SIG = prove
       can (find_term ((=) `(sb:real^3->bool) INTER (V:num->real^3->bool) d`)) (concl th))) THEN
     FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC o check (fun th -> is_disj(concl th) &&
       can (find_term ((=) `(sd:real^3->bool) INTER (V:num->real^3->bool) b`)) (concl th))) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[UNION_COMM];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[UNION_COMM];
     ALL_TAC] THEN
   UNDISCH_TAC `moi_s4x_tconf (V:num->real^3->bool) (R:num->num->real^3->bool) (D:num->real^3->bool) (J:num->real^3->bool)` THEN
   MOI_S4X_TC_TAC THEN
@@ -2451,7 +2451,7 @@ let MOI_S4X_SAME2 = prove
     `!c:real^3->bool. closed c /\ (p2 DIFF b2) SUBSET c ==> (y:real^3) IN c`;
     `closed(om:real^3->bool)`; `closed(om':real^3->bool)`;
     `om INTER om' = (k:real^3->bool)`; `~((y:real^3) IN k)`] THEN
-  REPEAT DISCH_TAC THEN ASM_MESON_TAC[SET_RULE
+  REPEAT DISCH_TAC THEN ASM_SMT_TAC[SET_RULE
     `!y:real^3. y IN om /\ y IN om' /\ om INTER om' = k ==> y IN k`]);;
 
 (* The split of the sphere of b and d by the boundary circle of Z. *)
@@ -2505,7 +2505,7 @@ let MOI_S4X_CTX_FACTS = prove
     USE_THEN "face" (MP_TAC o SPEC `x:num`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[MOI_S4X_BALL; MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED];
+    ASM_SMT_TAC[MOI_S4X_BALL; MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED];
     ALL_TAC] THEN
   ASM_SIMP_TAC[] THEN
   REPEAT CONJ_TAC THEN
@@ -2633,7 +2633,7 @@ let MOI_S4X_RIM2 = prove
     FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC o check (fun th ->
       is_disj(concl th) &&
       can (find_term ((=) `(sb:real^3->bool) INTER (V:num->real^3->bool) a`)) (concl th))) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[UNION_COMM; INTER_COMM];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[UNION_COMM; INTER_COMM];
     ALL_TAC] THEN
   USE_THEN "edge" (MP_TAC o SPECL [`b:num`; `a:num`]) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
@@ -3442,7 +3442,7 @@ let SPDR9_HINT_SET = prove
   REWRITE_TAC[IN_DIFF; IN_UNION; IN_INTER] THEN
   MAP_EVERY UNDISCH_TAC [`Db INTER Vb:real^3->bool = {}`; `sc SUBSET Vc:real^3->bool`;
     `sb SUBSET Vb:real^3->bool`; `sa SUBSET Va:real^3->bool`] THEN
-  REWRITE_TAC[SUBSET; EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN MESON_TAC[]);;
+  REWRITE_TAC[SUBSET; EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN SMT_TAC[]);;
 
 (* The open part of a hexagon at b misses the circle: it is not on both sides. *)
 
@@ -3488,7 +3488,7 @@ let MOI_S4X_CTX_CHOICE = prove
   REPEAT GEN_TAC THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN
     (DISJ_CASES_THEN (CONJUNCTS_THEN SUBST1_TAC)))) THEN
-  ASM_MESON_TAC[MOI_S4X_CTX_SWAP]);;
+  ASM_SMT_TAC[MOI_S4X_CTX_SWAP]);;
 
 let MOI_S4X_SPLIT_CHOICE = prove
  (`!V D a b c d sa sb sb' sc sd sd' om om' tb tb' td td'.
@@ -3499,7 +3499,7 @@ let MOI_S4X_SPLIT_CHOICE = prove
   REPEAT GEN_TAC THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN
     (DISJ_CASES_THEN (CONJUNCTS_THEN SUBST1_TAC)))) THEN
-  ASM_MESON_TAC[MOI_S4X_SPLIT_SWAP]);;
+  ASM_SMT_TAC[MOI_S4X_SPLIT_SWAP]);;
 
 (* The splitting disk V b INTER V a is not on both sides. *)
 
@@ -3679,14 +3679,14 @@ let MOI_S4X_CONSIST_B = prove
       MESON_TAC[];
       ALL_TAC] THEN
     DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THEN REWRITE_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`tb:real^3->bool`; `tb':real^3->bool`] THEN
   ASM_REWRITE_TAC[] THEN
   CONJ_TAC THENL
    [UNDISCH_TAC `(ub:real^3->bool) INTER (V:num->real^3->bool) c = sc INTER V b` THEN
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* A 2-cell whose open part lies in a closed set lies in it. *)
 
@@ -3731,7 +3731,7 @@ let MOI_S4X_CROSS = prove
   REWRITE_TAC[moi_s4x_ctx] THEN STRIP_TAC THEN
   MOI_S4X_EQ2SUB_TAC `(sa:real^3->bool) INTER (V:num->real^3->bool) c = sc INTER V a` THEN
   SUBGOAL_THEN `closed(om:real^3->bool) /\ closed(om':real^3->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:num->real^3->bool`; `R:num->num->real^3->bool`; `D:num->real^3->bool`;
                  `J:num->real^3->bool`; `C:num->num->real^3->bool`;
                  `C':num->num->real^3->bool`; `b:num`; `a:num`; `c:num`; `d:num`;
@@ -3948,7 +3948,7 @@ let MOI_S4X_CONSIST = prove
    [SUBGOAL_THEN
      `((V:num->real^3->bool) b INTER V c) DIFF (R:num->num->real^3->bool) b c SUBSET om /\
       (V d INTER V a) DIFF R d a SUBSET om /\ (V d INTER V c) DIFF R d c SUBSET om`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`V:num->real^3->bool`; `R:num->num->real^3->bool`; `D:num->real^3->bool`;
                    `J:num->real^3->bool`; `C:num->num->real^3->bool`;
                    `C':num->num->real^3->bool`; `a:num`; `b:num`; `c:num`; `d:num`;
@@ -3998,7 +3998,7 @@ let MOI_S4X_CONSIST = prove
        (V d INTER V a) DIFF R d a SUBSET om`;
       `((V:num->real^3->bool) b INTER V a) DIFF (R:num->num->real^3->bool) b a SUBSET om <=>
        (V d INTER V c) DIFF R d c SUBSET om`] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`V:num->real^3->bool`; `R:num->num->real^3->bool`; `D:num->real^3->bool`;
                  `J:num->real^3->bool`; `C:num->num->real^3->bool`;
@@ -4119,7 +4119,7 @@ let MOI_S4X_COMP = prove
     `(C:num->num->real^3->bool) j i = C i j`;
     `(C':num->num->real^3->bool) j i = C' i j`;
     `(p:real^3->bool) INTER (V:num->real^3->bool) j = q INTER V i`] THEN
-  MESON_TAC[]);;
+  SMT_TAC[]);;
 
 (* The interior of a ball misses the other balls and the face disks. *)
 
@@ -4800,7 +4800,7 @@ let MOI_S4X_TET_FORM = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[moi_s34_simp; IN_ELIM_THM] THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_S4L_TUBE_TUBE) THEN
   SUBGOAL_THEN `?n. n simplex (r:real^N->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[lf_simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lf_simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN `(n:int) = &3` SUBST_ALL_TAC THENL
    [ASM_MESON_TAC[AFF_DIM_SIMPLEX]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [simplex]) THEN
@@ -4832,7 +4832,7 @@ let MOI_S4X_TET_FORM = prove
   X_GEN_TAC `v:real^N` THEN STRIP_TAC THEN
   SUBGOAL_THEN `(v:real^N) extreme_point_of convex hull {a,b,c,d}` MP_TAC THENL
    [MATCH_MP_TAC MOI_S4L_LF_VERTEX_EXTREME THEN
-    EXISTS_TAC `kk:(real^N->bool)->bool` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `kk:(real^N->bool)->bool` THEN ASM_SMT_TAC[];
     ASM_SIMP_TAC[EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN SET_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -4932,7 +4932,7 @@ let MOI_S4X_RV_MEM = prove
   REPEAT STRIP_TAC THEN MATCH_MP_TAC MOI_S4X_AI_MEM THEN
   EXISTS_TAC `{vx 0, vx 1, vx 2, vx 3}:real^N->bool` THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_S4X_RV_BASIC) THEN
-  ASM_SIMP_TAC[] THEN ASM_MESON_TAC[moi_s4x_rverts]);;
+  ASM_SIMP_TAC[] THEN ASM_SMT_TAC[moi_s4x_rverts]);;
 
 let MOI_S4X_RV_SEG = prove
  (`!(kk:(real^N->bool)->bool) r vx i j m.
@@ -5367,8 +5367,8 @@ let MOI_S4X_RC_FACE = prove
     moi_s4x_rface vx l SUBSET r /\ ~((vx:num->real^N) l IN moi_s4x_rface vx l)`
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[MOI_S4X_RV_PARTS];
-      ASM_MESON_TAC[MOI_S4X_RV_PARTS];
+     [ASM_SMT_TAC[MOI_S4X_RV_PARTS];
+      ASM_SMT_TAC[MOI_S4X_RV_PARTS];
       MATCH_MP_TAC MOI_S4X_RV_FACE_SUB THEN ASM_MESON_TAC[];
       MP_TAC(ISPECL [`kk:(real^N->bool)->bool`; `r:real^N->bool`; `vx:num->real^N`;
                      `l:num`; `l:num`] MOI_S4X_RV_FACE) THEN
@@ -5438,10 +5438,10 @@ let MOI_S4X_RC_FPT = prove
    `(!m. m < 4 ==> {(vx:num->real^N) m} IN kk) /\ (vx:num->real^N) i IN moi_s4x_rface vx l`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[MOI_S4X_RV_PARTS];
+     [ASM_SMT_TAC[MOI_S4X_RV_PARTS];
       MP_TAC(ISPECL [`kk:(real^N->bool)->bool`; `r:real^N->bool`; `vx:num->real^N`;
                      `i:num`; `l:num`] MOI_S4X_RV_FACE) THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`kk:(real^N->bool)->bool`; `r:real^N->bool`; `vx:num->real^N`; `l:num`]
     MOI_S4X_RV_FACE_IN) THEN
@@ -5493,7 +5493,7 @@ let MOI_S4X_RCONF = prove
    `(!m. m < 4 ==> {(vx:num->real^N) m} IN kk) /\
     (!i j. i < 4 /\ j < 4 ==> ((vx:num->real^N) i = vx j <=> i = j))`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[MOI_S4X_RV_PARTS]; ASM_MESON_TAC[MOI_S4X_RV_BASIC]];
+   [CONJ_TAC THENL [ASM_SMT_TAC[MOI_S4X_RV_PARTS]; ASM_SMT_TAC[MOI_S4X_RV_BASIC]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!m. m < 4 ==> pl_ball 3 (IMAGE (f1:real^N->real^3) (moi_s34_vb tt kk (vx m)))`
   ASSUME_TAC THENL
@@ -5647,8 +5647,8 @@ let MOI_S4X_TB_FACTS = prove
     SET_TAC[];
     REWRITE_TAC[SUBSET; MOI_S4X_SPH_MEM] THEN GEN_TAC THEN DISCH_TAC THEN DISJ1_TAC THEN
     EXISTS_TAC `i:num` THEN ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED];
-    ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED];
+    ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED];
+    ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS; COMPACT_IMP_CLOSED];
     FIRST_X_ASSUM(MP_TAC o CONJUNCT1 o CONJUNCT2 o CONJUNCT2 o MATCH_MP MOI_S4L_PL_CELL_FACTS o
       check (fun th -> can (find_term ((=) `(t:num->real^3->bool) i`)) (concl th) &&
                        is_comb(concl th) &&
@@ -5722,7 +5722,7 @@ let MOI_S4X_TB_DISK_SIDE = prove
       `(t:num->real^3->bool) i UNION t' i UNION
        UNIONS {(V:num->real^3->bool) i INTER V m | m | m < 4 /\ ~(m = i)} = frontier(V i)`] THEN
     REWRITE_TAC[EXTENSION; SUBSET; IN_UNION; IN_UNIONS; IN_ELIM_THM; IN_INTER; NOT_IN_EMPTY] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `e INTER ((t:num->real^3->bool) i INTER t' i) = {}` ASSUME_TAC THENL
    [ASM_REWRITE_TAC[] THEN
@@ -5826,7 +5826,7 @@ let MOI_S4X_TB_FOREIGN = prove
                    `m:num`; `W INTER (V:num->real^3->bool) m`] MOI_S4X_TB_DISK_SIDE) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-       [ASM_MESON_TAC[MOI_S4L_PL_CELL_FACTS];
+       [ASM_SMT_TAC[MOI_S4L_PL_CELL_FACTS];
         X_GEN_TAC `n:num` THEN STRIP_TAC THEN REWRITE_TAC[INTER_ASSOC] THEN
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC;
         X_GEN_TAC `n:num` THEN DISCH_TAC THEN
@@ -6133,7 +6133,7 @@ let MOI_S4X_GEN_EDGE = prove
       REWRITE_TAC[EXTENSION; IN_INSERT; NOT_IN_EMPTY] THEN
       DISCH_TAC THEN
       SUBGOAL_THEN `(u':real^N = u /\ w' = w) \/ (u' = w /\ w' = u)` MP_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       STRIP_TAC THEN ASM_REWRITE_TAC[INTER_COMM];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`tt:(real^N->bool)->bool`; `kk:(real^N->bool)->bool`; `h:real^N->real^3`;
@@ -6273,7 +6273,7 @@ let MOI_S4X_RB_SCAR = prove
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [moi_s4x_rball]) THEN
   SUBGOAL_THEN `!i. i < 4 ==> {(vx:num->real^N) i} IN kk` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_S4X_RV_PARTS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_S4X_RV_PARTS]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_S4X_RV_BASIC) THEN
   SUBGOAL_THEN `aff_dim(r:real^N->bool) = &3` ASSUME_TAC THENL
    [UNDISCH_TAC `(r:real^N->bool) IN moi_s34_simp kk (&3)` THEN
@@ -6296,7 +6296,7 @@ let MOI_S4X_RB_SCAR = prove
                    `(vx:num->real^N) i`] MOI_S4L_AV_BASIC) THEN
     ANTS_TAC THENL [ASM_SIMP_TAC[]; STRIP_TAC] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[SUBSET_TRANS];
+     [ASM_SMT_TAC[SUBSET_TRANS];
       ASM_SIMP_TAC[];
       REWRITE_TAC[NOT_INSERT_EMPTY];
       ASM_SIMP_TAC[SING_SUBSET];
@@ -7079,7 +7079,7 @@ let MOI_S4X_RB_FF_OUT = prove
     REWRITE_TAC[GSYM DISJOINT] THEN MATCH_MP_TAC MOI_S4X_FD2 THEN
     MAP_EVERY EXISTS_TAC [`tt:(real^N->bool)->bool`; `kk:(real^N->bool)->bool`;
                           `f1:real^N->real^3`; `car:(real^N->bool)->real^3->bool`] THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* a foreign vertex of s and a point of dd s on its ball *)
   SUBGOAL_THEN `?w. {w} IN kk /\ (w:real^N) IN s /\ ~(w IN r)` STRIP_ASSUME_TAC THENL
@@ -7249,8 +7249,8 @@ let MOI_S4X_RB_FF_T = prove
     REWRITE_TAC[moi_s34_simp; IN_ELIM_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN `?n. n simplex (s:real^N->bool)` STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `lf_simplicial_complex (kk:(real^N->bool)->bool)` THEN
-      REWRITE_TAC[lf_simplicial_complex] THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[SIMPLEX_IMP_CONVEX]];
+      REWRITE_TAC[lf_simplicial_complex] THEN ASM_SMT_TAC[];
+      ASM_SMT_TAC[SIMPLEX_IMP_CONVEX]];
     ALL_TAC] THEN
   (* the face arc a = dd s INTER V i with its ends P *)
   FIRST_ASSUM(MP_TAC o SPEC `(vx:num->real^N) i` o check (fun th -> is_forall(concl th) &&

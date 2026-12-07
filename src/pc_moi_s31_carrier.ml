@@ -450,7 +450,7 @@ let MOI_S3CR_PIECES = prove
     ALL_TAC] THEN
   UNDISCH_TAC `~((sg:real^N->bool) IN l)` THEN REWRITE_TAC[] THEN
   MATCH_MP_TAC(ASSUME `!s f:real^N->bool. s IN l /\ f face_of s ==> f IN l`) THEN
-  EXISTS_TAC `tau:real^N->bool` THEN ASM_MESON_TAC[]);;
+  EXISTS_TAC `tau:real^N->bool` THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Part 5: the Mayer-Vietoris step.  If zm SUBSET a SUBSET s carries          *)
@@ -603,12 +603,12 @@ let CARRIER = prove
     (X_CHOOSE_THEN `g':real^3->real^(2,1)finite_sum` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `homeomorphism (moi_s3cr_s0,sb) (f:real^(2,1)finite_sum->real^3,g) /\
                 pl_map_on moi_s3cr_s0 f` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[pl_homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pl_homeomorphism]; ALL_TAC] THEN
   MP_TAC(ISPECL [`sb:real^3->bool`; `f:real^(2,1)finite_sum->real^3`;
                  `g:real^3->real^(2,1)finite_sum`] MOI_S3CR_INTERIORS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `compact (zm:real^3->bool) /\ compact (zo:real^3->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[HOMEOMORPHIC_COMPACTNESS; COMPACT_SPHERE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[HOMEOMORPHIC_COMPACTNESS; COMPACT_SPHERE]; ALL_TAC] THEN
   (* the core of sb *)
   MP_TAC(ISPEC `IMAGE (g:real^3->real^(2,1)finite_sum) (zm UNION zo)`
     MOI_S3CR_COMPACT_IN_CORE) THEN

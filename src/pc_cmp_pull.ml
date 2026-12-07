@@ -1534,7 +1534,7 @@ let CMPP_EXPMETRIC_SMOOTH = prove
   SUBGOAL_THEN
    `metric_field (IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c))
                  (metric_local atlas c (g:A->real^N^N))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[riemannian_metric]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [metric_field]) THEN
   REWRITE_TAC[LRG_MPULLBACK_EQ] THEN
   MATCH_MP_TAC LRG_SMOOTH_MATMUL THEN ASM_SIMP_TAC[] THEN CONJ_TAC THENL

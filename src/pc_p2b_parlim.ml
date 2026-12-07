@@ -303,7 +303,7 @@ let P2BPL_DIFF_SURJ = prove
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[]] THEN
   SUBGOAL_THEN `(f:A->B) x IN W' /\ (x:A) IN topspace top` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `top':B topology`; `atlas':((B->bool)#(B->real^N))->bool`;
                  `top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -541,7 +541,7 @@ let P2BPL_POINT_ONE = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `(x0:A) IN topspace top /\ (f:A->B) x0 IN topspace top'` STRIP_ASSUME_TAC THENL
    [FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [mfd_diffeo]) THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `top':B topology`; `atlas':((B->bool)#(B->real^N))->bool`;
@@ -788,7 +788,7 @@ let P2BPL_ABSTRACT_LIMIT = prove
                     u dot ((lambda i j. lricci G0 p (basis i) (basis j)):real^N^N ** u)`
   ASSUME_TAC THENL
    [GEN_TAC THEN MATCH_MP_TAC P2BPL_LRICCI_QUAD THEN
-    EXISTS_TAC `(s:num->real^N->bool) 0` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `(s:num->real^N->bool) 0` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`sequentially`;
                  `\k. lift(lricci (G0:real^N->real^N^N) p ((w:num->real^N)(N1 + (r:num->num) k))
@@ -1139,9 +1139,9 @@ let P2BPL_PULLBACK_GEODESIC = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP MFD_DIFFEO_SYM) THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (W':B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->B) t IN topspace top'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `?c1. c1 IN atlas' /\ (gamma:real->B) t IN FST (c1:(B->bool)#(B->real^N))`
   (X_CHOOSE_THEN `c1:(B->bool)#(B->real^N)` STRIP_ASSUME_TAC) THENL
    [ASM_MESON_TAC[CHART_AT]; ALL_TAC] THEN
@@ -1502,7 +1502,7 @@ let P2BPL_CHART_DIST = prove
   MAP_EVERY EXISTS_TAC [`top:B topology`; `&0`; `K:real^N->bool`] THEN
   ASM_REWRITE_TAC[REAL_MUL_LZERO] THEN REPEAT STRIP_TAC THENL
    [MATCH_MP_TAC LRG_METRIC_NONNEG THEN EXISTS_TAC `IMAGE (phi:B->real^N) U` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[riemannian_metric; FST; SND]; ASM SET_TAC[]];
+    CONJ_TAC THENL [ASM_SMT_TAC[riemannian_metric; FST; SND]; ASM SET_TAC[]];
     ASM_SIMP_TAC[]]);;
 
 (* The pulled-back curve of a geodesic through f x0 with velocity D f (w)   *)
@@ -1521,11 +1521,11 @@ let P2BPL_PULLBACK_VEL0 = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP MFD_DIFFEO_SYM) THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (W':B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(x0:A) IN topspace top /\ (f:A->B) x0 IN topspace top' /\ f x0 IN W' /\
                 (f':B->A)(f x0) = x0`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x0:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`top':B topology`; `atlas':((B->bool)#(B->real^N))->bool`; `(f:A->B) x0`]
@@ -1655,7 +1655,7 @@ let P2BPL_EXIT_GRONWALL = prove
   (LABEL_TAC "cont") THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC CONTINUOUS_SUB THEN CONJ_TAC THEN
     MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-    MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   (* Gronwall on every good initial interval *)
   SUBGOAL_THEN
@@ -1670,7 +1670,7 @@ let P2BPL_EXIT_GRONWALL = prove
                ((Fn:real^M->real^M)(Yn s) - F0((Y0:real->real^M) s))) (at (lift s))`
     (LABEL_TAC "rder") THENL
      [REPEAT STRIP_TAC THEN MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_SUB THEN CONJ_TAC THEN
-      FIRST_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[REAL_LE_TRANS];
+      FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[REAL_LE_TRANS];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`\t. (Yn:real->real^M)(drop t) - Y0(drop t)`;
                    `\t. (Fn:real^M->real^M)((Yn:real->real^M)(drop t)) - F0((Y0:real->real^M)(drop t))`;
@@ -1685,7 +1685,7 @@ let P2BPL_EXIT_GRONWALL = prove
         ALL_TAC] THEN
       SUBGOAL_THEN `(Yn:real->real^M)(drop t) IN S /\ (Y0:real->real^M)(drop t) IN S`
       STRIP_ASSUME_TAC THENL
-       [FIRST_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
+       [FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[REAL_LE_TRANS]; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `norm((Fn:real^M->real^M)((Yn:real->real^M)(drop t)) - F0(Yn(drop t))) +
                   norm((F0:real^M->real^M)(Yn(drop t)) - F0((Y0:real->real^M)(drop t)))` THEN
@@ -1768,7 +1768,7 @@ let P2BPL_EXIT_GRONWALL = prove
       X_GEN_TAC `Tm:real` THEN STRIP_TAC THEN
       SUBGOAL_THEN `(inO:real->bool) Tm /\ norm((Yn:real->real^M) Tm - Y0 Tm) <= Gb`
       STRIP_ASSUME_TAC THENL
-       [CONJ_TAC THENL [ASM_MESON_TAC[REAL_LE_REFL]; ALL_TAC] THEN
+       [CONJ_TAC THENL [ASM_SMT_TAC[REAL_LE_REFL]; ALL_TAC] THEN
         USE_THEN "gron" (MP_TAC o SPEC `Tm:real`) THEN ANTS_TAC THENL
          [ASM_SIMP_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
         DISCH_THEN(MP_TAC o SPEC `Tm:real`) THEN ASM_REWRITE_TAC[REAL_LE_REFL];
@@ -1792,7 +1792,7 @@ let P2BPL_EXIT_GRONWALL = prove
         UNDISCH_TAC `norm((Yn:real->real^M) Tm - Y0 Tm) <= Gb` THEN
         REWRITE_TAC[dist] THEN NORM_ARITH_TAC]];
     ALL_TAC] THEN
-  X_GEN_TAC `s:real` THEN STRIP_TAC THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  X_GEN_TAC `s:real` THEN STRIP_TAC THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "gron" (MP_TAC o SPEC `d:real`) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[REAL_LE_REFL]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `s:real`) THEN ASM_REWRITE_TAC[]);;
@@ -1822,9 +1822,9 @@ let P2BPL_PULLBACK_STATE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (W':B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(sigma:real->B) s IN topspace top'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `?c'. c' IN atlas' /\ (sigma:real->B) s IN FST (c':(B->bool)#(B->real^N))`
   (X_CHOOSE_THEN `c':(B->bool)#(B->real^N)` STRIP_ASSUME_TAC) THENL
    [ASM_MESON_TAC[CHART_AT]; ALL_TAC] THEN
@@ -1849,7 +1849,7 @@ let P2BPL_PULLBACK_STATE = prove
      [MATCH_MP_TAC MFD_GEODESIC_SUBINTERVAL THEN EXISTS_TAC `(:real)` THEN
       ASM_REWRITE_TAC[IS_REALINTERVAL_INTERVAL; REAL_OPEN_REAL_INTERVAL; SUBSET_UNIV];
       REWRITE_TAC[IN_REAL_INTERVAL] THEN REPEAT STRIP_TAC THEN
-      SUBGOAL_THEN `abs(s' - s) < e` (fun th -> ASM_MESON_TAC[th]) THEN ASM_REAL_ARITH_TAC;
+      SUBGOAL_THEN `abs(s' - s) < e` (fun th -> ASM_SMT_TAC[th]) THEN ASM_REAL_ARITH_TAC;
       ASM_REAL_ARITH_TAC; ASM_REAL_ARITH_TAC];
     STRIP_TAC] THEN
   MP_TAC(ISPECL [`atlas:((A->bool)#(A->real^N))->bool`;
@@ -1895,9 +1895,9 @@ let P2BPL_FWD_ONE = prove
   REPEAT GEN_TAC THEN DISCH_THEN(fun th -> MAP_EVERY ASSUME_TAC (CONJUNCTS th)) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (W':B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(xl:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `xl:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -1935,7 +1935,7 @@ let P2BPL_FWD_ONE = prove
          [MATCH_MP_TAC MFD_GEODESIC_SUBINTERVAL THEN EXISTS_TAC `(:real)` THEN
           ASM_REWRITE_TAC[IS_REALINTERVAL_INTERVAL; REAL_OPEN_REAL_INTERVAL; SUBSET_UNIV];
           REPEAT STRIP_TAC THEN
-          SUBGOAL_THEN `abs(s - &0) < e` (fun th -> ASM_MESON_TAC[th]) THEN ASM_REAL_ARITH_TAC;
+          SUBGOAL_THEN `abs(s - &0) < e` (fun th -> ASM_SMT_TAC[th]) THEN ASM_REAL_ARITH_TAC;
           ASM_REAL_ARITH_TAC; ASM_REAL_ARITH_TAC];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `top':B topology`;
@@ -2005,7 +2005,7 @@ let P2BPL_FWD_ONE = prove
        `closed_in top' (IMAGE ((f:A->B) o chart_inv (c0:(A->bool)#(A->real^N))) (cball(p:real^N,r))) /\
         IMAGE ((f:A->B) o chart_inv (c0:(A->bool)#(A->real^N))) (cball(p:real^N,r)) SUBSET topspace top'`
       STRIP_ASSUME_TAC THENL
-       [ASM_SIMP_TAC[COMPACT_IN_IMP_CLOSED_IN] THEN ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE];
+       [ASM_SIMP_TAC[COMPACT_IN_IMP_CLOSED_IN] THEN ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE];
         ALL_TAC] THEN
       SUBGOAL_THEN `!s. &0 <= s /\ s < Tm
                         ==> (sigma:real->B) s IN IMAGE ((f:A->B) o chart_inv (c0:(A->bool)#(A->real^N))) (cball(p:real^N,r))`
@@ -2051,7 +2051,7 @@ let P2BPL_FWD_ONE = prove
         ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
         REWRITE_TAC[IN_DIFF] THEN
         SUBGOAL_THEN `&0 <= Tm - min Tm e3 / &2 /\ Tm - min Tm e3 / &2 < Tm` MP_TAC THENL
-         [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[]];
+         [ASM_REAL_ARITH_TAC; ASM_SMT_TAC[]];
         ALL_TAC] THEN
       REWRITE_TAC[IN_IMAGE; o_THM] THEN
       DISCH_THEN(X_CHOOSE_THEN `y:real^N` (CONJUNCTS_THEN2 SUBST1_TAC ASSUME_TAC)) THEN
@@ -2164,11 +2164,11 @@ let P2BPL_SLICE_CLOSE_C0 = prove
   X_GEN_TAC `y:real^3` THEN DISCH_TAC THEN
   SUBGOAL_THEN `chart_inv (c0:(B->bool)#(B->real^3)) y IN FST c0 /\
                 SND c0 (chart_inv c0 y) = y`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `chart_inv (c0:(B->bool)#(B->real^3)) y IN topspace top /\
                 chart_inv c0 y IN (W:num->B->bool) n`
   STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ASM SET_TAC[]]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ASM SET_TAC[]]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                  `chart_inv (c0:(B->bool)#(B->real^3)) y`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -2200,7 +2200,7 @@ let P2BPL_SLICE_CLOSE_C0 = prove
                        `FST (c:(B->bool)#(B->real^3)) INTER (W:num->B->bool) n`]
                CHART_IMAGE_OPEN) THEN
         ASM_REWRITE_TAC[PAIR; INTER_SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
-        MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFDM_CHART];
+        MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFDM_CHART];
         MATCH_MP_TAC IMAGE_SUBSET THEN SET_TAC[]];
       MATCH_MP_TAC P2BPL_PULLBACK_METRIC_FIELD THEN
       MAP_EVERY EXISTS_TAC
@@ -2293,7 +2293,7 @@ let P2BPL_CHRIST_C0 = prove
     EXISTS_TAC `chart_inv (c0:(B->bool)#(B->real^3)) y` THEN
     SUBGOAL_THEN `chart_inv (c0:(B->bool)#(B->real^3)) y IN FST c0 /\
                   SND c0 (chart_inv c0 y) = y`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open (O:real^3->bool)` ASSUME_TAC THENL
@@ -2536,14 +2536,14 @@ let P2BPL_LIMIT_DATA = prove
       can (find_term (fun t -> is_const t && fst(dest_const t) = "christoffel")) (concl th))) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       MATCH_MP_TAC GEOL_GEODESIC_CHART_STATE THEN ASM_REWRITE_TAC[];
       ASM_SIMP_TAC[];
       ASM_SIMP_TAC[]];
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* One slice (the pulled-back rescaled geodesic is close to the limit        *)
@@ -2588,9 +2588,9 @@ let P2BPL_FWD_SLICE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (IMAGE (f:A->B) W)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(xl:A) IN topspace top /\ (f:A->B) xl IN topspace top'` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET; FUN_IN_IMAGE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `xl:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -2655,7 +2655,7 @@ let P2BPL_FWD_SLICE = prove
    `norm(SND (c0:(A->bool)#(A->real^N))
           ((f':B->A)(mfd_geo (top',atlas') (g':B->real^N^N) ((f:A->B) xl) (inv(sqrt Qk) % U') s)) -
          SND c0 ((gamma0:real->A) s)) < eps`
-  ASSUME_TAC THENL [ASM_MESON_TAC[REAL_LET_TRANS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[REAL_LET_TRANS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g0:A->real^N^N`;
                  `c0:(A->bool)#(A->real^N)`; `cball(p:real^N,&2 * r)`; `Lam:real`;
                  `SND (c0:(A->bool)#(A->real^N))
@@ -2743,7 +2743,7 @@ let P2BPL_ORBIT_FORWARD = prove
                  `W:num->B->bool`; `phi:num->B->A`; `c0:(B->bool)#(B->real^3)`;
                  `cball(p:real^3,&2 * r)`; `eta:real`] P2BPL_CHRIST_C0) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[COMPACT_CBALL] THEN ASM_MESON_TAC[CHART_AT];
+   [ASM_REWRITE_TAC[COMPACT_CBALL] THEN ASM_SMT_TAC[CHART_AT];
     DISCH_THEN(X_CHOOSE_THEN `n1:num` (LABEL_TAC "chr"))] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `delta:real` o check (fun th ->
     is_forall(concl th) &&

@@ -78,7 +78,7 @@ let P2BK_GOOD_EPS = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o CONJUNCT1) THEN
     SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) x` ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
     ASM_SIMP_TAC[REAL_ARITH `abs(a - &1) <= &1 / &2 ==> a <= &3 / &2`;
                  REAL_LE_LDIV_EQ] THEN
     DISCH_THEN(MP_TAC o MATCH_MP (REAL_ARITH `abs(a - &1) <= &1 / &2 ==> a <= &3 / &2`)) THEN
@@ -265,9 +265,9 @@ let P2BK_SEPNECK_SIDES = prove
     MAP_EVERY X_GEN_TAC [`p:B`; `q:B`] THEN STRIP_TAC THEN DISCH_TAC THEN
     UNDISCH_TAC `~connected_component_of (X:B topology) ((H:real^3->B) w1) (H w2)` THEN
     REWRITE_TAC[] THEN
-    ASM_MESON_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
-    ASM_MESON_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
-    ASM_MESON_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
+    ASM_SMT_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
+    ASM_SMT_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
+    ASM_SMT_TAC[CONNECTED_COMPONENT_OF_TRANS; CONNECTED_COMPONENT_OF_SYM];
     EXISTS_TAC `r3:real` THEN ASM_SIMP_TAC[];
     EXISTS_TAC `r2:real` THEN ASM_SIMP_TAC[];
     FIRST_X_ASSUM(DISJ_CASES_TAC o check (is_disj o concl)) THENL
@@ -689,7 +689,7 @@ let P2BK_TUBE_OF_BAD = prove
   REWRITE_TAC[p2bk_tube] THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [EXISTS_TAC `D:real` THEN ASM_REWRITE_TAC[];
     UNDISCH_TAC `p2b_bad_tube eps (top,atlas) (g:B->real^3^3) V H` THEN
-    REWRITE_TAC[p2b_bad_tube] THEN MESON_TAC[];
+    REWRITE_TAC[p2b_bad_tube] THEN SMT_TAC[];
     EXISTS_TAC `r1:real` THEN ASM_REWRITE_TAC[] THEN X_GEN_TAC `y:real^3` THEN
     DISCH_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `y:real^3`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(X_CHOOSE_THEN `e:real^3->B` STRIP_ASSUME_TAC) THEN
@@ -1268,7 +1268,7 @@ let P2BK_NEXT_NECK = prove
   MAP_EVERY EXISTS_TAC [`z':B`; `e':real^3->B`] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2bk_tube]) THEN
   SUBGOAL_THEN `rfs_neck (top,atlas) (g:B->real^3^3) eps z e /\ rfs_neck (top,atlas) g eps z' e'`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2bk_sepneck]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2bk_sepneck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `eps:real`; `z:B`; `e:real^3->B`; `z':B`; `e':real^3->B`]
     P2BK_OVERLAP_CLOSURE) THEN
@@ -1278,7 +1278,7 @@ let P2BK_NEXT_NECK = prove
    [MATCH_MP_TAC P2BK_SPHERES_DISJOINT THEN
     MAP_EVERY EXISTS_TAC [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                           `g:B->real^3^3`; `eps:real`; `z:B`; `z':B`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[p2bk_good_eps];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[p2bk_good_eps];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `H:real^3->B`; `eps:real`; `z:B`; `e:real^3->B`; `z':B`; `e':real^3->B`]
@@ -1382,7 +1382,7 @@ let P2BK_CHAIN_GAIN1 = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2bk_tube]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2bk_good_eps]) THEN
   SUBGOAL_THEN `rfs_neck (top,atlas) (g:B->real^3^3) eps ((z:num->B) k) (es k)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bk_sepneck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bk_sepneck]; ALL_TAC] THEN
   SUBGOAL_THEN `(p0:B) IN topspace top DIFF IMAGE ((es:num->real^3->B) k) (sphere(vec 0,&1))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC P2BK_IN_TOPSPACE THEN EXISTS_TAC `H:real^3->B` THEN ASM_REWRITE_TAC[];
@@ -1723,7 +1723,7 @@ let P2BK_END_CHAIN = prove
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                    `eps:real`; `(z:num->B) k`; `(es:num->real^3->B) k`]
       P2BK_NECK_CLOSURE_DIST) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[p2bk_sepneck]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[p2bk_sepneck]; SIMP_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   (* the inner region lies in every inner side *)
@@ -1917,7 +1917,7 @@ let P2BK_DEND_SMALL = prove
     P2BK_DEND_TAIL) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `K:num`) THEN
   EXISTS_TAC `(z:num->B) K` THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[p2bk_endchain]; FIRST_X_ASSUM MATCH_MP_TAC THEN ARITH_TAC]);;
+   [ASM_SMT_TAC[p2bk_endchain]; FIRST_X_ASSUM MATCH_MP_TAC THEN ARITH_TAC]);;
 
 (* The chain leaves every neck: R(z_k) tends to infinity. *)
 
@@ -2254,7 +2254,7 @@ let P2BK_SPHERE_DIAM = prove
       MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[REAL_LE_INV_EQ] THEN
       MATCH_MP_TAC SQRT_POS_LE THEN ASM_SIMP_TAC[REAL_LT_IMP_LE]];
     ALL_TAC] THEN
-  ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM]);;
+  ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_DIST_SYM]);;
 
 (* Crossing the central sphere: d(p,x) + d(x,q) <= d(p,q) + 10 h(x). *)
 
@@ -2492,7 +2492,7 @@ let P2BK_LEVEL_DIST = prove
   SUBGOAL_THEN `&0 <= inv(sqrt(mfd_scalar atlas (g:B->real^3^3) y)) /\
                 &0 <= inv(sqrt(mfd_scalar atlas (g:B->real^3^3) y'))` STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[REAL_LE_INV_EQ] THEN CONJ_TAC THEN MATCH_MP_TAC SQRT_POS_LE THEN
-    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_MESON_TAC[rfs_neck];
+    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `y:B`; `y':B`] MFD_DIST_SYM) THEN
@@ -2583,7 +2583,7 @@ let P2BK_LEVEL_SCALE = prove
     REWRITE_TAC[rfs_neck] THEN SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:B->real^3^3) y /\ &0 < mfd_scalar atlas g y'`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   SUBGOAL_THEN `(y':B) IN IMAGE (e:real^3->B) (rfs_neck_dom eps) \/
                 (y:B) IN IMAGE (e':real^3->B) (rfs_neck_dom eps)` MP_TAC THENL
    [MATCH_MP_TAC(TAUT `(~p /\ ~q ==> F) ==> p \/ q`) THEN STRIP_TAC THEN

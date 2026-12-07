@@ -151,8 +151,8 @@ let P2CL_PREIMAGE = prove
    [DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `z:real^N` STRIP_ASSUME_TAC)) THEN
     SUBGOAL_THEN `(z:real^N) IN Dm (i:num)` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(w:real^N) IN Om (j:num) (i:num) /\ Tr j i w = (z:real^N)`
-      (fun th -> ASM_MESON_TAC[th]) THEN
-    ASM_MESON_TAC[];
+      (fun th -> ASM_SMT_TAC[th]) THEN
+    ASM_SMT_TAC[];
     STRIP_TAC THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     EXISTS_TAC `(Tr:num->num->real^N->real^N) j i w` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(Tr:num->num->real^N->real^N) j i w IN Dm (i:num)` ASSUME_TAC THENL
@@ -248,9 +248,9 @@ let P2CL_CHART_HOMEO = prove
         X_GEN_TAC `p:B` THEN EQ_TAC THENL
          [DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `z:real^N` STRIP_ASSUME_TAC)
                                      ASSUME_TAC) THEN
-          EXISTS_TAC `z:real^N` THEN ASM_MESON_TAC[];
+          EXISTS_TAC `z:real^N` THEN ASM_SMT_TAC[];
           DISCH_THEN(X_CHOOSE_THEN `z:real^N` STRIP_ASSUME_TAC) THEN
-          ASM_SIMP_TAC[] THEN ASM_MESON_TAC[]];
+          ASM_SIMP_TAC[] THEN ASM_SMT_TAC[]];
         ASM_SIMP_TAC[OPEN_IN_OPEN_SUBTOPOLOGY] THEN CONJ_TAC THENL
          [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[OPEN_INTER; INTER_SUBSET];
           ASM SET_TAC[]]];
@@ -309,11 +309,11 @@ let P2CL_OVERLAP_IMAGE = prove
       EXISTS_TAC `(Tr:num->num->real^N->real^N) i j z` THEN
       SUBGOAL_THEN `(Tr:num->num->real^N->real^N) i j z IN Dm j` ASSUME_TAC THENL
        [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     REWRITE_TAC[IN_INTER; IN_IMAGE] THEN X_GEN_TAC `p:B` THEN
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `z:real^N` STRIP_ASSUME_TAC)
                                (X_CHOOSE_THEN `w:real^N` STRIP_ASSUME_TAC)) THEN
-    FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_SIMP_TAC[] THEN ASM_MESON_TAC[]]);;
+    FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_SIMP_TAC[] THEN ASM_SMT_TAC[]]);;
 
 let P2CL_SMOOTH_ATLAS = prove
  (`!Dm Om Tr (kp:num->real^N->B).
@@ -388,8 +388,8 @@ let P2CL_HAUSDORFF = prove
     MATCH_MP_TAC P2CL_OPEN_IMAGE THEN
     MAP_EVERY EXISTS_TAC [`Om:num->num->real^N->bool`; `Tr:num->num->real^N->real^N`] THEN
     ASM_SIMP_TAC[OPEN_INTER; INTER_SUBSET];
-    ASM_REWRITE_TAC[IN_IMAGE; IN_INTER] THEN ASM_MESON_TAC[];
-    ASM_REWRITE_TAC[IN_IMAGE; IN_INTER] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[IN_IMAGE; IN_INTER] THEN ASM_SMT_TAC[];
+    ASM_REWRITE_TAC[IN_IMAGE; IN_INTER] THEN ASM_SMT_TAC[];
     REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_IMAGE] THEN
     X_GEN_TAC `r:B` THEN
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `y1:real^N` STRIP_ASSUME_TAC)
@@ -715,7 +715,7 @@ let P2CL_REP_EQ = prove
    [DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
     FIRST_X_ASSUM SUBST_ALL_TAC THEN DISCH_TAC THEN
     SUBGOAL_THEN `(Tr:num->num->real^N->real^N) j k1 w IN Om k1 j /\ Tr k1 j (Tr j k1 w) = w`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`Dm:num->real^N->bool`; `Om:num->num->real^N->bool`;
                    `Tr:num->num->real^N->real^N`; `i:num`; `k1:num`; `j:num`; `z:real^N`]
                   P2CL_TRANS) THEN
@@ -803,20 +803,20 @@ let P2CL_SMOOTH_MAP_FROM = prove
     DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`p2cl_chart (Dm:num->real^N->bool) (kp:num->real^N->B) i`;
                                   `c':(C->bool)#(C->real^M)`]) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "key" (MP_TAC o SPECL [`c':(C->bool)#(C->real^M)`; `i:num`]) THEN
     DISCH_THEN(CONJUNCTS_THEN2 SUBST1_TAC ASSUME_TAC) THEN DISCH_TAC THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
     EXISTS_TAC `SND(c':(C->bool)#(C->real^M)) o (f:B->C) o
                 chart_inv (p2cl_chart (Dm:num->real^N->bool) (kp:num->real^N->B) i)` THEN
-    ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[];
     DISCH_TAC THEN MAP_EVERY X_GEN_TAC [`c:(B->bool)#(B->real^N)`; `c':(C->bool)#(C->real^M)`] THEN
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `i:num` SUBST1_TAC) ASSUME_TAC) THEN
     USE_THEN "key" (MP_TAC o SPECL [`c':(C->bool)#(C->real^M)`; `i:num`]) THEN
     DISCH_THEN(CONJUNCTS_THEN2 SUBST1_TAC ASSUME_TAC) THEN
     MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
     EXISTS_TAC `SND(c':(C->bool)#(C->real^M)) o (f:B->C) o (kp:num->real^N->B) i` THEN
-    ASM_SIMP_TAC[] THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]]);;
+    ASM_SIMP_TAC[] THEN REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The headline.  A separated system of chart domains Dm i with              *)

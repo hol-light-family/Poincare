@@ -651,7 +651,7 @@ let P2BKL_SHELLS_PINCHED = prove
   USE_THEN "tz" (MP_TAC o SPEC `Tm:real`) THEN
   DISCH_THEN(X_CHOOSE_THEN `n4:num` (LABEL_TAC "tn")) THEN
   SUBGOAL_THEN `!n. n <= (sub:num->num) n` ASSUME_TAC THENL
-   [MATCH_MP_TAC MONOTONE_BIGGER THEN ASM_MESON_TAC[p3_subseq]; ALL_TAC] THEN
+   [MATCH_MP_TAC MONOTONE_BIGGER THEN ASM_SMT_TAC[p3_subseq]; ALL_TAC] THEN
   ABBREV_TAC `N = n1 + n2 + n3 + n4 + n5:num` THEN
   SUBGOAL_THEN `N <= (sub:num->num) N` ASSUME_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `k = (sub:num->num) N` THEN
@@ -986,7 +986,7 @@ let P2BKL_MAIN_LEAF = prove
     ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `p2bkg_prim atlas (gs:A->real^3^3) (X:A->real^3) V0 (h:A->real)` THEN
     REWRITE_TAC[p2bkg_prim] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `psi:real^3->A`;
                  `S2:real^3->bool`; `h:A->real`; `\z:real^3. (h:A->real)((psi:real^3->A) z)`;
@@ -1028,7 +1028,7 @@ let P2BKL_LEAF_PINCH = prove
   FIRST_X_ASSUM(X_CHOOSE_TAC `z1:A` o REWRITE_RULE[GSYM MEMBER_NOT_EMPTY]) THEN
   SUBGOAL_THEN `(z1:A) IN topspace top` ASSUME_TAC THENL
    [UNDISCH_TAC `(z1:A) IN lvs_set V1 h1 c1` THEN REWRITE_TAC[lvs_set; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o C MATCH_MP (ASSUME `(z1:A) IN topspace top`) o check (fun th ->
     is_forall(concl th) &&
@@ -1054,7 +1054,7 @@ let P2BKL_LEAF_PINCH = prove
   MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN topspace top /\ (y:A) IN topspace top` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(x:A) IN lvs_set V0 h0 u0` THEN UNDISCH_TAC `(y:A) IN lvs_set V0 h0 u0` THEN
-    REWRITE_TAC[lvs_set; IN_ELIM_THM] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    REWRITE_TAC[lvs_set; IN_ELIM_THM] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   ASM_SIMP_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
   SUBGOAL_THEN `lvs_set V1 (h1:A->real) c1 SUBSET V1` MP_TAC THENL

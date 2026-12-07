@@ -303,7 +303,7 @@ let MOI_S5F_CUT_BALL = prove
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN
       ASM_MESON_TAC[MOI_S4D_PL_CELL_OPEN_CONNECTED];
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_sphere 2 (e UNION d:real^3->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC DISK_UNION THEN EXISTS_TAC `j:real^3->bool` THEN
@@ -366,7 +366,7 @@ let MOI_S5F_MULTI_CUT = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `i:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `x INTER (y:A->real^3->bool) a INTER y i = {}` MP_TAC THENL
-     [USE_THEN "dj" MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_INSERT] THEN ASM_MESON_TAC[];
+     [USE_THEN "dj" MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_INSERT] THEN ASM_SMT_TAC[];
       SET_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_ball 3 ((y:A->real^3->bool) a) /\
@@ -399,7 +399,7 @@ let MOI_S5F_MULTI_CUT = prove
       MAP_EVERY EXPAND_TAC ["u"; "v"] THEN
       REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN
       MESON_TAC[INTERIOR_SUBSET; SUBSET];
-      ASM_MESON_TAC[MOI_S5F_BALL_FACTS];
+      ASM_SMT_TAC[MOI_S5F_BALL_FACTS];
       EXPAND_TAC "v" THEN
       REWRITE_TAC[SET_RULE `(s:real^3->bool) INTER UNIONS f = {} <=>
                             !t. t IN f ==> s INTER t = {}`] THEN
@@ -416,8 +416,8 @@ let MOI_S5F_MULTI_CUT = prove
        [MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `closure(u:real^3->bool)` THEN
         REWRITE_TAC[frontier; SUBSET_DIFF] THEN MATCH_MP_TAC CLOSURE_MINIMAL THEN
         ASM_REWRITE_TAC[];
-        ASM_MESON_TAC[MOI_S5F_BALL_FACTS; FRONTIER_SUBSET_CLOSED];
-        ASM_MESON_TAC[MOI_S5F_BALL_FACTS; FRONTIER_SUBSET_CLOSED]];
+        ASM_SMT_TAC[MOI_S5F_BALL_FACTS; FRONTIER_SUBSET_CLOSED];
+        ASM_SMT_TAC[MOI_S5F_BALL_FACTS; FRONTIER_SUBSET_CLOSED]];
       MAP_EVERY UNDISCH_TAC
        [`(x INTER (y:A->real^3->bool) a) INTER v = {}`; `(u:real^3->bool) SUBSET v`] THEN
       SET_TAC[]];
@@ -633,7 +633,7 @@ let MOI_S5F_MEET = prove
    `closed((x:A->real^3->bool) (av(e:B))) /\
     x (av e) DIFF interior (x (av e)) = frontier (x (av e)) /\
     closure (interior (x (av e))) = x (av e)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[MOI_S5F_BALL_FACTS]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[MOI_S5F_BALL_FACTS]; ALL_TAC] THEN
   ABBREV_TAC `xa = (x:A->real^3->bool) (av(e:B))` THEN
   ABBREV_TAC `xb = (x:A->real^3->bool) (bv(e:B))` THEN
   ABBREV_TAC `ua = (u:A->real^3->bool) (av(e:B))` THEN
@@ -652,7 +652,7 @@ let MOI_S5F_MEET = prove
     USE_THEN "sep" (MP_TAC o SPECL [`e:B`; `e':B`]) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-      UNDISCH_TAC `~((av:B->A) e = bv e)` THEN ASM_MESON_TAC[];
+      UNDISCH_TAC `~((av:B->A) e = bv e)` THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPEC `(x:A->real^3->bool) (av(e':B))` INTERIOR_SUBSET) THEN
@@ -677,7 +677,7 @@ let MOI_S5F_MEET = prove
       SET_TAC[];
       ALL_TAC] THEN
     USE_THEN "sep" (MP_TAC o SPECL [`e:B`; `e':B`]) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPEC `(x:A->real^3->bool) (av(e':B))` INTERIOR_SUBSET) THEN
     MAP_EVERY UNDISCH_TAC

@@ -939,7 +939,7 @@ let HMC_GRAD_BOUND = prove
   REWRITE_TAC[GSYM ONE; REAL_POW_1] THEN
   MATCH_MP_TAC(REAL_ARITH `y <= z ==> x <= y ==> x <= z`) THEN
   MATCH_MP_TAC REAL_LE_LMUL THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
   MATCH_MP_TAC SQRT_MONO_LE THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC HMC_GDIR_POS THEN EXISTS_TAC `Lam:real` THEN
   ASM_REWRITE_TAC[OPEN_BALL] THEN CONJ_TAC THENL
@@ -1273,7 +1273,7 @@ let HMC_GEN_LINE = prove
       `\x. closest_point (S:real^K->bool) ((v:real^2->real^K) x + e % phi x)`]) THEN
     ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[smooth_map_on];
+     [ASM_SMT_TAC[smooth_map_on];
       MATCH_MP_TAC HMC_BOUNDED_LSPACE THEN EXISTS_TAC `RS:real` THEN
       ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON];
       X_GEN_TAC `i:num` THEN STRIP_TAC THEN MATCH_MP_TAC HMC_BOUNDED_LSPACE THEN
@@ -1291,7 +1291,7 @@ let HMC_GEN_LINE = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `continuously_differentiable 1 s
                   (\x. closest_point (S:real^K->bool) ((v:real^2->real^K) x + e % phi x))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[smooth_map_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[smooth_map_on]; ALL_TAC] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `i:num` THEN STRIP_TAC THEN MATCH_MP_TAC INTEGRABLE_EQ THEN
     EXISTS_TAC `\x. lift(partial_derivative i
@@ -2249,7 +2249,7 @@ let HMC_LD_DIFF_BOUND = prove
     SUBGOAL_THEN `(\x. partial_derivative i (v:real^2->real^K) x) IN lspace (ball(a,r)) (&2)`
     ASSUME_TAC THENL
      [MATCH_MP_TAC HMC_PD_LSPACE THEN ASM_REWRITE_TAC[OPEN_BALL] THEN
-      ASM_MESON_TAC[smooth_map_on];
+      ASM_SMT_TAC[smooth_map_on];
       ALL_TAC] THEN
     SUBGOAL_THEN `partial_derivative i (v:real^2->real^K) IN lspace (ball(a,r)) (&2)`
     ASSUME_TAC THENL
@@ -2387,7 +2387,7 @@ let HMC_EL_W120 = prove
                     ==> (\x. partial_derivative i (v:real^2->real^K) x) IN lspace (ball(a,r)) (&2)`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC HMC_PD_LSPACE THEN
-    ASM_REWRITE_TAC[OPEN_BALL; DIMINDEX_2] THEN ASM_MESON_TAC[smooth_map_on];
+    ASM_REWRITE_TAC[OPEN_BALL; DIMINDEX_2] THEN ASM_SMT_TAC[smooth_map_on];
     ALL_TAC] THEN
   ABBREV_TAC `DV = sum(1..2) (\i. drop(integral (ball(a:real^2,r))
                        (\x. lift(norm(partial_derivative i (v:real^2->real^K) x) pow 2))))` THEN
@@ -2470,7 +2470,7 @@ let HMC_EL_W120 = prove
     ASM_REWRITE_TAC[OPEN_BALL; BOUNDED_BALL; ETA_AX];
     ALL_TAC] THEN
   SUBGOAL_THEN `wan_w12 (ball(a:real^2,r)) (h:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[wan_w120]; ALL_TAC] THEN
+   [ASM_SMT_TAC[wan_w120]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(\x. lift(norm((h:real^2->real^K) x) pow 2 / (r - norm(x - a)) pow 2))
        integrable_on ball(a:real^2,r) /\
@@ -2481,7 +2481,7 @@ let HMC_EL_W120 = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN `smooth_map_on (ball(a:real^2,r)) ((g:num->real^2->real^K) n)` MP_TAC THENL
      [MATCH_MP_TAC SMOOTH_MAP_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
-      REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[wan_vtest];
+      REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[wan_vtest];
       SIMP_TAC[smooth_map_on]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!i. 1 <= i /\ i <= 2
@@ -2755,7 +2755,7 @@ let HMC_EXPANSION_I = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 (LABEL_TAC "pt") STRIP_ASSUME_TAC)) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   SUBGOAL_THEN `continuously_differentiable 1 (ball(a:real^2,r)) (v:real^2->real^K)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[smooth_map_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[smooth_map_on]; ALL_TAC] THEN
   SUBGOAL_THEN `wan_w12 (ball(a:real^2,r)) (\x. (u:real^2->real^K) x - v x)` ASSUME_TAC THENL
    [MATCH_MP_TAC WAN_W12_SUB THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -2848,9 +2848,9 @@ let HMC_EXPANSION_I = prove
    [X_GEN_TAC `x:real^2` THEN REWRITE_TAC[IN_DIFF; IN_UNION; IN_ELIM_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN
      `(W:real^2->real^K) x = (U:real^2->real^K) x - partial_derivative i v x`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(u:real^2->real^K) x IN S` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_DIFF]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_DIFF]; ALL_TAC] THEN
     SUBGOAL_THEN `(U:real^2->real^K) x = partial_derivative i v x + W x` SUBST1_TAC THENL
      [ASM_REWRITE_TAC[] THEN VECTOR_ARITH_TAC; ALL_TAC] THEN
     USE_THEN "pt" MATCH_MP_TAC THEN EXISTS_TAC `ball(a:real^2,r)` THEN
@@ -2903,7 +2903,7 @@ let HMC_EXPANSION = prove
                        `Zu:real^2->bool`; `M:real`] THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cm_harmonic]) THEN
   SUBGOAL_THEN `continuously_differentiable 1 (ball(a:real^2,r)) (v:real^2->real^K)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[smooth_map_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[smooth_map_on]; ALL_TAC] THEN
   ASM_SIMP_TAC[HMC_GDIR_CLASSICAL; OPEN_BALL] THEN
   REWRITE_TAC[wan_dir; wan_gdir; DIMINDEX_2; SUM_2] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `lam:real`; `C7:real`;
@@ -2967,7 +2967,7 @@ let CM_CHAIN_HM_CONVEXITY = prove
   FIRST_ASSUM(X_CHOOSE_THEN `Lam:real` STRIP_ASSUME_TAC o MATCH_MP HMC_G_BOUNDS) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   SUBGOAL_THEN `?b. &0 < b /\ !z:real^K. z IN S ==> norm z <= b` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPACT_IMP_BOUNDED; BOUNDED_POS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COMPACT_IMP_BOUNDED; BOUNDED_POS]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < &4 * C7 * (C:num->real) 1 pow 2 * CH + &1` ASSUME_TAC THENL
    [MATCH_MP_TAC(REAL_ARITH `&0 <= x ==> &0 < x + &1`) THEN
     REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
@@ -2986,13 +2986,13 @@ let CM_CHAIN_HM_CONVEXITY = prove
   REWRITE_TAC[cm_wmap] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `Zu:real^2->bool` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `wan_w12 (ball(a:real^2,r)) (v:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_wmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_wmap]; ALL_TAC] THEN
   SUBGOAL_THEN `wan_w12 (ball(a:real^2,r)) (\x. (u:real^2->real^K) x - v x)` ASSUME_TAC THENL
    [MATCH_MP_TAC WAN_W12_SUB THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(\x. (u:real^2->real^K) x - v x) IN lspace (ball(a:real^2,r)) (&2)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[wan_w12]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[wan_w12]; ALL_TAC] THEN
   SUBGOAL_THEN `continuously_differentiable 1 (ball(a:real^2,r)) (v:real^2->real^K)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[smooth_map_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[smooth_map_on]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!i. 1 <= i /\ i <= 2
         ==> partial_derivative i (v:real^2->real^K) IN lspace (ball(a:real^2,r)) (&2)`
@@ -3008,7 +3008,7 @@ let CM_CHAIN_HM_CONVEXITY = prove
     MATCH_MP_TAC(NORM_ARITH `norm(p:real^K) <= b /\ norm(q:real^K) <= b
                              ==> norm(p - q) <= &2 * b`) THEN
     SUBGOAL_THEN `(u:real^2->real^K) x IN S /\ (v:real^2->real^K) x IN S` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_DIFF]; ASM_SIMP_TAC[]];
+     [ASM_SMT_TAC[IN_DIFF]; ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= wan_gdir (ball(a:real^2,r)) G (v:real^2->real^K)` ASSUME_TAC THENL
    [MATCH_MP_TAC HMC_GDIR_POS THEN EXISTS_TAC `Lam:real` THEN

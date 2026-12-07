@@ -218,7 +218,7 @@ let P2BU_FLOW_FROM_RBU = prove
     (CONJUNCTS_THEN2 (LABEL_TAC "upto") (LABEL_TAC "join")))))))))))) THEN
   SUBGOAL_THEN `!n:num. n <= sub2 n` (LABEL_TAC "ge") THENL
    [MP_TAC(ISPEC `sub2:num->num` MONOTONE_BIGGER) THEN REWRITE_TAC[GSYM p3_subseq] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top':B topology) (atlas':((B->bool)#(B->real^3))->bool)`
   ASSUME_TAC THENL
@@ -324,7 +324,7 @@ let P2BU_SLICE_LIMIT_SUBSEQ = prove
   DISCH_THEN(CONJUNCTS_THEN2 (REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) ASSUME_TAC) THEN
   SUBGOAL_THEN `!n:num. n <= sub n` ASSUME_TAC THENL
    [MP_TAC(ISPEC `sub:num->num` MONOTONE_BIGGER) THEN REWRITE_TAC[GSYM p3_subseq] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!m n. m <= n ==> (W:num->B->bool) m SUBSET W n` ASSUME_TAC THENL
    [MATCH_MP_TAC P2B_EXHAUST_MONO THEN X_GEN_TAC `k:num` THEN

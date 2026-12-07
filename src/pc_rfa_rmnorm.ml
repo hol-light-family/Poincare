@@ -205,7 +205,7 @@ let RFA_LTC_DERIV = prove
      (A':(num->num)->real) ip) (atreal t) /\
     ((\s. (B:real->(num->real^N)->real) s (\m. basis((jq:num->num) m))) has_real_derivative
      (B':(num->num)->real) jq) (atreal t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`\s. (B:real->(num->real^N)->real) s (\m. basis((jq:num->num) m))`;
     `(B':(num->num)->real) jq`;
@@ -563,7 +563,7 @@ let RFA_LTQ_SLOT_A = prove
     MATCH_MP_TAC SUM_EQ THEN X_GEN_TAC `jq:num->num` THEN DISCH_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `1 <= (ip:num->num) l /\ ip l <= dimindex(:N) /\
                   1 <= (jq:num->num) l /\ jq l <= dimindex(:N)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[LRG_INDEX_TUPLES_RANGE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LRG_INDEX_TUPLES_RANGE]; ALL_TAC] THEN
     ASM_SIMP_TAC[LRG_MATRIX_MUL_COMPONENT]]);;
 
 let RFA_LTQ_SLOT_B = prove
@@ -617,7 +617,7 @@ let RFA_LTQ_SLOT_B = prove
     MATCH_MP_TAC SUM_EQ THEN X_GEN_TAC `jq:num->num` THEN DISCH_TAC THEN BETA_TAC THEN
     SUBGOAL_THEN `1 <= (ip:num->num) l /\ ip l <= dimindex(:N) /\
                   1 <= (jq:num->num) l /\ jq l <= dimindex(:N)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[LRG_INDEX_TUPLES_RANGE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LRG_INDEX_TUPLES_RANGE]; ALL_TAC] THEN
     ASM_SIMP_TAC[LRG_MATRIX_MUL_COMPONENT] THEN
     AP_TERM_TAC THEN AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `d:num` THEN STRIP_TAC THEN
@@ -1625,7 +1625,7 @@ let RFA_RMNORM2_DERIV = prove
   REPEAT GEN_TAC THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "evol") STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   REWRITE_TAC[RFA_LTNORM2_LTC] THEN
   MP_TAC(ISPECL
    [`4`; `\s. matrix_inv((G:real->real^N->real^N^N) s y)`;
@@ -1764,7 +1764,7 @@ let RFA_LRM_NORM2_EVOLUTION_0 = prove
                        `G:real->real^N->real^N^N`; `t:real`; `y:real^N`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `metric_field U ((G:real->real^N->real^N^N) t)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[lricci_flow]; ALL_TAC] THEN
+   [ASM_SMT_TAC[lricci_flow]; ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `(G:real->real^N->real^N^N) t`] LRM4_TENSOR_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REWRITE_TAC[SUM_SING_NUMSEG; SUB_REFL; ADD_CLAUSES] THEN

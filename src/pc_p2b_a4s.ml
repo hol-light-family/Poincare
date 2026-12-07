@@ -123,7 +123,7 @@ let P2B_NONNEG_BOUNDED_SLICE_ROUTE = prove
       REWRITE_TAC[COMPACT_IN_EUCLIDEANREAL; MBOUNDED_REAL_EUCLIDEAN_METRIC; real_bounded;
                   FORALL_IN_IMAGE] THEN
       DISCH_THEN(X_CHOOSE_TAC `M0:real` o CONJUNCT1) THEN EXISTS_TAC `M0:real` THEN
-      ASM_MESON_TAC[REAL_ARITH `abs x <= b ==> x <= b`];
+      ASM_SMT_TAC[REAL_ARITH `abs x <= b ==> x <= b`];
       ALL_TAC] THEN
     EXISTS_TAC `max (&4) (C * abs B)` THEN X_GEN_TAC `x:B` THEN DISCH_TAC THEN
     ASM_CASES_TAC `mfd_scalar atlas (g:B->real^3^3) x <= &4` THENL

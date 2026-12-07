@@ -225,7 +225,7 @@ let CMPAF_ONE_SIDE = prove
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool) (q:A) ((gam:real->A) h)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `x:A` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   USE_THEN "lip" (MP_TAC o SPECL [`q:A`; `(gam:real->A) h`]) THEN
   ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC; DISCH_TAC] THEN
@@ -357,7 +357,7 @@ let CMPAF_LOCAL_REP = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN EXPAND_TAC "c" THEN ASM_MESON_TAC[CHART_AT]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN EXPAND_TAC "c" THEN ASM_SMT_TAC[CHART_AT]; ALL_TAC] THEN
   STRIP_TAC THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
   EXISTS_TAC `(\z. lift((f:A->real) q) + (\v. lift(((E:real^N^N) ** v) dot b)) ((Fi:real^N->real^N) z))` THEN
@@ -374,7 +374,7 @@ let CMPAF_LOCAL_REP = prove
     SUBGOAL_THEN `(f:A->real)(chart_inv (c:(A->bool)#(A->real^N)) z) =
                   f q + ((E:real^N^N) ** (Fi:real^N->real^N) z) dot b`
     (fun th -> REWRITE_TAC[th; LIFT_ADD]) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_ADD_OPEN THEN ASM_REWRITE_TAC[SMOOTH_MAP_ON_CONST] THEN
   SUBGOAL_THEN
@@ -593,7 +593,7 @@ let CMPAF_DF_HESS = prove
   STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "P" THEN USE_THEN "inv2" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(P:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `c:(A->bool)#(A->real^N)`; `P:A`; `z:real^N`]
     CMPAF_GEO_CHART) THEN
@@ -849,7 +849,7 @@ let CMPAF_HESS = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open (IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFDM_CHART]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFDM_CHART]; ALL_TAC] THEN
   SUBGOAL_THEN `metric_field (IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c))
                   (metric_local atlas c (g:A->real^N^N))` ASSUME_TAC THENL
    [ASM_MESON_TAC[riemannian_metric]; ALL_TAC] THEN
@@ -914,7 +914,7 @@ let CMPAF_PARALLEL_LOCAL = prove
   REPEAT GEN_TAC THEN INTRO_TAC "mf sF sV dF hess" THEN
   X_GEN_TAC `y:real^N` THEN X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `(vectorize o (G:real^N->real^N^N)) differentiable at y` ASSUME_TAC THENL
    [ASM_MESON_TAC[LRG_METRIC_FIELD_DIFF]; ALL_TAC] THEN
   SUBGOAL_THEN `(V:real^N->real^N) differentiable at y` ASSUME_TAC THENL
@@ -978,7 +978,7 @@ let CMPAF_VREP_SMOOTH = prove
         ==> smooth_map_on U V`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
   EXISTS_TAC `\y. matrix_inv((G:real^N->real^N^N) y) **
                   vsum(1..dimindex(:N))
@@ -1002,7 +1002,7 @@ let CMPAF_VREP_SMOOTH = prove
     ALL_TAC] THEN
   MATCH_MP_TAC LRG_SMOOTH_MATVEC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [MATCH_MP_TAC LRG_SMOOTH_MATRIX_INV THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[metric_field];
+     [ASM_SMT_TAC[metric_field];
       ASM_MESON_TAC[LRG_METRIC_INVERTIBLE]];
     MATCH_MP_TAC SMOOTH_MAP_ON_VSUM_OPEN THEN ASM_REWRITE_TAC[FINITE_NUMSEG] THEN
     X_GEN_TAC `i:num` THEN DISCH_TAC THEN

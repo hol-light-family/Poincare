@@ -259,7 +259,7 @@ let P2AXS_SMOOTH_INDUCT = prove
   SUBGOAL_THEN `&0 < tau1 /\ tau1 < b /\
                 p2a_atlas_const (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                    (real->A->real^N^N)) (tt - tau1)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[IN_INSERT]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[IN_INSERT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`tau1:real`; `P:real->bool`] P2A_REAL_FINITE_AVOID) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
   ABBREV_TAC `e1 = min (e / &2) (d / &3)` THEN
@@ -275,7 +275,7 @@ let P2AXS_SMOOTH_INDUCT = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (LABEL_TAC "S1") (LABEL_TAC "D1"))))))) THEN
   USE_THEN "IH" (MP_TAC o SPECL [`gamma1:real->A`; `e1:real`]) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[IN_INSERT]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[IN_INSERT]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `gamma':real->A` (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (LABEL_TAC "S2") (LABEL_TAC "D2")))))) THEN
@@ -295,7 +295,7 @@ let P2AXS_SMOOTH_INDUCT = prove
      [USE_THEN "S2" MATCH_MP_TAC THEN X_GEN_TAC `s:real` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `s:real` o check (fun th -> is_forall(concl th) &&
         can (find_term ((=) `d:real`)) (concl th))) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `e1:real` THEN
     CONJ_TAC THENL [USE_THEN "D1" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ASM_REAL_ARITH_TAC];
@@ -316,7 +316,7 @@ let P2AXS_SMOOTHING = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `?P. p2a_pc1 (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                (real->A->real^N^N)) tt gamma (&0) b P`
-  (X_CHOOSE_TAC `P:real->bool`) THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+  (X_CHOOSE_TAC `P:real->bool`) THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `gamma:real->A`; `b:real`; `P:real->bool`]
                 P2A_PC1_REDUCE) THEN
@@ -329,9 +329,9 @@ let P2AXS_SMOOTHING = prove
                                   (real->((A->bool)#(A->real^N))->bool)#(real->A->real^N^N))
                                   (tt - s)}`) THEN
   ANTS_TAC THENL
-   [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_MESON_TAC[p2a_pc1]; ALL_TAC] THEN
+   [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_SMT_TAC[p2a_pc1]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPECL [`gamma:real->A`; `e:real`]) THEN
-  ASM_SIMP_TAC[IN_ELIM_THM] THEN MESON_TAC[]);;
+  ASM_SIMP_TAC[IN_ELIM_THM] THEN SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Displacement of the region-chart curve of a p2a_admx curve near a point   *)
@@ -532,7 +532,7 @@ let P2AXS_JCURVE = prove
                      (inv(sqrt b - s1) * (drop v - s1)) % (p - phi(gamma(s1 pow 2))))
                 s1 (sqrt b)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   SUBGOAL_THEN `sqrt b pow 2 = b /\ &0 < sqrt b` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POW_2; SQRT_POS_LT; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `s1 pow 2 < b` ASSUME_TAC THENL
@@ -638,7 +638,7 @@ let P2AXS_END_DISP = prove
      Kp * (sqrt b - s1) <= c * eps / &4 /\ &0 < eps
      ==> norm(phi(gamma b) - phi(gamma(s1 pow 2))) pow 2 <= &4 * eps * (sqrt b - s1)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   SUBGOAL_THEN `sqrt b pow 2 = b` ASSUME_TAC THENL
    [ASM_SIMP_TAC[SQRT_POW_2; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= Kp` ASSUME_TAC THENL
@@ -1014,7 +1014,7 @@ let P2AXS_GLUE_PC1B = prove
   ASM_CASES_TAC `s0 < b'` THENL
    [SUBGOAL_THEN `(gamma':real->A) s0 IN FST(c:(A->bool)#(A->real^N))`
     ASSUME_TAC THENL
-     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_MESON_TAC[th]) THEN
+     [SUBGOAL_THEN `(gg:real->A) s0 = gamma' s0` (fun th -> ASM_SMT_TAC[th]) THEN
       USE_THEN "E1" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
     USE_THEN "G'" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN
@@ -1041,7 +1041,7 @@ let P2AXS_GLUE_PC1B = prove
     SUBGOAL_THEN `(gamma':real->A) b' IN FST(c:(A->bool)#(A->real^N)) /\
                   (gamma:real->A) b' IN FST c` STRIP_ASSUME_TAC THENL
      [SUBGOAL_THEN `(gg:real->A) b' = gamma' b' /\ (gg:real->A) b' = gamma b'`
-        (fun th -> ASM_MESON_TAC[th]) THEN
+        (fun th -> ASM_SMT_TAC[th]) THEN
       CONJ_TAC THENL [USE_THEN "E1" MATCH_MP_TAC; USE_THEN "E2" MATCH_MP_TAC] THEN
       REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -1069,7 +1069,7 @@ let P2AXS_GLUE_PC1B = prove
   SUBGOAL_THEN `b' < s0` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) s0 IN FST(c:(A->bool)#(A->real^N))`
   ASSUME_TAC THENL
-   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_MESON_TAC[th]) THEN
+   [SUBGOAL_THEN `(gg:real->A) s0 = gamma s0` (fun th -> ASM_SMT_TAC[th]) THEN
     USE_THEN "E2" MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   USE_THEN "G" (MP_TAC o SPECL [`s0:real`; `c:(A->bool)#(A->real^N)`]) THEN
@@ -1124,7 +1124,7 @@ let P2AXS_MID_DISP = prove
      Kp * (s0 - s1) <= c * eps / &4 /\ &0 < eps
      ==> norm(phi(gamma(s0 pow 2)) - phi(gamma(s1 pow 2))) pow 2 <= &4 * eps * (s0 - s1)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= Kp` ASSUME_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o SPEC `s1:real` o check (fun th -> is_forall(concl th) &&
       can (find_term ((=) `Kp:real`)) (concl th))) THEN
@@ -1236,7 +1236,7 @@ let P2AXS_REPLACE_PC1B = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2a_lseg]) THEN
   SUBGOAL_THEN `FINITE (B:real->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2axs_pc1b]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2axs_pc1b]; ALL_TAC] THEN
   ABBREV_TAC `Bl = {s:real | s IN B /\ s <= b1}` THEN
   ABBREV_TAC `Br = {s:real | s IN B /\ b2 < s}` THEN
   SUBGOAL_THEN `FINITE (Bl:real->bool) /\ FINITE (Br:real->bool)` STRIP_ASSUME_TAC THENL
@@ -1833,7 +1833,7 @@ let P2AXS_ENDREP_PC1B = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2a_lseg]) THEN
   SUBGOAL_THEN `FINITE (B:real->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2axs_pc1b]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2axs_pc1b]; ALL_TAC] THEN
   ABBREV_TAC `Bl = {s:real | s IN B /\ s <= b1}` THEN
   SUBGOAL_THEN `FINITE (Bl:real->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "Bl" THEN MATCH_MP_TAC FINITE_RESTRICT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -2327,7 +2327,7 @@ let P2AXS_REMOVE_BAD = prove
    [ALL_TAC;
     USE_THEN "IH" MATCH_MP_TAC THEN EXISTS_TAC `P:real->bool` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC P2AXS_PC1B_MONO THEN EXISTS_TAC `(t:real) INSERT B` THEN
-    ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_INSERT] THEN ASM_MESON_TAC[]] THEN
+    ASM_REWRITE_TAC[] THEN REWRITE_TAC[IN_INSERT] THEN ASM_SMT_TAC[]] THEN
   SUBGOAL_THEN
    `?gamma1 P1. p2a_admx (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                 (real->A->real^N^N)) tt x b gamma1 /\
@@ -2359,11 +2359,11 @@ let P2AXS_SMOOTHING_X = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `?P. p2a_pc1x (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                 (real->A->real^N^N)) tt gamma (&0) b P`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `tt:real`; `x:A`; `b:real`] P2AXS_REMOVE_BAD) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `P:real->bool`) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[p2a_pc1x]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[p2a_pc1x]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPECL [`gamma:real->A`; `P:real->bool`; `e / &2`]) THEN
   ANTS_TAC THENL [ASM_SIMP_TAC[P2AXS_PC1X_PC1B] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   REWRITE_TAC[P2AXS_PC1B_EMPTY] THEN

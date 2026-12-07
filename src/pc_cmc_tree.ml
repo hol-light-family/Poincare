@@ -61,7 +61,7 @@ let CMC_PMAP_LSPACE_BOUNDED = prove
     ASM_SIMP_TAC[MEASURABLE_IMP_LEBESGUE_MEASURABLE] THEN
     MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
     REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[cmc_pmap];
-    ASM_MESON_TAC[cmc_pmap]]);;
+    ASM_SMT_TAC[cmc_pmap]]);;
 
 let CMC_PHARM_WD_AE = prove
  (`!S (G:real^K->real^K^K) (b:real^2->real^K) i.
@@ -93,7 +93,7 @@ let CMC_L2CONV_PTR = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `i:num` THEN STRIP_TAC THEN CONJ_TAC THENL
      [MATCH_MP_TAC LSPACE_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
-      ASM_REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[cmc_pharm];
+      ASM_REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[cmc_pharm];
       GEN_TAC THEN MATCH_MP_TAC LSPACE_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
       ASM_REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[CMC_PMAP_WD]];
     ALL_TAC] THEN
@@ -104,8 +104,8 @@ let CMC_L2CONV_PTR = prove
                 CMC_DENS_JET_CONV) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[cmc_pmap];
-      ASM_MESON_TAC[cmc_pmap];
+     [ASM_SMT_TAC[cmc_pmap];
+      ASM_SMT_TAC[cmc_pmap];
       GEN_TAC THEN MATCH_MP_TAC CMC_JET_LSPACE THEN ASM_SIMP_TAC[ARITH] THEN
       MATCH_MP_TAC CMC_PMAP_LSPACE_BOUNDED THEN EXISTS_TAC `S:real^K->bool` THEN
       ASM_REWRITE_TAC[];
@@ -543,9 +543,9 @@ let CMC_BT_NOCONC = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cmc_gseq]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   SUBGOAL_THEN `!j. cmc_pmap S ((V:num->real^2->real^K) j)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (:real^2) (b:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cmc_pharm; cm_harmonic]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cmc_pharm; cm_harmonic]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `b:real^2->real^K`;
                  `(e0 - (M - cmc_pen G (ball(x:real^2,rho)) (b:real^2->real^K))) / &2`]
                 CMC_SMALL_BALLS) THEN
@@ -629,7 +629,7 @@ let CMC_BT_NOCONC = prove
                 (b:real^2->real^K) continuous_on ball(x,r / &32)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[cm_harmonic; SMOOTH_MAP_ON_CONTINUOUS_ON];
+     [ASM_SMT_TAC[cm_harmonic; SMOOTH_MAP_ON_CONTINUOUS_ON];
       MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
       ASM_SIMP_TAC[SUBSET_UNIV; SMOOTH_MAP_ON_CONTINUOUS_ON]];
     ALL_TAC] THEN
@@ -639,8 +639,8 @@ let CMC_BT_NOCONC = prove
     EXISTS_TAC `\j. (V:num->real^2->real^K) ((t:num->num) j)` THEN
     SIMP_TAC[OPEN_DELETE; OPEN_BALL] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; DELETE_SUBSET];
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; DELETE_SUBSET];
+     [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; DELETE_SUBSET];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; DELETE_SUBSET];
       ALL_TAC] THEN
     X_GEN_TAC `z:real^2` THEN DISCH_TAC THEN
     MP_TAC(ISPEC `ball(x:real^2,r / &32) DELETE x` OPEN_CONTAINS_CBALL) THEN
@@ -728,7 +728,7 @@ let CMC_PTR_UNIONS_GEN = prove
              (!y y'. y IN Y /\ y' IN Y /\ ~(y = y') ==> DISJOINT (B y) (B y'))
              ==> sum Y (\y. cmc_ptr G Q (B y) (w:real^2->real^K)) =
                  cmc_ptr G Q (UNIONS (IMAGE B Y)) w)`
-  (fun th -> ASM_MESON_TAC[th]) THEN
+  (fun th -> ASM_SMT_TAC[th]) THEN
   MATCH_MP_TAC FINITE_INDUCT_STRONG THEN CONJ_TAC THENL
    [REWRITE_TAC[SUM_CLAUSES; IMAGE_CLAUSES; UNIONS_0; cmc_ptr; INTEGRAL_EMPTY; DROP_VEC];
     ALL_TAC] THEN
@@ -1447,7 +1447,7 @@ let CMC_BT_FINITE = prove
   MAP_EVERY EXISTS_TAC [`(t1:num->num) o (t2:num->num)`; `p:num`;
                         `bb:num->real^2->real^K`] THEN
   REPEAT CONJ_TAC THENL
-   [REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[];
+   [REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[];
     UNDISCH_TAC `cmc_bok S (G:real^K->real^K^K) TT p1 bb1` THEN
     UNDISCH_TAC `cmc_bok S (G:real^K->real^K^K) TT p2 bb2` THEN
     REWRITE_TAC[cmc_bok] THEN REPEAT DISCH_TAC THEN
@@ -1578,7 +1578,7 @@ let CMC_BLOWUP_LIMIT = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   USE_THEN "NC" (STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cmc_neckc]) THEN
   SUBGOAL_THEN `!j. cmc_pmap S ((W:num->real^2->real^K) j)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cmc_gseq]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cmc_gseq]; ALL_TAC] THEN
   SUBGOAL_THEN `((vectorize:real^K^K->real^(K,K)finite_prod) o Q) continuous_on (:real^K)`
   ASSUME_TAC THENL [ASM_SIMP_TAC[SMOOTH_MAP_ON_CONTINUOUS_ON]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `Q:real^K->real^K^K`]
@@ -1921,7 +1921,7 @@ let CMC_BT_BLOWUP = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   USE_THEN "GS" (STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [cmc_gseq]) THEN
   SUBGOAL_THEN `!j. cmc_pmap S ((V:num->real^2->real^K) j)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `V:num->real^2->real^K`;
                  `b:real^2->real^K`; `x:real^2`; `rho:real`; `M:real`; `eps3:real`;
                  `e0:real`] CMC_BT_PRE) THEN
@@ -1988,7 +1988,7 @@ let CMC_BT_BLOWUP = prove
        [ASM SET_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[IN_DELETE; IN_BALL] THEN STRIP_TAC THEN
       USE_THEN "SEP" (MP_TAC o SPECL [`q:real^2`; `w:real^2`]) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `dist(q:real^2,w) < &2 * s` THEN REWRITE_TAC[dist] THEN
       ASM_REAL_ARITH_TAC;
       X_GEN_TAC `e':real` THEN DISCH_TAC THEN
@@ -2195,7 +2195,7 @@ let CMC_BT_SMALL = prove
   MAP_EVERY EXISTS_TAC [`t:num->num`; `0`; `\i:num. (b:real^2->real^K)`] THEN
   ASM_REWRITE_TAC[cmc_bok] THEN CONJ_TAC THENL [ARITH_TAC; ALL_TAC] THEN
   MATCH_MP_TAC CMC_TCONV_L2 THEN MAP_EVERY EXISTS_TAC [`S:real^K->bool`; `d:real`] THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[cmc_gseq]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[cmc_gseq]);;
 
 let CMC_PEN_SUBBALL_CONV = prove
  (`!S (G:real^K->real^K^K) d (V:num->real^2->real^K) b x rho rho1 M.
@@ -2270,7 +2270,7 @@ let CMC_BT_LARGE = prove
   USE_THEN "CTX" (CMC_LABELS ["";"";"";"";"";"";"";"";"";""; "BT"]) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMC_TARGET_BASICS) THEN
   SUBGOAL_THEN `!j. cmc_pmap S ((V:num->real^2->real^K) j)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cmc_gseq]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cmc_gseq]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `b:real^2->real^K`;
                  `eps3 / &2`] CMC_SMALL_BALLS) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2345,7 +2345,7 @@ let CMC_BT = prove
   DISCH_THEN(X_CHOOSE_THEN `t0:num->num` (X_CHOOSE_THEN `M:real` STRIP_ASSUME_TAC)) THEN
   (SUBGOAL_THEN `&0 <= cmc_pen G (ball(x:real^2,rho)) (b:real^2->real^K)` ASSUME_TAC THENL
     [MATCH_MP_TAC CMC_PEN_POS THEN MAP_EVERY EXISTS_TAC [`S:real^K->bool`; `d:real`] THEN
-     ASM_REWRITE_TAC[LEBESGUE_MEASURABLE_BALL] THEN ASM_MESON_TAC[cmc_bthyp];
+     ASM_REWRITE_TAC[LEBESGUE_MEASURABLE_BALL] THEN ASM_SMT_TAC[cmc_bthyp];
      ALL_TAC]) THEN
   (SUBGOAL_THEN
     `?(t:num->num) p bb. (!m n. m < n ==> t m < t n) /\ cmc_bok S G TT p bb /\
@@ -2357,7 +2357,7 @@ let CMC_BT = prove
        (X_CHOOSE_THEN `bb:num->real^2->real^K` STRIP_ASSUME_TAC))) THEN
      MAP_EVERY EXISTS_TAC [`\j. (t0:num->num) ((t:num->num) j)`; `p:num`;
                            `bb:num->real^2->real^K`] THEN
-     ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]]) THEN
+     ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]]) THEN
   ASM_CASES_TAC `M - cmc_pen G (ball(x:real^2,rho)) (b:real^2->real^K) < e0` THENL
    [MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `eL:real`;
                    `C:num->real`; `e0:real`; `E:real`; `TT:real^K->bool`;
@@ -2518,7 +2518,7 @@ let CMC_PLANAR_BUBBLES = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`] CMC_REGC_EXISTS) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `eL:real` (X_CHOOSE_TAC `C:num->real`)) THEN
-  EXISTS_TAC `eL:real` THEN CONJ_TAC THENL [ASM_MESON_TAC[cmc_regc]; ALL_TAC] THEN
+  EXISTS_TAC `eL:real` THEN CONJ_TAC THENL [ASM_SMT_TAC[cmc_regc]; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`e0:real`; `E:real`; `w:num->real^2->real^K`; `eta:num->real`;
                        `TT:real^K->bool`] THEN
   DISCH_THEN(CMC_LABELS ["";"";"";"";"";"WS";"DEF";"TI"]) THEN
@@ -2538,7 +2538,7 @@ let CMC_PLANAR_BUBBLES = prove
                  `e0:real`] CMC_NECKC_EXISTS) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `L:real` (X_CHOOSE_THEN `e2:real` (X_CHOOSE_TAC `Kc:real`))) THEN
-  SUBGOAL_THEN `&0 < e2` ASSUME_TAC THENL [ASM_MESON_TAC[cmc_neckc]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < e2` ASSUME_TAC THENL [ASM_SMT_TAC[cmc_neckc]; ALL_TAC] THEN
   ABBREV_TAC `eps3 = min e2 (e0 / &2)` THEN
   SUBGOAL_THEN `&0 < eps3 /\ eps3 <= e2 /\ eps3 < e0` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "eps3" THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2586,7 +2586,7 @@ let CMC_PLANAR_BUBBLES = prove
        [ASM SET_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[IN_DELETE; IN_BALL] THEN STRIP_TAC THEN
       USE_THEN "SEP" (MP_TAC o SPECL [`q:real^2`; `v:real^2`]) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `dist(q:real^2,v) < &2 * s` THEN REWRITE_TAC[dist] THEN
       ASM_REAL_ARITH_TAC;
       X_GEN_TAC `e':real` THEN DISCH_TAC THEN MATCH_MP_TAC ALWAYS_EVENTUALLY THEN

@@ -64,7 +64,7 @@ let HMD_PG_ONORM = prove
   SUBGOAL_THEN `linear(frechet_derivative (Pg:real^K->real^K) (at y))` ASSUME_TAC THENL
    [MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN REWRITE_TAC[differentiable] THEN
     ASM_MESON_TAC[];
-    ASM_SIMP_TAC[ONORM_LE_EQ] THEN ASM_MESON_TAC[hmd_pgdata]]);;
+    ASM_SIMP_TAC[ONORM_LE_EQ] THEN ASM_SMT_TAC[hmd_pgdata]]);;
 
 let HMD_PG_LIP = prove
  (`!(S:real^K->bool) d d1 B (Pg:real^K->real^K).
@@ -111,7 +111,7 @@ let HMD_PG_FACTS = prove
      [FIRST_X_ASSUM MATCH_MP_TAC THEN MATCH_MP_TAC HMD_PG_TUBE THEN ASM_REWRITE_TAC[];
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[smooth_map_on]] THEN
+  CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[smooth_map_on]] THEN
   MAP_EVERY X_GEN_TAC [`y:real^K`; `v:real^K`] THEN DISCH_TAC THEN
   SUBGOAL_THEN `(y:real^K) IN cm_tube S d` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
@@ -311,7 +311,7 @@ let HMD_PW_COMPOSITE = prove
    [VECTOR_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `linear(Q:real^K->real^K)` ASSUME_TAC THENL
    [EXPAND_TAC "Q" THEN MATCH_MP_TAC LINEAR_FRECHET_DERIVATIVE THEN
-    REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `norm(A:real^K) <= norm(X:real^K)` ASSUME_TAC THENL
    [EXPAND_TAC "A" THEN MATCH_MP_TAC HMC_PROJ_NORM THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
@@ -553,7 +553,7 @@ let HMD_COMPETITOR_PARTIAL = prove
       wan_wd s i (\x. (w:real^2->real^K) x + z x) x = wan_wd s i w x + wan_wd s i z x`
     STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `~((x:real^2) IN NN)` THEN EXPAND_TAC "NN" THEN
-      REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     EXPAND_TAC "gg" THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[DROP_ADD; DROP_CMUL; LIFT_DROP] THEN
@@ -667,7 +667,7 @@ let HMD_COMPETITOR_ENERGY = prove
         can (find_term ((=) `lnorm:(real^2->bool)->real->(real^2->real^K)->real`)) (concl th) &&
         is_forall(concl th) && length(fst(strip_forall(concl th))) = 1)) THEN
       ARITH_TAC;
-      MATCH_MP_TAC HMD_CS2 THEN ASM_MESON_TAC[ARITH_RULE `1 <= 1 /\ 1 <= 2 /\ 2 <= 2`]];
+      MATCH_MP_TAC HMD_CS2 THEN ASM_SMT_TAC[ARITH_RULE `1 <= 1 /\ 1 <= 2 /\ 2 <= 2`]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `KK * (drop(integral s (\x. lift(norm(wan_wd s 1 (w:real^2->real^K) x) *
@@ -749,7 +749,7 @@ let HMD_SOLVE = prove
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
     X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
     ASM_CASES_TAC `(x:real^2) IN ball(a,r)` THENL
-     [ASM_MESON_TAC[cm_harmonic];
+     [ASM_SMT_TAC[cm_harmonic];
       SUBGOAL_THEN `(x:real^2) IN sphere(a,r)` ASSUME_TAC THENL
        [UNDISCH_TAC `(x:real^2) IN cball(a,r)` THEN UNDISCH_TAC `~((x:real^2) IN ball(a,r))` THEN
         REWRITE_TAC[IN_BALL; IN_CBALL; IN_SPHERE] THEN REAL_ARITH_TAC;
@@ -779,9 +779,9 @@ let HMD_SOLVE_UNIQUE_CONT = prove
    [UNDISCH_TAC `hmd_ctx (S:real^K->bool) G d e` THEN REWRITE_TAC[hmd_ctx; WAN_W120_CONT_STATEMENT] THEN
     STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_ON_SUB THEN ASM_MESON_TAC[HMD_CMAP_CBALL];
+     [MATCH_MP_TAC CONTINUOUS_ON_SUB THEN ASM_SMT_TAC[HMD_CMAP_CBALL];
       ASM_SIMP_TAC[VECTOR_SUB_REFL];
-      MATCH_MP_TAC WAN_W12_SUB THEN ASM_MESON_TAC[cm_cmap]];
+      MATCH_MP_TAC WAN_W12_SUB THEN ASM_SMT_TAC[cm_cmap]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
   ASM_CASES_TAC `(x:real^2) IN ball(a,r)` THENL
@@ -789,8 +789,8 @@ let HMD_SOLVE_UNIQUE_CONT = prove
                   HMD_CONT_AE_EQ) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[OPEN_BALL] THEN REPEAT CONJ_TAC THENL
-       [ASM_MESON_TAC[HMD_CMAP_CBALL; CONTINUOUS_ON_SUBSET; BALL_SUBSET_CBALL];
-        ASM_MESON_TAC[HMD_CMAP_CBALL; CONTINUOUS_ON_SUBSET; BALL_SUBSET_CBALL];
+       [ASM_SMT_TAC[HMD_CMAP_CBALL; CONTINUOUS_ON_SUBSET; BALL_SUBSET_CBALL];
+        ASM_SMT_TAC[HMD_CMAP_CBALL; CONTINUOUS_ON_SUBSET; BALL_SUBSET_CBALL];
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
       ASM_SIMP_TAC[]];
     SUBGOAL_THEN `(x:real^2) IN sphere(a,r)` ASSUME_TAC THENL
@@ -902,7 +902,7 @@ let HMD_ONE_SIDE = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `d1:real`; `B:real`;
                  `Pg:real^K->real^K`] HMD_PG_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMD_TARGET_ELLIPTIC) THEN
   RULE_ASSUM_TAC(fun th ->
     if can (find_term ((=) `cm_cmap:(real^K->bool)->(real^2->bool)->(real^2->real^K)->bool`))
@@ -953,7 +953,7 @@ let HMD_ONE_SIDE = prove
        [MATCH_MP_TAC CONTINUOUS_ON_ADD THEN ASM_REWRITE_TAC[];
         MATCH_MP_TAC CONTINUOUS_AT_IMP_CONTINUOUS_ON THEN REPEAT STRIP_TAC THEN
         MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-        REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[]];
+        REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[]];
       X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN EXPAND_TAC "v1" THEN EXPAND_TAC "z" THEN
       REWRITE_TAC[] THEN ASM_SIMP_TAC[VECTOR_ARITH `w + u1 - w:real^N = u1`] THEN
       SUBGOAL_THEN `(x:real^2) IN cball(a,r)` ASSUME_TAC THENL
@@ -961,7 +961,7 @@ let HMD_ONE_SIDE = prove
         REWRITE_TAC[IN_SPHERE; IN_CBALL] THEN REAL_ARITH_TAC;
         ALL_TAC] THEN
       SUBGOAL_THEN `(u1:real^2->real^K) x IN S` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_SIMP_TAC[VECTOR_SUB_REFL];
       MATCH_MP_TAC WAN_W12_SUB THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
@@ -974,7 +974,7 @@ let HMD_ONE_SIDE = prove
   (* the numerical estimate *)
   SUBGOAL_THEN `!z xi. lam * norm xi pow 2 <= xi dot ((G:real^K->real^K^K) z ** xi) /\
                        xi dot (G z ** xi) <= Lam * norm xi pow 2`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!u:real^2->real^K. wan_w12 (ball(a,r)) u
        ==> lam * wan_dir (ball(a,r)) u <= wan_gdir (ball(a,r)) G u /\
@@ -1063,7 +1063,7 @@ let HMD_ENERGY_EST = prove
                  `Pg:real^K->real^K`] HMD_PW_COMPOSITE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `KK:real` STRIP_ASSUME_TAC) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMD_TARGET_ELLIPTIC) THEN
-  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < sqrt lam` ASSUME_TAC THENL [ASM_SIMP_TAC[SQRT_POS_LT]; ALL_TAC] THEN
   EXISTS_TAC `KK / lam + &3 * KK / sqrt lam + inv d1 + &1` THEN
   SUBGOAL_THEN `&0 <= KK / lam /\ &0 <= &3 * KK / sqrt lam /\ &0 <= inv d1`
@@ -1092,19 +1092,19 @@ let HMD_ENERGY_EST = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `a:real^2`; `r:real`; `u1:real^2->real^K`;
                  `u2:real^2->real^K`] HMD_SUP_FACTS) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
-    ASM_MESON_TAC[HMD_CMAP_CBALL];
+   [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
+    ASM_SMT_TAC[HMD_CMAP_CBALL];
     ASM_REWRITE_TAC[] THEN STRIP_TAC] THEN
   ABBREV_TAC `dz = wan_dir (ball(a,r)) (\x. (u1:real^2->real^K) x - u2 x)` THEN
   SUBGOAL_THEN `wan_dir (ball(a,r)) (\x. (u2:real^2->real^K) x - u1 x) = dz` ASSUME_TAC THENL
    [EXPAND_TAC "dz" THEN MATCH_MP_TAC HMC_DIR_SYM THEN REWRITE_TAC[OPEN_BALL] THEN
-    MATCH_MP_TAC WAN_W12_SUB THEN ASM_MESON_TAC[cm_cmap];
+    MATCH_MP_TAC WAN_W12_SUB THEN ASM_SMT_TAC[cm_cmap];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x. x IN cball(a,r) ==> norm((u2:real^2->real^K) x - u1 x) <= delta`
   ASSUME_TAC THENL
    [ONCE_REWRITE_TAC[NORM_SUB] THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!z xi. lam * norm xi pow 2 <= xi dot ((G:real^K->real^K^K) z ** xi)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!v:real^2->real^K. wan_w12 (ball(a,r)) v ==> &0 <= wan_gdir (ball(a,r)) G v`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
@@ -1116,7 +1116,7 @@ let HMD_ENERGY_EST = prove
                 wan_w12 (ball(a,r)) (v2:real^2->real^K) /\
                 wan_w12 (ball(a,r)) (u1:real^2->real^K) /\
                 wan_w12 (ball(a,r)) (u2:real^2->real^K)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_cmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_cmap]; ALL_TAC] THEN
   MAP_EVERY (fun t -> FIRST_ASSUM(fun th -> ASSUME_TAC(MATCH_MP th (ASSUME t))))
    [`wan_w12 (ball(a,r)) (v1:real^2->real^K)`; `wan_w12 (ball(a,r)) (v2:real^2->real^K)`;
     `wan_w12 (ball(a,r)) (u1:real^2->real^K)`] THEN
@@ -1224,7 +1224,7 @@ let HMD_COMPOSITE_DIFF = prove
                 (!y v. norm(frechet_derivative (Pg:real^K->real^K) (at y) v) <= B * norm v) /\
                 (!y z v. norm(frechet_derivative (Pg:real^K->real^K) (at y) v -
                               frechet_derivative Pg (at z) v) <= B * norm(y - z) * norm v)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:real^2->bool`; `w:real^2->real^K`; `z:real^2->real^K`] WAN_W12_ADD_WD) THEN
   ASM_REWRITE_TAC[DIMINDEX_2] THEN STRIP_TAC THEN
   UNDISCH_TAC `WAN_CHAIN_W12_STATEMENT (:2) (:K) (:K)` THEN
@@ -1380,7 +1380,7 @@ let HMD_REP = prove
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC HMD_HARMONIC_CONG THEN EXISTS_TAC `v:real^2->real^K` THEN ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[cm_cmap];
+    ASM_SMT_TAC[cm_cmap];
     SUBGOAL_THEN `wan_gdir (ball(a,r)) G (w:real^2->real^K) = wan_gdir (ball(a,r)) G v`
     SUBST1_TAC THENL
      [MATCH_MP_TAC HMD_GDIR_AE THEN MATCH_MP_TAC HMD_EQ_IMP_NULL THEN
@@ -1403,7 +1403,7 @@ let HMD_COMPETITOR_ADM = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `d1:real`; `B:real`;
                  `Pg:real^K->real^K`] HMD_PG_FACTS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < d1` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
   RULE_ASSUM_TAC(fun th ->
     if can (find_term ((=) `cm_cmap:(real^K->bool)->(real^2->bool)->(real^2->real^K)->bool`))
            (concl th)
@@ -1451,7 +1451,7 @@ let HMD_COMPETITOR_ADM = prove
       MATCH_MP_TAC CONTINUOUS_ON_SUB THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC CONTINUOUS_AT_IMP_CONTINUOUS_ON THEN REPEAT STRIP_TAC THEN
       MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-      REWRITE_TAC[differentiable] THEN ASM_MESON_TAC[]];
+      REWRITE_TAC[differentiable] THEN ASM_SMT_TAC[]];
     X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
     ASM_SIMP_TAC[VECTOR_ARITH `w + (u1 - w):real^N = u1`] THEN
     SUBGOAL_THEN `(x:real^2) IN cball(a,r)` ASSUME_TAC THENL
@@ -1459,7 +1459,7 @@ let HMD_COMPETITOR_ADM = prove
       REWRITE_TAC[IN_SPHERE; IN_CBALL] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
     SUBGOAL_THEN `(u1:real^2->real^K) x IN S` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[VECTOR_SUB_REFL];
     MATCH_MP_TAC WAN_W12_SUB THEN ASM_REWRITE_TAC[]]);;
 
@@ -1572,8 +1572,8 @@ let HMD_DIR_PAIR = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `KK:real` STRIP_ASSUME_TAC) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMD_TARGET_ELLIPTIC) THEN
   SUBGOAL_THEN `&0 < d1 /\ &0 <= B` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[hmd_pgdata]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < c` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_convex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[hmd_pgdata]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < c` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_convex]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= e` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `!z xi. lam * norm xi pow 2 <= xi dot ((G:real^K->real^K^K) z ** xi)`
   ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
@@ -1738,7 +1738,7 @@ let HMD_LIP_INTERIOR = prove
   SUBGOAL_THEN `segment[x:real^2,y] SUBSET cball(a,r - t)` ASSUME_TAC THENL
    [MATCH_MP_TAC SEGMENT_SUBSET_CONVEX THEN ASM_REWRITE_TAC[CONVEX_CBALL]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[cm_harmonic];
+   [ASM_SMT_TAC[cm_harmonic];
     ASM_MESON_TAC[SUBSET_TRANS];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`z:real^2`; `i:num`] THEN STRIP_TAC THEN
@@ -1759,7 +1759,7 @@ let HMD_LIP_INTERIOR = prove
   EXISTS_TAC `C 1 * sqrt(wan_gdir (ball(a:real^2,r)) G (w:real^2->real^K))` THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[SQRT_MONO_LE] THEN
-  ASM_MESON_TAC[hmd_epsreg; REAL_LT_IMP_LE]);;
+  ASM_SMT_TAC[hmd_epsreg; REAL_LT_IMP_LE]);;
 
 let HMD_DIR_SUBSET_LE = prove
  (`!(s:real^N->bool) t (u:real^N->real^K).
@@ -1867,7 +1867,7 @@ let HMD_L2_DIFF = prove
   SUBGOAL_THEN `(\x. (w1:real^2->real^K) x - w0 x) IN lspace (ball(a,r)) (&2) /\
                 (\x. (u1:real^2->real^K) x - u0 x) IN lspace (ball(a,r)) (&2) /\
                 (g:real^2->real^K) IN lspace (ball(a,r)) (&2)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[wan_w12; wan_w120]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[wan_w12; wan_w120]; ALL_TAC] THEN
   SUBGOAL_THEN `lnorm (ball(a,r)) (&2) (g:real^2->real^K) pow 2 <=
                 &4 * r pow 2 * wan_dir (ball(a,r)) g` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`(:2)`; `(:K)`] WAN_POINCARE0) THEN REWRITE_TAC[WAN_POINCARE0_STATEMENT] THEN
@@ -2249,7 +2249,7 @@ let HMD_UNIF_PAIR = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `CQ:real` STRIP_ASSUME_TAC) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP HMD_TARGET_ELLIPTIC) THEN
   SUBGOAL_THEN `&0 <= Lam` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < C 1` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_epsreg]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < C 1` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_epsreg]; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`a:real^2`; `r:real`; `u0:real^2->real^K`; `w0:real^2->real^K`] THEN
   STRIP_TAC THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `e:real`; `a:real^2`;
@@ -2298,7 +2298,7 @@ let HMD_UNIF_PAIR = prove
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`; `ball(a:real^2,r)`;
                  `w0:real^2->real^K`; `T0:real`] HMD_ENERGY_UNIF_SMALL) THEN
-  ASM_REWRITE_TAC[OPEN_BALL] THEN ANTS_TAC THENL [ASM_MESON_TAC[cm_harmonic]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[OPEN_BALL] THEN ANTS_TAC THENL [ASM_SMT_TAC[cm_harmonic]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `rho0:real` STRIP_ASSUME_TAC) THEN
   (* the width t of the annulus *)
   SUBGOAL_THEN
@@ -2408,7 +2408,7 @@ let HMD_UNIF_PAIR = prove
                  `r:real`; `u1:real^2->real^K`; `w1:real^2->real^K`] HMD_REP) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `wan_w12 (ball(a,r)) (u1:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_cmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_cmap]; ALL_TAC] THEN
   SUBGOAL_THEN `wan_gdir (ball(a,r)) G (w1:real^2->real^K) <= e` ASSUME_TAC THENL
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= wan_dir (ball(a,r)) (\x. (u1:real^2->real^K) x - u0 x)` ASSUME_TAC THENL
@@ -2583,7 +2583,7 @@ let HMD_CTX_EXISTS = prove
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`] HMD_EPSREG_FROM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `e2:real` (X_CHOOSE_TAC `C:num->real`)) THEN
   SUBGOAL_THEN `&0 < e1 /\ &0 < e2` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[hmd_convex; hmd_epsreg]; ALL_TAC] THEN
+   [ASM_SMT_TAC[hmd_convex; hmd_epsreg]; ALL_TAC] THEN
   EXISTS_TAC `min e1 e2` THEN REWRITE_TAC[hmd_ctx] THEN
   ASM_REWRITE_TAC[HMD_PG_HOLDS; REAL_LT_MIN] THEN CONJ_TAC THENL
    [EXISTS_TAC `c:real` THEN MATCH_MP_TAC HMD_CONVEX_MONO THEN EXISTS_TAC `e1:real` THEN
@@ -2603,7 +2603,7 @@ let HMD_REPLACEMENT = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `e:real`) THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP HMD_ENERGY_EST) THEN
   DISCH_THEN(X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC) THEN
-  SUBGOAL_THEN `&0 < e` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_ctx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < e` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_ctx]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`e:real`; `C:real`] THEN ASM_REWRITE_TAC[] THEN
   CONJ_TAC THENL
    [MAP_EVERY X_GEN_TAC [`a:real^2`; `r:real`; `u:real^2->real^K`] THEN STRIP_TAC THEN

@@ -93,7 +93,7 @@ let SNGL_FWD_LIMIT = prove
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
     ASM_REWRITE_TAC[]] THEN
   MP_TAC(ISPEC `hs:(A)rfs_history` SNGL_LAST_STAGE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[sngl_hyp]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[sngl_hyp]; ALL_TAC] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "rm")))))) THEN
@@ -148,7 +148,7 @@ let SNGL_NECK_AGREE = prove
     (MP_TAC o REWRITE_RULE[rfs_close_fam; IN_ELIM_THM]))) THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "cl"))) THEN
   SUBGOAL_THEN `&0 < R` ASSUME_TAC THENL
-   [EXPAND_TAC "R" THEN REWRITE_TAC[P2B9_RFS_VSCALAR] THEN ASM_MESON_TAC[rfs_neck];
+   [EXPAND_TAC "R" THEN REWRITE_TAC[P2B9_RFS_VSCALAR] THEN ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[];
@@ -297,7 +297,7 @@ let SNGL_CANON_RATIO = prove
       MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC];
     (* C-component *)
     CONJ_TAC THENL
-     [MATCH_MP_TAC CONNECTED_COMPONENTS_OF_SUBSET THEN ASM_MESON_TAC[rfs_c_component];
+     [MATCH_MP_TAC CONNECTED_COMPONENTS_OF_SUBSET THEN ASM_SMT_TAC[rfs_c_component];
       ALL_TAC] THEN
     X_GEN_TAC `y:A` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
@@ -306,7 +306,7 @@ let SNGL_CANON_RATIO = prove
      [ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `U SUBSET topspace(rfs_vtop (V:(real->A topology)#
                       (real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) s)` MP_TAC
-      THENL [MATCH_MP_TAC CONNECTED_COMPONENTS_OF_SUBSET THEN ASM_MESON_TAC[rfs_c_component];
+      THENL [MATCH_MP_TAC CONNECTED_COMPONENTS_OF_SUBSET THEN ASM_SMT_TAC[rfs_c_component];
              ASM SET_TAC[]];
       STRIP_TAC] THEN
     MP_TAC(ISPECL [`rfs_vtop (V:(real->A topology)#
@@ -325,7 +325,7 @@ let SNGL_CANON_RATIO = prove
     (* round component *)
     CONJ_TAC THENL
      [MATCH_MP_TAC CONNECTED_COMPONENTS_OF_SUBSET THEN
-      ASM_MESON_TAC[rfs_round_component];
+      ASM_SMT_TAC[rfs_round_component];
       ALL_TAC] THEN
     X_GEN_TAC `y:A` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
@@ -335,7 +335,7 @@ let SNGL_CANON_RATIO = prove
       SUBGOAL_THEN `U SUBSET topspace(rfs_vtop (V:(real->A topology)#
                       (real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) s)` MP_TAC
       THENL [MATCH_MP_TAC CONNECTED_COMPONENTS_OF_SUBSET THEN
-             ASM_MESON_TAC[rfs_round_component];
+             ASM_SMT_TAC[rfs_round_component];
              ASM SET_TAC[]];
       STRIP_TAC] THEN
     MP_TAC(ISPECL [`rfs_vtop (V:(real->A topology)#
@@ -481,7 +481,7 @@ let SNGL_MAXEXT_TYPED = prove
    [MATCH_MP_TAC APX_HS_TIME_POS THEN ASM_REWRITE_TAC[ARITH_RULE `n <= n + 1`];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace(hs_top hs (hs_count hs))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < inv(r0 pow 2)` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LT_INV THEN ASM_SIMP_TAC[REAL_POW_LT]; ALL_TAC] THEN
   (* constants *)

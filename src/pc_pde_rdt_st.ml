@@ -377,10 +377,10 @@ let RDT_TRADE = prove
   STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["S"; "V"] THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC OPEN_PCROSS THEN REWRITE_TAC[OPEN_INTERVAL] THEN
-      ASM_MESON_TAC[PDM_CHART_OPEN_C];
+      ASM_SMT_TAC[PDM_CHART_OPEN_C];
       ASM_REWRITE_TAC[PASTECART_IN_PCROSS; IN_INTERVAL_1; LIFT_DROP];
       MATCH_MP_TAC RDT_ST_REP_SMOOTH THEN EXISTS_TAC `top:A topology` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[pde_mlin_sol]];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[pde_mlin_sol]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(V:real^(1,N)finite_sum->real^(N,N)finite_prod) differentiable
                 (at (pastecart (lift t) y))` ASSUME_TAC THENL
@@ -990,7 +990,7 @@ let RDT_HV_SMOOTH = prove
   SUBGOAL_THEN `rdt_hv (H:real^N->real^N^N) = (\y. pastecart (rdt_gv H y) (rdt_gdv H y))`
   SUBST1_TAC THENL [REWRITE_TAC[FUN_EQ_THM; rdt_hv]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_PASTECART_OPEN THEN REWRITE_TAC[ETA_AX] THEN
-  ASM_MESON_TAC[RDT_GV_SMOOTH; RDT_GDV_SMOOTH; metric_field]);;
+  ASM_SMT_TAC[RDT_GV_SMOOTH; RDT_GDV_SMOOTH; metric_field]);;
 
 let rdt_strep = new_definition
  `rdt_strep (atlas:((A->bool)#(A->real^N))->bool) (c:(A->bool)#(A->real^N))
@@ -1121,7 +1121,7 @@ let RDT_ST_COEF_FACTS = prove
                    `metric_local atlas (c:(A->bool)#(A->real^N))
                       ((gk:real->A->real^N^N) (drop(fstcart(w:real^(1,N)finite_sum))))`;
                    `sndcart(w:real^(1,N)finite_sum)`] LRG_METRIC_INVERTIBLE) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]];
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; rdt_stkf; FSTCART_PASTECART; rdt_strep;
                 MATRIFY_VECTORIZE] THEN
     X_GEN_TAC `w:real^(1,N)finite_sum` THEN DISCH_TAC THEN
@@ -1129,16 +1129,16 @@ let RDT_ST_COEF_FACTS = prove
                    `metric_local atlas (c:(A->bool)#(A->real^N))
                       ((gk:real->A->real^N^N) (drop(fstcart(w:real^(1,N)finite_sum))))`;
                    `sndcart(w:real^(1,N)finite_sum)`] LRG_METRIC_INVERTIBLE) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]];
     ALL_TAC] THEN
   X_GEN_TAC `w:real^(1,N)finite_sum` THEN DISCH_TAC THEN
   SUBGOAL_THEN `a < drop(fstcart(w:real^(1,N)finite_sum)) /\ drop(fstcart w) < b /\
                 sndcart w IN U`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `metric_field U (metric_local atlas (c:(A->bool)#(A->real^N))
                       ((gk:real->A->real^N^N) (drop(fstcart(w:real^(1,N)finite_sum)))))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(vectorize:real^(N,N)finite_prod^N->real^(N,(N,N)finite_prod)finite_prod)
       (lambda i. partial_derivative (1 + i)
@@ -1177,7 +1177,7 @@ let RDT_ST_COEF_FACTS = prove
                  `c:(A->bool)#(A->real^N)`; `h:A->real^N^N`;
                  `(gk:real->A->real^N^N) (drop(fstcart(w:real^(1,N)finite_sum)))`]
     RDT_FORCING_CHART) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `sndcart(w:real^(1,N)finite_sum)` o CONJUNCT1) THEN
   ASM_REWRITE_TAC[]);;
 
@@ -1412,8 +1412,8 @@ let RDT_ST_COEF_SUBJETS = prove
                 !i. 1 <= i /\ i <= dimindex(:N) ==> Cb i <= sum(1..dimindex(:N)) Cb`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN ASM_MESON_TAC[];
-      REPEAT STRIP_TAC THEN MATCH_MP_TAC RDT_SUM_GE_TERM THEN ASM_MESON_TAC[]];
+     [MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN ASM_SMT_TAC[];
+      REPEAT STRIP_TAC THEN MATCH_MP_TAC RDT_SUM_GE_TERM THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   EXISTS_TAC `Ca + Cc + Cf + sum(1..dimindex(:N)) (Cb:num->real)` THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -2079,7 +2079,7 @@ let RDT_ITER_ST_BOUNDS = prove
       ((vectorize:real^N^N->real^(N,N)finite_prod) o metric_local atlas c (g0:A->real^N^N))`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ASM_MESON_TAC[riemannian_metric; metric_field]];
+     [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ASM_SMT_TAC[riemannian_metric; metric_field]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `open (interval(lift a,lift b) PCROSS IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c))`
@@ -2098,7 +2098,7 @@ let RDT_ITER_ST_BOUNDS = prove
             sndcart w IN IMAGE (SND c) (FST c)`
   (LABEL_TAC "wf") THENL
    [REWRITE_TAC[RDT_IN_STSET] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!n l. ALL (\i. 1 <= i /\ i <= dimindex(:(1,N)finite_sum)) l /\ pde_ntime l <= n
@@ -2401,7 +2401,7 @@ let RDT_ITER_ST_CAUCHY = prove
   ABBREV_TAC `U = IMAGE (SND(c:(A->bool)#(A->real^N))) (FST c)` THEN
   ABBREV_TAC `S = interval(lift a,lift b) PCROSS (U:real^N->bool)` THEN
   SUBGOAL_THEN `open(U:real^N->bool)` ASSUME_TAC THENL
-   [EXPAND_TAC "U" THEN ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [EXPAND_TAC "U" THEN ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   SUBGOAL_THEN `open(S:real^(1,N)finite_sum->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "S" THEN ASM_SIMP_TAC[OPEN_PCROSS; OPEN_INTERVAL]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -2439,7 +2439,7 @@ let RDT_ITER_ST_CAUCHY = prove
     DISCH_THEN(X_CHOOSE_THEN `k0:num` (LABEL_TAC "k0")) THEN EXISTS_TAC `k0:num` THEN
     REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `a < t /\ t < b /\ (y:real^N) IN U` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET; REAL_LET_TRANS]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET; REAL_LET_TRANS]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `c:(A->bool)#(A->real^N)`; `a:real`; `b:real`;
                    `(g:num->real->A->real^N^N) m`; `l0:num list`; `t:real`; `y:real^N`]

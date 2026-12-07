@@ -230,7 +230,7 @@ let SMT_PERTURB_ID = prove
         ALL_TAC] THEN
       FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP FRECHET_DERIVATIVE_AT) THEN
       SUBGOAL_THEN `linear (DU:real^(1,N)finite_sum->real^N)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+       [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
       SUBGOAL_THEN `linear (\h:real^(1,N)finite_sum. pastecart (fstcart h)
                                 (sndcart h + (DU:real^(1,N)finite_sum->real^N) h))`
       ASSUME_TAC THENL

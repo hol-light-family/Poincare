@@ -134,7 +134,7 @@ let P3H_CAPVOL_POS = prove
   SUBST1_TAC THENL [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN REAL_ARITH_TAC; ALL_TAC] THEN
   ABBREV_TAC `S0 = {x | p3_std_dist g0 x <= A0 + &4}` THEN
   SUBGOAL_THEN `riemannian_metric (open_set_atlas (:real^3)) (g0:real^3->real^3^3)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   MP_TAC(ISPECL [`euclidean:(real^3)topology`; `open_set_atlas (:real^3)`;
                  `g0:real^3->real^3^3`; `S0:real^3->bool`] MFD_HAS_VOLUME_COMPACT) THEN
   ANTS_TAC THENL
@@ -166,7 +166,7 @@ let P3H_HIST_SLAB_GROWTH = prove
   SUBGOAL_THEN `&0 <= hs_time (hs:(A)rfs_history) k` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`hs:(A)rfs_history`; `0`; `k:num`] APX_HS_TIME_LE) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC; ALL_TAC] THEN
-    ASM_MESON_TAC[rfs_history_ok];
+    ASM_SMT_TAC[rfs_history_ok];
     ALL_TAC] THEN
   ABBREV_TAC `top = hs_top (hs:(A)rfs_history) k` THEN
   ABBREV_TAC `atlas = hs_atlas (hs:(A)rfs_history) k` THEN
@@ -290,7 +290,7 @@ let P3H_HIST_EVENT_DATA = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC; ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < dl(hs_time (hs:(A)rfs_history) k)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `riemannian_metric (hs_atlas hs k)
                   (hs_metric (hs:(A)rfs_history) k (hs_time hs k))` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`hs_top (hs:(A)rfs_history) k`; `hs_atlas (hs:(A)rfs_history) k`;
@@ -583,7 +583,7 @@ let P3H_LEMMA_17_12_CORE = prove
                                      hmin <= p3_hscale hf rp dl t)
                             ==> hs_count hs <= N`,
   GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < A0` ASSUME_TAC THENL [ASM_MESON_TAC[p3_std_initial]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < A0` ASSUME_TAC THENL [ASM_SMT_TAC[p3_std_initial]; ALL_TAC] THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`] P3H_CAPVOL_POS) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(SPEC `&141 * (&1 + &2 * p3h_capvol g0 A0)` REAL_ARCH_SIMPLE) THEN
@@ -619,7 +619,7 @@ let P3H_LEMMA_17_12_CORE = prove
    [X_GEN_TAC `k:num` THEN DISCH_TAC THEN CONJ_TAC THENL
      [MP_TAC(ISPECL [`hs:(A)rfs_history`; `0`; `k:num`] APX_HS_TIME_LE) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC; ALL_TAC] THEN
-      ASM_MESON_TAC[rfs_history_ok];
+      ASM_SMT_TAC[rfs_history_ok];
       ALL_TAC] THEN
     MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `hs_time (hs:(A)rfs_history) (k + 1)` THEN
     CONJ_TAC THENL
@@ -644,7 +644,7 @@ let P3H_LEMMA_17_12_CORE = prove
     SUBGOAL_THEN `&0 < dl(hs_time (hs:(A)rfs_history) k) /\
                   dl(hs_time hs k) <= &1 / &2 /\ dl(hs_time hs k) <= md(inv(A0 + &5)) /\
                   dl(hs_time hs k) <= inv(&2 * &n0)` STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `hs_time (hs:(A)rfs_history) k` o check (fun th ->
         is_forall (concl th) && can (find_term (fun t -> t = `inv(&2 * &n0)`)) (concl th))) THEN
       ASM_REWRITE_TAC[REAL_LE_MIN];
@@ -666,7 +666,7 @@ let P3H_LEMMA_17_12_CORE = prove
                  `Tb:real`; `hs_count (hs:(A)rfs_history)`] P3H_VOLUME_BUDGET) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[REAL_POW_LT] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
     X_GEN_TAC `k:num` THEN DISCH_TAC THEN CONJ_TAC THENL
      [MP_TAC(ISPECL [`hs:(A)rfs_history`; `k:num`] P3H_STAGE_VOL_HAS) THEN
       ASM_SIMP_TAC[];
@@ -675,7 +675,7 @@ let P3H_LEMMA_17_12_CORE = prove
   SUBGOAL_THEN `p3h_stage_vol (hs:(A)rfs_history) 0 = V0` SUBST1_TAC THENL
    [EXPAND_TAC "V0" THEN REWRITE_TAC[p3h_stage_vol] THEN
     SUBGOAL_THEN `hs_time (hs:(A)rfs_history) 0 = &0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   DISCH_TAC THEN
   SUBGOAL_THEN `nsum(1..hs_count hs) (\k. CARD(ev_index(hs_event (hs:(A)rfs_history) k))) <= M`

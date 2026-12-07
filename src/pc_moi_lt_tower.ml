@@ -79,7 +79,7 @@ let FROZEN_TO_CELL = prove
  (MOI_LT_FROZEN_TO_CELL,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (c:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC MOI_LTD_SAN_SIMPLICIAL_CELLWISE THEN
     EXISTS_TAC `k:(real^2->bool)->bool` THEN ASM_REWRITE_TAC[];
@@ -122,7 +122,7 @@ let FROZEN_TO_CELL = prove
 
 let MOI_LTO_LF_SC = prove
  (`!c:(real^N->bool)->bool. FINITE c /\ lf_simplicial_complex c ==> simplicial_complex c`,
-  REWRITE_TAC[simplicial_complex; lf_simplicial_complex] THEN MESON_TAC[]);;
+  REWRITE_TAC[simplicial_complex; lf_simplicial_complex] THEN SMT_TAC[]);;
 
 let SPHERE_STEP = prove
  (MOI_LT_SPHERE_STEP,
@@ -131,7 +131,7 @@ let SPHERE_STEP = prove
                        `g:real^N->real^M`; `v:real^M->bool`; `b:real^N->bool`] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (c:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_LTD_CELLWISE_BASIC) THEN
   MP_TAC(ISPEC `f:real^2->real^N` MOI_LTD_LOOP_COMPOSE) THEN ASM_REWRITE_TAC[] THEN
   STRIP_TAC THEN
@@ -142,7 +142,7 @@ let SPHERE_STEP = prove
   SUBGOAL_THEN `compact (IMAGE (f:real^2->real^N) (relative_frontier std_triangle))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+     [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
       SIMP_TAC[COMPACT_RELATIVE_FRONTIER_BOUNDED; COMPACT_IMP_BOUNDED;
                MOI_LTD_STD_TRIANGLE_BASIC]];
     ALL_TAC] THEN
@@ -175,9 +175,9 @@ let SPHERE_STEP = prove
   ABBREV_TAC `cn = ITER n barycentric_subdivision (c:(real^N->bool)->bool)` THEN
   STRIP_TAC THEN DISCH_TAC THEN
   SUBGOAL_THEN `lf_simplicial_complex (cn:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   SUBGOAL_THEN `(b:real^N->bool) SUBSET complex_boundary c` ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_COMPONENTS_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_COMPONENTS_SUBSET]; ALL_TAC] THEN
   (* the buffer cb *)
   ABBREV_TAC `cb = {s:real^N->bool | s IN cn /\ s SUBSET b /\
                       ~(s INTER IMAGE (f:real^2->real^N) (relative_frontier std_triangle) = {})}` THEN
@@ -204,7 +204,7 @@ let SPHERE_STEP = prove
         can (find_term ((=) `O:real^N->bool`)) (concl th))) THEN
       ASM_REWRITE_TAC[IN_DIFF; IN_UNIV; REAL_NOT_LE] THEN
       MP_TAC(ISPECL [`s:real^N->bool`; `x:real^N`; `z:real^N`] DIAMETER_BOUNDED_BOUND) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[MOI_FM3_LF_COMPACT; COMPACT_IMP_BOUNDED]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[MOI_FM3_LF_COMPACT; COMPACT_IMP_BOUNDED]; ALL_TAC] THEN
       SUBGOAL_THEN `diameter (s:real^N->bool) < de` MP_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[dist] THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -249,8 +249,8 @@ let SPHERE_STEP = prove
        [MATCH_MP_TAC COMPONENTS_MAXIMAL THEN
         EXISTS_TAC `complex_boundary (c:(real^N->bool)->bool)` THEN
         ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-         [MATCH_MP_TAC CONVEX_CONNECTED THEN ASM_MESON_TAC[MOI_FM3_LF_CONVEX];
-          ASM_MESON_TAC[];
+         [MATCH_MP_TAC CONVEX_CONNECTED THEN ASM_SMT_TAC[MOI_FM3_LF_CONVEX];
+          ASM_SMT_TAC[];
           MP_TAC(ASSUME `(y:real^N) IN b`) THEN MP_TAC(ASSUME `(y:real^N) IN s`) THEN
           SET_TAC[]];
         MP_TAC(ASSUME `(y:real^N) IN s`) THEN
@@ -263,8 +263,8 @@ let SPHERE_STEP = prove
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
      [EXPAND_TAC "cb" THEN SET_TAC[];
-      REWRITE_TAC[UNIONS_SUBSET] THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET];
+      REWRITE_TAC[UNIONS_SUBSET] THEN ASM_SMT_TAC[];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET];
       MP_TAC(ASSUME `UNIONS cb SUBSET (b1:real^N->bool)`) THEN
       MP_TAC(ASSUME `IMAGE (g:real^N->real^M) b1 SUBSET v`) THEN SET_TAC[]];
     ALL_TAC] THEN

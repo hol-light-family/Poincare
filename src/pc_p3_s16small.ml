@@ -1178,7 +1178,7 @@ let P3N_ROUNDV_DATA = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `q:real` (X_CHOOSE_THEN `g1:A->real^3^3`
       STRIP_ASSUME_TAC))))) THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   (* sectional bounds on U *)
   SUBGOAL_THEN `!y:A u v. y IN U /\ ~collinear {vec 0,u,v}
@@ -2990,7 +2990,7 @@ let P3N_XBALL_IN = prove
                                 (real->A->real^3^3)) u`; `gam:real->A`; `Rb:A->bool`]
                   GRGD_FIRST_TIME) THEN
     ANTS_TAC THENL
-     [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+     [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
       CONJ_TAC THENL
        [EXPAND_TAC "Rb" THEN REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
         ASM_SIMP_TAC[MFD_JOINABLE_REFL; MFD_DIST_REFL];
@@ -3024,7 +3024,7 @@ let P3N_XBALL_IN = prove
     MATCH_MP_TAC GRGD_CLOSED_LEFT_CURVE THEN
     EXISTS_TAC `rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                             (real->A->real^3^3)) u` THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
     X_GEN_TAC `sg:real` THEN STRIP_TAC THEN
     ASM_CASES_TAC `sg = &0` THENL
      [FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_REWRITE_TAC[] THEN EXPAND_TAC "Fb" THEN
@@ -3447,7 +3447,7 @@ let P3N_PARAB_XGEOM = prove
       FIRST_ASSUM(MP_TAC o SPEC `t:real`) THEN FIRST_ASSUM(MP_TAC o SPEC `t0:real`) THEN
       ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
       ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
-      ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+      ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                       (real->A->real^3^3)`; `t:real`; `z:A`] P2C_REGULAR_SLICE) THEN
@@ -3660,7 +3660,7 @@ let P3N_TIGHT_VOL = prove
       ANTS_TAC THENL [ASM_REAL_ARITH_TAC; SIMP_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(y:A) IN topspace(rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) t) /\ y IN topspace(rfs_vtop V t0)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`; `t:real`; `y:A`] P2C_REGULAR_SLICE) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)`; `t0:real`; `y:A`] P2C_REGULAR_SLICE) THEN
@@ -3676,7 +3676,7 @@ let P3N_TIGHT_VOL = prove
     CONJ_TAC THENL
      [MATCH_MP_TAC(REAL_ARITH `abs x <= y ==> x <= y`) THEN
       MATCH_MP_TAC P3N_SCALAR_LE_RM THEN EXISTS_TAC `rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) t` THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
       USE_THEN "rm" (MP_TAC o SPECL [`t:real`; `w:A`]) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ASM_REAL_ARITH_TAC]];
     ALL_TAC] THEN
@@ -3780,7 +3780,7 @@ let P3N_TIGHT_VOL = prove
     ALL_TAC] THEN
   (* z lies in the slice at t and has small-scale data *)
   SUBGOAL_THEN `(z:A) IN topspace(rfs_vtop (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#(real->A->real^3^3)) t) /\ z IN topspace(rfs_vtop V t0)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
   USE_THEN "dat" (MP_TAC o SPECL [`hs:(A)rfs_history`; `eps:real`; `z:A`; `t:real`]) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
@@ -4054,7 +4054,7 @@ let P3N_SMALL_SCALE_RAW = prove
   SUBGOAL_THEN `p3n_adm (rfs_view (hs:(A)rfs_history)) t0 x0 r0` ASSUME_TAC THENL
    [ASM_REWRITE_TAC[p3n_adm]; ALL_TAC] THEN
   MP_TAC(ISPECL [`hs:(A)rfs_history`; `t0:real`; `x0:A`; `r0:real`; `rr:real`] P3N_MAXSCALE) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[P2C_RFS_VIEW_PARTS]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[P2C_RFS_VIEW_PARTS]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= r0 pow 3` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_POW_LE THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `s:real` (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC

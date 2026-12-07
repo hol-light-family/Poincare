@@ -285,7 +285,7 @@ let P2B_NECK_CHART_TRANSPORT = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 (X_CHOOSE_TAC `e':B->real^3`) STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `open_in top (IMAGE (e:real^3->B) (annulus (&1 / &2) (&2)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `W:B->bool`;
                  `top':A topology`; `atlas':((A->bool)#(A->real^3))->bool`;
                  `IMAGE (phi:B->A) W`; `phi:B->A`; `psi:A->B`;
@@ -311,7 +311,7 @@ let P2B_PATH_TRANSPORT = prove
   EXISTS_TAC `(phi:B->A) o (g:real->B)` THEN REWRITE_TAC[o_THM] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top' (IMAGE (phi:B->A) W)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   UNDISCH_TAC `path_in (subtopology top (topspace top DIFF S)) (g:real->B)` THEN
   REWRITE_TAC[path_in; CONTINUOUS_MAP_IN_SUBTOPOLOGY;
               TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY] THEN
@@ -329,7 +329,7 @@ let P2B_PATH_TRANSPORT = prove
       REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN(X_CHOOSE_THEN `s:B` STRIP_ASSUME_TAC) THEN
       SUBGOAL_THEN `(g:real->B) t = s` (fun th -> ASM_MESON_TAC[th]) THEN
       SUBGOAL_THEN `(psi:A->B)((phi:B->A)((g:real->B) t)) = g t /\ psi(phi s) = s`
-      MP_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]]]]);;
+      MP_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]]]]);;
 
 let P2B_PATH_IMP_CONNECTED_COMPONENT = prove
  (`!top x y:A. path_component_of top x y ==> connected_component_of top x y`,
@@ -369,7 +369,7 @@ let P2B_SEP_EMBED_CORE = prove
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       EXPAND_TAC "S" THEN REWRITE_TAC[IN_IMAGE; IN_SPHERE_0] THEN
       DISCH_THEN(X_CHOOSE_THEN `z:real^3` STRIP_ASSUME_TAC) THEN
-      SUBGOAL_THEN `(y:real^3) = z` (fun th -> ASM_MESON_TAC[th]) THEN
+      SUBGOAL_THEN `(y:real^3) = z` (fun th -> ASM_SMT_TAC[th]) THEN
       USE_THEN "inj" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[annulus; IN_ELIM_THM] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -398,7 +398,7 @@ let P2B_SEP_EMBED_CORE = prove
   SUBGOAL_THEN `locally_path_connected_space (subtopology top (topspace top DIFF (S:B->bool)))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC LOCALLY_PATH_CONNECTED_SPACE_OPEN_SUBSET THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[GEO_MANIFOLD_LOCALLY_PATH_CONNECTED];
+     [ASM_SMT_TAC[GEO_MANIFOLD_LOCALLY_PATH_CONNECTED];
       ASM_SIMP_TAC[OPEN_IN_DIFF; OPEN_IN_TOPSPACE]];
     ALL_TAC] THEN
   ABBREV_TAC `X = subtopology top (topspace top DIFF (S:B->bool))` THEN
@@ -751,7 +751,7 @@ let P2B_C_COMPONENT_SCALAR = prove
                          ==> &0 < mfd_sectional atlas (g:A->real^3^3) y u v)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_c_component (top,atlas) (g:A->real^3^3) C U` THEN
-    REWRITE_TAC[rfs_c_component] THEN MESON_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[rfs_c_component] THEN SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
    [ASM_MESON_TAC[CONNECTED_COMPONENTS_OF_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `!y:A. y IN U ==> &0 < mfd_scalar atlas (g:A->real^3^3) y` ASSUME_TAC THENL
@@ -829,7 +829,7 @@ let P2B_CANON_MONO_C = prove
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC P2B_RFS_C_COMPONENT_MONO_C THEN
     MAP_EVERY EXISTS_TAC [`C:real`; `x:A`] THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 
 (* ========================================================================= *)
@@ -937,7 +937,7 @@ let P2B_PULLBACK_CHART = prove
                     subtopology (subtopology top' V) (D INTER V)` SUBST1_TAC THENL
        [REWRITE_TAC[SUBTOPOLOGY_SUBTOPOLOGY] THEN AP_TERM_TAC THEN SET_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC HOMEOMORPHIC_MAP_SUBTOPOLOGIES THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[HOMEOMORPHIC_MAPS_MAP]; ALL_TAC] THEN
+       [ASM_SMT_TAC[HOMEOMORPHIC_MAPS_MAP]; ALL_TAC] THEN
       ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN
       UNDISCH_TAC `IMAGE (phi:A->B) {y | y IN X /\ phi y IN D} = D INTER V` THEN
       UNDISCH_TAC `(X:A->bool) SUBSET topspace top` THEN
@@ -1034,8 +1034,8 @@ let P2B_SMOOTH_ATLAS_UNION = prove
      ==> smooth_manifold_atlas top (A UNION B)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[smooth_manifold_atlas; IN_UNION] THEN
   STRIP_TAC THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[];
-    ASM_MESON_TAC[];
+   [ASM_SMT_TAC[];
+    ASM_SMT_TAC[];
     MAP_EVERY X_GEN_TAC [`U:X->bool`; `phi:X->real^N`; `V:X->bool`; `psi:X->real^N`] THEN
     STRIP_TAC THEN ASM_SIMP_TAC[]]);;
 
@@ -1058,7 +1058,7 @@ let P2B_PULLBACK_SMOOTH_ATLAS = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top (X:A->bool) /\ open_in top' (V:B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `X:A->bool`]
                 SMOOTH_MANIFOLD_ATLAS_RESTRICT) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -1140,7 +1140,7 @@ let P2B_PULLBACK_ORIENTED = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MFD_DIFFEO_MAPS) THEN
   SUBGOAL_THEN `open_in top' (V:B->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   ABBREV_TAC `P = IMAGE (\c. ({y | y IN X /\ (phi:A->B) y IN FST c},SND c o phi))
                         (O:((B->bool)#(B->real^N))->bool)` THEN
   REWRITE_TAC[mfd_oriented_atlas; FORALL_PAIR_THM; FST] THEN
@@ -1152,7 +1152,7 @@ let P2B_PULLBACK_ORIENTED = prove
   DISCH_THEN(X_CHOOSE_THEN `D2:B->bool` (X_CHOOSE_THEN `f2:B->real^N` STRIP_ASSUME_TAC)) THEN
   DISCH_THEN(X_CHOOSE_THEN `D1:B->bool` (X_CHOOSE_THEN `f1:B->real^N` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `(W1:A->bool,k1:A->real^N) IN P /\ (W2,k2) IN P` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "P" THEN REWRITE_TAC[P2B_IN_PULLBACK_ATLAS] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [EXPAND_TAC "P" THEN REWRITE_TAC[P2B_IN_PULLBACK_ATLAS] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:A) IN X /\ (phi:A->B) x IN D1 /\ phi x IN D2` STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(x:A) IN W1 INTER W2` THEN ASM_REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN
     SIMP_TAC[];
@@ -1172,7 +1172,7 @@ let P2B_PULLBACK_ORIENTED = prove
     MAP_EVERY EXISTS_TAC [`top':B topology`; `O:((B->bool)#(B->real^N))->bool`;
                           `D1:B->bool`] THEN
     ASM_REWRITE_TAC[INTER_SUBSET] THEN MATCH_MP_TAC OPEN_IN_INTER THEN
-    ASM_MESON_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
+    ASM_SMT_TAC[SMOOTH_MANIFOLD_ATLAS_CHART];
     ALL_TAC] THEN
   REWRITE_TAC[open_def] THEN
   DISCH_THEN(MP_TAC o SPEC `(f1:B->real^N) ((phi:A->B) x)`) THEN
@@ -1197,7 +1197,7 @@ let P2B_PULLBACK_ORIENTED = prove
      [MP_TAC(ISPECL [`subtopology top (X:A->bool)`; `P:((A->bool)#(A->real^N))->bool`;
                      `{y | y IN X /\ (phi:A->B) y IN D1}`; `(f1:B->real^N) o (phi:A->B)`]
                     CHART_INV) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       DISCH_THEN(MP_TAC o SPEC `y:A` o CONJUNCT1) THEN
       ASM_REWRITE_TAC[IN_ELIM_THM; o_THM] THEN ASM_MESON_TAC[];
       ASM_REWRITE_TAC[]];
@@ -1436,7 +1436,7 @@ let P2B_LORIENT_EMBED_CORE2 = prove
     ALL_TAC] THEN
   ABBREV_TAC `Y = IMAGE ((phi:num->B->B) k) X` THEN
   SUBGOAL_THEN `open_in ((top':num->B topology) k) Y` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `compact_in ((top':num->B topology) k) ((top' k) closure_of Y)` ASSUME_TAC THENL
    [MP_TAC(MATCH_MP MFD_DIFFEO_MAPS (ASSUME
       `mfd_diffeo (top:B topology) (atlas:((B->bool)#(B->real^3))->bool) ((W:num->B->bool) k)

@@ -310,7 +310,7 @@ let P3E_START_ROUTE = prove
                 simply_connected_space top' /\
                 mfd_orientable top'
                   (atlas':((A+num#num#real^3->bool)#(A+num#num#real^3->real^3))->bool)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `g' = mfd_pullback_metric atlas' (atlas:((A->bool)#(A->real^3))->bool)
                      (OUTL:A+num#num#real^3->A) g` THEN
   SUBGOAL_THEN `!y. y IN topspace top' ==> mfd_rm_norm atlas' (g':A+num#num#real^3->real^3^3) y <= b0`

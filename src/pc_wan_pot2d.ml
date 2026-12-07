@@ -884,11 +884,11 @@ let WANL_PT_SCH_JETS = prove
    [REWRITE_TAC[LEBESGUE_MEASURABLE_BALL]; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on (:real^2) (\x. lift(wanl_pt_me e (ball(a:real^2,r)) u x))`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC WANL_PT_ME_SMOOTH THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [MATCH_MP_TAC WANL_PT_ME_SMOOTH THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!x. abs(wanl_pt_me e (ball(a:real^2,r)) u x) <= U` ASSUME_TAC THENL
-   [GEN_TAC THEN MATCH_MP_TAC WANL_PT_ME_BOUND THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [GEN_TAC THEN MATCH_MP_TAC WANL_PT_ME_BOUND THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!x. abs(wanl_pt_me e (ball(a:real^2,r)) f x) <= A` ASSUME_TAC THENL
-   [GEN_TAC THEN MATCH_MP_TAC WANL_PT_ME_BOUND THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [GEN_TAC THEN MATCH_MP_TAC WANL_PT_ME_BOUND THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!x:real^2. norm(x - x0) < &2 * rho0 ==> cball(x,e) SUBSET ball(a,r)`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN REWRITE_TAC[SUBSET; IN_CBALL; IN_BALL] THEN
@@ -1067,7 +1067,7 @@ let WANL_PT_ME_HOLDER_LIM = prove
     EXISTS_TAC `M:real` THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `y:real^N` THEN REWRITE_TAC[IN_CBALL] THEN DISCH_TAC THEN
     SUBGOAL_THEN `(y:real^N) IN s` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET; IN_CBALL]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET; IN_CBALL]; ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `H * norm(y - x0:real^N) rpow al` THEN
     ASM_SIMP_TAC[] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `abs H * norm(y - x0:real^N) rpow al` THEN
@@ -1181,7 +1181,7 @@ let WANL_PT_SCH_LIMIT = prove
       ASM_REAL_ARITH_TAC;
       X_GEN_TAC `y:real^2` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(x0:real^2) IN ball(a,r)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+       [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`y:real^2`; `x0:real^2`] o check (fun th ->
         can (find_term (fun t -> t = `rpow`)) (concl th) &&
         can (find_term (fun t -> t = `f:real^2->real`)) (concl th) &&
@@ -1208,7 +1208,7 @@ let WANL_PT_SCH_LIMIT = prove
       X_GEN_TAC `ep:real` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^2`; `ep:real`] o check (fun th ->
         can (find_term (fun t -> t = `t:real^2->bool`)) (concl th) && is_forall(concl th))) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
       MP_TAC(SPEC `rho0 / d` REAL_ARCH_SIMPLE) THEN
       DISCH_THEN(X_CHOOSE_TAC `N:num`) THEN EXISTS_TAC `N:num` THEN
@@ -1226,7 +1226,7 @@ let WANL_PT_SCH_LIMIT = prove
       ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
       SUBGOAL_THEN `abs(wanl_pt_me ((em:num->real) m) (ball(a:real^2,r)) f x0) <= A`
       MP_TAC THENL
-       [MATCH_MP_TAC WANL_PT_ME_BOUND THEN ASM_MESON_TAC[LEBESGUE_MEASURABLE_BALL];
+       [MATCH_MP_TAC WANL_PT_ME_BOUND THEN ASM_SMT_TAC[LEBESGUE_MEASURABLE_BALL];
         ALL_TAC] THEN
       REWRITE_TAC[REAL_ABS_DIV; REAL_ABS_NUM] THEN ASM_REAL_ARITH_TAC;
       MAP_EVERY X_GEN_TAC [`m:num`; `x0:real^2`; `x:real^2`] THEN STRIP_TAC THEN
@@ -1460,7 +1460,7 @@ let WANL_PT_A2_HOLDER = prove
   SUBGOAL_THEN `&0 <= G2 / rho0 rpow al` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_DIV THEN ASM_SIMP_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:real^2) IN s /\ (y:real^2) IN s` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   ASM_CASES_TAC `d <= rho0 / &2` THENL
    [MP_TAC(ISPECL [`s:real^2->bool`; `w:real^2->real`; `a1:real^2->complex`;
                    `a2:real^2->complex`; `q:real^2->real`; `K:real`; `rho0:real`; `&2 + al`;
@@ -1759,7 +1759,7 @@ let WANL_PT_SCH0 = prove
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^2`; `y:real^2`] o check
       (fun th -> can (find_term (fun t -> t = `Hq:real`)) (concl th))) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; SIMP_TAC[]];
+    ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; SIMP_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(STRIP_ASSUME_TAC o BETA_RULE) THEN
   MP_TAC(ISPECL [`ball(a:real^2,R1)`; `ball(a:real^2,th * r)`; `w:real^2->real`;
@@ -1784,11 +1784,11 @@ let WANL_PT_SCH0 = prove
       X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `x:real^2` o check (fun th ->
         can (find_term (fun t -> t = `G2:real`)) (concl th) && is_forall(concl th))) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; SIMP_TAC[]];
       MAP_EVERY X_GEN_TAC [`x:real^2`; `y:real^2`] THEN STRIP_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^2`; `y:real^2`] o check (fun th ->
         can (find_term (fun t -> t = `Hq:real`)) (concl th) && is_forall(concl th))) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; SIMP_TAC[]]];
+      ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; SIMP_TAC[]]];
     DISCH_TAC] THEN
   EXISTS_TAC `w:real^2->real` THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_SUBSET THEN
@@ -1797,11 +1797,11 @@ let WANL_PT_SCH0 = prove
     ASM_REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `x:real^2` THEN STRIP_TAC THEN
     ASM_CASES_TAC `(x:real^2) IN t` THEN ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `~((u:real^2->real) x = w x)` THEN REWRITE_TAC[] THEN
-    CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[SUBSET];
+    CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[SUBSET];
     ALL_TAC;
     X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:real^2) IN ball(a,R1)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN REAL_ARITH_TAC] THEN
   MP_TAC(SPECL [`al:real`; `C1:real`; `r:real`; `U:real`; `A:real`; `rho0:real`; `Tt:real`]
          WANL_PT_SCH0_CONST) THEN
@@ -1815,10 +1815,10 @@ let WANL_PT_SCH0 = prove
    [REPEAT GEN_TAC THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> can (find_term (fun t ->
       is_const t && fst(dest_const t) = "iterated_partial")) (concl th))) THEN
-    ASM_MESON_TAC[SUBSET];
+    ASM_SMT_TAC[SUBSET];
     X_GEN_TAC `x:real^2` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:real^2) IN ball(a,R1) /\ x IN ball(a,r)` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
      [ASM_SIMP_TAC[];
       FIRST_X_ASSUM(MP_TAC o SPEC `x:real^2` o check (fun th ->
@@ -1835,7 +1835,7 @@ let WANL_PT_SCH0 = prove
       FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^2`; `y:real^2`] o check (fun th ->
         can (find_term (fun t -> t = `Hq:real`)) (concl th) &&
         can (find_term (fun t -> t = `r rpow al`)) (concl th) && is_forall(concl th))) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; SIMP_TAC[]]]]);;
+      ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; SIMP_TAC[]]]]);;
 
 let WANL_PT_SCHAUDER_K0 = prove
  (`!al. &0 < al /\ al < &1
@@ -1884,7 +1884,7 @@ let WANL_PT_SCHAUDER_K0 = prove
       ASM_REWRITE_TAC[lspace; IN_ELIM_THM] THEN SIMP_TAC[];
       MATCH_MP_TAC CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
       REWRITE_TAC[LEBESGUE_MEASURABLE_BALL] THEN
-      ASM_MESON_TAC[CONTINUOUSLY_DIFFERENTIABLE_0]];
+      ASM_SMT_TAC[CONTINUOUSLY_DIFFERENTIABLE_0]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`ball(a:real^2,r)`; `u:real^2->real`; `f:real^2->real`] WANL_PT_VERY_WEAK) THEN
   ASM_REWRITE_TAC[OPEN_BALL] THEN DISCH_TAC THEN

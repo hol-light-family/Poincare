@@ -244,7 +244,7 @@ let STDS_WARP_LE = prove
   ASM_REWRITE_TAC[STDS_AW_BASIS; STDS_CYL_E2E2] THEN
   MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `x:real^3`; `stds_gs g0 t`]
                STDS_NMAP_TANG) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[stds_rgood]; DISCH_THEN SUBST1_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[stds_rgood]; DISCH_THEN SUBST1_TAC] THEN
   SUBGOAL_THEN `sqrt(lck_dist2 0 (cylinder_flow t)
                        (mpullback (stds_nmap g0 A0 x) (stds_gs g0 t)) (basis 1)) < eta`
   ASSUME_TAC THENL
@@ -258,7 +258,7 @@ let STDS_WARP_LE = prove
    [SUBGOAL_THEN `&0 < p3s_rad_b (stds_gs g0 t) r /\
                   &0 < p3s_rad_b (stds_gs g0 t) (norm(x:real^3))` STRIP_ASSUME_TAC THENL
      [MP_TAC(SPEC `stds_gs g0 t` STDS_RT_ROT_AB) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[stds_rgood]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[stds_rgood]; SIMP_TAC[]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`2`; `r * sqrt(p3s_rad_b (stds_gs g0 t) r)`;
                    `norm(x:real^3) * sqrt(p3s_rad_b (stds_gs g0 t) (norm x))`]
@@ -463,7 +463,7 @@ let STDS_R_TO_INFTY = prove
    [ASM_REWRITE_TAC[OPEN_IN_EUCLIDEAN] THEN
     MATCH_MP_TAC PDE_RFF_RESTRICT THEN MAP_EVERY EXISTS_TAC [`&0`; `stds_tm g0`] THEN
     ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[p3_partial_std]; ASM_REAL_ARITH_TAC];
+    CONJ_TAC THENL [ASM_SMT_TAC[p3_partial_std]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   REWRITE_TAC[DIMINDEX_3] THEN CONV_TAC NUM_REDUCE_CONV THEN
   DISCH_THEN(LABEL_TAC "EQ") THEN

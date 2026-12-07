@@ -1253,11 +1253,11 @@ let P2BK_RAY_CROSSES = prove
     DISCH_THEN(X_CHOOSE_TAC `e0:real^3->B`)] THEN
   SUBGOAL_THEN `rfs_neck (top,atlas) (g:B->real^3^3) eps x e0 /\ rfs_neck (top,atlas) g eps y e`
     STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bk_sepneck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bk_sepneck]; ALL_TAC] THEN
   SUBGOAL_THEN `(x:B) IN IMAGE (e0:real^3->B) (sphere(vec 0,&1)) /\ &0 < mfd_scalar atlas (g:B->real^3^3) x /\
                 &0 < mfd_scalar atlas g y`
     STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `eps:real`; `y:B`; `e:real^3->B`] P2BK_NECK_CLOSURE_DIST) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
@@ -1471,7 +1471,7 @@ let P2BK_NECK_SCALE_LEVEL = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2BK_ENDCHAIN_BASIC) THEN
   SUBGOAL_THEN `&0 < inv(sqrt(mfd_scalar atlas (g:B->real^3^3) y))` ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[rfs_neck];
+   [MATCH_MP_TAC REAL_LT_INV THEN MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
@@ -1587,7 +1587,7 @@ let P2BK_DIRECTIONS_PACK = prove
     UNDISCH_TAC `&0 < c` THEN REAL_ARITH_TAC;
     DISCH_THEN(X_CHOOSE_TAC `e:real^3->B`)] THEN
   SUBGOAL_THEN `rfs_neck (top,atlas) (g:B->real^3^3) eps y e` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2bk_sepneck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2bk_sepneck]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                  `H:real^3->B`; `eps:real`; `z:num->B`; `es:num->real^3->B`; `r0:real`;
                  `y:B`; `e:real^3->B`] P2BK_NECK_SCALE_LEVEL) THEN
@@ -1616,7 +1616,7 @@ let P2BK_DIRECTIONS_PACK = prove
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                    `H:real^3->B`; `eps:real`; `z:num->B`; `es:num->real^3->B`; `r0:real`;
                    `FST(r:B#real^3)`; `ex:real^3->B`] P2BK_NECK_SCALE_LEVEL) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[p2bk_sepneck]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[p2bk_sepneck]; STRIP_TAC] THEN
     MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
                    `H:real^3->B`; `eps:real`; `z:num->B`; `es:num->real^3->B`; `r0:real`;
                    `c:real`; `r1:real`; `FST(r:B#real^3)`; `SND(r:B#real^3)`; `y:B`;

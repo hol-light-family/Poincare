@@ -98,7 +98,7 @@ let CCS_CUTCAP_TOP = prove
   REWRITE_TAC[mfd_cut_cap; ccs_cutcap; mfd_diffeo; mfd_neck_chart;
               mfd_ball_chart] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  REPEAT STRIP_TAC THEN ASM_MESON_TAC[CCS_PARAM_HOMEO]);;
+  REPEAT STRIP_TAC THEN ASM_SMT_TAC[CCS_PARAM_HOMEO]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Elementary consequences of the cut-and-cap data.                          *)
@@ -184,7 +184,7 @@ let CCS_CORES_CHART = prove
     ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[SET_RULE `DISJOINT (IMAGE (f:real^3->B) s) (IMAGE (g:real^3->B) t) <=>
                           !x y. x IN s /\ y IN t ==> ~(f x = g y)`] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x:real^3. norm x <= &1 ==> x IN ball(vec 0,&2)` ASSUME_TAC THENL
    [REWRITE_TAC[IN_BALL_0] THEN REAL_ARITH_TAC; ALL_TAC] THEN
@@ -193,7 +193,7 @@ let CCS_CORES_CHART = prove
      STRIP_ASSUME_TAC)) ORELSE
    (DISCH_TAC THEN MAP_EVERY EXISTS_TAC [`i:num`; `y:real^3`] THEN
     ASM_REWRITE_TAC[] THEN NO_TAC)) THEN
-  ASM_CASES_TAC `j:num = i` THEN ASM_MESON_TAC[]);;
+  ASM_CASES_TAC `j:num = i` THEN ASM_SMT_TAC[]);;
 
 let CCS_CUTCAP_FACTS = prove
  (`!topX topZ J (e:num->real^3->A) (cp:num->real^3->B) cm ff gg.
@@ -265,7 +265,7 @@ let CCS_CUTCAP_FACTS = prove
                      `(cm:num->real^3->B) i`]
                     HOMEOMORPHIC_IMP_INJECTIVE_MAP)] THEN
     ASM_REWRITE_TAC[TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; TOPSPACE_SUBTOPOLOGY] THEN
-    REWRITE_TAC[EXTENSION; IN_IMAGE; IN_INTER] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[EXTENSION; IN_IMAGE; IN_INTER] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
@@ -309,7 +309,7 @@ let CCS_CUTCAP_FACTS = prove
       ASM_SIMP_TAC[IN_DIFF] THEN
       UNDISCH_TAC `(y:real^3) IN annulus (&1) (&2)` THEN
       REWRITE_TAC[annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     MP_TAC(SPEC `y:real^3` CCS_INVERSION_ANNULUS) THEN ASM_REWRITE_TAC[] THEN
     ABBREV_TAC `x = inv(norm(y:real^3) pow 2) % y` THEN STRIP_TAC THEN
     SUBGOAL_THEN `(e:num->real^3->A) i x IN topspace topX DIFF mfd_cut_spheres J e`
@@ -321,7 +321,7 @@ let CCS_CUTCAP_FACTS = prove
       ASM_SIMP_TAC[IN_DIFF] THEN
       UNDISCH_TAC `(x:real^3) IN annulus (&1 / &2) (&1)` THEN
       REWRITE_TAC[annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC;
-      ASM_MESON_TAC[]]]);;
+      ASM_SMT_TAC[]]]);;
 
 (* Per-index chart facts and the disjointness of the caps.                  *)
 
@@ -357,7 +357,7 @@ let CCS_CUTCAP_INJ = prove
                                             (ball(vec 0,&2)))`;
                    `(cm:num->real^3->B) i`]
                   HOMEOMORPHIC_IMP_INJECTIVE_MAP)] THEN
-  ASM_REWRITE_TAC[TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN ASM_SMT_TAC[]);;
 
 let CCS_CUTCAP_CHARTS = prove
  (`!topX topZ J (e:num->real^3->A) (cp:num->real^3->B) cm ff gg i.
@@ -679,7 +679,7 @@ let CCS_DIFF_CORES_CONNECTED = prove
       ASM_REWRITE_TAC[CCS_ANNULUS_CONNECTED] THEN NO_TAC;
       REWRITE_TAC[IMAGE_EQ_EMPTY] THEN REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN
       EXISTS_TAC `(&3 / &2) % basis 1:real^3` THEN ASM_REWRITE_TAC[] THEN NO_TAC;
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN REPEAT GEN_TAC THEN
     DISCH_THEN(CONJUNCTS_THEN2
       (DISJ_CASES_THEN (X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC))
@@ -715,13 +715,13 @@ let CCS_DIFF_CORES_CONNECTED = prove
      [EXISTS_TAC `IMAGE ((cp:num->real^3->B) i) (ball(vec 0,&2))` THEN
       CONJ_TAC THENL
        [DISJ1_TAC THEN EXISTS_TAC `i:num` THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `x:real^3` THEN
         ASM_REWRITE_TAC[]];
       EXISTS_TAC `IMAGE ((cm:num->real^3->B) i) (ball(vec 0,&2))` THEN
       CONJ_TAC THENL
        [DISJ2_TAC THEN EXISTS_TAC `i:num` THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `x:real^3` THEN
         ASM_REWRITE_TAC[]]]]);;
 
@@ -775,7 +775,7 @@ let CCS_CAP_IN_COMPONENT = prove
                    `ball(vec 0:real^3,&2)`; `y:real^3`] CCS_COMPONENT_CHART) THEN
     MP_TAC(ISPECL [`topZ:B topology`; `W:B->bool`; `(cm:num->real^3->B) i`;
                    `ball(vec 0:real^3,&2)`; `vec 0:real^3`] CCS_COMPONENT_CHART)] THEN
-  ASM_REWRITE_TAC[] THEN MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN SMT_TAC[]);;
 
 let CCS_PIECE_FACTS = prove
  (`!topX topZ J (e:num->real^3->A) (cp:num->real^3->B) cm ff gg W.
@@ -835,7 +835,7 @@ let CCS_PIECE_FACTS = prove
      [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_IMAGE; IN_DIFF] THEN
       X_GEN_TAC `x:A` THEN EQ_TAC THENL
        [STRIP_TAC THEN EXISTS_TAC `(ff:A->B) x` THEN
-        ASM_MESON_TAC[IN_DIFF];
+        ASM_SMT_TAC[IN_DIFF];
         DISCH_THEN(X_CHOOSE_THEN `z:B` STRIP_ASSUME_TAC) THEN
         SUBGOAL_THEN `(z:B) IN topspace topZ DIFF mfd_cut_cores J cp cm`
         ASSUME_TAC THENL
@@ -843,7 +843,7 @@ let CCS_PIECE_FACTS = prove
           MP_TAC(ISPECL [`topZ:B topology`; `W:B->bool`]
                         CONNECTED_COMPONENTS_OF_SUBSET) THEN
           ASM SET_TAC[];
-          ASM_MESON_TAC[IN_DIFF]]];
+          ASM_SMT_TAC[IN_DIFF]]];
       ALL_TAC] THEN
     MATCH_MP_TAC CONNECTED_IN_CONTINUOUS_MAP_IMAGE THEN
     EXISTS_TAC `subtopology topZ (topspace topZ DIFF mfd_cut_cores J
@@ -853,7 +853,7 @@ let CCS_PIECE_FACTS = prove
       EXISTS_TAC `topspace topX DIFF mfd_cut_spheres J (e:num->real^3->A)` THEN
       ASM_REWRITE_TAC[];
       REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC CCS_DIFF_CORES_CONNECTED THEN ASM_MESON_TAC[];
+       [MATCH_MP_TAC CCS_DIFF_CORES_CONNECTED THEN ASM_SMT_TAC[];
         MP_TAC(ISPECL [`topZ:B topology`; `W:B->bool`]
                       CONNECTED_COMPONENTS_OF_SUBSET) THEN
         ASM_REWRITE_TAC[] THEN SET_TAC[]]];
@@ -1408,7 +1408,7 @@ let CCS_BRANCH_FACTS = prove
         ASM_REWRITE_TAC[];
         ASM_REWRITE_TAC[ccs_branch; ccs_far] THEN REWRITE_TAC[IN]];
       SUBGOAL_THEN `(cm:num->real^3->B) i (vec 0) IN W` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN
        `(e:num->real^3->A) i (&3 / &4 % basis 1) IN
         ccs_branch topX e (cp:num->real^3->B) W i`
@@ -1460,7 +1460,7 @@ let CCS_BRANCH_FACTS = prove
     REWRITE_TAC[ASSUME `(y:real^3) IN annulus (&1 / &2) (&1)`] THEN DISCH_TAC THEN
     ASM_CASES_TAC `(cp:num->real^3->B) i (vec 0) IN W` THENL
      [SUBGOAL_THEN `~((cm:num->real^3->B) i (vec 0) IN W)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC(SPEC `IMAGE ((e:num->real^3->A) i) (annulus (&1 / &2) (&1))`
         (SET_RULE `!s (x:A) t. x IN s /\ s SUBSET t ==> x IN t`)) THEN
@@ -1474,7 +1474,7 @@ let CCS_BRANCH_FACTS = prove
           (ASSUME `ccs_far (e:num->real^3->A) (cp:num->real^3->B) W i IN
                    ccs_branch topX e cp W i`))];
       SUBGOAL_THEN `(cm:num->real^3->B) i (vec 0) IN W` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `DISJOINT (ccs_piece topX J (e:num->real^3->A) (ff:A->B) W)
                             (ccs_branch topX e (cp:num->real^3->B) W i)` THEN
       ASM SET_TAC[]]]);;
@@ -1883,7 +1883,7 @@ let CCS_LOCAL_VALUES = prove
   USE_THEN "val" (fun th -> REWRITE_TAC[MATCH_MP th
     (ASSUME `(y:real^3) IN annulus (&1 / &2) (&2)`)]) THEN
   (SUBGOAL_THEN `~(y:real^3 = vec 0)` ASSUME_TAC THENL
-   [DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[]; ALL_TAC]) THEN
+   [DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[]; ALL_TAC]) THEN
   (SUBGOAL_THEN `~(norm(y:real^3) = &1)` ASSUME_TAC THENL
    [DISCH_TAC THEN
     USE_THEN "sph" (MP_TAC o C MATCH_MP
@@ -2241,7 +2241,7 @@ let CCS_TAIL_CLOSED = prove
             (concl th) && is_forall(concl th))) THEN
       ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
       ASM_REWRITE_TAC[UNION_SUBSET] THEN
-      ASM_MESON_TAC[CLOSED_IN_SUBSET]];
+      ASM_SMT_TAC[CLOSED_IN_SUBSET]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `FINITE {IMAGE ((e:num->real^3->A) i) (sphere(vec 0,&1)) UNION
@@ -2448,7 +2448,7 @@ let CCS_OFF_CAP_BALLS = prove
        UNDISCH_TAC `norm(y:real^3) <= &3 / &2` THEN REAL_ARITH_TAC;
        ALL_TAC]) THEN
     UNDISCH_TAC `(z:B) IN W` THEN ASM_REWRITE_TAC[] THEN SIMP_TAC[];
-    MESON_TAC[]]);;
+    SMT_TAC[]]);;
 
 (* The facts behind the agreement of the pieces of the pinch map.           *)
 
@@ -2800,14 +2800,14 @@ let CCS_PINCH_MAP = prove
     EXPAND_TAC "TT" THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   ANTS_TAC THENL
-   [REWRITE_TAC[IN_INTER; IN_DIFF] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[IN_INTER; IN_DIFF] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   ANTS_TAC THENL
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN X_GEN_TAC `x:A` THEN
     REWRITE_TAC[IN_INTER] THEN STRIP_TAC THEN CONV_TAC SYM_CONV THEN
     USE_THEN "agA" MATCH_MP_TAC THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   ANTS_TAC THENL
-   [REWRITE_TAC[IN_INTER; IN_DIFF] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[IN_INTER; IN_DIFF] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   ANTS_TAC THENL
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN X_GEN_TAC `x:A` THEN
     REWRITE_TAC[IN_INTER; IN_DIFF] THEN STRIP_TAC THEN
@@ -2873,7 +2873,7 @@ let CCS_PINCH_MAP = prove
       REAL_ARITH_TAC;
       ALL_TAC] THEN
     FIRST_X_ASSUM(DISJ_CASES_THEN SUBST_ALL_TAC o check (is_disj o concl)) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[FUN_IN_IMAGE];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[FUN_IN_IMAGE];
     ALL_TAC] THEN
   USE_THEN "ggz" (MP_TAC o C MATCH_MP
     (ASSUME `(z:B) IN topspace topZ DIFF mfd_cut_cores J (cp:num->real^3->B) cm`)) THEN
@@ -2942,7 +2942,7 @@ let CCS_OFF_BALLS_OFF_CORES = prove
     REAL_ARITH_TAC;
     ALL_TAC] THEN
   FIRST_X_ASSUM(DISJ_CASES_THEN SUBST_ALL_TAC o check (is_disj o concl)) THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[FUN_IN_IMAGE]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[FUN_IN_IMAGE]);;
 
 (* Loops of W are homotopic in W to loops off the 3/2-balls of its caps.   *)
 
@@ -3018,7 +3018,7 @@ let CCS_LOOPS_INTO_DEEP = prove
     ASM_CASES_TAC `x:num = x'` THEN ASM_REWRITE_TAC[] THEN
     SIMP_TAC[DISJOINT_SYM] THEN
     UNDISCH_TAC `x:num = x'` THEN DISCH_THEN SUBST_ALL_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `h':real->B` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `h':real->B` THEN ASM_REWRITE_TAC[] THEN
@@ -3039,7 +3039,7 @@ let CCS_LOOPS_INTO_DEEP = prove
   FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
     is_forall(concl th) &&
     can (find_term (fun t -> t = `&3 / &2`)) (concl th))) THEN
-  ASM_REWRITE_TAC[IN_UNION; IN_IMAGE; IN_ELIM_THM] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[IN_UNION; IN_IMAGE; IN_ELIM_THM] THEN ASM_SMT_TAC[]);;
 
 let CCS_CUTCAP_SC_TOP = prove
  (`!topX topZ J (e:num->real^3->A) (cp:num->real^3->B) cm ff gg.
@@ -3205,6 +3205,6 @@ let RFS_CUTCAP_SC = prove
     ANTS_TAC THENL
      [UNDISCH_TAC `mfd_cut_cap topX (atlasX:((A->bool)#(A->real^3))->bool) topZ
                                (atlasZ:((B->bool)#(B->real^3))->bool) J e cp cm ff gg` THEN
-      REWRITE_TAC[mfd_cut_cap] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[mfd_cut_cap] THEN ASM_SMT_TAC[];
       SIMP_TAC[]]]);;
 

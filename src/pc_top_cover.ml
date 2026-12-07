@@ -130,7 +130,7 @@ let COVERING_MAP_EUCLIDEAN = prove
     ASM_SIMP_TAC[SET_RULE `(u:real^M->bool) SUBSET c ==> c INTER u = u`;
                  SET_RULE `(t:real^N->bool) SUBSET s ==> s INTER t = t`];
     AP_TERM_TAC THEN AP_TERM_TAC THEN ABS_TAC THEN AP_TERM_TAC THEN
-    ASM_MESON_TAC[]]);;
+    ASM_SMT_TAC[]]);;
 
 (* ========================================================================= *)
 (* Unique lifting.                                                           *)
@@ -518,7 +518,7 @@ let TOPC_LIFT_HOMOTOPY_LOCAL = prove
   ABBREV_TAC `s = sup S` THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 <= s /\ s <= &1` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[]; FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]];
+     [ASM_SMT_TAC[]; FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`X:A topology`; `Y:B topology`; `p:A->B`; `Z:C topology`;
                  `h:real#C->B`; `s:real`; `z:C`] TOPC_HOMOTOPY_BOX) THEN
@@ -529,7 +529,7 @@ let TOPC_LIFT_HOMOTOPY_LOCAL = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `?r. r IN S /\ s - e < r` STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `~(s <= s - e)` MP_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_MESON_TAC[REAL_NOT_LT];
+    ASM_SMT_TAC[REAL_NOT_LT];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?N (k:real#C->A).
@@ -549,7 +549,7 @@ let TOPC_LIFT_HOMOTOPY_LOCAL = prove
   REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
   MAP_EVERY X_GEN_TAC [`N:C->bool`; `k:real#C->A`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `&0 <= r /\ r <= &1` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(k:real#C->A)(r,z) IN topspace X` ASSUME_TAC THENL
    [FIRST_ASSUM(MATCH_MP_TAC o CONJUNCT1 o REWRITE_RULE[continuous_map] o
       check (fun th -> can (term_match []
@@ -572,13 +572,13 @@ let TOPC_LIFT_HOMOTOPY_LOCAL = prove
         `!x. x IN S ==> x <= s`) (concl th))) THEN
       ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
-  SUBGOAL_THEN `r <= s` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `r <= s` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(k:real#C->A)(r,z) IN UNIONS vs` MP_TAC THENL
    [ASM_REWRITE_TAC[IN_ELIM_THM]; REWRITE_TAC[IN_UNIONS]] THEN
   DISCH_THEN(X_CHOOSE_THEN `U:A->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN
    `?q. homeomorphic_maps (subtopology X U,subtopology Y V) ((p:A->B),q)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[HOMEOMORPHIC_MAP_MAPS]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[HOMEOMORPHIC_MAP_MAPS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`X:A topology`; `Y:B topology`; `p:A->B`; `Z:C topology`;
                  `h:real#C->B`; `k:real#C->A`; `N:C->bool`; `M:C->bool`;
                  `U:A->bool`; `V:B->bool`; `q:B->A`; `r:real`;
@@ -586,7 +586,7 @@ let TOPC_LIFT_HOMOTOPY_LOCAL = prove
   ASM_REWRITE_TAC[] THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [ASM_REAL_ARITH_TAC; REAL_ARITH_TAC; ASM_MESON_TAC[];
+     [ASM_REAL_ARITH_TAC; REAL_ARITH_TAC; ASM_SMT_TAC[];
       MAP_EVERY X_GEN_TAC [`t:real`; `z':C`] THEN
       REWRITE_TAC[IN_REAL_INTERVAL] THEN STRIP_TAC THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th -> can (term_match []
@@ -617,7 +617,7 @@ let TOPC_LIFT_HOMOTOPY_LOCAL = prove
        (concl th))) THEN
       ASM_REWRITE_TAC[IN_INTER]];
     ALL_TAC] THEN
-  SUBGOAL_THEN `min (&1) (s + e / &2) = &1` (fun th -> ASM_MESON_TAC[th]) THEN
+  SUBGOAL_THEN `min (&1) (s + e / &2) = &1` (fun th -> ASM_SMT_TAC[th]) THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `min (&1) (s + e / &2)` o
     check (fun th -> can (term_match [] `!x. x IN S ==> x <= s`) (concl th))) THEN
   ASM_REWRITE_TAC[] THEN UNDISCH_TAC `&0 < e` THEN UNDISCH_TAC `s <= &1` THEN
@@ -1655,7 +1655,7 @@ let TOPC_LIFT_CRITERION_LOCAL = prove
    [REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `(g:real->C)(&1) IN topspace Z /\ (h:real->A)(&1) IN topspace X`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[TOPC_PATH_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[TOPC_PATH_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`X:A topology`; `Y:B topology`; `p:A->B`; `(h:real->A)(&1)`]
     TOPC_LOCAL_HOMEOMORPHISM_LOCAL_INVERSE) THEN
   ASM_SIMP_TAC[COVERING_MAP_LOCAL_HOMEOMORPHISM; LEFT_IMP_EXISTS_THM] THEN
@@ -2001,7 +2001,7 @@ let COMPACT_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `w:A->A->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `open_map (X,Y) (p:A->B)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[TOPC_LOCAL_HOMEOMORPHISM_OPEN_MAP]; ALL_TAC] THEN
+   [ASM_SMT_TAC[TOPC_LOCAL_HOMEOMORPHISM_OPEN_MAP]; ALL_TAC] THEN
   SUBGOAL_THEN `!x:A. x IN s ==> open_in X ((U:A->A->bool) x INTER w x)`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC OPEN_IN_INTER THEN ASM_SIMP_TAC[];
@@ -2031,13 +2031,13 @@ let COMPACT_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP = prove
       ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x:A. x IN s ==> x IN (U:A->A->bool) x /\ x IN w x`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(b:B) IN v` ASSUME_TAC THENL
    [EXPAND_TAC "v" THEN EXPAND_TAC "k" THEN
     REWRITE_TAC[IN_INTER; IN_DIFF; INTERS_IMAGE; IN_ELIM_THM; IN_IMAGE;
                 UNIONS_IMAGE] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[]; X_GEN_TAC `x:A` THEN DISCH_TAC THEN ASM_MESON_TAC[]];
+     [ASM_SMT_TAC[]; X_GEN_TAC `x:A` THEN DISCH_TAC THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   EXISTS_TAC
@@ -2074,7 +2074,7 @@ let COMPACT_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP = prove
     ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN CONJ_TAC THENL
      [SET_TAC[];
       EXPAND_TAC "v" THEN REWRITE_TAC[SUBSET; IN_INTER; INTERS_IMAGE; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[]]]);;
+      ASM_SMT_TAC[]]]);;
 
 (* A local homeomorphism from a compact Hausdorff path-connected space into *)
 (* a simply connected Hausdorff space is injective, and onto when X is      *)

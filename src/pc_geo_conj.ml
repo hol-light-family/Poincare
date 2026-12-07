@@ -29,7 +29,7 @@ let GEOCJ_JACOBI_ZERO_DATA = prove
                  `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`] CMPG_GEODESIC_C1) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   SUBGOAL_THEN `real_open (J:real->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_geodesic]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_geodesic]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`; `t0:real`;
                  `vec 0:real^N`; `vec 0:real^N`] MFD_JACOBI_EXISTS_UNIQUE) THEN
@@ -113,7 +113,7 @@ let MFD_EXP_SINGULAR_CONJUGATE = prove
     DISCH_THEN(SUBST1_TAC o SYM) THEN
     MATCH_MP_TAC CMPV_COVD_VANISHING THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `J:real->bool`; `Y:real->real^N`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[mfd_jacobi];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[mfd_jacobi];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `Y:real->real^N` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `mfd_covd atlas (g:A->real^N^N) (gamma:real->A) Y (&0)` THEN
@@ -122,7 +122,7 @@ let MFD_EXP_SINGULAR_CONJUGATE = prove
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                    `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`; `&0`;
                    `Y:real->real^N`] GEOCJ_JACOBI_ZERO_DATA) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     USE_THEN "dexp" (MP_TAC o SPEC `Y:real->real^N`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[]]]);;
 

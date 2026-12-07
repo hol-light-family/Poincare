@@ -221,7 +221,7 @@ let VSHI_PARAM_LOCAL_REP = prove
     `IMAGE (psi:A->real^N) (V INTER IMAGE (e:real^N->A) s)`;
     `(e2:A->real^N) o chart_inv (V:A->bool,psi:A->real^N)`] THEN
   ASM_REWRITE_TAC[IN_ELIM_THM] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on];
+   [ASM_SMT_TAC[diffeomorphism_on];
     SET_TAC[];
     MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (psi:A->real^N) V` THEN CONJ_TAC THENL
@@ -229,7 +229,7 @@ let VSHI_PARAM_LOCAL_REP = prove
       REWRITE_TAC[riemannian_metric] THEN
       DISCH_THEN(MP_TAC o SPEC `(V:A->bool,psi:A->real^N)`) THEN
       ASM_REWRITE_TAC[FST; SND];
-      CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; SET_TAC[]]];
+      CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; SET_TAC[]]];
     X_GEN_TAC `z:real^N` THEN STRIP_TAC THEN
     MATCH_MP_TAC VSHI_RFS_PULLBACK_CHART THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `s:real^N->bool`] THEN
@@ -356,7 +356,7 @@ let VSHI_BALL_CURVE = prove
                    gamma(&0) = (x:A) /\ gamma(&1) = y}`; `r:real`] INF_APPROACH) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN ASM_MESON_TAC[];
+     [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN ASM_SMT_TAC[];
       EXISTS_TAC `&0` THEN ASM_MESON_TAC[GRGD_LENGTHS_POS_LE]];
     REWRITE_TAC[GRGD_IN_LENGTHS] THEN MESON_TAC[]]);;
 
@@ -485,7 +485,7 @@ let VSHI_SHI_SCALED = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) (atlas:((A->bool)#(A->real^3))->bool) /\
                 a < b`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_flow_upto; ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. a < t /\ t <= b ==> riemannian_metric atlas ((g:real->A->real^3^3) t)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `rfs_flow_upto (top,atlas) a b (g:real->A->real^3^3)` THEN
@@ -706,7 +706,7 @@ let VSHI_PULLBACK_METRIC_LOCAL_W = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open_in top (W:A->bool) /\ open_in top' (W':B->bool)` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:A->B) x IN topspace top'` ASSUME_TAC THENL
    [MP_TAC(MATCH_MP OPEN_IN_SUBSET (ASSUME `open_in top' (W':B->bool)`)) THEN
     UNDISCH_TAC `IMAGE (f:A->B) W SUBSET W'` THEN

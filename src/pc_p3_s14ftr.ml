@@ -147,7 +147,7 @@ let P3S_RFO_ATLAS_CHANGE = prove
    `mfd_smooth_map (atlas2:((A->bool)#(A->real^N))->bool)
                    (atlas1:((A->bool)#(A->real^N))->bool) (topspace top) (\x:A. x)`
   (LABEL_TAC "SMAP") THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [X_GEN_TAC `t:real` THEN STRIP_TAC THEN MATCH_MP_TAC RIEMANNIAN_METRIC_PULLBACK THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `top:A topology`; `\x:A. x`] THEN
@@ -166,10 +166,10 @@ let P3S_RFO_ATLAS_CHANGE = prove
     SUBGOAL_THEN
      `chart_inv (c:(A->bool)#(A->real^N)) y0 IN FST c /\
       SND c (chart_inv c y0) = (y0:real^N)`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ABBREV_TAC `x0 = chart_inv (c:(A->bool)#(A->real^N)) y0` THEN
     SUBGOAL_THEN `(x0:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas1:((A->bool)#(A->real^N))->bool`; `x0:A`]
                   CHART_AT) THEN
     ASM_REWRITE_TAC[] THEN
@@ -179,7 +179,7 @@ let P3S_RFO_ATLAS_CHANGE = prove
                    `c1:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     SUBGOAL_THEN `FST(c:(A->bool)#(A->real^N)) SUBSET topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
     ABBREV_TAC
      `N0 = IMAGE (SND (c:(A->bool)#(A->real^N)))
                  (FST c INTER FST (c1:(A->bool)#(A->real^N)))` THEN
@@ -197,7 +197,7 @@ let P3S_RFO_ATLAS_CHANGE = prove
               SND c (chart_inv c y) = (y:real^N)`
     (LABEL_TAC "N0P") THENL
      [EXPAND_TAC "N0" THEN REWRITE_TAC[FORALL_IN_IMAGE; IN_INTER] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `smooth_map_on (N0:real^N->bool)
@@ -253,7 +253,7 @@ let P3S_RFO_ATLAS_CHANGE = prove
                     SNDCART_PASTECART; o_THM] THEN
         MAP_EVERY X_GEN_TAC [`t:real^1`; `y:real^N`] THEN STRIP_TAC THEN
         ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       ALL_TAC] THEN
     DISCH_THEN(fun th ->
       MATCH_MP_TAC(MATCH_MP (REWRITE_RULE[IMP_CONJ_ALT] SMOOTH_MAP_ON_EQ) th)) THEN
@@ -267,7 +267,7 @@ let P3S_RFO_ATLAS_CHANGE = prove
     ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
     REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN
     EXISTS_TAC `chart_inv (c:(A->bool)#(A->real^N)) y` THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     (* evolution equation *)
     MAP_EVERY X_GEN_TAC [`t:real`; `x:A`; `i:num`; `j:num`] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas1:((A->bool)#(A->real^N))->bool`; `x:A`]
@@ -325,7 +325,7 @@ let P3S_RFO_ATLAS_CHANGE = prove
         SND(chart_at (atlas1:((A->bool)#(A->real^N))->bool) x) x`
       SUBST1_TAC THENL
        [EXPAND_TAC "h" THEN REWRITE_TAC[o_THM] THEN BETA_TAC THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas1:((A->bool)#(A->real^N))->bool`;
                      `(g:real->A->real^N^N) s`; `x:A`] METRIC_LOCAL_AT) THEN
@@ -379,7 +379,7 @@ let P3S_RESTRICT_PULLBACK_EQ = prove
                              (\x. x) (restrict_metric atlasX W g) x`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `open_in topY (W:A->bool) /\ open_in topX W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   MP_TAC(ISPECL [`topY:A topology`; `atlasY:((A->bool)#(A->real^N))->bool`;
                  `W:A->bool`; `x:A`] P2CF_RESTRICT_METRIC_AT) THEN
   ASM_REWRITE_TAC[] THEN
@@ -485,11 +485,11 @@ let P3S_EVENT_RETAINED = prove
     MATCH_MP_TAC MFD_DIFFEO_SYM THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo];
+   [ASM_SMT_TAC[mfd_diffeo];
     MATCH_MP_TAC SUBSET_TRANS THEN
     EXISTS_TAC `topspace (subtopology (ev_ztop ev) Z) INTER topspace topX:A->bool` THEN
     ASM_REWRITE_TAC[SUBSET_INTER] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET];
     UNDISCH_TAC
      `mfd_diffeo (subtopology (ev_ztop ev) Z) (restrict_atlas (ev_zatlas ev) Z) W
                  topX (atlasX:((A->bool)#(A->real^3))->bool) W (\x:A. x) (\x. x)` THEN
@@ -510,9 +510,9 @@ let P3S_RFO_TRANSPORT_W = prove
                   (mfd_pullback_metric atlasY atlasX (\x. x) (g t)))`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas topX (atlasX:((A->bool)#(A->real^N))->bool)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   SUBGOAL_THEN `open_in topY (W:A->bool) /\ open_in topX W` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_diffeo]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_diffeo]; ALL_TAC] THEN
   SUBGOAL_THEN `topspace(subtopology topY (W:A->bool)) = W` ASSUME_TAC THENL
    [REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN
     MP_TAC(ISPECL [`topY:A topology`; `W:A->bool`] OPEN_IN_SUBSET) THEN

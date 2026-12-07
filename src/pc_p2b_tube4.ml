@@ -1483,7 +1483,7 @@ let P2BT_FRONTIER_CONTAIN = prove
         ASM_REWRITE_TAC[GSYM REAL_CLOSED_IN; REAL_CLOSED_HALFSPACE_LE]];
       ASM SET_TAC[]];
     ALL_TAC] THEN
-  USE_THEN "nr" (MP_TAC o SPEC `z:A`) THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  USE_THEN "nr" (MP_TAC o SPEC `z:A`) THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "rpos" (MP_TAC o SPEC `&0:int`) THEN REWRITE_TAC[INT_LE_REFL] THEN
   UNDISCH_TAC `(R:A->real) z <= &101 / &100 * R((x:int->A)(&0))` THEN
   UNDISCH_TAC `&3 * (R:A->real)((x:int->A)(&0)) < R p` THEN
@@ -2729,7 +2729,7 @@ let P2BT_NECK_TAIL = prove
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `y1:real^3` STRIP_ASSUME_TAC)
                                (X_CHOOSE_THEN `y2:real^3` STRIP_ASSUME_TAC)) THEN
     SUBGOAL_THEN `(e:int->real^3->A)(&k) y1 = (e':real^3->A) y2` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "rc" (MP_TAC o SPECL [`&k:int`; `y1:real^3`]) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[INT_POS]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -2876,7 +2876,7 @@ let P2BT_NECK_SEP = prove
   USE_THEN "st" (MP_TAC o SPECL [`eps:real`; `top:A topology`;
     `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`; `x:int->A`;
     `e:int->real^3->A`; `E:real^3->A`]) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   DISCH_THEN(fun th -> LABEL_TAC "rinf" (CONJUNCT1(funpow 10 CONJUNCT2 th))) THEN
   (* chain facts *)
@@ -3107,7 +3107,7 @@ let P2BT_TUBE_NECKS = prove
   USE_THEN "st" (MP_TAC o SPECL [`eps:real`; `top:A topology`;
     `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`; `x:int->A`;
     `e:int->real^3->A`; `E:real^3->A`]) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   DISCH_THEN(fun th -> LABEL_TAC "rinf" (CONJUNCT1(funpow 10 CONJUNCT2 th))) THEN
   USE_THEN "cb" (MP_TAC o SPECL [`eps:real`; `top:A topology`;
@@ -3191,7 +3191,7 @@ let P2BT_TUBE_NECKS = prove
     USE_THEN "sp" (MP_TAC o SPECL [`eps:real`; `top:A topology`;
       `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`; `x:int->A`;
       `e:int->real^3->A`; `E:real^3->A`; `P:A`; `e':real^3->A`]) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
@@ -3250,7 +3250,7 @@ let P2BT_TUBE_ASSEMBLY = prove
   USE_THEN "st" (MP_TAC o SPECL
     [`eps:real`; `top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`; `g:B->real^3^3`;
      `x:int->B`; `e:int->real^3->B`; `E:real^3->B`]) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   DISCH_THEN(fun th -> ASSUME_TAC th THEN STRIP_ASSUME_TAC th) THEN
   SUBGOAL_THEN

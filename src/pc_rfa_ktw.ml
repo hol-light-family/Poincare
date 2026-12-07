@@ -796,7 +796,7 @@ let RFA_KTW_PHI_INJ = prove
      ==> y = z`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `(&1 <= norm(y:real^3) <=> &1 <= norm(z:real^3))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[RFA_KTW_PHI_NORM1]; ALL_TAC] THEN
+   [ASM_SMT_TAC[RFA_KTW_PHI_NORM1]; ALL_TAC] THEN
   UNDISCH_TAC `rfa_ktw_phi rho y = rfa_ktw_phi rho (z:real^3)` THEN
   REWRITE_TAC[rfa_ktw_phi] THEN ASM_CASES_TAC `&1 <= norm(z:real^3)` THEN
   ASM_REWRITE_TAC[] THENL
@@ -1518,7 +1518,7 @@ let RFA_KTW_SEG_DIST = prove
                   `&0`; `&1`] MFD_DIST_IN_LE_LENGTH) THEN
    ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
    REWRITE_TAC[o_THM] THEN ASM_REWRITE_TAC[] THEN
-   USE_THEN "len" SUBST1_TAC THEN ASM_MESON_TAC[REAL_LE_TRANS]));;
+   USE_THEN "len" SUBST1_TAC THEN ASM_SMT_TAC[REAL_LE_TRANS]));;
 
 let RFA_KTW_COORD = prove
  (`!w:real^3. ~(w = vec 0)
@@ -1895,7 +1895,7 @@ let RFA_KTW_SHELL_VOL = prove
       FIRST_X_ASSUM(MP_TAC o SPEC `i:num#num#real` o check (fun th ->
         can (find_term ((=) `C1:real`)) (concl th) && is_forall(concl th))) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `w:real` STRIP_ASSUME_TAC) THEN
-      ASM_MESON_TAC[MFD_HAS_VOLUME_VOLUME; MFD_HAS_VOLUME_POS_LE];
+      ASM_SMT_TAC[MFD_HAS_VOLUME_VOLUME; MFD_HAS_VOLUME_POS_LE];
       FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th ->
         concl th = `CARD(Ix:num#num#real->bool) = (N + 1) * 3 * 2`)) THEN
       ASM_SIMP_TAC[GSYM SUM_CONST] THEN MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[o_THM] THEN
@@ -1903,7 +1903,7 @@ let RFA_KTW_SHELL_VOL = prove
       FIRST_X_ASSUM(MP_TAC o SPEC `i:num#num#real` o check (fun th ->
         can (find_term ((=) `C1:real`)) (concl th) && is_forall(concl th))) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `w:real` STRIP_ASSUME_TAC) THEN
-      ASM_MESON_TAC[MFD_HAS_VOLUME_VOLUME]];
+      ASM_SMT_TAC[MFD_HAS_VOLUME_VOLUME]];
     ALL_TAC] THEN
   (* the shell image lies in the union of the boxes *)
   SUBGOAL_THEN `IMAGE (p:real^3->B) (annulus (exp(--K)) (exp K)) SUBSET

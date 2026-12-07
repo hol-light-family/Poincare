@@ -255,7 +255,7 @@ let MOI_S3I2_DISK_IN_V = prove
   DISJ1_TAC THEN EXISTS_TAC `(s2:int->real^3->bool) i` THEN
   CONJ_TAC THENL [EXISTS_TAC `i:int` THEN REWRITE_TAC[IN_UNIV]; ALL_TAC] THEN
   SUBGOAL_THEN `!k. ?a. (pp:int->real^3) k = a % basis 1` (LABEL_TAC "ppform") THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   USE_THEN "ppform" (X_CHOOSE_TAC `a:real` o SPEC `i:int`) THEN
   USE_THEN "ppform" (X_CHOOSE_TAC `b:real` o SPEC `i + &1:int`) THEN
   SUBGOAL_THEN `!c. (c % basis 1:real^3)$1 = c /\ (c % basis 1:real^3)$2 = &0 /\
@@ -357,10 +357,10 @@ let MOI_S3I2_LF_CLOSED_IN = prove
       REWRITE_TAC[SUBSET; IN_INTER; IN_UNION; IN_UNIONS; IN_IMAGE; IN_ELIM_THM; IN_UNIV;
                   IN_DIFF; IN_SING] THEN
       X_GEN_TAC `y:real^3` THEN STRIP_TAC THEN
-      ASM_MESON_TAC[SET_RULE `!(y:real^3) s u. y IN s /\ y IN u ==> ~(s INTER u = {})`]];
+      ASM_SMT_TAC[SET_RULE `!(y:real^3) s u. y IN s /\ y IN u ==> ~(s INTER u = {})`]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(x:real^3) IN UNIONS (IMAGE (a:int->real^3->bool) ff)` MP_TAC THENL
-   [ASM_MESON_TAC[CLOSED_LIMPT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CLOSED_LIMPT]; ALL_TAC] THEN
   REWRITE_TAC[IN_UNIONS; IN_IMAGE; IN_UNION; IN_ELIM_THM; IN_UNIV] THEN MESON_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -835,7 +835,7 @@ let MOI_S3I2_CROSS_CHART = prove
   ASSUME_TAC THENL
    [GEN_TAC THEN REWRITE_TAC[EXTENSION; IN_IMAGE; IN_INTER; IN_ELIM_THM] THEN
     CONJ_TAC THEN X_GEN_TAC `x:real^3` THEN EQ_TAC THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC HOMEOMORPHISM_COMPOSE THEN
@@ -1412,7 +1412,7 @@ let MOI_S3I2_L_LOCAL = prove
     DISCH_TAC THEN
     SUBGOAL_THEN `~((y:real^3) IN (s2:int->real^3->bool) (&2 * i)) /\
                   ~((y:real^3) IN (s2:int->real^3->bool) (&2 * i + &2))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     USE_THEN "tb" (MP_TAC o C MATCH_MP
       (ASSUME `pl_solid_torus ((s2:int->real^3->bool) (&2 * i + &1))`)) THEN
     REWRITE_TAC[pl_homeomorphism] THEN

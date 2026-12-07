@@ -104,7 +104,7 @@ let P2AD_DERIV_LOWER = prove
       REWRITE_TAC[mfd_tnorm];
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `g:A->real^N^N`; `(gam:real->A) u`] GEOD_TNORM_BASIC) THEN
-      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_MESON_TAC[]];
+      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   ABBREV_TAC `R1 = \u. mfd_ricci atlas (g:A->real^N^N) ((gam:real->A) u)
                         (mfd_vel atlas gam u) (mfd_vel atlas gam u)` THEN
@@ -477,12 +477,12 @@ let P2AD_DINI_BACK_EPS = prove
   SUBGOAL_THEN `!s. s IN S ==> a <= s` ASSUME_TAC THENL
    [EXPAND_TAC "S" THEN SIMP_TAC[IN_ELIM_THM]; ALL_TAC] THEN
   MP_TAC(ISPEC `S:real->bool` INF) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
   ABBREV_TAC `m = inf S` THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "LB") (LABEL_TAC "GLB")) THEN
   SUBGOAL_THEN `a <= m /\ m <= b` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [USE_THEN "GLB" MATCH_MP_TAC THEN ASM_MESON_TAC[];
+     [USE_THEN "GLB" MATCH_MP_TAC THEN ASM_SMT_TAC[];
       USE_THEN "LB" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -494,7 +494,7 @@ let P2AD_DINI_BACK_EPS = prove
       SUBGOAL_THEN `u <= m:real` MP_TAC THENL
        [USE_THEN "GLB" MATCH_MP_TAC THEN X_GEN_TAC `s:real` THEN DISCH_TAC THEN
         MATCH_MP_TAC REAL_LT_IMP_LE THEN REWRITE_TAC[GSYM REAL_NOT_LE] THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
     UNDISCH_TAC `(s:real) IN S` THEN EXPAND_TAC "S" THEN REWRITE_TAC[IN_ELIM_THM] THEN

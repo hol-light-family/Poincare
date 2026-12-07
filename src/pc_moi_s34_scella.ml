@@ -436,7 +436,7 @@ let MOI_S4A_BC_STAR = prove
   ABBREV_TAC `S = IMAGE simplex_barycentre (ch:(real^N->bool)->bool)` THEN
   SUBGOAL_THEN `FINITE (S:real^N->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "S" THEN MATCH_MP_TAC FINITE_IMAGE THEN
-    ASM_MESON_TAC[moi_bar_chain];
+    ASM_SMT_TAC[moi_bar_chain];
     ALL_TAC] THEN
   UNDISCH_TAC `(x:real^N) IN convex hull S` THEN
   DISCH_THEN(MP_TAC o REWRITE_RULE[CONVEX_HULL_FINITE; IN_ELIM_THM]) THEN
@@ -487,7 +487,7 @@ let MOI_S4A_BC_STAR = prove
     SUBGOAL_THEN `(e:real^N->bool) face_of convex hull V /\ ~(e = {})`
     STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `moi_bar_chain {t | t face_of convex hull V} (ch:(real^N->bool)->bool)` THEN
-      REWRITE_TAC[moi_bar_chain; SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[moi_bar_chain; SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     UNDISCH_TAC `(e:real^N->bool) face_of convex hull V` THEN
     ASM_SIMP_TAC[FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
@@ -501,8 +501,8 @@ let MOI_S4A_BC_STAR = prove
         ASM_REWRITE_TAC[CONVEX_HULL_EMPTY];
         MATCH_MP_TAC MOI_S4A_BC_VERTEX_IN THEN EXISTS_TAC `V:real^N->bool` THEN
         ASM_SIMP_TAC[];
-        ASM_MESON_TAC[HULL_INC];
-        ASM_MESON_TAC[FINITE_SUBSET]];
+        ASM_SMT_TAC[HULL_INC];
+        ASM_SMT_TAC[FINITE_SUBSET]];
       ALL_TAC] THEN
     UNDISCH_TAC `moi_s4a_bc V a0 (simplex_barycentre (convex hull E)) -
                  moi_s4a_bc V v (simplex_barycentre (convex hull (E:real^N->bool))) = &0` THEN
@@ -530,7 +530,7 @@ let MOI_S4A_BC_STAR = prove
   SUBGOAL_THEN `FINITE (IMAGE simplex_barycentre {e | e IN ch /\ (v:real^N) IN e})`
   ASSUME_TAC THENL
    [MATCH_MP_TAC FINITE_IMAGE THEN MATCH_MP_TAC FINITE_RESTRICT THEN
-    ASM_MESON_TAC[moi_bar_chain];
+    ASM_SMT_TAC[moi_bar_chain];
     ALL_TAC] THEN
   ASM_SIMP_TAC[CONVEX_HULL_FINITE; IN_ELIM_THM] THEN
   EXISTS_TAC `mu:real^N->real` THEN
@@ -543,12 +543,12 @@ let MOI_S4A_BC_STAR = prove
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `e:real^N->bool` STRIP_ASSUME_TAC)
       ASSUME_TAC) THEN
     ASM_REWRITE_TAC[] THEN USE_THEN "zero" MATCH_MP_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE simplex_barycentre {e | e IN ch /\ (v:real^N) IN e} SUBSET S`
   ASSUME_TAC THENL [EXPAND_TAC "S" THEN SET_TAC[]; ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET];
+   [ASM_SMT_TAC[SUBSET];
     FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th ->
       is_eq(concl th) && rand(concl th) = `&1`)) THEN
     CONV_TAC SYM_CONV THEN MATCH_MP_TAC SUM_SUPERSET THEN ASM_SIMP_TAC[];
@@ -771,7 +771,7 @@ let MOI_S4A_LEVEL_GE = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     USE_THEN "val" (MP_TAC o SPEC `r:real^N->bool`) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
-    ASM_MESON_TAC[FACE_OF_IMP_SUBSET; SUBSET];
+    ASM_SMT_TAC[FACE_OF_IMP_SUBSET; SUBSET];
     ALL_TAC] THEN
   EQ_TAC THENL
    [DISCH_THEN(X_CHOOSE_THEN `g:(real^N->bool)->bool` STRIP_ASSUME_TAC) THEN
@@ -791,9 +791,9 @@ let MOI_S4A_LEVEL_GE = prove
       UNDISCH_TAC `moi_fta_gp l (g:(real^N->bool)->bool)` THEN
       REWRITE_TAC[moi_fta_gp] THEN STRIP_TAC THEN
       SUBGOAL_THEN `?a:real^N. a extreme_point_of r /\ a IN UNIONS l`
-      ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_CASES_TAC `?b:real^N. b extreme_point_of r /\ ~(b IN UNIONS l)` THENL
-       [ASM_MESON_TAC[REAL_LE_REFL]; ASM_MESON_TAC[REAL_LT_IMP_LE]];
+       [ASM_SMT_TAC[REAL_LE_REFL]; ASM_SMT_TAC[REAL_LT_IMP_LE]];
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   STRIP_TAC THEN
@@ -821,7 +821,7 @@ let MOI_S4A_LEVEL_GE = prove
   THENL
    [ALL_TAC;
     EXISTS_TAC `g:(real^N->bool)->bool` THEN ASM_REWRITE_TAC[] THEN
-    USE_THEN "gpmin" MATCH_MP_TAC THEN ASM_MESON_TAC[]] THEN
+    USE_THEN "gpmin" MATCH_MP_TAC THEN ASM_SMT_TAC[]] THEN
   FIRST_X_ASSUM(X_CHOOSE_THEN `r1:real^N->bool` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `{r:real^N->bool | r IN g /\
                                (?a. a extreme_point_of r /\ a IN UNIONS l)}` THEN
@@ -854,11 +854,11 @@ let MOI_S4A_LEVEL_GE = prove
       MP_TAC(ISPECL [`convex hull V:real^N->bool`; `g:(real^N->bool)->bool`;
         `r1:real^N->bool`; `r:real^N->bool`; `UNIONS l:real^N->bool`]
         MOI_FTA_CHAIN_EXT_UP) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_TAC] THEN
+      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN
       USE_THEN "val" (MP_TAC o SPEC `r:real^N->bool`) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `?a:real^N. a extreme_point_of r /\ a IN UNIONS l`
-       (fun th -> REWRITE_TAC[th]) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+       (fun th -> REWRITE_TAC[th]) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN SIMP_TAC[];
       SUBGOAL_THEN
        `IMAGE (d:(real^N->bool)->real^N) {r:real^N->bool | r IN g /\
@@ -927,7 +927,7 @@ let MOI_S4A_LEVEL_EQ = prove
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
       FIRST_X_ASSUM MATCH_MP_TAC THEN
       UNDISCH_TAC `moi_fta_gm l (g:(real^N->bool)->bool)` THEN
-      REWRITE_TAC[moi_fta_gm; moi_fta_gp] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[moi_fta_gm; moi_fta_gp] THEN ASM_SMT_TAC[];
       DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   STRIP_TAC THEN
@@ -971,7 +971,7 @@ let MOI_S4A_LEVEL_EQ = prove
       USE_THEN "val" (MP_TAC o SPEC `r:real^N->bool`) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `?a:real^N. a extreme_point_of r /\ a IN UNIONS l`
-       (fun th -> REWRITE_TAC[th]) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+       (fun th -> REWRITE_TAC[th]) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
       SUBGOAL_THEN
        `IMAGE (d:(real^N->bool)->real^N) {r:real^N->bool | r IN g /\
@@ -987,7 +987,7 @@ let MOI_S4A_LEVEL_EQ = prove
     MOI_FTA_GP_GM_MIN) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MATCH_MP_TAC o CONJUNCT2) THEN
-  REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]);;
+  REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[]);;
 
 (* Chains whose members share a vertex off the graph (the closure of the    *)
 (* complement of the regular neighbourhood).                                *)
@@ -1275,7 +1275,7 @@ let MOI_S4A_FD_EXISTS = prove
    [X_GEN_TAC `a:real^N` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN MATCH_MP_TAC MOI_S4A_BC_CHAIN_MAX THEN
     EXISTS_TAC `ch:(real^N->bool)->bool` THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET];
+    ASM_SMT_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET];
     EXISTS_TAC `a0:real^N` THEN ASM_REWRITE_TAC[]]);;
 
 let MOI_S4A_C1_FACTS = prove
@@ -1450,7 +1450,7 @@ let MOI_S4A_FLAT_M = prove
         FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN USE_THEN "max" MATCH_MP_TAC THEN
         ASM_REWRITE_TAC[] THEN
         SUBGOAL_THEN `(r:real^N->bool) SUBSET convex hull (IMAGE simplex_barycentre ch)`
-        MP_TAC THENL [ASM_MESON_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
+        MP_TAC THENL [ASM_SMT_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
         MP_TAC(ISPEC `r:real^N->bool` RELATIVE_INTERIOR_SUBSET) THEN
         ASM SET_TAC[]]];
     ALL_TAC] THEN
@@ -1516,7 +1516,7 @@ let MOI_S4A_FLAT_IMAGE_GEN = prove
   ABBREV_TAC `c1 = barycentric_subdivision {f:real^N->bool | f face_of convex hull V}` THEN
   SUBGOAL_THEN `homeomorphism (UNIONS c1,UNIONS c1) ((h:real^N->real^N),k)`
   ASSUME_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[pl_homeomorphism]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[pl_homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!m x. m IN c1
           ==> (x IN IMAGE (h:real^N->real^N)
@@ -1548,7 +1548,7 @@ let MOI_S4A_FLAT_IMAGE_GEN = prove
     REWRITE_TAC[moi_bar_chain] THEN SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (h:real^N->real^N) (convex hull V) = convex hull V`
-  ASSUME_TAC THENL [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
   REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN X_GEN_TAC `x:real^N` THEN
   EQ_TAC THENL
    [DISCH_TAC THEN
@@ -1711,7 +1711,7 @@ let MOI_S4A_RF = prove
   SUBGOAL_THEN `!i:K. (w:K->real^N) i dot x >= --(k i) <=> &0 <= w i dot x + k i`
    (fun th -> REWRITE_TAC[th]) THENL [REAL_ARITH_TAC; ALL_TAC] THEN
   REWRITE_TAC[NOT_FORALL_THM; NOT_IMP] THEN
-  ASM_MESON_TAC[REAL_LE_LT; REAL_LT_REFL]);;
+  ASM_SMT_TAC[REAL_LE_LT; REAL_LT_REFL]);;
 
 (* A convex polytope of affine dimension n (the dimension of a model space  *)
 (* real^M) is a PL n-cell bounded by its relative frontier: transfer the   *)
@@ -1771,7 +1771,7 @@ let MOI_S4A_POLY_CELL = prove
   SUBGOAL_THEN `P = IMAGE (\y:real^M. (g:real^M->real^N) y + b) Q` ASSUME_TAC THENL
    [EXPAND_TAC "Q" THEN REWRITE_TAC[GSYM IMAGE_o; o_DEF] THEN
     CONV_TAC SYM_CONV THEN MATCH_MP_TAC MOI_FTA_IMAGE_ID_ON THEN
-    ASM_MESON_TAC[HULL_INC];
+    ASM_SMT_TAC[HULL_INC];
     ALL_TAC] THEN
   SUBGOAL_THEN `polytope (Q:real^M->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "Q" THEN
@@ -1788,7 +1788,7 @@ let MOI_S4A_POLY_CELL = prove
     relative_interior P = IMAGE (\y:real^M. g y + b) (relative_interior Q)`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `!y y'. (g:real^M->real^N) y = g y' ==> y = y'` ASSUME_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `IMAGE (\y:real^M. (g:real^M->real^N) y + b) =
                   IMAGE (\x. b + x) o IMAGE g` ASSUME_TAC THENL
      [REWRITE_TAC[FUN_EQ_THM; o_THM; GSYM IMAGE_o; o_DEF] THEN
@@ -1816,7 +1816,7 @@ let MOI_S4A_POLY_CELL = prove
       IMAGE (\y:real^M. (g:real^M->real^N) y + b) (relative_interior Q)`] THEN
     REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(X_CHOOSE_THEN `y0:real^M` STRIP_ASSUME_TAC) THEN
-    SUBGOAL_THEN `y0:real^M = vec 0` (fun th -> ASM_MESON_TAC[th]) THEN
+    SUBGOAL_THEN `y0:real^M = vec 0` (fun th -> ASM_SMT_TAC[th]) THEN
     SUBGOAL_THEN `(g:real^M->real^N) y0 = vec 0` ASSUME_TAC THENL
      [UNDISCH_TAC `(b:real^N) = g(y0:real^M) + b` THEN VECTOR_ARITH_TAC;
       ALL_TAC] THEN
@@ -1858,7 +1858,7 @@ let MOI_S4A_POLY_CELL = prove
         AP_THM_TAC THEN AP_TERM_TAC THEN
         UNDISCH_TAC `&0 < r2` THEN CONV_TAC REAL_FIELD;
         ASM_REWRITE_TAC[VECTOR_MUL_RCANCEL]];
-      ASM_MESON_TAC[REAL_LE_TOTAL]];
+      ASM_SMT_TAC[REAL_LE_TOTAL]];
     ALL_TAC] THEN
   SUBGOAL_THEN `pl_sphere (dimindex(:M) - 1) (relative_frontier (P:real^N->bool))`
   ASSUME_TAC THENL
@@ -2000,7 +2000,7 @@ let MOI_S4A_L1_GP = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `e:real^N->bool` THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MOI_BAR_COMPLEX_SUBSET_FACE THEN
     EXISTS_TAC `barycentric_subdivision t:(real^N->bool)->bool` THEN
-    ASM_MESON_TAC[moi_bar_chain; SUBSET];
+    ASM_SMT_TAC[moi_bar_chain; SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `~(m0:real^N->bool = {}) /\ ?n. n simplex m0` STRIP_ASSUME_TAC THENL
    [ASM_MESON_TAC[MOI_BAR_CHAIN_ELEMENT]; ALL_TAC] THEN
@@ -2200,15 +2200,15 @@ let MOI_S4A_RCLOS_IN = prove
      [MATCH_MP_TAC EXTREME_POINT_EXISTS_CONVEX THEN ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `?n. n simplex (INTERS g:real^N->bool)` STRIP_ASSUME_TAC THENL
        [ASM_MESON_TAC[MOI_BAR_CHAIN_ELEMENT]; ALL_TAC] THEN
-      ASM_MESON_TAC[SIMPLEX_IMP_COMPACT; SIMPLEX_IMP_CONVEX];
+      ASM_SMT_TAC[SIMPLEX_IMP_COMPACT; SIMPLEX_IMP_CONVEX];
       ALL_TAC] THEN
     ASM_CASES_TAC `?a:real^N. a extreme_point_of INTERS g /\ a IN UNIONS l` THENL
      [FIRST_X_ASSUM(X_CHOOSE_THEN `a:real^N` STRIP_ASSUME_TAC) THEN
-      SUBGOAL_THEN `(x:real^N) IN derived_nbhd t l` (fun th -> ASM_MESON_TAC[th]) THEN
+      SUBGOAL_THEN `(x:real^N) IN derived_nbhd t l` (fun th -> ASM_SMT_TAC[th]) THEN
       MATCH_MP_TAC MOI_FTA_GP_IN_NBHD THEN EXISTS_TAC `g:(real^N->bool)->bool` THEN
-      ASM_SIMP_TAC[moi_fta_gp] THEN EXISTS_TAC `a:real^N` THEN ASM_MESON_TAC[];
+      ASM_SIMP_TAC[moi_fta_gp] THEN EXISTS_TAC `a:real^N` THEN ASM_SMT_TAC[];
       REWRITE_TAC[moi_s4a_gq] THEN ASM_REWRITE_TAC[] THEN
-      EXISTS_TAC `b0:real^N` THEN ASM_MESON_TAC[]];
+      EXISTS_TAC `b0:real^N` THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   REWRITE_TAC[SUBSET; MOI_FTA_IN_UNIONS_HULLS] THEN X_GEN_TAC `x:real^N` THEN
   DISCH_THEN(X_CHOOSE_THEN `g:(real^N->bool)->bool` STRIP_ASSUME_TAC) THEN
@@ -2228,7 +2228,7 @@ let MOI_S4A_RCLOS_IN = prove
    [EXPAND_TAC "g'" THEN MATCH_MP_TAC MOI_FTA_CHAIN_INSERT THEN
     ASM_REWRITE_TAC[NOT_INSERT_EMPTY] THEN X_GEN_TAC `r:real^N->bool` THEN
     DISCH_TAC THEN DISJ1_TAC THEN REWRITE_TAC[SING_SUBSET] THEN
-    ASM_MESON_TAC[extreme_point_of];
+    ASM_SMT_TAC[extreme_point_of];
     ALL_TAC] THEN
   ABBREV_TAC `Qp = convex hull (IMAGE simplex_barycentre (g':(real^N->bool)->bool))` THEN
   SUBGOAL_THEN `(x:real^N) IN Qp` ASSUME_TAC THENL
@@ -2251,7 +2251,7 @@ let MOI_S4A_RCLOS_IN = prove
       MOI_FTA_IN_NBHD) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(X_CHOOSE_THEN `g'':(real^N->bool)->bool` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `moi_bar_chain (barycentric_subdivision t) (g':(real^N->bool)->bool)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`barycentric_subdivision t:(real^N->bool)->bool`;
                    `g':(real^N->bool)->bool`; `g'':(real^N->bool)->bool`]
       MOI_BAR_CHAIN_HULL_INTER) THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -2279,13 +2279,13 @@ let MOI_S4A_RCLOS_IN = prove
     FIRST_X_ASSUM(X_CHOOSE_THEN `e:real^N->bool` STRIP_ASSUME_TAC o
       REWRITE_RULE[GSYM MEMBER_NOT_EMPTY; IN_INTER] o check (fun th ->
         is_neg(concl th) && can (find_term ((=) `g'':(real^N->bool)->bool`)) (concl th))) THEN
-    SUBGOAL_THEN `(b0:real^N) IN UNIONS l` (fun th -> ASM_MESON_TAC[th]) THEN
+    SUBGOAL_THEN `(b0:real^N) IN UNIONS l` (fun th -> ASM_SMT_TAC[th]) THEN
     SUBGOAL_THEN `{b0:real^N} SUBSET e \/ e SUBSET {b0}` MP_TAC THENL
      [UNDISCH_TAC `moi_bar_chain (barycentric_subdivision t) (g'':(real^N->bool)->bool)` THEN
-      REWRITE_TAC[moi_bar_chain] THEN ASM_MESON_TAC[];
+      REWRITE_TAC[moi_bar_chain] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `~(e:real^N->bool = {})` ASSUME_TAC THENL
-     [ASM_MESON_TAC[moi_bar_chain]; ALL_TAC] THEN
+     [ASM_SMT_TAC[moi_bar_chain]; ALL_TAC] THEN
     UNDISCH_TAC `(e:real^N->bool) IN barycentric_subdivision l` THEN
     UNDISCH_TAC `UNIONS (barycentric_subdivision l) = UNIONS (l:(real^N->bool)->bool)` THEN
     UNDISCH_TAC `~(e:real^N->bool = {})` THEN SET_TAC[];
@@ -2295,7 +2295,7 @@ let MOI_S4A_RCLOS_IN = prove
     SIMP_TAC[CONVEX_CLOSURE_RELATIVE_INTERIOR; CONVEX_CONVEX_HULL] THEN
     MATCH_MP_TAC CLOSURE_CLOSED THEN MATCH_MP_TAC COMPACT_IMP_CLOSED THEN
     MATCH_MP_TAC COMPACT_CONVEX_HULL THEN MATCH_MP_TAC FINITE_IMP_COMPACT THEN
-    MATCH_MP_TAC FINITE_IMAGE THEN ASM_MESON_TAC[moi_bar_chain];
+    MATCH_MP_TAC FINITE_IMAGE THEN ASM_SMT_TAC[moi_bar_chain];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`relative_interior Qp:real^N->bool`;
                  `q DIFF derived_nbhd t (l:(real^N->bool)->bool)`] SUBSET_CLOSURE) THEN
@@ -2374,14 +2374,14 @@ let MOI_S4A_RF2 = prove
    `{x | x IN A /\ !i. i IN ix ==> &0 <= (f:K->real^N->real) i x} =
     {x | x IN A /\ !i. i IN ix ==> &0 <= W i dot x + Kf i}`
   SUBST_ALL_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `{x | x IN A /\ (!i. i IN ix ==> &0 <= (f:K->real^N->real) i x) /\
          ?i. i IN ix /\ f i x = &0} =
     {x | x IN A /\ (!i. i IN ix ==> &0 <= W i dot x + Kf i) /\
          ?i. i IN ix /\ W i dot x + Kf i = &0}`
   SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC MOI_S4A_RF THEN EXISTS_TAC `x0:real^N` THEN
   ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
 
@@ -2493,7 +2493,7 @@ let MOI_S4A_BOX = prove
   USE_THEN "box" (MP_TAC o SPEC `x:real^N`) THEN
   REWRITE_TAC[EXISTS_IN_CROSS; EXISTS_BOOL_THM; IN_UNIV; IN_DIFF] THEN
   EXPAND_TAC "fb" THEN REWRITE_TAC[] THEN
-  REWRITE_TAC[REAL_ARITH `&2 / &5 - b = &0 <=> b = &2 / &5`] THEN MESON_TAC[]);;
+  REWRITE_TAC[REAL_ARITH `&2 / &5 - b = &0 <=> b = &2 / &5`] THEN SMT_TAC[]);;
 
 (* Affine dimensions of the affine sets of the boxes.                        *)
 
@@ -2632,9 +2632,9 @@ let MOI_S4A_PULLBACK = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `!x:real^N. x IN convex hull V ==> (k:real^N->real^N)((h:real^N->real^N) x) = x`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (h:real^N->real^N) (convex hull V) = convex hull V`
-  ASSUME_TAC THENL [ASM_MESON_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[pl_homeomorphism; homeomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN `S SUBSET convex hull (V:real^N->bool)` ASSUME_TAC THENL
    [FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th]) THEN
     UNDISCH_TAC `IMAGE (h:real^N->real^N) C = S` THEN
@@ -2960,11 +2960,11 @@ let MOI_S4A_FLAT_KK = prove
                  `h:real^N->real^N`; `k:real^N->real^N`] MOI_S4A_FLAT_IMAGES) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `convex hull V IN (tt:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[moi_s34_nb; moi_s34_bd] THEN
   ASM_SIMP_TAC[MOI_S4A_NBHD_IN; MOI_S4A_FRONTIER_IN; MOI_S4A_RCLOS_IN] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[pl_homeomorphism; homeomorphism];
+   [ASM_SMT_TAC[pl_homeomorphism; homeomorphism];
     REPEAT STRIP_TAC THEN MATCH_MP_TAC MOI_S4A_FACE_FIXED THEN
     EXISTS_TAC `V:real^N->bool` THEN ASM_REWRITE_TAC[];
     X_GEN_TAC `v:real^N` THEN DISCH_TAC THEN
@@ -2984,9 +2984,9 @@ let MOI_S4A_FLAT_KK = prove
       ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN SET_TAC[];
       REWRITE_TAC[IMAGE_UNIONS] THEN AP_TERM_TAC THEN
       MATCH_MP_TAC MOI_FTA_IMAGE_ID_ON THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     REWRITE_TAC[SUBSET] THEN
-    ASM_MESON_TAC[MOI_FTA_FRONTIER_IFF]]);;
+    ASM_SMT_TAC[MOI_FTA_FRONTIER_IFF]]);;
 
 (* ========================================================================= *)
 (* Coordinate bounds, enumerations of faces, the flat traces, and          *)
@@ -3055,7 +3055,7 @@ let MOI_S4A_CLAUSE2 = prove
   MP_TAC(ISPECL [`V:real^N->bool`; `{}:real^N->bool`; `x0:real^N`] MOI_S4A_BOX) THEN
   ASM_SIMP_TAC[EMPTY_SUBSET; NOT_IN_EMPTY] THEN ANTS_TAC THENL
    [CONJ_TAC THENL
-     [ASM_MESON_TAC[CONVEX_HULL_SUBSET_AFFINE_HULL; SUBSET];
+     [ASM_SMT_TAC[CONVEX_HULL_SUBSET_AFFINE_HULL; SUBSET];
       CONV_TAC REAL_RAT_REDUCE_CONV];
     ALL_TAC] THEN
   REWRITE_TAC[SET_RULE `{x:real^N | x IN s /\ P x} = {x | x IN s /\ P x}`] THEN
@@ -3373,7 +3373,7 @@ let MOI_S4A_FLAT_KK2 = prove
     REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; FORALL_IN_INSERT; NOT_IN_EMPTY] THEN
     X_GEN_TAC `x:real^N` THEN EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THENL
      [REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN ASM_SIMP_TAC[] THEN
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       EXISTS_TAC `v:real^N` THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`u:real^N`; `w:real^N`] THEN STRIP_TAC THEN
@@ -3426,7 +3426,7 @@ let MOI_S4A_FLAT_KK2 = prove
   REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; FORALL_IN_INSERT; NOT_IN_EMPTY] THEN
   X_GEN_TAC `x:real^N` THEN EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THENL
    [CONJ_TAC THEN REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN ASM_SIMP_TAC[] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     EXISTS_TAC `u:real^N` THEN ASM_REWRITE_TAC[]]);;
 
 
@@ -3553,7 +3553,7 @@ let MOI_S4A_CLAUSE4 = prove
       is_forall(concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "moi_s34_sd"))
         (concl th))) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN EXPAND_TAC "S" THEN
   GEN_REWRITE_TAC I [EXTENSION] THEN
@@ -3565,7 +3565,7 @@ let MOI_S4A_CLAUSE4 = prove
      [MP_TAC(ISPECL [`V:real^N->bool`; `{v:real^N,a}`; `x:real^N`; `&2 / &5`]
         MOI_S4A_BC_SUM_LE) THEN
       ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-       [CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[IN_DIFF]];
+       [CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[IN_DIFF]];
         ALL_TAC] THEN
       SUBGOAL_THEN `CARD(V DIFF {v:real^N,a}) = 1` SUBST1_TAC THENL
        [SUBGOAL_THEN `{v:real^N,a} SUBSET V` ASSUME_TAC THENL
@@ -3791,7 +3791,7 @@ let MOI_S4A_RCLOS_FACE = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`t:(real^N->bool)->bool`; `s:real^N->bool`;
                  `g:(real^N->bool)->bool`; `x:real^N`] MOI_S4A_RESTRICT) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `g':(real^N->bool)->bool` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `g':(real^N->bool)->bool` THEN ASM_REWRITE_TAC[] THEN
   ASM_MESON_TAC[MOI_S4A_GQ_HER]);;
@@ -4164,7 +4164,7 @@ let MOI_S4A_CLAUSE3 = prove
       is_forall(concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "moi_s34_sd"))
         (concl th))) THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MOI_S4A_RF3 THEN ASM_REWRITE_TAC[]);;
 
@@ -4224,7 +4224,7 @@ let MOI_S4A_CLAUSE1 = prove
   MP_TAC(ISPECL [`V:real^N->bool`; `{}:real^N->bool`; `x0:real^N`] MOI_S4A_BOX) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[EMPTY_SUBSET; NOT_IN_EMPTY] THEN ASM_SIMP_TAC[] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[CONVEX_HULL_SUBSET_AFFINE_HULL; SUBSET];
+     [ASM_SMT_TAC[CONVEX_HULL_SUBSET_AFFINE_HULL; SUBSET];
       CONV_TAC REAL_RAT_REDUCE_CONV];
     ALL_TAC] THEN
   ABBREV_TAC `S = {x | x IN convex hull V /\

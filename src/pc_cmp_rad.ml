@@ -324,7 +324,7 @@ let CMPV_RADIAL_CHANGE = prove
       ASM_SIMP_TAC[];
       MATCH_MP_TAC INTEGRAL_EQ THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN
-  REWRITE_TAC[CMPV_DELETE0] THEN MESON_TAC[]);;
+  REWRITE_TAC[CMPV_DELETE0] THEN SMT_TAC[]);;
 
 (* ========================================================================= *)
 (* Radial profiles rho = V^-1 o U.  For V strictly increasing                *)

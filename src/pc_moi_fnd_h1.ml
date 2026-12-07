@@ -1209,7 +1209,7 @@ let MOI_FH1_TORUS_PHI_ISO = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[group_homomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[group_homomorphism]; ALL_TAC] THEN
   REWRITE_TAC[SUBSET; PROD_GROUP; FORALL_PAIR_THM; IN_CROSS; IN_IMAGE] THEN
   MAP_EVERY X_GEN_TAC [`z1:((num->real)->real^2)frag->bool`;
                        `z2:((num->real)->real^2)frag->bool`] THEN

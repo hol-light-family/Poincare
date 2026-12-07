@@ -40,7 +40,7 @@ let P2BKC_KSOL_ANCFLOW = prove
   ASM_REWRITE_TAC[p2b_ancflow; p2b_ancflow0] THEN
   REPEAT CONJ_TAC THEN
   FIRST [GEN_TAC THEN MATCH_MP_TAC P2BX2_KNC_VIEW_MONO THEN ASM_REWRITE_TAC[];
-         ASM_MESON_TAC[rfs_flow_upto; REAL_LT_IMP_LE]]);;
+         ASM_SMT_TAC[rfs_flow_upto; REAL_LT_IMP_LE]]);;
 
 let P2BKC_CYL_ALL = prove
  (`!(w:B->bool) kappa top atlas (g:real->B->real^3^3).

@@ -781,7 +781,7 @@ let MOI_LTD_SPHERE = prove
    [`d:real^N->bool`; `e:real^2->real^N`; `e':real^N->real^2`] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP MOI_LTD_IMAGE_EQ_RF) THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(e:real^2->real^N) (vec 0) = (e0:real^2->real^N) (vec 0)` SUBST1_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN
     REWRITE_TAC[MOI_LTD_FRONTIER_SUBSET_TRIANGLE];
@@ -796,12 +796,12 @@ let MOI_LTD_SPHERE = prove
        [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
         EXISTS_TAC `std_triangle` THEN
         REWRITE_TAC[MOI_LTD_FRONTIER_SUBSET_TRIANGLE] THEN
-        ASM_MESON_TAC[pl_homeomorphism; homeomorphism];
-        ASM_MESON_TAC[CONTINUOUS_ON_SUBSET]];
+        ASM_SMT_TAC[pl_homeomorphism; homeomorphism];
+        ASM_SMT_TAC[CONTINUOUS_ON_SUBSET]];
       REWRITE_TAC[IMAGE_o] THEN ASM SET_TAC[];
       ASM_SIMP_TAC[o_THM]];
     ALL_TAC] THEN
-  ASM_MESON_TAC[HOMOTOPIC_LOOPS_TRANS]);;
+  ASM_SMT_TAC[HOMOTOPIC_LOOPS_TRANS]);;
 
 (* ------------------------------------------------------------------------- *)
 (* G2. The combined general position statement of lt_gp_a, lt_gp_b and    *)
@@ -820,7 +820,7 @@ let MOI_LTD_GP = prove
   REMOVE_THEN "SIMP" (MP_TAC o SPECL
    [`c:(real^N->bool)->bool`; `f:real^2->real^N`]) THEN
   ANTS_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `t:(real^N->bool)->bool`
    (X_CHOOSE_THEN `k:(real^2->bool)->bool` STRIP_ASSUME_TAC)) THEN
   REMOVE_THEN "CROSS" (MP_TAC o SPECL
@@ -886,8 +886,8 @@ let MOI_LTD_CUT_ARC = prove
     REWRITE_TAC[PATH_IMAGE_COMPOSE; MOI_LTD_STD_TRIANGLE_LOOP] THEN
     SIMP_TAC[];
     ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`g:real^N->real^M`; `v:real^M->bool`] THEN
   STRIP_TAC THEN
   (* paths pushed forward by g *)
@@ -897,7 +897,7 @@ let MOI_LTD_CUT_ARC = prove
     path_image (g o s1) SUBSET v /\ path_image (g o s2) SUBSET v /\
     path_image (g o s3) SUBSET v /\ path_image (g o s4) SUBSET v`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_LTD_PATH_IMAGE_IN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_LTD_PATH_IMAGE_IN]; ALL_TAC] THEN
   SUBGOAL_THEN
    `pathfinish ((g:real^N->real^M) o (s1:real^1->real^N)) = pathstart (g o s2) /\
     pathfinish (g o s2) = pathstart (g o s3) /\
@@ -919,7 +919,7 @@ let MOI_LTD_CUT_ARC = prove
       `pathstart ((g:real^N->real^M) o (s1:real^1->real^N))`]
      MOI_LTD_NULL_TRANSFER) THEN
     ASM_REWRITE_TAC[PATH_COMPOSE_JOIN] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[HOMOTOPIC_LOOPS_SYM]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[HOMOTOPIC_LOOPS_SYM]; ALL_TAC] THEN
     REWRITE_TAC[PATHSTART_COMPOSE; MOI_LTD_STD_TRIANGLE_LOOP]] THEN
   (* the two cases of the cut *)
   FIRST_X_ASSUM DISJ_CASES_TAC THEN FIRST_X_ASSUM STRIP_ASSUME_TAC THENL
@@ -951,7 +951,7 @@ let MOI_LTD_CUT_ARC = prove
       ASM_REWRITE_TAC[PATH_COMPOSE_JOIN; PATHSTART_JOIN];
       ALL_TAC] THEN
     USE_THEN "W3" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[PATHSTART_COMPOSE; PATHFINISH_COMPOSE] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[PATHSTART_COMPOSE; PATHFINISH_COMPOSE] THEN ASM_SMT_TAC[];
     SUBGOAL_THEN
      `homotopic_loops v (((g:real^N->real^M) o (s1:real^1->real^N)) ++ (g o s3))
                         (linepath(pathstart (g o s1),pathstart (g o s1)))`
@@ -979,7 +979,7 @@ let MOI_LTD_CUT_ARC = prove
                       PATHSTART_JOIN];
       ALL_TAC] THEN
     USE_THEN "W4" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[PATHSTART_COMPOSE; PATHFINISH_COMPOSE] THEN ASM_MESON_TAC[]]);;
+    REWRITE_TAC[PATHSTART_COMPOSE; PATHFINISH_COMPOSE] THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Finitely many components for finite unions of connected sets; normal     *)
@@ -1042,7 +1042,7 @@ let MOI_LTD_EMBEDDED_DISK = prove
                       (f:real^2->real^N) x = f y ==> x = y` ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [EXTENSION]) THEN
-    REWRITE_TAC[NOT_IN_EMPTY; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[NOT_IN_EMPTY; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`std_triangle`; `f:real^2->real^N`;
                  `IMAGE (f:real^2->real^N) std_triangle`] HOMEOMORPHISM_COMPACT) THEN
@@ -1087,7 +1087,7 @@ let MOI_LTD_DESCENT_INDUCT = prove
                 moi_lt_singular_disk c h` STRIP_ASSUME_TAC THENL
    [FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [moi_lt_normal_disk]) THEN
     SIMP_TAC[] THEN REWRITE_TAC[moi_lt_singular_disk] THEN
-    MESON_TAC[PL_MAP_ON_IMP_CONTINUOUS_ON];
+    SMT_TAC[PL_MAP_ON_IMP_CONTINUOUS_ON];
     ALL_TAC] THEN
   ASM_CASES_TAC `moi_lt_double_image (h:real^2->real^N) = {}` THENL
    [MP_TAC(ISPECL [`c:(real^N->bool)->bool`; `h:real^2->real^N`]
@@ -1122,7 +1122,7 @@ let MOI_LTD_DESCENT_INDUCT = prove
   (LABEL_TAC "IH1") THENL
    [X_GEN_TAC `h1:real^2->real^N` THEN STRIP_TAC THEN
     REMOVE_THEN "IH" (MP_TAC o SPEC `moi_lt_disk_complexity (h1:real^2->real^N)`) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o SPEC `h1:real^2->real^N`) THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   ASM_CASES_TAC `(k:real^N->bool) INTER complex_boundary c = {}` THENL
@@ -1187,7 +1187,7 @@ let MOI_LTD_DESCENT_INDUCT = prove
        `homotopic_loops v ((g:real^N->real^M) o (h2:real^2->real^N) o
                             std_triangle_loop)
                            (linepath(g(h2(vec 0)),g(h2(vec 0))))` THENL
-       [ASM_MESON_TAC[];
+       [ASM_SMT_TAC[];
         USE_THEN "IH1" MATCH_MP_TAC THEN EXISTS_TAC `h2:real^2->real^N` THEN
         ASM_REWRITE_TAC[] THEN ASM SET_TAC[]];
       USE_THEN "IH1" MATCH_MP_TAC THEN EXISTS_TAC `h1:real^2->real^N` THEN
@@ -1239,7 +1239,7 @@ let MOI_LTD_DESCENT = prove
     `(g:real^N->real^M) ((f':real^2->real^N) (vec 0))`]
    MOI_LTD_NULL_TRANSFER) THEN
   ASM_REWRITE_TAC[PATHSTART_COMPOSE; MOI_LTD_STD_TRIANGLE_LOOP] THEN
-  DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[HOMOTOPIC_LOOPS_SYM]);;
+  DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[HOMOTOPIC_LOOPS_SYM]);;
 
 let MOI_LTD_CUT_CLOSED = prove
  (mk_imp(mk_conj(MOI_LT_CUT_INNERMOST,MOI_LT_CUT_SWAP), MOI_LT_CUT_CLOSED),
@@ -1283,7 +1283,7 @@ let MOI_LTD_ITER_SD = prove
                                     (c:(real^N->bool)->bool)`) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   ASM_SIMP_TAC[MOI_BAR_SUBDIVISION_FINITE] THEN
-  ASM_MESON_TAC[UNIONS_BARYCENTRIC_SUBDIVISION;
+  ASM_SMT_TAC[UNIONS_BARYCENTRIC_SUBDIVISION;
                 combinatorial_manifold_with_boundary]);;
 
 (* A disk parametrized by std_triangle is parametrized by a 2-simplex of    *)
@@ -1430,7 +1430,7 @@ let MOI_LTD_LOOPN = prove
     EXISTS_TAC `(f1:real^2->real^N) (vec 0)` THEN
     MATCH_MP_TAC HOMOTOPIC_LOOPS_TRANS THEN
     EXISTS_TAC `(f:real^2->real^N) o std_triangle_loop` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[HOMOTOPIC_LOOPS_SYM]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[HOMOTOPIC_LOOPS_SYM]; ALL_TAC] THEN
     MATCH_MP_TAC HOMOTOPIC_LOOPS_TRANS THEN
     EXISTS_TAC `(f1:real^2->real^N) o std_triangle_loop` THEN
     ASM_REWRITE_TAC[];
@@ -1449,7 +1449,7 @@ let MOI_LTD_LOOPN = prove
     `gg:real^N->real^N`] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(b1:real^N->bool) SUBSET complex_boundary c` ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_COMPONENTS_SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_COMPONENTS_SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `IMAGE (e:real^2->real^N) (relative_frontier std_triangle) SUBSET d`
   ASSUME_TAC THENL
    [FIRST_ASSUM(MP_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [pl_homeomorphism]) THEN
@@ -1457,7 +1457,7 @@ let MOI_LTD_LOOPN = prove
     MP_TAC MOI_LTD_FRONTIER_SUBSET_TRIANGLE THEN ASM SET_TAC[];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS];
+   [ASM_SMT_TAC[SUBSET_TRANS];
     MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
      [ASM SET_TAC[]; ASM SET_TAC[]];
     ASM SET_TAC[];
@@ -1470,11 +1470,11 @@ let MOI_LTD_LOOPN = prove
     ASSUME_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `std_triangle` THEN
       REWRITE_TAC[MOI_LTD_FRONTIER_SUBSET_TRIANGLE] THEN
-      ASM_MESON_TAC[pl_homeomorphism; homeomorphism];
+      ASM_SMT_TAC[pl_homeomorphism; homeomorphism];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`e:real^2->real^N`; `b:real^N->bool`; `a:real^N`]
       MOI_LTD_INCLUSION_NULL) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o MATCH_MP MOI_LTD_LOOP_NULL_BASE) THEN
     ASM_SIMP_TAC[MOI_LTD_LOOP_COMPOSE_RF]]);;
 
@@ -1637,7 +1637,7 @@ let MOI_LTD_TOWER_STEP = prove
   STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP MOI_LTD_CELLWISE_BASIC) THEN
   SUBGOAL_THEN `lf_simplicial_complex (c:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   SUBGOAL_THEN `connected (UNIONS (c:(real^N->bool)->bool))` ASSUME_TAC THENL
    [MATCH_MP_TAC PATH_CONNECTED_IMP_CONNECTED THEN
     MATCH_MP_TAC MOI_LTD_LOOPS_CARRIED_PCONN THEN
@@ -1652,7 +1652,7 @@ let MOI_LTD_TOWER_STEP = prove
   DISCH_THEN(X_CHOOSE_THEN `c':(real^N->bool)->bool`
    (X_CHOOSE_THEN `q:real^N->real^N` STRIP_ASSUME_TAC)) THEN
   SUBGOAL_THEN `lf_simplicial_complex (c':(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
+   [ASM_SMT_TAC[combinatorial_manifold_with_boundary]; ALL_TAC] THEN
   REMOVE_THEN "LIFT" (MP_TAC o SPECL
    [`c:(real^N->bool)->bool`; `c':(real^N->bool)->bool`; `q:real^N->real^N`;
     `f:real^2->real^N`]) THEN
@@ -1725,7 +1725,7 @@ let MOI_LTD_TOWER_STEP = prove
   ABBREV_TAC `b12 = {y | y IN UNIONS c2 /\ y IN complex_boundary c' /\
                          (q:real^N->real^N) y IN b1'}` THEN
   SUBGOAL_THEN `(q:real^N->real^N) continuous_on UNIONS c'` ASSUME_TAC THENL
-   [ASM_MESON_TAC[COVERING_SPACE_IMP_CONTINUOUS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[COVERING_SPACE_IMP_CONTINUOUS]; ALL_TAC] THEN
   SUBGOAL_THEN `(b12:real^N->bool) SUBSET UNIONS c2 INTER complex_boundary c' /\
                 b12 SUBSET complex_boundary c2 /\
                 IMAGE (q:real^N->real^N) b12 SUBSET
@@ -1739,7 +1739,7 @@ let MOI_LTD_TOWER_STEP = prove
     SUBST1_TAC THENL [EXPAND_TAC "b12" THEN ASM SET_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC CLOSED_INTER THEN CONJ_TAC THENL
      [MATCH_MP_TAC CLOSED_INTER THEN
-      ASM_MESON_TAC[MOI_LTD_FINITE_COMPLEX_CLOSED;
+      ASM_SMT_TAC[MOI_LTD_FINITE_COMPLEX_CLOSED;
                     combinatorial_manifold_with_boundary];
       MATCH_MP_TAC CLOSED_IN_CLOSED_TRANS THEN
       EXISTS_TAC `UNIONS c':real^N->bool` THEN
@@ -1766,7 +1766,7 @@ let MOI_LTD_TOWER_STEP = prove
       UNDISCH_TAC `{x | x IN std_triangle /\ (f2:real^2->real^N) x IN complex_boundary c2} =
                    relative_frontier std_triangle` THEN SET_TAC[];
       SUBGOAL_THEN `(q:real^N->real^N) ((f2:real^2->real^N) x) = f x` SUBST1_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `(x:real^2) IN relative_frontier std_triangle` THEN
       UNDISCH_TAC `IMAGE (f:real^2->real^N) (relative_frontier std_triangle) SUBSET
                    (subtopology euclidean (complex_boundary c)) interior_of b1'` THEN
@@ -1951,7 +1951,7 @@ let MOI_LTD_NS_CELL = prove
       FIRST_ASSUM ACCEPT_TAC];
     ALL_TAC] THEN
   REMOVE_THEN "IH" (MP_TAC o SPEC `moi_lt_tower_complexity (f2:real^2->real^N)`) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPECL
    [`c2:(real^N->bool)->bool`; `f2:real^2->real^N`; `b12:real^N->bool`;
     `(g:real^N->real^M) o (q:real^N->real^N)`; `v:real^M->bool`]) THEN
@@ -1968,7 +1968,7 @@ let MOI_LTD_NS_CELL = prove
     MATCH_MP_TAC HOMOTOPIC_LOOPS_TRANS THEN
     EXISTS_TAC `((g:real^N->real^M) o (q:real^N->real^N)) o
                 (f2:real^2->real^N) o std_triangle_loop` THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
     ONCE_REWRITE_TAC[HOMOTOPIC_LOOPS_SYM] THEN REWRITE_TAC[o_ASSOC] THEN
     MATCH_MP_TAC MOI_LTD_LOOP_EQ_RF THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL

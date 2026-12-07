@@ -404,7 +404,7 @@ let CMCX_CHART_DENS = prove
                  (cmc_j3 (wan_wd (:real^2) 1 (\y. (u:real^3->real^K)(stereo2_n_inv y)) y)
                          (wan_wd (:real^2) 2 (\y. u(stereo2_n_inv y)) y))))`
    STRIP_ASSUME_TAC THENL
-   [MATCH_MP_TAC(MESON[ABSOLUTELY_INTEGRABLE_SPIKE; INTEGRAL_SPIKE]
+   [MATCH_MP_TAC(SMT[ABSOLUTELY_INTEGRABLE_SPIKE; INTEGRAL_SPIKE]
      `!N f g. negligible N /\ (!x. x IN (:real^2) DIFF N ==> f x = g x) /\
               g absolutely_integrable_on (:real^2)
               ==> (f:real^2->real^1) absolutely_integrable_on (:real^2) /\
@@ -449,7 +449,7 @@ let CMCX_CHART_DENS = prove
     SUBGOAL_THEN
      `wan_s2h (u:real^3->real^K) 1 x = (v:num->real^2->real^K) 1 (vector[x$1; x$2]) /\
       wan_s2h u 2 x = v 2 (vector[x$1; x$2]) /\ wan_s2h u 3 x = vec 0`
-     STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+     STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     EXPAND_TAC "q" THEN
     MP_TAC(SPEC `(:real^2)` CMR_CONE_STEREO) THEN
     DISCH_THEN(MP_TAC o SPEC `x:real^3` o CONJUNCT2) THEN
@@ -1238,7 +1238,7 @@ let CMCX_SIM_WPD = prove
     REWRITE_TAC[BOUNDED_POS] THEN DISCH_THEN(X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `B + &1` THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     REWRITE_TAC[SUBSET; IN_BALL_0] THEN
-    ASM_MESON_TAC[REAL_ARITH `x <= B ==> x < B + &1`];
+    ASM_SMT_TAC[REAL_ARITH `x <= B ==> x < B + &1`];
     ALL_TAC] THEN
   ABBREV_TAC `s = ball(vec 0:real^2,B)` THEN
   SUBGOAL_THEN `open (s:real^2->bool) /\ bounded s` STRIP_ASSUME_TAC THENL
@@ -1506,7 +1506,7 @@ let CMCX_SIM_INTEGRAL = prove
     ASM_REWRITE_TAC[] THEN X_GEN_TAC `x:real^2` THEN
     REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(g:real^2->real) x = r pow 2 * f(r % x + c)` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; REWRITE_TAC[LIFT_CMUL]];
+     [ASM_SMT_TAC[]; REWRITE_TAC[LIFT_CMUL]];
     ASM_SIMP_TAC[INTEGRAL_CMUL; VECTOR_MUL_ASSOC; REAL_MUL_RINV; REAL_POW_EQ_0; ARITH_EQ;
                  VECTOR_MUL_LID]]);;
 
@@ -1516,7 +1516,7 @@ let CMCX_SIM_PEN = prove
      ==> cmc_pen G E (\z. w(r % z + c)) = cmc_pen G (IMAGE (\z. r % z + c) E) w`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `compact (S:real^K->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
   SUBGOAL_THEN `lebesgue_measurable (IMAGE (\z. r % z + c) (E:real^2->bool))` ASSUME_TAC THENL
    [MATCH_MP_TAC CMCX_AFF_LMEAS THEN ASM_SIMP_TAC[REAL_LT_IMP_NZ]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `w:real^2->real^K`; `r:real`; `c:real^2`] CMCX_SIM_AE) THEN
@@ -1542,7 +1542,7 @@ let CMCX_SIM_PTR = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `compact (S:real^K->bool) /\ (!z. transp((G:real^K->real^K^K) z) = G z)`
    STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
   SUBGOAL_THEN `lebesgue_measurable (IMAGE (\z. r % z + c) (E:real^2->bool))` ASSUME_TAC THENL
    [MATCH_MP_TAC CMCX_AFF_LMEAS THEN ASM_SIMP_TAC[REAL_LT_IMP_NZ]; ALL_TAC] THEN
   MP_TAC(ISPEC `Q:real^K->real^K^K` CMCX_SYMPART) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -1604,7 +1604,7 @@ let CMCX_SIM_AH = prove
      ==> cmc_ah S G e0 eta (\z. w(r % z + c))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `compact (S:real^K->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `G:real^K->real^K^K`; `d:real`] CMCX_TARGET_GCOND) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `Lam:real` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `~(r = &0)` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1696,7 +1696,7 @@ let CMCX_SIM = prove
   SUBGOAL_THEN `!z:real^2. a + lam % z = lam % z + a` (fun th -> REWRITE_TAC[th]) THENL
    [GEN_TAC THEN MATCH_ACCEPT_TAC VECTOR_ADD_SYM; ALL_TAC] THEN
   SUBGOAL_THEN `compact (S:real^K->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_target]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_target]; ALL_TAC] THEN
   MP_TAC(ISPECL [`S:real^K->bool`; `w:real^2->real^K`; `lam:real`; `a:real^2`]
     CMCX_SIM_PMAP) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL

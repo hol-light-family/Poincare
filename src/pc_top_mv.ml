@@ -440,9 +440,9 @@ let ATOP_MV_EXACT_3 = prove
    [DISCH_THEN(X_CHOOSE_THEN `x:D` STRIP_ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(qX:D->E) x IN group_carrier GE /\ (e':E->F) (qX x) IN group_carrier GF`
     STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+     [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN];
+     [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN];
       FIRST_X_ASSUM(MP_TAC o SPEC `(e':E->F) (qX(x:D))`) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
       ASM_SIMP_TAC[] THEN MATCH_MP_TAC ATOP_EXACT_KERNEL THEN
@@ -456,7 +456,7 @@ let ATOP_MV_EXACT_3 = prove
     MP_TAC(ISPECL [`GD:D group`; `GE:E group`; `GL:L group`; `qX:D->E`; `dX:E->L`;
                    `(e:F->E) y`] ATOP_EXACT_IMAGE) THEN
     ANTS_TAC THENL
-     [ASM_SIMP_TAC[] THEN ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+     [ASM_SIMP_TAC[] THEN ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `x:D` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `x:D` THEN ASM_SIMP_TAC[]]);;
 
@@ -510,7 +510,7 @@ let ATOP_MV_EXACT_2 = prove
     MAP_EVERY X_GEN_TAC [`a:B`; `b:C`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(jS:B->D) a IN group_carrier GD /\ (jT:C->D) b IN group_carrier GD /\
                   (rT:C->F) b IN group_carrier GF`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
     ASM_SIMP_TAC[GROUP_DIV] THEN
     MP_TAC(ISPECL [`GD:D group`; `GK:K group`; `(dT:F->K) o (e':E->F) o (qX:D->E)`]
                   GROUP_HOMOMORPHISM_DIV) THEN
@@ -530,16 +530,16 @@ let ATOP_MV_EXACT_2 = prove
     SUBGOAL_THEN `(e':E->F) (group_id GE) = group_id GF /\
                   (dT:F->K) (group_id GF) = group_id GK`
     (fun th -> REWRITE_TAC[th]) THENL
-     [ASM_MESON_TAC[group_homomorphism]; ALL_TAC] THEN
+     [ASM_SMT_TAC[group_homomorphism]; ALL_TAC] THEN
     SIMP_TAC[GROUP_DIV_REFL; GROUP_ID];
     REWRITE_TAC[o_THM] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(qX:D->E) x IN group_carrier GE /\ (e':E->F) (qX x) IN group_carrier GF`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
     MP_TAC(ISPECL [`GC:C group`; `GF:F group`; `GK:K group`; `rT:C->F`; `dT:F->K`;
                    `(e':E->F) (qX(x:D))`] ATOP_EXACT_IMAGE) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `b:C` STRIP_ASSUME_TAC) THEN
     SUBGOAL_THEN `(jT:C->D) b IN group_carrier GD` ASSUME_TAC THENL
-     [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+     [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
     SUBGOAL_THEN `(qX:D->E) x = qX(jT(b:C))` ASSUME_TAC THENL
      [USE_THEN "N2" (fun th ->
         REWRITE_TAC[GSYM(MATCH_MP th (ASSUME `(b:C) IN group_carrier GC`))]) THEN
@@ -552,13 +552,13 @@ let ATOP_MV_EXACT_2 = prove
      [ASM_SIMP_TAC[GROUP_DIV] THEN
       MP_TAC(ISPECL [`GD:D group`; `GE:E group`; `qX:D->E`] GROUP_HOMOMORPHISM_DIV) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(fun th -> ASM_SIMP_TAC[th]) THEN
-      MATCH_MP_TAC GROUP_DIV_REFL THEN ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN];
+      MATCH_MP_TAC GROUP_DIV_REFL THEN ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `a:B` STRIP_ASSUME_TAC) THEN
     MAP_EVERY EXISTS_TAC [`a:B`; `group_inv GC (b:C)`] THEN
     ASM_SIMP_TAC[GROUP_INV] THEN
     SUBGOAL_THEN `(jT:C->D) (group_inv GC b) = group_inv GD (jT b)` SUBST1_TAC THENL
-     [ASM_MESON_TAC[group_homomorphism]; ALL_TAC] THEN
+     [ASM_SMT_TAC[group_homomorphism]; ALL_TAC] THEN
     ASM_SIMP_TAC[group_div; GROUP_INV_INV; GSYM GROUP_MUL_ASSOC; GROUP_INV;
                  GROUP_MUL_LINV; GROUP_MUL_RID]]);;
 
@@ -594,14 +594,14 @@ let ATOP_MV_EXACT_1 = prove
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(iS:A->B) c IN group_carrier GB /\ (iT:A->C) c IN group_carrier GC /\
                   (jT:C->D) (iT c) IN group_carrier GD`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
     ASM_SIMP_TAC[GROUP_DIV_REFL];
     STRIP_TAC] THEN
   SUBGOAL_THEN `(jS:B->D) a IN group_carrier GD /\ (jT:C->D) b IN group_carrier GD /\
                 (rT:C->F) b IN group_carrier GF`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
   SUBGOAL_THEN `(jS:B->D) a = jT(b:C)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[GROUP_DIV_EQ_ID]; ALL_TAC] THEN
+   [ASM_SMT_TAC[GROUP_DIV_EQ_ID]; ALL_TAC] THEN
   SUBGOAL_THEN `(rT:C->F) b = group_id GF` ASSUME_TAC THENL
    [FIRST_ASSUM(MP_TAC o CONJUNCT2 o GEN_REWRITE_RULE I [GROUP_MONOMORPHISM_ALT_EQ] o
       check (fun th -> concl th = `group_monomorphism (GF,GE) (e:F->E)`)) THEN
@@ -615,7 +615,7 @@ let ATOP_MV_EXACT_1 = prove
                 ATOP_EXACT_IMAGE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `c1:A` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(iS:A->B) c1 IN group_carrier GB` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
   MP_TAC(ISPECL [`GP:P group`; `GB:B group`; `GD:D group`; `dX2:P->B`; `jS:B->D`;
                  `group_div GB a ((iS:A->B) c1)`] ATOP_EXACT_IMAGE) THEN
   ANTS_TAC THENL
@@ -632,14 +632,14 @@ let ATOP_MV_EXACT_1 = prove
     DISCH_THEN(MP_TAC o SPEC `w:P`) THEN ASM_REWRITE_TAC[] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(dT2:Q->A) w' IN group_carrier GA` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ATOP_HOMOMORPHISM_IN]; ALL_TAC] THEN
   EXISTS_TAC `group_mul GA c1 ((dT2:Q->A) w')` THEN
   ASM_SIMP_TAC[GROUP_MUL] THEN
   SUBGOAL_THEN `(iS:A->B) (group_mul GA (c1:A) ((dT2:Q->A) (w':Q))) =
                 group_mul GB (iS c1) (iS(dT2 w')) /\
                 (iT:A->C) (group_mul GA c1 (dT2 w')) = group_mul GC (iT c1) (iT(dT2 w'))`
   (fun th -> REWRITE_TAC[th]) THENL
-   [ASM_MESON_TAC[group_homomorphism]; ALL_TAC] THEN
+   [ASM_SMT_TAC[group_homomorphism]; ALL_TAC] THEN
   SUBGOAL_THEN `(iT:A->C) (dT2(w':Q)) = group_id GC` SUBST1_TAC THENL
    [MATCH_MP_TAC ATOP_EXACT_KERNEL THEN
     MAP_EVERY EXISTS_TAC [`GQ:Q group`; `GA:A group`] THEN ASM_REWRITE_TAC[];

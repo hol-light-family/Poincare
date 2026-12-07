@@ -134,7 +134,7 @@ let GEOH_EXIT_POINT = prove
     GRGD_FIRST_TIME) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve];
+     [ASM_SMT_TAC[mfd_c1_curve];
       REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `vec 0:real^N` THEN
       ASM_REWRITE_TAC[mfd_tball; IN_ELIM_THM];
       ASM_MESON_TAC[]];
@@ -146,7 +146,7 @@ let GEOH_EXIT_POINT = prove
     GRGD_CLOSED_LEFT_CURVE) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[mfd_c1_curve];
+     [ASM_SMT_TAC[mfd_c1_curve];
       MATCH_MP_TAC GEOD_EXP_IMAGE_CLOSED THEN EXISTS_TAC `r:real` THEN
       ASM_REWRITE_TAC[];
       X_GEN_TAC `u:real` THEN STRIP_TAC THEN
@@ -203,7 +203,7 @@ let GEOH_SPHERE_MIN = prove
                    `g:A->real^N^N`; `q:A`; `d0:real`; `w:real^N`] MFD_EXP_DIST) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `q:A` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `q:A`; `d:real`] GEOH_SPHERE) THEN
@@ -250,8 +250,8 @@ let GEOH_SPHERE_MIN = prove
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; GRGD_IN_LENGTHS] THEN
-      ASM_MESON_TAC[mfd_joinable];
-      EXISTS_TAC `&0` THEN ASM_MESON_TAC[GRGD_LENGTHS_POS_LE];
+      ASM_SMT_TAC[mfd_joinable];
+      EXISTS_TAC `&0` THEN ASM_SMT_TAC[GRGD_LENGTHS_POS_LE];
       REWRITE_TAC[GSYM mfd_dist] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   REWRITE_TAC[GRGD_IN_LENGTHS] THEN
@@ -483,7 +483,7 @@ let GEOH_BROKEN_RADIAL = prove
     SUBGOAL_THEN
      `(e':A->real^N) (mfd_exp (top,atlas) (g:A->real^N^N) p (s % w)) =
       e' (mfd_exp (top,atlas) g p (eta % up))`
-    MP_TAC THENL [ASM_MESON_TAC[]; ASM_SIMP_TAC[]];
+    MP_TAC THENL [ASM_SMT_TAC[]; ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `s * (eta + d) = eta` ASSUME_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o AP_TERM `mfd_tnorm (g:A->real^N^N) p`) THEN
@@ -550,7 +550,7 @@ let GEOH_EXTEND = prove
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool) ((ga:real->A) tt) y`
   ASSUME_TAC THENL
    [MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `x:A` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   (* a uniformly normal neighbourhood of q = ga tt *)
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -609,7 +609,7 @@ let GEOH_EXTEND = prove
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THEN MATCH_MP_TAC MFD_JOINABLE_TRANS THENL
      [EXISTS_TAC `(ga:real->A) tt`; EXISTS_TAC `p:A`; EXISTS_TAC `(ga:real->A) tt`] THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_dist (top,atlas) (g:A->real^N^N) p z = eta + d` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -765,7 +765,7 @@ let MFD_LOCAL_HOPF_RINOW = prove
     USE_THEN "seg" (MP_TAC o SPECL [`&0`; `t:real`]) THEN
     ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
     MATCH_MP_TAC MFD_JOINABLE_TRANS THEN EXISTS_TAC `x:A` THEN
-    ASM_MESON_TAC[MFD_JOINABLE_SYM];
+    ASM_SMT_TAC[MFD_JOINABLE_SYM];
     ALL_TAC] THEN
   ABBREV_TAC
    `A0 = {t | t IN real_interval[dl,R] /\
@@ -811,14 +811,14 @@ let MFD_LOCAL_HOPF_RINOW = prove
   SUBGOAL_THEN `!t. t IN (A0:real->bool) ==> dl <= t /\ t <= R` ASSUME_TAC THENL
    [EXPAND_TAC "A0" THEN SIMP_TAC[IN_ELIM_THM; IN_REAL_INTERVAL]; ALL_TAC] THEN
   MP_TAC(ISPECL [`A0:real->bool`; `R:real`] REAL_CLOSED_CONTAINS_SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY]; DISCH_TAC] THEN
   MP_TAC(ISPEC `A0:real->bool` SUP) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[MEMBER_NOT_EMPTY]; ALL_TAC] THEN
   DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
   ABBREV_TAC `ts = sup (A0:real->bool)` THEN
   SUBGOAL_THEN `ts:real = R` ASSUME_TAC THENL
    [REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[GSYM REAL_NOT_LT] THEN DISCH_TAC THEN
     SUBGOAL_THEN `dl <= ts /\
                   mfd_dist (top,atlas:((A->bool)#(A->real^N))->bool) (g:A->real^N^N)
@@ -837,7 +837,7 @@ let MFD_LOCAL_HOPF_RINOW = prove
      [EXPAND_TAC "A0" THEN REWRITE_TAC[IN_ELIM_THM; IN_REAL_INTERVAL] THEN
       ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
       ALL_TAC] THEN
-    SUBGOAL_THEN `ts + d <= ts:real` MP_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC];
+    SUBGOAL_THEN `ts + d <= ts:real` MP_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `mfd_dist (top,atlas:((A->bool)#(A->real^N))->bool) (g:A->real^N^N)
@@ -992,7 +992,7 @@ let GEOH_MCOMPLETE_NOT_BOUNDED = prove
       MATCH_MP_TAC REAL_LT_MUL THEN ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `!n:num. (sq:num->real) n IN I0` ASSUME_TAC THENL
-   [GEN_TAC THEN USE_THEN "below" MATCH_MP_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [GEN_TAC THEN USE_THEN "below" MATCH_MP_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `c = mfd_tnorm (g:A->real^N^N) x v` THEN
   SUBGOAL_THEN
    `!s s'. s IN I0 /\ s' IN I0
@@ -1057,7 +1057,7 @@ let GEOH_MCOMPLETE_NOT_BOUNDED = prove
         ALL_TAC] THEN
       SUBGOAL_THEN `inv(&n + &1) <= inv(&N) /\ inv(&n' + &1) <= inv(&N) /\
                     &0 < inv(&n + &1) /\ &0 < inv(&n' + &1)`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[REAL_ARITH `(b - b * i') - (b - b * i) = b * (i - i')`] THEN
       REWRITE_TAC[REAL_ABS_MUL] THEN
       ASM_SIMP_TAC[REAL_ARITH `&0 < b ==> abs b = b`; REAL_LE_LMUL_EQ] THEN
@@ -1106,7 +1106,7 @@ let GEOH_MCOMPLETE_NOT_BOUNDED = prove
                            (g:A->real^N^N) x v = I0`]) THEN
   SUBGOAL_THEN `t1 < bs` ASSUME_TAC THENL
    [MATCH_MP_TAC(REAL_ARITH `t1 <= bs /\ ~(t1 = bs) ==> t1 < bs`) THEN
-    CONJ_TAC THENL [USE_THEN "ub" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ASM_MESON_TAC[]];
+    CONJ_TAC THENL [USE_THEN "ub" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `?m. ~(m = 0) /\ &0 < inv(&m) /\ inv(&m) < (bs - t1) / bs`
   (X_CHOOSE_THEN `m:num` STRIP_ASSUME_TAC) THENL

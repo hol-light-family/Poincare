@@ -106,7 +106,7 @@ let P2BPF_PARALLEL_CMUL = prove
                      `FST(c:(A->bool)#(A->real^N))`; `SND(c:(A->bool)#(A->real^N))`;
                      `FST(c:(A->bool)#(A->real^N)) INTER (W:A->bool)`] CHART_IMAGE_OPEN) THEN
       ASM_REWRITE_TAC[PAIR; INTER_SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
-      MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MFDM_CHART];
+      MATCH_MP_TAC OPEN_IN_INTER THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[MFDM_CHART];
       X_GEN_TAC `u:real^N` THEN DISCH_TAC THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN

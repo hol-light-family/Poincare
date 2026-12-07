@@ -504,7 +504,7 @@ let PDE_MX_S_TFAM = prove
     REWRITE_TAC[pde_mx_data; pde_cover] THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open(IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   ASM_REWRITE_TAC[VECTORIZE_MATRIFY] THEN CONJ_TAC THENL
    [MATCH_MP_TAC PDE_MT_UPTO_SCALAR_MUL_OPEN THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC PDE_MT_UPTO_TIME_CONST THEN ASM_REWRITE_TAC[] THEN
@@ -562,7 +562,7 @@ let PDE_MX_R_TFAM = prove
     REWRITE_TAC[pde_mx_data; pde_cover] THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open(IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `a:real`; `b:real`;
                  `k:real->A->real^N^N`; `h:A->real^N^N`; `(cs:num->(A->bool)#(A->real^N)) i`]
                 PDE_MT_CHART_COEFF_UPTO) THEN
@@ -715,7 +715,7 @@ let PDE_MX_MLIN_SOL_ADD = prove
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN MATCH_MP_TAC PDE_ML_TFAM_SLICE THEN
     MAP_EVERY EXISTS_TAC [`top:A topology`; `a:real`; `b:real`] THEN
-    ASM_MESON_TAC[pde_mlin_sol];
+    ASM_SMT_TAC[pde_mlin_sol];
     ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[pde_mlin_sol]) THEN REWRITE_TAC[pde_mlin_sol] THEN
   REPEAT CONJ_TAC THENL
@@ -887,7 +887,7 @@ let PDE_MX_CHART_FIELD_SOL = prove
                           ~(y IN Kc) /\ SND c0 y = z`
       STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `chart_inv (c0:(A->bool)#(A->real^N)) z = (y:A)` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
+       [ASM_SMT_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[metric_local] THEN
       SUBGOAL_THEN `pdm_chart_field atlas (c:(A->bool)#(A->real^N))
                       ((Y:real->real^N->real^N^N) t) (y:A) = mat 0`
@@ -957,7 +957,7 @@ let PDE_MX_CHART_FIELD_SOL = prove
                                 ((Y:real->real^N->real^N^N) t z)`; `t:real`]
                       PDE_ML_UPTO_SLICE_OPEN) THEN
         ASM_SIMP_TAC[REAL_LT_IMP_LE; o_DEF];
-        ASM_MESON_TAC[riemannian_metric]];
+        ASM_SMT_TAC[riemannian_metric]];
       DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[PDE_ML_COEFF_FUN; o_DEF; ETA_AX]];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[GSYM MATRIX_ADD_LDISTRIB; GSYM MATRIX_ADD_RDISTRIB] THEN
@@ -1073,7 +1073,7 @@ let PDE_MX_PIECE_SOL = prove
     REWRITE_TAC[pde_cover] THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `open(IMAGE (SND((cs:num->(A->bool)#(A->real^N)) i)) (FST(cs i)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
+   [ASM_SMT_TAC[PDM_CHART_OPEN_C]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!t z. ~(z IN (ks:num->real^N->bool) i)
           ==> pde_mx_comm atlas a (k:real->A->real^N^N) h cs psi chi lam E i Fm t z = vec 0`
@@ -1086,7 +1086,7 @@ let PDE_MX_PIECE_SOL = prove
     can (find_term (fun t -> is_const t && fst(dest_const t) = "pde_tcoeff")) (concl th))) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `!t. a <= t /\ t < b' ==> riemannian_metric atlas ((k:real->A->real^N^N) t)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[REAL_LTE_TRANS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[REAL_LTE_TRANS]; ALL_TAC] THEN
   MATCH_MP_TAC PDE_MX_CHART_FIELD_SOL THEN EXISTS_TAC `(ks:num->real^N->bool) i` THEN
   ASM_REWRITE_TAC[VECTORIZE_MATRIFY] THEN REPEAT CONJ_TAC THENL
    [(* regularity *)
@@ -1185,7 +1185,7 @@ let PDE_MX_PIECE_FORCING = prove
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                      `(cs:num->(A->bool)#(A->real^N)) i`] PDM_CHART_INV_C) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `y:real^N` o CONJUNCT2) THEN
-      ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; ASM_MESON_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]];
       ASM_REWRITE_TAC[pdm_chart_field; MATRIX_CMUL_LZERO]]] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `(cs:num->(A->bool)#(A->real^N)) i`] PDM_CHART_INV_C) THEN

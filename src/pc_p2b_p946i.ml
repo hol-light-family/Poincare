@@ -296,7 +296,7 @@ let P2BX46_LEVEL_RN_GE = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [p2b_shrinker]) THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
    [UNDISCH_TAC `(x:A) IN lvs_set W f u` THEN REWRITE_TAC[lvs_set; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!a b. p2b_mfd_hess atlas (g:A->real^3^3) f x a b =
@@ -466,7 +466,7 @@ let P2BX46_G_M1 = prove
     EXISTS_TAC `IMAGE (SND (c:(A->bool)#(A->real^N))) (FST c)` THEN
     ASM_SIMP_TAC[FUN_IN_IMAGE; o_THM] THEN X_GEN_TAC `z:real^N` THEN DISCH_TAC THEN
     SUBGOAL_THEN `chart_inv (c:(A->bool)#(A->real^N)) z IN topspace top` ASSUME_TAC THENL
-     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                    `f:A->real`; `K:real`; `chart_inv (c:(A->bool)#(A->real^N)) z`]
       P2BX46_PHI_REFL) THEN
@@ -781,7 +781,7 @@ let P2BX46_COVEC_ALIGN0 = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `transp((G:real^N->real^N^N) y) = G y /\
                 !v. ~(v = vec 0) ==> &0 < v dot (G y ** v)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   SUBGOAL_THEN `!Z. &0 <= Z dot ((G:real^N->real^N^N) y ** Z)` ASSUME_TAC THENL
    [GEN_TAC THEN ASM_CASES_TAC `Z:real^N = vec 0` THEN
     ASM_SIMP_TAC[DOT_LZERO; REAL_LE_REFL; REAL_LT_IMP_LE];
@@ -1558,9 +1558,9 @@ let P2BX46_RADIAL_GRAPH = prove
    [EXPAND_TAC "T0" THEN EXPAND_TAC "ginv" THEN CONJ_TAC THENL
      [X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN
       CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      SELECT_ELIM_TAC THEN ASM_MESON_TAC[];
+      SELECT_ELIM_TAC THEN ASM_SMT_TAC[];
       REWRITE_TAC[FORALL_IN_IMAGE] THEN X_GEN_TAC `z:real^3` THEN DISCH_TAC THEN
-      SELECT_ELIM_TAC THEN ASM_MESON_TAC[]];
+      SELECT_ELIM_TAC THEN ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_map_on T0 (ginv:real^3->real^3)` ASSUME_TAC THENL
    [MATCH_MP_TAC P2BX46_OPEN_INVERSE_SMOOTH2 THEN
@@ -1595,7 +1595,7 @@ let P2BX46_RADIAL_GRAPH = prove
       can (find_term ((=) `(Fn:real^3->real)`)) (concl th) &&
       can (find_term ((=) `sphere(vec 0:real^3,&1)`)) (concl th))) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `t:real` STRIP_ASSUME_TAC) THEN
-    SUBGOAL_THEN `(Psi:real^3->real^3)(t % w) = w` (fun th -> ASM_MESON_TAC[th]) THEN
+    SUBGOAL_THEN `(Psi:real^3->real^3)(t % w) = w` (fun th -> ASM_SMT_TAC[th]) THEN
     EXPAND_TAC "Psi" THEN ASM_REWRITE_TAC[REAL_SUB_REFL; REAL_EXP_0; VECTOR_MUL_LID] THEN
     UNDISCH_TAC `(w:real^3) IN sphere(vec 0,&1)` THEN REWRITE_TAC[IN_SPHERE_0] THEN
     DISCH_TAC THEN ASM_SIMP_TAC[NORM_MUL; REAL_MUL_RID; REAL_ARITH `&0 < x ==> abs x = x`] THEN
@@ -3082,7 +3082,7 @@ let P2BX46_NK_FAR_GEN = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
   SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
    [USE_THEN "pt" (MP_TAC o SPEC `w0:real^3`) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV; ASM_MESON_TAC[]];
+    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `&21 + M <= sqrt((f:A->real) x + C0)` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_RSQRT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -3122,7 +3122,7 @@ let P2BX46_NK_FAR = prove
                      `alpha1:real`; `x:A`; `e:real^3->A`;
                      `(&1 + (eps + &2 * alpha1) / (&1 - eps)) * mfd_scalar atlas (g:A->real^3^3) x`;
                      `w0:real^3`] P2BX46_NK_PHI) THEN
-      ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_SMT_TAC[];
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                      `f:A->real`; `K:real`; `C0:real`; `Rmax:real`; `C1:real`; `eps:real`;
                      `alpha1:real`; `x:A`; `e:real^3->A`;
@@ -3958,7 +3958,7 @@ let P2BX46_CYL_COMPLETE = prove
   X_GEN_TAC `y:B` THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `(y:B) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_IN_TOPSPACE]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                  `(g:real->B->real^3^3)(&0)`; `q:real^3->B`; `lam:real`; `y:B`]
     P2ACM_STD_PREIM) THEN
@@ -4074,8 +4074,8 @@ let P2BX46_FAR_ESCAPE = prove
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
   SUBGOAL_THEN `!u v:A. u IN topspace top /\ v IN topspace top
                        ==> mfd_joinable (top,atlas:((A->bool)#(A->real^N))->bool) u v`
-  ASSUME_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_CONNECTED]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_CONNECTED]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `(b:num->A) k` o check (fun th -> is_forall(concl th) &&
     can (find_term ((=) `D1:real`)) (concl th))) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -4084,7 +4084,7 @@ let P2BX46_FAR_ESCAPE = prove
   ANTS_TAC THENL [ASM_ARITH_TAC; DISCH_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `(a:num->A) 0`; `(b:num->A) k`; `(a:num->A) k`] MFD_DIST_TRIANGLE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `g:A->real^N^N`;
                  `(a:num->A) k`; `(b:num->A) k`] MFD_DIST_SYM) THEN
   ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC);;
@@ -4620,7 +4620,7 @@ let P2BX46_I_OUTPUT = prove
    [MATCH_MP_TAC P2BX46_K_ARITH THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN TRY ASM_REAL_ARITH_TAC THEN
-    ASM_MESON_TAC[REAL_LT_IMP_LE];
+    ASM_SMT_TAC[REAL_LT_IMP_LE];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `A:real` STRIP_ASSUME_TAC) THEN
   MAP_EVERY EXISTS_TAC [`(f:A->real) x`; `S:A->bool`; `psi:real^3->A`; `psi':A->real^3`;

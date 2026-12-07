@@ -154,7 +154,7 @@ let RFA_RMD2_EVOLUTION_0 = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology) atlas /\
                 riemannian_metric atlas ((g:real->A->real^N^N) t)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `x:A`]
          CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -247,7 +247,7 @@ let RFA_LSMOOTH_LRM_NORM2_0 = prove
 let RFA_LRICCI_FLOW_LSMOOTH = prove
  (`!U a b (G:real->real^N->real^N^N).
      lricci_flow U a b G ==> lrg_lsmooth U a b G`,
-  REWRITE_TAC[lricci_flow; lrg_lsmooth] THEN MESON_TAC[]);;
+  REWRITE_TAC[lricci_flow; lrg_lsmooth] THEN SMT_TAC[]);;
 
 let RFA_RMD2_CHART_SMOOTH = prove
  (`!(top:A topology) atlas a b (g:real->A->real^N^N) c.
@@ -258,7 +258,7 @@ let RFA_RMD2_CHART_SMOOTH = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -531,7 +531,7 @@ let RFA_EXT_RMNORM_CONTINUOUS = prove
                  `Gc:real->real^N->real^N^N`;
                  `FF:real^(1,N)finite_sum->real^(N,N)finite_prod`] RFA_SYMM_EXT) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[metric_field]; ALL_TAC] THEN
+   [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[metric_field]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `Fs:real^(1,N)finite_sum->real^(N,N)finite_prod`
     STRIP_ASSUME_TAC) THEN
   REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; IN_ELIM_THM] THEN
@@ -634,7 +634,7 @@ let RFA_RMD2_CHART_CONTINUOUS = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `c:(A->bool)#(A->real^N)`] MFDM_CHART) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
@@ -750,7 +750,7 @@ let RFA_RMD2_CONTINUOUS = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `smooth_manifold_atlas (top:A topology)
                   (atlas:((A->bool)#(A->real^N))->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
+   [ASM_SMT_TAC[ricci_flow_from; ricci_flow_on]; ALL_TAC] THEN
   MATCH_MP_TAC(INST_TYPE [`:real#A`,`:A`; `:real`,`:B`;
                           `:(A->bool)#(A->real^N)`,`:K`] PASTING_LEMMA) THEN
   MAP_EVERY EXISTS_TAC

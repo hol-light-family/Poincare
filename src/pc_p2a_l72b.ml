@@ -32,7 +32,7 @@ let P2AK_SLICE_VEL_X = prove
                       (gamma(drop v pow 2))) has_vector_derivative w)
              (at (lift s) within {v | &0 <= drop v /\ drop v pow 2 <= b})`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `W:A->bool`; `a':real`; `b':real`; `tt - s pow 2`]
                 P2A_REGION_SLICE) THEN
@@ -169,7 +169,7 @@ let P2AK_LSINT_CHART_X = prove
      ==> p2a_lsint V tt gamma b s =
          p2a_llag (p2a_rlocal V W b' (U INTER W,phi)) tt s (phi(gamma(s pow 2))) A`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   MP_TAC(ISPECL [`V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                     (real->A->real^N^N)`; `W:A->bool`; `a':real`; `b':real`; `tt - s pow 2`]
                 P2A_REGION_SLICE) THEN
@@ -378,7 +378,7 @@ let P2AK_LINT_SINT_X = prove
           (at (lift s) within {v | &0 <= drop v /\ drop v pow 2 <= b}))
      ==> &2 * s * p2a_L_integrand V tt gamma b (s pow 2) = p2a_lsint V tt gamma b s`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < b` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < s pow 2 /\ sqrt(s pow 2) = s` STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[REAL_POW_LT; POW_2_SQRT; REAL_LT_IMP_LE]; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A)(s pow 2) IN
@@ -640,7 +640,7 @@ let P2AK_LC_FINITE = prove
   DISCH_THEN(MP_TAC o SPEC `lift t`) THEN
   ASM_REWRITE_TAC[IN_INTERVAL_1; LIFT_DROP; IN_BALL; DIST_LIFT] THEN
   DISCH_THEN(X_CHOOSE_THEN `t0:real` STRIP_ASSUME_TAC) THEN
-  ASM_CASES_TAC `t:real = t0` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_CASES_TAC `t:real = t0` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   UNDISCH_TAC `~(?d. &0 < d /\
                      !t'. abs(t' - t) < d
                           ==> p2a_vatlas (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
@@ -804,8 +804,8 @@ let P2AK_ADMX_PIECE = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `?P. p2a_pc1x (V:(real->A topology)#(real->((A->bool)#(A->real^N))->bool)#
                                 (real->A->real^N^N)) tt gamma (&0) b P`
-  (X_CHOOSE_TAC `P:real->bool`) THENL [ASM_MESON_TAC[p2a_admx]; ALL_TAC] THEN
-  SUBGOAL_THEN `FINITE(P:real->bool)` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_pc1x]; ALL_TAC] THEN
+  (X_CHOOSE_TAC `P:real->bool`) THENL [ASM_SMT_TAC[p2a_admx]; ALL_TAC] THEN
+  SUBGOAL_THEN `FINITE(P:real->bool)` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_pc1x]; ALL_TAC] THEN
   ABBREV_TAC `CH = {t | tt - s2 pow 2 <= t /\ t <= tt - s1 pow 2 /\
                         ~(?d. &0 < d /\
                               !t'. abs(t' - t) < d

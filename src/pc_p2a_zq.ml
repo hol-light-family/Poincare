@@ -57,7 +57,7 @@ let P2AZQ_PARAM_SPEED = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `(s:real^N->bool,\x:real^N. x) IN open_set_atlas s` ASSUME_TAC THENL
    [REWRITE_TAC[open_set_atlas; IN_SING]; ALL_TAC] THEN
-  SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+  SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. t IN real_interval[a,b] ==> (c:real->real^N) t IN s`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
@@ -148,7 +148,7 @@ let P2AZQ_PARAM_SPEED = prove
     ALL_TAC] THEN
   REWRITE_TAC[mpullback; o_THM] THEN ASM_REWRITE_TAC[] THEN
   AP_TERM_TAC THEN MATCH_MP_TAC GRGD_QUAD_CONGR THEN
-  ASM_MESON_TAC[has_derivative]);;
+  ASM_SMT_TAC[has_derivative]);;
 
 (* from pc_p2a_minr.ml *)
 let P2AZQ_SPEED_EQ = prove
@@ -425,7 +425,7 @@ let P2AZQ_PUSH_LENGTH = prove
    [MATCH_MP_TAC RFB_OPEN_SET_RIEMANNIAN THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3) DELETE vec 0` THEN
     ASM_SIMP_TAC[RFB_CYL_METRIC_FIELD; REAL_LT_01] THEN
-    REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SUBSET; IN_DELETE; IN_UNIV] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (subtopology euclidean (s:real^3->bool))
                                       (open_set_atlas s)` ASSUME_TAC THENL
@@ -462,7 +462,7 @@ let P2AZQ_DIST_UP_STRICT = prove
     STRIP_TAC] THEN
   SUBGOAL_THEN `(p:real^3->B) y1 = (p o c0) (&0) /\ p y2 = (p o c0) (&1)`
   (CONJUNCTS_THEN SUBST1_TAC) THENL [ASM_REWRITE_TAC[o_THM]; ALL_TAC] THEN
-  CONJ_TAC THENL [MATCH_MP_TAC MFD_C1_CURVE_JOINABLE THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [MATCH_MP_TAC MFD_C1_CURVE_JOINABLE THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `mfd_length atlas (g:B->real^3^3) ((p:real^3->B) o (c0:real->real^3)) (&0) (&1)` THEN
   CONJ_TAC THENL
@@ -559,10 +559,10 @@ let P2AZQ_LOCAL_LIP = prove
     USE_THEN "inW" (fun th -> MP_TAC(MATCH_MP th (ASSUME `t IN real_interval[t1,t2]`))) THEN
     REWRITE_TAC[IN_IMAGE] THEN
     DISCH_THEN(X_CHOOSE_THEN `y:real^3` STRIP_ASSUME_TAC) THEN
-    SUBGOAL_THEN `~(y:real^3 = vec 0)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `~(y:real^3 = vec 0)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[o_THM] THEN
     SUBGOAL_THEN `(e':B->real^3) ((p:real^3->B) y) = y` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
+     [ASM_SMT_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC P2AZQ_HEIGHT THEN
     MAP_EVERY EXISTS_TAC [`top:B topology`; `atlas:((B->bool)#(B->real^3))->bool`;
                           `g:B->real^3^3`; `c:real`] THEN
@@ -572,7 +572,7 @@ let P2AZQ_LOCAL_LIP = prove
    `!t. t IN real_interval[t1,t2]
         ==> (gamma:real->B) t = ((p:real^3->B) o (e':B->real^3) o gamma) t`
   (LABEL_TAC "eq") THENL
-   [X_GEN_TAC `t:real` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[];
+   [X_GEN_TAC `t:real` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `mfd_length atlas (g:B->real^3^3) (gamma:real->B) t1 t2 =
@@ -623,7 +623,7 @@ let P2AZQ_CURVE_LIP = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[p2azq_model] o
     check (fun th -> p2azq_mentions "p2azq_model" th)) THEN
-  SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL [ASM_MESON_TAC[mfd_c1_curve]; ALL_TAC] THEN
+  SUBGOAL_THEN `a:real <= b` ASSUME_TAC THENL [ASM_SMT_TAC[mfd_c1_curve]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= sqrt c` ASSUME_TAC THENL
    [MATCH_MP_TAC SQRT_POS_LE THEN ASM_SIMP_TAC[REAL_LT_IMP_LE]; ALL_TAC] THEN
   ASM_CASES_TAC `a:real = b` THENL

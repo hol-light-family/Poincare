@@ -120,7 +120,7 @@ let P3H_EXPOSED_POINT = prove
    [REWRITE_TAC[ARITH_RULE `1 <= k <=> ~(k = 0)`] THEN DISCH_TAC THEN
     UNDISCH_TAC `hs_time (hs:(A)rfs_history) k = T1` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `hs_time (hs:(A)rfs_history) 0 = &0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ASM_REAL_ARITH_TAC];
+     [ASM_SMT_TAC[rfs_history_ok]; ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC [`k:num`] THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
@@ -129,11 +129,11 @@ let P3H_EXPOSED_POINT = prove
    `rfs_event_ok (hs_top hs (k - 1),hs_atlas hs (k - 1)) (hs_metric hs (k - 1))
                  (hs_time hs k) (hs_top hs k,hs_atlas hs k) (hs_metric hs k)
                  (hs_event (hs:(A)rfs_history) k)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
   SUBGOAL_THEN `k - 1 <= hs_count (hs:(A)rfs_history) /\ (k - 1) + 1 = k` STRIP_ASSUME_TAC
   THENL [ASM_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `smooth_manifold_atlas (hs_top hs (k - 1)) (hs_atlas (hs:(A)rfs_history) (k - 1))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
   SUBGOAL_THEN `(W:A->bool) SUBSET topspace(hs_top (hs:(A)rfs_history) (k - 1))`
   ASSUME_TAC THENL
    [MATCH_MP_TAC P3H_CAPFREE_RETAINED THEN
@@ -157,7 +157,7 @@ let P3H_EXPOSED_POINT = prove
   USE_THEN "contra" (MP_TAC o SPEC `hs_time (hs:(A)rfs_history) (k - 1)`) THEN
   REWRITE_TAC[] THEN CONJ_TAC THENL
    [SUBGOAL_THEN `hs_time (hs:(A)rfs_history) (k - 1) < hs_time hs ((k - 1) + 1)` MP_TAC THENL
-     [ASM_MESON_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
+     [ASM_SMT_TAC[rfs_history_ok]; ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   X_GEN_TAC `s:real` THEN STRIP_TAC THEN ASM_CASES_TAC `s:real = T1` THENL
    [FIRST_X_ASSUM SUBST_ALL_TAC THEN
@@ -306,7 +306,7 @@ let P3H_NECK_SCALAR = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o REWRITE_RULE[rfs_close_fam; IN_ELIM_THM])))) THEN
   DISCH_THEN(X_CHOOSE_THEN `d:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "cl"))) THEN
-  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < eps` ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   ABBREV_TAC `Q = rfs_vscalar (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                                  (real->A->real^3^3)) t x` THEN
   ABBREV_TAC `u = t + s / Q` THEN
@@ -461,7 +461,7 @@ let P3H_CAP_SCALAR_T = prove
   SUBGOAL_THEN `metric_field Sp (g0:real^3->real^3^3)` ASSUME_TAC THENL
    [MATCH_MP_TAC METRIC_FIELD_SUBSET THEN EXISTS_TAC `(:real^3)` THEN
     REWRITE_TAC[SUBSET_UNIV] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[P3S_STD_METRIC_FIELD]; ASM_MESON_TAC[metric_field]];
+     [ASM_SMT_TAC[P3S_STD_METRIC_FIELD]; ASM_SMT_TAC[metric_field]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(q:real^3) IN Sp` ASSUME_TAC THENL
    [EXPAND_TAC "Sp" THEN ASM_REWRITE_TAC[IN_ELIM_THM]; ALL_TAC] THEN
@@ -638,7 +638,7 @@ let P3H_QT_UPPER = prove
                    `{x:real^3 | --(inv(dl(hs_time (hs:(A)rfs_history) k))) <
                                 A0 + &4 - p3_std_dist g0 x}`; `Phi:real^3->A`]
                   GRGD_PARAM_FACTS) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[rfs_history_ok]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[rfs_history_ok]; ALL_TAC] THEN
     STRIP_TAC THEN FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET] o check (fun th ->
       can (find_term (fun t -> is_const t && fst(dest_const t) = "topspace")) (concl th) &&
       can (find_term (fun t -> is_const t && fst(dest_const t) = "IMAGE")) (concl th))) THEN
@@ -652,7 +652,7 @@ let P3H_QT_UPPER = prove
    [EXPAND_TAC "hh" THEN ASM_SIMP_TAC[REAL_POW_LT]; ALL_TAC] THEN
   REPEAT DISCH_TAC THEN
   SUBGOAL_THEN `abs(lscalar (g0:real^3->real^3^3) (q:real^3)) <= D` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `((&1 / &2 - alpha) * Q) * hh <= Ry * hh` MP_TAC THENL
    [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   ASM_REAL_ARITH_TAC);;

@@ -163,7 +163,7 @@ let HMD_WMAP_AE = prove
   EXISTS_TAC `(Z:real^2->bool) UNION {x | x IN s /\ ~((u:real^2->real^K) x = u' x)}` THEN
   ASM_REWRITE_TAC[NEGLIGIBLE_UNION_EQ] THEN
   REWRITE_TAC[IN_DIFF; IN_UNION; IN_ELIM_THM; DE_MORGAN_THM] THEN
-  ASM_MESON_TAC[IN_DIFF]);;
+  ASM_SMT_TAC[IN_DIFF]);;
 
 let HMD_GEN_AE = prove
  (`!(G:real^K->real^K^K) (s:real^2->bool) (u:real^2->real^K) u'.
@@ -611,7 +611,7 @@ let HMD_EXISTS_MIN = prove
     FIRST_X_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[HMD_IN_CLASS] o SPEC `n:num`) THEN
     ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `wan_w12 s ((v:num->real^2->real^K) n)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[cm_wmap]; ASM_REWRITE_TAC[]] THEN
+     [ASM_SMT_TAC[cm_wmap]; ASM_REWRITE_TAC[]] THEN
     MP_TAC(ISPECL [`s:real^2->bool`; `G:real^K->real^K^K`; `(v:num->real^2->real^K) n`;
                    `lam:real`; `Lam:real`] HMD_GDIR_BOUNDS) THEN
     ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN STRIP_TAC THEN
@@ -648,9 +648,9 @@ let HMD_EXISTS_MIN = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
       (X_CHOOSE_THEN `N0:real^2->bool` STRIP_ASSUME_TAC))))) THEN
   SUBGOAL_THEN `wan_w12 s (f:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[wan_w120]; ALL_TAC] THEN
+   [ASM_SMT_TAC[wan_w120]; ALL_TAC] THEN
   SUBGOAL_THEN `wan_w12 s (u:real^2->real^K)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[cm_wmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_wmap]; ALL_TAC] THEN
   ABBREV_TAC `w = \x. (u:real^2->real^K) x + f x` THEN
   SUBGOAL_THEN `(\x. (w:real^2->real^K) x - u x) = f` ASSUME_TAC THENL
    [EXPAND_TAC "w" THEN REWRITE_TAC[FUN_EQ_THM] THEN VECTOR_ARITH_TAC; ALL_TAC] THEN
@@ -709,7 +709,7 @@ let HMD_EXISTS_MIN = prove
       MATCH_MP_TAC REAL_LE_INV2 THEN
       REWRITE_TAC[REAL_LE_RADD; REAL_OF_NUM_LE; REAL_ARITH `&0 < &n + &1`] THEN
       MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `k + N:num` THEN
-      CONJ_TAC THENL [ARITH_TAC; ASM_MESON_TAC[MONOTONE_BIGGER]]];
+      CONJ_TAC THENL [ARITH_TAC; ASM_SMT_TAC[MONOTONE_BIGGER]]];
     ALL_TAC] THEN
   REWRITE_TAC[cm_minimizer] THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `w':real^2->real^K` THEN STRIP_TAC THEN
@@ -784,22 +784,22 @@ let HMD_UNIQUE = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `wan_dir (ball(a,r)) (\x. (w':real^2->real^K) x - w x) = &0` ASSUME_TAC THENL
    [MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x <= &0 ==> x = &0`) THEN CONJ_TAC THENL
-     [MATCH_MP_TAC WAN_DIR_POS THEN ASM_MESON_TAC[wan_w120]; ALL_TAC] THEN
-    SUBGOAL_THEN `&0 < c` ASSUME_TAC THENL [ASM_MESON_TAC[hmd_convex]; ALL_TAC] THEN
+     [MATCH_MP_TAC WAN_DIR_POS THEN ASM_SMT_TAC[wan_w120]; ALL_TAC] THEN
+    SUBGOAL_THEN `&0 < c` ASSUME_TAC THENL [ASM_SMT_TAC[hmd_convex]; ALL_TAC] THEN
     FIRST_ASSUM(fun th -> ONCE_REWRITE_TAC[GSYM(MATCH_MP REAL_LE_LMUL_EQ th)]) THEN
     REWRITE_TAC[REAL_MUL_RZERO] THEN
     FIRST_ASSUM(MP_TAC o CONJUNCT2 o CONJUNCT2 o GEN_REWRITE_RULE I [hmd_convex]) THEN
     DISCH_THEN(MP_TAC o SPECL [`a:real^2`; `r:real`; `w':real^2->real^K`;
                                `w:real^2->real^K`]) THEN
     ASM_REWRITE_TAC[REAL_SUB_REFL] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_MESON_TAC[cm_minimizer];
+    ASM_SMT_TAC[cm_minimizer];
     ALL_TAC] THEN
   MP_TAC(REWRITE_RULE[WAN_POINCARE0_STATEMENT] (ISPECL [`(:2)`; `(:K)`] WAN_POINCARE0)) THEN
   DISCH_THEN(MP_TAC o SPECL [`ball(a:real^2,r)`; `a:real^2`; `r:real`;
                              `\x. (w':real^2->real^K) x - w x`]) THEN
   ASM_REWRITE_TAC[OPEN_BALL; SUBSET_REFL; REAL_MUL_RZERO] THEN DISCH_TAC THEN
   SUBGOAL_THEN `(\x. (w':real^2->real^K) x - w x) IN lspace (ball(a,r)) (&2)` ASSUME_TAC THENL
-   [MATCH_MP_TAC WAN_W12_IMP_LSPACE THEN ASM_MESON_TAC[wan_w120]; ALL_TAC] THEN
+   [MATCH_MP_TAC WAN_W12_IMP_LSPACE THEN ASM_SMT_TAC[wan_w120]; ALL_TAC] THEN
   SUBGOAL_THEN `lnorm (ball(a,r)) (&2) (\x. (w':real^2->real^K) x - w x) = &0` MP_TAC THENL
    [SUBGOAL_THEN `lnorm (ball(a,r)) (&2) (\x. (w':real^2->real^K) x - w x) pow 2 = &0`
     MP_TAC THENL
@@ -843,7 +843,7 @@ let HMD_DEXIST = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
     EXISTS_TAC `{x | x IN ball(a,r) /\ ~((w0:real^2->real^K) x = w1 x)}` THEN
-    ASM_REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `cm_minimizer S G (ball(a,r)) (w:real^2->real^K)` ASSUME_TAC THENL
    [MATCH_MP_TAC HMD_MINIMIZER_AE THEN EXISTS_TAC `w0:real^2->real^K` THEN
@@ -872,7 +872,7 @@ let HMD_DEXIST = prove
       REAL_ARITH_TAC];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
+   [ASM_SMT_TAC[cm_minimizer; cm_wmap]; ALL_TAC] THEN
   X_GEN_TAC `w':real^2->real^K` THEN STRIP_TAC THEN
   MATCH_MP_TAC HMD_UNIQUE THEN
   MAP_EVERY EXISTS_TAC [`S:real^K->bool`; `G:real^K->real^K^K`; `e:real`; `c:real`] THEN

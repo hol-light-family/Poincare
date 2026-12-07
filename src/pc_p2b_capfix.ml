@@ -89,7 +89,7 @@ let P2BF_SUBCAP_TOP = prove
   (LABEL_TAC "INJ") THENL
    [REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `(ei:A->real^3) ((e:real^3->A) u) = u /\ ei(e v) = v` MP_TAC THENL
-     [ASM_SIMP_TAC[]; ASM_MESON_TAC[]];
+     [ASM_SIMP_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!t. t SUBSET s /\ DISJOINT t (sphere(vec 0:real^3,&1))
@@ -293,7 +293,7 @@ let P2BF_BALL_SPLIT = prove
   (LABEL_TAC "INJ") THENL
    [REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `(bi:A->real^3) ((b:real^3->A) u) = u /\ bi(b v) = v` MP_TAC THENL
-     [ASM_SIMP_TAC[]; ASM_MESON_TAC[]];
+     [ASM_SIMP_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `top closure_of IMAGE (b:real^3->A) (ball(vec 0,&1)) SUBSET
                 IMAGE b (cball(vec 0,&1))` ASSUME_TAC THENL
@@ -319,7 +319,7 @@ let P2BF_BALL_SPLIT = prove
     SUBGOAL_THEN `u:real^3 = v` MP_TAC THENL
      [USE_THEN "INJ" MATCH_MP_TAC THEN
       CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+      CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
       UNDISCH_TAC `(u:real^3) IN ball(vec 0,&1)` THEN
       UNDISCH_TAC `(v:real^3) IN sphere(vec 0,&1)` THEN
       REWRITE_TAC[IN_BALL_0; IN_SPHERE_0] THEN
@@ -358,7 +358,7 @@ let P2BF_BALL_SPLIT = prove
     SUBGOAL_THEN `u:real^3 = v` MP_TAC THENL
      [USE_THEN "INJ" MATCH_MP_TAC THEN
       CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+      CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
       UNDISCH_TAC `(u:real^3) IN annulus (&1) (&2)` THEN
       UNDISCH_TAC `(v:real^3) IN cball(vec 0,&1)` THEN
       REWRITE_TAC[IN_CBALL_0; annulus; IN_ELIM_THM] THEN
@@ -480,7 +480,7 @@ let P2BF_TWISTED_SPLIT = prove
     USE_THEN "NRM" (MP_TAC o SPECL [`u:real^3`; `v:real^3`]) THEN
     ANTS_TAC THENL
      [CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+      CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `&1 / &2 < norm(u:real^3) /\ norm(u:real^3) < &2 /\ norm(v:real^3) = &2`
     STRIP_ASSUME_TAC THENL
@@ -533,7 +533,7 @@ let P2BF_TWISTED_SPLIT = prove
        [UNDISCH_TAC `(y:real^3) IN annulus (&2) (&4)` THEN
         REWRITE_TAC[annulus; IN_ELIM_THM] THEN REAL_ARITH_TAC;
         ALL_TAC] THEN
-      CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+      CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `&2 < norm(y:real^3) /\ norm(y:real^3) < &4 /\
                   &1 / &2 <= norm(z:real^3) /\ norm(z:real^3) <= &2`
@@ -573,7 +573,7 @@ let P2BF_C1_CURVE_OPEN_MONO = prove
    [UNDISCH_TAC `mfd_c1_curve (subtopology euclidean s,open_set_atlas s) (c:real->real^N) a b` THEN
     REWRITE_TAC[mfd_c1_curve; CONTINUOUS_MAP_IN_SUBTOPOLOGY;
                 TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY] THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN MESON_TAC[];
+    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_c1_curve (subtopology euclidean t,open_set_atlas t) (c:real->real^N) a b`
   ASSUME_TAC THENL
@@ -589,7 +589,7 @@ let P2BF_C1_CURVE_OPEN_MONO = prove
     (fun th -> ASM_REWRITE_TAC[th]) THEN
     REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN X_GEN_TAC `r:real^1` THEN
     ASM_CASES_TAC `r IN interval[lift a,lift b]` THEN ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `(c:real->real^N)(drop r) IN s` (fun th -> ASM_MESON_TAC[th; SUBSET]) THEN
+    SUBGOAL_THEN `(c:real->real^N)(drop r) IN s` (fun th -> ASM_SMT_TAC[th; SUBSET]) THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN
     UNDISCH_TAC `r IN interval[lift a,lift b]` THEN
     REWRITE_TAC[IN_INTERVAL_1; IN_REAL_INTERVAL; LIFT_DROP];
@@ -1199,7 +1199,7 @@ let P2BF_C7_TARGET_BALL_GEN = prove
      [CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       REWRITE_TAC[REAL_SUB_REFL] THEN
       SUBGOAL_THEN `&0 < eps /\ &0 < mfd_scalar atlas' (g':B->real^3^3) z'`
-      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LT_MUL THEN CONJ_TAC THENL
        [MATCH_MP_TAC SQRT_POS_LT THEN ASM_REAL_ARITH_TAC;
         MATCH_MP_TAC REAL_LT_MUL THEN ASM_SIMP_TAC[REAL_LT_INV_EQ; SQRT_POS_LT]];
@@ -1415,7 +1415,7 @@ let P2BF_CLAUSE7_GEN2 = prove
   ABBREV_TAC `L = sqrt(&1 - eps) * inv(sqrt(mfd_scalar atlas (g:A->real^3^3) z)) * inv eps` THEN
   SUBGOAL_THEN `&0 < L` ASSUME_TAC THENL
    [SUBGOAL_THEN `&0 < eps /\ &0 < mfd_scalar atlas (g:A->real^3^3) z` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+     [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
     EXPAND_TAC "L" THEN MATCH_MP_TAC REAL_LT_MUL THEN CONJ_TAC THENL
      [MATCH_MP_TAC SQRT_POS_LT THEN ASM_REAL_ARITH_TAC;
       MATCH_MP_TAC REAL_LT_MUL THEN ASM_SIMP_TAC[REAL_LT_INV_EQ; SQRT_POS_LT]];

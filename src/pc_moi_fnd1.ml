@@ -454,18 +454,18 @@ let MOI_FN1_FAR_ENDS_CARD = prove
   MP_TAC(ISPECL [`\w. segment[v:real^N,w]`;
                  `{w | ~(w = v) /\ segment[v:real^N,w] IN c}`]
          FINITE_IMAGE_INJ_EQ) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN
   CONJ_TAC THENL [ASM_MESON_TAC[FINITE_SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`\w. segment[v:real^N,w]`;
                  `{w | ~(w = v) /\ segment[v:real^N,w] IN c}`]
          CARD_IMAGE_INJ) THEN
   ANTS_TAC THENL
-   [CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     MP_TAC(ISPECL [`\w. segment[v:real^N,w]`;
                    `{w | ~(w = v) /\ segment[v:real^N,w] IN c}`]
            FINITE_IMAGE_INJ_EQ) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN
     ASM_MESON_TAC[FINITE_SUBSET];
     ALL_TAC] THEN
@@ -668,7 +668,7 @@ let PL_BALL_PUSH_IN = prove
   (X_CHOOSE_THEN `d:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "uc"))) THENL
    [MP_TAC(ISPECL [`f:real^3->real^3`; `k:real^3->bool`]
       COMPACT_UNIFORMLY_CONTINUOUS) THEN
-    ASM_REWRITE_TAC[uniformly_continuous_on] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[uniformly_continuous_on] THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPEC `k:real^3->bool` MOI_FN1_SIMPLEX_3_INTERIOR) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `b:real^3`) THEN
@@ -721,7 +721,7 @@ let PL_BALL_PUSH_IN = prove
       MP_TAC THENL
        [USE_THEN "shrinkin" (MP_TAC o SPEC `(g:real^3->real^3) x`) THEN
         USE_THEN "shrinkin" (MP_TAC o SPEC `(g:real^3->real^3) y`) THEN
-        ASM_MESON_TAC[];
+        ASM_SMT_TAC[];
         ALL_TAC] THEN
       REWRITE_TAC[VECTOR_ARITH `a % x + z:real^N = a % y + z <=> a % x = a % y`;
                   VECTOR_MUL_LCANCEL] THEN
@@ -768,5 +768,5 @@ let PL_BALL_PUSH_IN = prove
     UNDISCH_TAC `&0 < t` THEN
     REWRITE_TAC[REAL_ADD_LDISTRIB; REAL_MUL_RID] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 

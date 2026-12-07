@@ -78,7 +78,7 @@ let CMPY_FIXED_ID = prove
                  `W:real^N->bool`; `sigma:real^N->real^N`; `\w:real^N. w`; `c:real^N`]
     CMPK_DECK_RIGID) THEN
   REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC CMPK_DECK_ID THEN ASM_MESON_TAC[cmp_deck]);;
+  MATCH_MP_TAC CMPK_DECK_ID THEN ASM_SMT_TAC[cmp_deck]);;
 
 (* ========================================================================= *)
 (* A function on [0,1] with phi' = 2 psi, psi' >= d > 0 and phi(1) = phi(0)  *)
@@ -318,7 +318,7 @@ let CMPY_SHORT = prove
                     ==> cmp_expmetric (top,atlas) (g:A->real^N^N) x (E:real^N^N) z ** z = z`
   ASSUME_TAC THENL [REWRITE_TAC[IN_BALL_0] THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `cball(vec 0:real^N,R) SUBSET ball(vec 0,rho)` ASSUME_TAC THENL
-   [REWRITE_TAC[SUBSET; IN_CBALL_0; IN_BALL_0] THEN ASM_MESON_TAC[REAL_LET_TRANS];
+   [REWRITE_TAC[SUBSET; IN_CBALL_0; IN_BALL_0] THEN ASM_SMT_TAC[REAL_LET_TRANS];
     ALL_TAC] THEN
   SUBGOAL_THEN `norm(c:real^N) < rho /\ norm(p:real^N) < rho /\
                 (c:real^N) IN ball(vec 0,rho) /\ (p:real^N) IN ball(vec 0,rho) /\
@@ -381,9 +381,9 @@ let CMPY_SHORT = prove
                     open_set_atlas (ball(vec 0,rho))) (vec 0) tc`
     STRIP_ASSUME_TAC THENL
      [CONJ_TAC THENL
-       [ASM_MESON_TAC[MFD_JOINABLE_SYM]; ASM_MESON_TAC[MFD_JOINABLE_TRANS]];
+       [ASM_SMT_TAC[MFD_JOINABLE_SYM]; ASM_SMT_TAC[MFD_JOINABLE_TRANS]];
       ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[MFD_JOINABLE_TRANS]; ALL_TAC] THEN
     MP_TAC(ISPECL [`subtopology euclidean (ball(vec 0:real^N,rho))`;
                    `open_set_atlas (ball(vec 0:real^N,rho))`; `G:real^N->real^N^N`;
                    `c:real^N`; `vec 0:real^N`; `tc:real^N`] MFD_DIST_TRIANGLE) THEN
@@ -556,7 +556,7 @@ let CMPY_F_MIN = prove
     CONJ_TAC THENL
      [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
       EXISTS_TAC `ball(vec 0:real^N,R - l - &k * l)` THEN CONJ_TAC THENL
-       [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS THEN ASM_MESON_TAC[cmp_deck];
+       [MATCH_MP_TAC SMOOTH_MAP_ON_CONTINUOUS THEN ASM_SMT_TAC[cmp_deck];
         REWRITE_TAC[SUBSET; IN_CBALL_0; IN_BALL_0] THEN ASM_REAL_ARITH_TAC];
       REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -699,7 +699,7 @@ let CMPY_DECK_GEODESIC = prove
     CMPK_DECK_DERIV) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `linear(frechet_derivative (sigma:real^N->real^N) (at (gamma(t:real))))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[LRG_HAS_DERIVATIVE_IMP_LINEAR]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[LRG_HAS_DERIVATIVE_IMP_LINEAR]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `x:A`; `E:real^N^N`; `K:real`; `rho:real`;
                  `W:real^N->bool`; `sigma:real^N->real^N`; `(gamma:real->real^N) t`]

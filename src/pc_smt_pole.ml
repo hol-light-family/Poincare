@@ -49,7 +49,7 @@ let SMT_C1_SMALL_LIPSCHITZ = prove
   SUBGOAL_THEN `(phi:real^M->real) a = &0` ASSUME_TAC THENL
    [EXPAND_TAC "phi" THEN ASM_REWRITE_TAC[NORM_0; SUM_0]; ALL_TAC] THEN
   SUBGOAL_THEN `(\x. lift((phi:real^M->real) x)) continuous at a` MP_TAC THENL
-   [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; ALL_TAC] THEN
+   [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]; ALL_TAC] THEN
   REWRITE_TAC[continuous_at; DIST_LIFT] THEN
   DISCH_THEN(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[REAL_SUB_RZERO] THEN
   DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
@@ -67,7 +67,7 @@ let SMT_C1_SMALL_LIPSCHITZ = prove
       ONCE_REWRITE_TAC[DIST_SYM] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`v:real^M->real^N`;
                  `\x. frechet_derivative (v:real^M->real^N) (at x)`;
                  `cball(a:real^M,min d1 r / &2)`; `e:real`]
@@ -629,7 +629,7 @@ let SMT_SPHERE_ISOTOPY_ORTHO_CONJ = prove
                 (!v:real^N. norm((Q':real^N->real^N) v) = norm v) /\
                 linear (Q:real^N->real^N) /\ linear (Q':real^N->real^N)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION; ORTHOGONAL_TRANSFORMATION_LINEAR];
+   [ASM_SMT_TAC[ORTHOGONAL_TRANSFORMATION; ORTHOGONAL_TRANSFORMATION_LINEAR];
     ALL_TAC] THEN
   SUBGOAL_THEN `!x:real^N. x IN sphere(vec 0,&1)
                            ==> (Q:real^N->real^N) x IN sphere(vec 0,&1) /\
@@ -945,7 +945,7 @@ let SMT_LOCAL_INVERSE_DERIVATIVE = prove
   SUBGOAL_THEN
    `linear(frechet_derivative (k:real^N->real^N) (at a)) /\
     linear(frechet_derivative (k':real^N->real^N) (at (k a)))`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
   REWRITE_TAC[INVERTIBLE_LEFT_INVERSE] THEN
   EXISTS_TAC `matrix(frechet_derivative (k':real^N->real^N)
                   (at ((k:real^N->real^N) (a:real^N))))` THEN
@@ -1208,7 +1208,7 @@ let SMT_POLE_LINEAR_STEP = prove
       EXPAND_TAC "D" THEN REWRITE_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `linear(D:real^2->real^2)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
+     [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
     SUBGOAL_THEN
      `((\y:real^2. transp(U:real^2^2) ** y) o ((k:real^2->real^2) o
          (\y. matrix_inv(P:real^2^2) ** y)) has_derivative

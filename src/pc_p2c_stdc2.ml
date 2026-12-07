@@ -439,7 +439,7 @@ let STDS_SHELL_OPEN = prove
    [REWRITE_TAC[EXTENSION; IN_ELIM_THM; annulus] THEN GEN_TAC THEN
     MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `a:real`; `x:real^3`] P2CN_DIST_COMPARE) THEN
     MP_TAC(SPECL [`g0:real^3->real^3^3`; `A0:real`; `b:real`; `x:real^3`] P2CN_DIST_COMPARE) THEN
-    ASM_REWRITE_TAC[] THEN MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN SMT_TAC[];
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[OPEN_ANNULUS] THEN
     MATCH_MP_TAC BOUNDED_SUBSET THEN
     EXISTS_TAC `ball(vec 0:real^3,p3s_rad_rinv g0 b)` THEN
@@ -469,7 +469,7 @@ let STDS_SHELL = prove
   DISCH_THEN(LABEL_TAC "sec") THEN
   SUBGOAL_THEN `ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) (stds_tm g0)
                   (stds_gs g0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_partial_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_partial_std]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. &0 <= t /\ t < stds_tm g0
                     ==> riemannian_metric (open_set_atlas (:real^3)) (stds_gs g0 t) /\
                         metric_field (:real^3) (stds_gs g0 t)`
@@ -924,7 +924,7 @@ let STDS_RBOUND_ALL = prove
     ASM_SIMP_TAC[STDS_GV_BALL; STDS_GV_PARTS] THEN
     MATCH_MP_TAC RFU_BALL_CLOSURE_COMPACT THEN
     REWRITE_TAC[TOPSPACE_EUCLIDEAN; IN_UNIV; P2C_EUCLID_FACTS] THEN
-    ASM_MESON_TAC[STDS_GS_RIEM; STDS_GS_BASICS];
+    ASM_SMT_TAC[STDS_GS_RIEM; STDS_GS_BASICS];
     ALL_TAC] THEN
   USE_THEN "T118" (MP_TAC o SPECL [`C:real`; `eps:real`; `kappa:real`; `r0:real`; `&1`;
                                   `\n:num. stds_gv g0`; `xs:num->real^3`; `ts:num->real`]) THEN
@@ -1144,7 +1144,7 @@ let STDS_GS_UNIF_ALL = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) (stds_tm g0)
                   (stds_gs g0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_partial_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_partial_std]; ALL_TAC] THEN
   SUBGOAL_THEN `!t. &0 <= t /\ t < stds_tm g0
                     ==> riemannian_metric (open_set_atlas (:real^3)) (stds_gs g0 t)`
   ASSUME_TAC THENL
@@ -1168,12 +1168,12 @@ let STDS_GS_UNIF_ALL = prove
   EXISTS_TAC `sqrt(exp(--(&2 * (Cr * K0) * stds_tm g0)) * p3s_rad_b g0 (&1))` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC SQRT_POS_LT THEN MATCH_MP_TAC REAL_LT_MUL THEN
-    REWRITE_TAC[REAL_EXP_POS_LT] THEN ASM_MESON_TAC[P3S_ROT_AB];
+    REWRITE_TAC[REAL_EXP_POS_LT] THEN ASM_SMT_TAC[P3S_ROT_AB];
     ALL_TAC] THEN
   X_GEN_TAC `t:real` THEN STRIP_TAC THEN
   REWRITE_TAC[stds_mFh; REAL_MUL_LID] THEN MATCH_MP_TAC SQRT_MONO_LE THEN
   SUBGOAL_THEN `&0 < p3s_rad_b g0 (&1)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[P3S_ROT_AB]; ALL_TAC] THEN
+   [ASM_SMT_TAC[P3S_ROT_AB]; ALL_TAC] THEN
   USE_THEN "EQV" (MP_TAC o SPECL [`t:real`; `&1 % basis 1:real^3`; `basis 2:real^3`]) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o CONJUNCT1) THEN ASM_REWRITE_TAC[GSYM p3s_rad_b] THEN
@@ -1206,7 +1206,7 @@ let STDS_EXTEND_CONTRA = prove
     (CONJUNCTS_THEN2 (LABEL_TAC "rc") (LABEL_TAC "un")))))) THEN
   SUBGOAL_THEN `ricci_flow_from (euclidean,open_set_atlas (:real^3)) (&0) (stds_tm g0)
                   (stds_gs g0)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p3_partial_std]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p3_partial_std]; ALL_TAC] THEN
   MP_TAC(SPEC `d:real^4->bool` STDS_GS_SEC_NONNEG) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o SPECL [`g0:real^3->real^3^3`; `A0:real`]) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(LABEL_TAC "sec") THEN

@@ -236,7 +236,7 @@ let P2HN_RMD2_COMPACT_KR = prove
   EXISTS_TAC `max B0 (max B1 B2)` THEN
   MAP_EVERY X_GEN_TAC [`y:A`; `l:num`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[compact_in; SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[compact_in; SUBSET]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`; `y:A`] CHART_AT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`l:num`; `top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
@@ -327,7 +327,7 @@ let P2HN_CAP_MONO = prove
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(U:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-   [ASM_MESON_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[OPEN_IN_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < mfd_scalar atlas (g:A->real^3^3) x` ASSUME_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
@@ -634,7 +634,7 @@ let P2HN_FLOW_LIMIT_NECK = prove
    [UNDISCH_TAC `rfs_neck (top,atlas) ((g:real->B->real^3^3) (&0)) eps (xl:B)
                           (e:real^3->B)` THEN
     REWRITE_TAC[rfs_neck] THEN STRIP_TAC THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[];
+     [ASM_SMT_TAC[];
       EXPAND_TAC "W" THEN
       FIRST_X_ASSUM(X_CHOOSE_THEN `e':B->real^3` STRIP_ASSUME_TAC o MATCH_MP MFD_PARAM_MAPS) THEN
       ASM_REWRITE_TAC[];
@@ -669,7 +669,7 @@ let P2HN_FLOW_LIMIT_NECK = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN EXPAND_TAC "W" THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_MESON_TAC[OPEN_IN_SUBSET];
+     [MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_SMT_TAC[OPEN_IN_SUBSET];
       ASM_REAL_ARITH_TAC;
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
@@ -813,7 +813,7 @@ let P2HN_ENDS_TYPED = prove
     SUBGOAL_THEN `U1 IN connected_components_of (top:A topology) /\ compact_in top U1`
     STRIP_ASSUME_TAC THENL
      [USE_THEN "cr" MP_TAC THEN REWRITE_TAC[rfs_c_component; rfs_round_component] THEN
-      MESON_TAC[];
+      SMT_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `W:A->bool = U1` SUBST_ALL_TAC THENL
      [MATCH_MP_TAC P2HN_COMPONENT_EQ THEN
@@ -830,7 +830,7 @@ let P2HN_ENDS_TYPED = prove
   FIRST_X_ASSUM(MP_TAC o SPEC `z:A` o check (fun th -> is_forall(concl th) &&
     can (find_term (fun t -> is_const t && fst(dest_const t) = "rfs_round_component"))
         (concl th))) THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
 
 (* ========================================================================= *)
 (* The core of MT Lemma 11.30 in the maximal extension.  Hypotheses: the     *)

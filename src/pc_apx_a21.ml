@@ -304,15 +304,15 @@ let APX21_GROWTH = prove
   SUBGOAL_THEN `(z0:A) IN U` ASSUME_TAC THENL
    [SUBGOAL_THEN `(z0:A) IN IMAGE (e0:real^3->A) (sphere(vec 0,&1)) /\
                   sphere(vec 0:real^3,&1) SUBSET rfs_neck_dom eps` MP_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
-      MATCH_MP_TAC APX_UNIT_SPHERE_NECK_DOM THEN ASM_MESON_TAC[rfs_neck];
+     [CONJ_TAC THENL [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
+      MATCH_MP_TAC APX_UNIT_SPHERE_NECK_DOM THEN ASM_SMT_TAC[rfs_neck];
       UNDISCH_TAC `IMAGE (e0:real^3->A) (rfs_neck_dom eps) = U DIFF K` THEN SET_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `eps:real`; `{z0:A} UNION X`] APX_CHAIN_CARD_BOUND) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC COMPACT_IN_UNION THEN
-    ASM_REWRITE_TAC[COMPACT_IN_SING] THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
+    ASM_REWRITE_TAC[COMPACT_IN_SING] THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `N:num` (LABEL_TAC "card")) THEN
   SUBGOAL_THEN `!k. (P:num->bool) k ==> k <= N` ASSUME_TAC THENL
@@ -321,7 +321,7 @@ let APX21_GROWTH = prove
     USE_THEN "card" (MP_TAC o SPECL [`{i:int | &0 <= i /\ i <= &k}`; `x:int->A`;
                                      `e:int->real^3->A`]) THEN
     ANTS_TAC THENL
-     [CONJ_TAC THENL [ASM_MESON_TAC[apx_balanced]; ALL_TAC] THEN
+     [CONJ_TAC THENL [ASM_SMT_TAC[apx_balanced]; ALL_TAC] THEN
       REWRITE_TAC[IN_ELIM_THM; IN_UNION; IN_SING] THEN X_GEN_TAC `i:int` THEN STRIP_TAC THEN
       ASM_CASES_TAC `i:int = &0` THENL
        [ASM_REWRITE_TAC[];
@@ -344,7 +344,7 @@ let APX21_GROWTH = prove
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `g:A->real^3^3`;
                  `eps:real`; `e0:real^3->A`; `K:A->bool`; `U:A->bool`; `m:num`; `x:int->A`;
                  `e:int->real^3->A`] APX21_CAPPED_FRONTIER) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[apx_balanced]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[apx_balanced]; DISCH_TAC] THEN
   SUBGOAL_THEN `~((z:A) IN apx_chain_union eps {i:int | &0 <= i /\ i <= &m} e)`
   ASSUME_TAC THENL
    [UNDISCH_TAC `(z:A) IN top frontier_of
@@ -372,7 +372,7 @@ let APX21_GROWTH = prove
                               `ez:real^3->A`] o REWRITE_RULE[apx21_ext] o check (fun th ->
     can (find_term (fun t -> is_const t && fst(dest_const t) = "apx21_ext")) (concl th))) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[INT_POS] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[]];
+   [ASM_REWRITE_TAC[INT_POS] THEN CONJ_TAC THENL [ASM SET_TAC[]; ASM_SMT_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `ez':real^3->A` (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC)) THEN
   USE_THEN "max" (MP_TAC o SPEC `m + 1`) THEN REWRITE_TAC[ARITH_RULE `~(m + 1 <= m)`] THEN
@@ -501,7 +501,7 @@ let APX21_CAP_DATA = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; STRIP_TAC] THEN
     MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `b:real^3->A`]
                   APX_BALL_CORE_TOP) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[mfd_ball_chart]; STRIP_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[mfd_ball_chart]; STRIP_TAC] THEN
     SUBGOAL_THEN `IMAGE (b:real^3->A) (cball(vec 0,&1)) SUBSET
                   top closure_of (IMAGE b (ball(vec 0,&1))) /\
                   connected_in top (IMAGE (b:real^3->A) (ball(vec 0,&1))) /\
@@ -510,11 +510,11 @@ let APX21_CAP_DATA = prove
      [REPEAT CONJ_TAC THENL
        [REWRITE_TAC[GSYM BALL_UNION_SPHERE; IMAGE_UNION; UNION_SUBSET] THEN
         ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CLOSURE_OF_SUBSET THEN
-        ASM_MESON_TAC[OPEN_IN_SUBSET];
+        ASM_SMT_TAC[OPEN_IN_SUBSET];
         MATCH_MP_TAC APX_PARAM_CONNECTED_IMAGE THEN
         MAP_EVERY EXISTS_TAC [`atlas:((A->bool)#(A->real^3))->bool`; `ball(vec 0:real^3,&2)`] THEN
         REWRITE_TAC[CONNECTED_BALL] THEN CONJ_TAC THENL
-         [ASM_MESON_TAC[mfd_ball_chart];
+         [ASM_SMT_TAC[mfd_ball_chart];
           REWRITE_TAC[SUBSET; IN_BALL_0] THEN REAL_ARITH_TAC];
         REWRITE_TAC[GSYM BALL_UNION_SPHERE; IMAGE_UNION] THEN SET_TAC[]];
       ALL_TAC] THEN
@@ -582,8 +582,8 @@ let APX21_CAP_DATA = prove
       REPEAT CONJ_TAC THENL
        [ASM_REWRITE_TAC[IMAGE_UNION; UNION_SUBSET] THEN
         CONJ_TAC THENL
-         [MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_MESON_TAC[OPEN_IN_SUBSET];
-          ASM_MESON_TAC[SUBSET_TRANS]];
+         [MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_SMT_TAC[OPEN_IN_SUBSET];
+          ASM_SMT_TAC[SUBSET_TRANS]];
         MATCH_MP_TAC CONNECTED_IN_CONTINUOUS_MAP_IMAGE THEN
         EXISTS_TAC `subtopology euclidean (annulus (&1 / &4) (&4):real^3->bool)` THEN
         ASM_REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY; CONNECTED_IN_EUCLIDEAN;
@@ -1325,7 +1325,7 @@ let APX21_CAPPED_FRONTIER_TOP = prove
     REWRITE_TAC[IN_ELIM_THM; INT_LE_REFL; INT_POS];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_param top atlas (rfs_neck_dom eps) ((e:int->real^3->A)(&k))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[rfs_neck]; ALL_TAC] THEN
+   [ASM_SMT_TAC[rfs_neck]; ALL_TAC] THEN
   (* the neck e k lies in the chain union, which is open *)
   SUBGOAL_THEN `IMAGE ((e:int->real^3->A)(&k)) (rfs_neck_dom eps) SUBSET CU` ASSUME_TAC THENL
    [EXPAND_TAC "CU" THEN REWRITE_TAC[apx_chain_union; SUBSET; IN_UNIONS; IN_ELIM_THM] THEN
@@ -1531,7 +1531,7 @@ let APX21_TOP_IN_CORE_SIDE = prove
   ABBREV_TAC `h1 = inv(sqrt(mfd_scalar atlas (g:A->real^3^3) z'))` THEN
   SUBGOAL_THEN `&0 < hk /\ &0 < h1` STRIP_ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["hk"; "h1"] THEN CONJ_TAC THEN MATCH_MP_TAC REAL_LT_INV THEN
-    MATCH_MP_TAC SQRT_POS_LT THEN ASM_MESON_TAC[rfs_neck];
+    MATCH_MP_TAC SQRT_POS_LT THEN ASM_SMT_TAC[rfs_neck];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= sqrt(&2) * pi` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LE_MUL THEN MP_TAC PI_POS THEN
@@ -2274,7 +2274,7 @@ let APX21_CASE_I = prove
   DISCH_THEN(X_CHOOSE_THEN `k:num` (X_CHOOSE_THEN `x:int->A` (X_CHOOSE_THEN `e:int->real^3->A`
     STRIP_ASSUME_TAC))) THEN
   SUBGOAL_THEN `apx_chain (top,atlas) (g:A->real^3^3) eps {i:int | &0 <= i /\ i <= &k} x e`
-  ASSUME_TAC THENL [ASM_MESON_TAC[apx_balanced]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[apx_balanced]; ALL_TAC] THEN
   ABBREV_TAC `CU = apx_chain_union eps {i:int | &0 <= i /\ i <= &k} (e:int->real^3->A)` THEN
   SUBGOAL_THEN `~((X:A->bool) INTER (U0 UNION CU) = {})` ASSUME_TAC THENL
    [MAP_EVERY UNDISCH_TAC [`~DISJOINT (X:A->bool) (top closure_of Y0)`;

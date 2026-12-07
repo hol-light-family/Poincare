@@ -398,7 +398,7 @@ let MOI_CON_SIMPLICIAL_COMPLEX_UNION = prove
                ==> (s INTER t) face_of s /\ (s INTER t) face_of t)
         ==> simplicial_complex (a UNION b)`,
   REWRITE_TAC[simplicial_complex; FINITE_UNION; IN_UNION] THEN
-  MESON_TAC[INTER_COMM]);;
+  SMT_TAC[INTER_COMM]);;
 
 let MOI_CON_RF_SEGMENT = prove
  (`!t (b:real^N) x y.
@@ -604,7 +604,7 @@ let MOI_CON_EXTEND_BASE = prove
    [MATCH_MP_TAC MOI_CON_SIMPLICIAL_COMPLEX_UNION THEN
     ASM_REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
      [REWRITE_TAC[simplicial_complex; IN_ELIM_THM] THEN REPEAT CONJ_TAC THENL
-       [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_MESON_TAC[simplicial_complex];
+       [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_SMT_TAC[simplicial_complex];
         MESON_TAC[SIMPLEX_EMPTY];
         REPEAT GEN_TAC THEN STRIP_TAC THEN
         FIRST_X_ASSUM(SUBST_ALL_TAC o check
@@ -779,7 +779,7 @@ let MOI_CON_CONE_OVER_RF = prove
       ASM_MESON_TAC[SIMPLEX_IMP_CONVEX]];
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MOI_CON_CONE_RF THEN
-    ASM_MESON_TAC[SIMPLEX_IMP_CONVEX; SIMPLEX_IMP_COMPACT]]);;
+    ASM_SMT_TAC[SIMPLEX_IMP_CONVEX; SIMPLEX_IMP_COMPACT]]);;
 
 let MOI_CON_CONE_INTER_OUTSIDE = prove
  (`!t (b:real^N) s u.
@@ -1002,7 +1002,7 @@ let MOI_CON_EXTEND_STEP_CONE = prove
      `!t':real^N->bool.
         t' IN l DELETE t /\ DISJOINT t' (UNIONS f) ==> t' IN l0` THEN
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DELETE] THEN
-    DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[]]);;
+    DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 5. Induction on the number of simplices of l not in f                     *)
@@ -1037,7 +1037,7 @@ let MOI_CON_EXTEND_INDUCT = prove
    [MATCH_MP_TAC MOI_CON_EXTEND_BASE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [moi_con_relhyp]) THEN
   SUBGOAL_THEN `FINITE (l:(real^N->bool)->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+   [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?t:real^N->bool. t IN l /\ ~(t IN f) /\
                      !u. u IN l /\ ~(u IN f) ==> ~(t PSUBSET u)`
@@ -1308,7 +1308,7 @@ let MOI_CON_CONEMAP_PL = prove
                  `t UNION {convex hull ((u:real^M) INSERT s) | s IN t}`]
     MOI_REAL_PIECEWISE_AFFINE_UNIONS) THEN
   ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[simplicial_complex]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_SMT_TAC[simplicial_complex]; ALL_TAC] THEN
   X_GEN_TAC `k:real^M->bool` THEN DISCH_TAC THEN CONJ_TAC THENL
    [MATCH_MP_TAC MOI_CON_SC_POLYTOPE THEN
     EXISTS_TAC `t UNION {convex hull ((u:real^M) INSERT s) | s IN t}` THEN
@@ -1435,10 +1435,10 @@ let MOI_CON_CONE_MAP = prove
   ASM_REWRITE_TAC[pl_homeomorphism; HOMEOMORPHISM] THEN
   ASM_SIMP_TAC[PL_MAP_ON_IMP_CONTINUOUS_ON] THEN
   REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN REPEAT CONJ_TAC THENL
-   [MATCH_MP_TAC MOI_CON_CONEMAP_INTO THEN ASM_MESON_TAC[];
-    MATCH_MP_TAC MOI_CON_CONEMAP_INTO THEN ASM_MESON_TAC[];
-    MATCH_MP_TAC MOI_CON_CONEMAP_INVERSE THEN ASM_MESON_TAC[];
-    MATCH_MP_TAC MOI_CON_CONEMAP_INVERSE THEN ASM_MESON_TAC[]]);;
+   [MATCH_MP_TAC MOI_CON_CONEMAP_INTO THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC MOI_CON_CONEMAP_INTO THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC MOI_CON_CONEMAP_INVERSE THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC MOI_CON_CONEMAP_INVERSE THEN ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* 7. Conewise extension over simplex boundaries and cones over PL spheres   *)

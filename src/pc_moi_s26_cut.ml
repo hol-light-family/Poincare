@@ -826,20 +826,20 @@ let MOI_S6CT_LINK_MEET = prove
   STRIP_ASSUME_TAC(MATCH_MP MOI_FM3_LINK_IN
     (ASSUME `(q:real^3->bool) IN simplicial_link w v`)) THEN
   MP_TAC(ISPECL [`q:real^3->bool`; `y:real^3`] IN_RELATIVE_INTERIOR_OF_FACE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `f:real^3->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(f:real^3->bool) SUBSET q` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[FACE_OF_IMP_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(y:real^3) IN f` ASSUME_TAC THENL
    [ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:real^3->bool) IN w` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MOI_FM3_LF_FACE]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MOI_FM3_LF_FACE]; ALL_TAC] THEN
   SUBGOAL_THEN `(f:real^3->bool) IN simplicial_link w v` ASSUME_TAC THENL
    [REWRITE_TAC[simplicial_link; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN
     CONJ_TAC THENL
      [UNDISCH_TAC `~((v:real^3) IN q)` THEN UNDISCH_TAC `(f:real^3->bool) SUBSET q` THEN
       SET_TAC[];
-      EXISTS_TAC `t:real^3->bool` THEN ASM_MESON_TAC[FACE_OF_TRANS]];
+      EXISTS_TAC `t:real^3->bool` THEN ASM_SMT_TAC[FACE_OF_TRANS]];
     ALL_TAC] THEN
   ASM_CASES_TAC `convex hull (v INSERT f) IN (s:(real^3->bool)->bool)` THENL
    [EXISTS_TAC `f:real^3->bool` THEN ASM_REWRITE_TAC[] THEN
@@ -1025,7 +1025,7 @@ let MOI_S6CT_LINK_ON = prove
         ASM_REWRITE_TAC[] THEN NO_TAC) THEN
     X_GEN_TAC `q:real^3->bool` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(q:real^3->bool) IN w` (fun th -> ASM_SIMP_TAC[th]) THEN
-    ASM_MESON_TAC[SUBSET; MOI_FM3_LINK_IN];
+    ASM_SMT_TAC[SUBSET; MOI_FM3_LINK_IN];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`w:(real^3->bool)->bool`; `s:(real^3->bool)->bool`; `C:real^3->bool`;
                  `C':real^3->bool`; `v:real^3`] MOI_S6CT_LINK_COVER) THEN
@@ -1200,7 +1200,7 @@ let MOI_S6CT_PART_BOUNDARY = prove
   REWRITE_TAC[complex_boundary; IN_UNIONS; IN_ELIM_THM] THEN
   EXISTS_TAC `t:real^3->bool` THEN ASM_REWRITE_TAC[] THEN
   CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET];
+   [ASM_SMT_TAC[SUBSET];
     UNDISCH_TAC `(x:real^3) IN r` THEN UNDISCH_TAC `(r:real^3->bool) SUBSET t` THEN
     SET_TAC[]]);;
 

@@ -99,7 +99,7 @@ let MOI_S3C2_CLOSED_DOMAIN = prove
   SUBST1_TAC THENL [ASM_REWRITE_TAC[UNION_WITH_INSIDE]; ALL_TAC] THEN
   SUBGOAL_THEN `(k:real^2->real^2) continuous_on cball(vec 0,&1)` ASSUME_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
-    REWRITE_TAC[SUBSET_UNIV] THEN ASM_MESON_TAC[homeomorphism];
+    REWRITE_TAC[SUBSET_UNIV] THEN ASM_SMT_TAC[homeomorphism];
     ALL_TAC] THEN
   ASM_SIMP_TAC[COMPACT_CONTINUOUS_IMAGE; CONNECTED_CONTINUOUS_IMAGE; COMPACT_CBALL;
                CONNECTED_CBALL]);;
@@ -293,7 +293,7 @@ let MOI_S3C2_DOMAINS_NONSEP = prove
       ANTS_TAC THENL
        [ASM_SIMP_TAC[] THEN
         UNDISCH_TAC `pairwise DISJOINT (ff:(real^2->bool)->bool)` THEN
-        REWRITE_TAC[pairwise] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_MESON_TAC[];
+        REWRITE_TAC[pairwise] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SMT_TAC[];
         ALL_TAC] THEN
       STRIP_TAC THENL
        [ASM_MESON_TAC[IN_DELETE];
@@ -357,10 +357,10 @@ let MOI_S3C2_CHART_OPEN = prove
      [MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
        [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
         EXISTS_TAC `cball(vec 0:real^2,&1)` THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[homeomorphism];
+        ASM_SMT_TAC[homeomorphism];
         MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
         EXISTS_TAC `(e:real^3->bool) DIFF j` THEN ASM_REWRITE_TAC[] THEN
-        ASM_MESON_TAC[homeomorphism]];
+        ASM_SMT_TAC[homeomorphism]];
       REWRITE_TAC[o_THM] THEN MAP_EVERY X_GEN_TAC [`x:real^2`; `y:real^2`] THEN
       STRIP_TAC THEN
       SUBGOAL_THEN `(fz:real^2->real^3) x = fz y` MP_TAC THENL
@@ -730,7 +730,7 @@ let MOI_S3C2_DISK = prove
     MOI_S3C2_CHART_DISK) THEN
   ASM_REWRITE_TAC[moi_s3c2_disk] THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[SUBSET_TRANS];
+   [ASM_SMT_TAC[SUBSET_TRANS];
     UNDISCH_TAC `dz SUBSET (e:real^3->bool) DIFF j` THEN
     UNDISCH_TAC `IMAGE (fz:real^2->real^3) (IMAGE (gz:real^3->real^2) jj UNION
                    inside (IMAGE gz jj)) SUBSET
@@ -867,7 +867,7 @@ let MOI_S3C2_CHART_SHRINK = prove
    [UNDISCH_TAC `ball(vec 0:real^3,r) SUBSET IMAGE (f:real^3->real^3) w` THEN
     UNDISCH_TAC `(w:real^3->bool) SUBSET u0` THEN
     UNDISCH_TAC `!x:real^3. x IN u0 ==> (g:real^3->real^3) (f x) = x` THEN
-    REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_IMAGE; SUBSET] THEN MESON_TAC[];
+    REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_IMAGE; SUBSET] THEN SMT_TAC[];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CONTINUOUS_OPEN_PREIMAGE THEN
@@ -1069,7 +1069,7 @@ let MOI_S3C2_HALF_PLANES = prove
       MP_TAC(SPEC `hm:real^3->bool` th)) o check (fun th ->
         can (term_match [] `!s:real^3->bool. s SUBSET ball(vec 0,r) ==> P s /\ Q s`)
         (concl th))) THEN
-    ASM_REWRITE_TAC[] THEN MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `ball(vec 0:real^3,r) INTER {y | y$1 = &0 /\ y$2 = &0} SUBSET dset /\
                 (dset:real^3->bool) SUBSET ball(vec 0,r) INTER {y | y$2 = &0}`
@@ -1106,7 +1106,7 @@ let MOI_S3C2_HALF_PLANES = prove
       DISCH_THEN(SUBST1_TAC o SYM) THEN REWRITE_TAC[IN_IMAGE; IN_INTER] THEN
       DISCH_THEN(X_CHOOSE_THEN `z':real^3` STRIP_ASSUME_TAC) THEN
       SUBGOAL_THEN `z:real^3 = z'` SUBST_ALL_TAC THENL
-       [ASM_MESON_TAC[]; ASM_MESON_TAC[]];
+       [ASM_SMT_TAC[]; ASM_SMT_TAC[]];
       ALL_TAC] THEN
     UNDISCH_TAC `(f:real^3->real^3) z IN dset` THEN
     UNDISCH_TAC `dset SUBSET ball(vec 0:real^3,r) INTER {y | y$2 = &0}` THEN
@@ -1142,7 +1142,7 @@ let MOI_S3C2_HALF_PLANES = prove
       EXPAND_TAC "dset" THEN REWRITE_TAC[IN_IMAGE; IN_INTER] THEN
       DISCH_THEN(X_CHOOSE_THEN `z':real^3` STRIP_ASSUME_TAC) THEN
       SUBGOAL_THEN `z:real^3 = z'` SUBST_ALL_TAC THENL
-       [ASM_MESON_TAC[]; ASM_MESON_TAC[]]];
+       [ASM_SMT_TAC[]; ASM_SMT_TAC[]]];
     ALL_TAC] THEN
   SUBGOAL_THEN `ball(vec 0:real^3,r) INTER {y | y$2 = &0 /\ y$1 <= &0} =
                 hm UNION (ball(vec 0,r) INTER {y | y$1 = &0 /\ y$2 = &0}) /\
@@ -1276,7 +1276,7 @@ let MOI_S3C2_EDGE_RAW = prove
     UNDISCH_TAC `(jj:real^3->bool) IN ff` THEN
     REWRITE_TAC[EXTENSION; SUBSET; IN_INTER; IN_DIFF; IN_DELETE; IN_UNIV; IN_UNION;
                 IN_SING; IN_UNIONS] THEN
-    MESON_TAC[];
+    SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!s t:real^3->bool. s SUBSET u0 /\ t SUBSET u0
                   ==> IMAGE (f:real^3->real^3) (s INTER t) = IMAGE f s INTER IMAGE f t`
@@ -1408,9 +1408,9 @@ let MOI_S3C2_EDGE = prove
    [MATCH_MP_TAC HOMEOMORPHISM_COMPOSE THEN
     EXISTS_TAC `ball(vec 0:real^3,r)` THEN ASM_REWRITE_TAC[];
     MATCH_MP_TAC PL_MAP_ON_COMPOSE THEN EXISTS_TAC `ball(vec 0:real^3,r)` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[homeomorphism; SUBSET_REFL];
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[homeomorphism; SUBSET_REFL];
     MATCH_MP_TAC PL_MAP_ON_COMPOSE THEN EXISTS_TAC `ball(vec 0:real^3,r)` THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[homeomorphism; SUBSET_REFL]]);;
+    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[homeomorphism; SUBSET_REFL]]);;
 
 let MOI_S3C2_HALF_POLYHEDRON = prove
  (`polyhedron {y:real^3 | y$2 = &0 /\ y$1 <= &0}`,
@@ -1460,7 +1460,7 @@ let MOI_S3C2_DISK_LOCPOLY = prove
       UNDISCH_TAC `homeomorphism (u,ball(vec 0:real^3,r)) ((f:real^3->real^3),g)` THEN
       REWRITE_TAC[homeomorphism] THEN
       REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; IN_IMAGE] THEN
-      MESON_TAC[];
+      SMT_TAC[];
       MATCH_MP_TAC MOI_PTR_LOCALLY_POLYHEDRAL_PL_PREIMAGE THEN
       ASM_REWRITE_TAC[MOI_S3C2_HALF_POLYHEDRON]];
     ALL_TAC] THEN
@@ -1537,7 +1537,7 @@ let MOI_S3C2_EDGE_SIDE = prove
                  (IMAGE f (e INTER u) DIFF IMAGE f (moi_s3c2_disk fz gz jj INTER u))` THEN
     CONJ_TAC THENL
      [UNDISCH_TAC `!x:real^3. x IN u ==> (g:real^3->real^3) (f x) = x` THEN
-      REWRITE_TAC[EXTENSION; IN_DIFF; IN_INTER; IN_IMAGE] THEN MESON_TAC[];
+      REWRITE_TAC[EXTENSION; IN_DIFF; IN_INTER; IN_IMAGE] THEN SMT_TAC[];
       ASM_REWRITE_TAC[] THEN AP_TERM_TAC THEN EXPAND_TAC "hp" THEN
       REWRITE_TAC[EXTENSION; IN_DIFF; IN_INTER; IN_ELIM_THM] THEN
       X_GEN_TAC `y:real^3` THEN
@@ -1912,7 +1912,7 @@ let MOI_S3C2_DENT_HOMEO = prove
     UNDISCH_TAC `(u7:real^3->bool) SUBSET moi_s35_cube` THEN
     UNDISCH_TAC `moi_s35_mid SUBSET moi_s35_cube` THEN
     UNDISCH_TAC `!x:real^3. x IN moi_s35_cube ==> (phi:real^3->real^3) (psi x) = x` THEN
-    REWRITE_TAC[EXTENSION; SUBSET; IN_INTER; IN_IMAGE] THEN MESON_TAC[];
+    REWRITE_TAC[EXTENSION; SUBSET; IN_INTER; IN_IMAGE] THEN SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `closed ((gs:real^3->bool) DIFF IMAGE psi moi_s3c2_o7)` ASSUME_TAC THENL
    [SUBGOAL_THEN `(gs:real^3->bool) DIFF IMAGE psi moi_s3c2_o7 = gs DIFF IMAGE psi u7`
@@ -2075,7 +2075,7 @@ let MOI_S3C2_DENT_HOMEO = prove
           can (term_match [] `!x y:real^3. x IN moi_s35_mid /\ y IN moi_s35_mid /\
                                moi_s3c2_bump h x = moi_s3c2_bump h y ==> x = y`) (concl th))) THEN
         ASM_SIMP_TAC[];
-        ASM_MESON_TAC[]];
+        ASM_SMT_TAC[]];
       DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `moi_s3c2_bump h ((phi:real^3->real^3) x)` o check (fun th ->
         can (term_match [] `!z:real^3. z IN moi_s35_cube ==> P z \/ Q z`) (concl th))) THEN
@@ -3026,7 +3026,7 @@ let MOI_S3C2_INNERMOST_DISK = prove
   REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN
   DISCH_THEN(X_CHOOSE_TAC `jj:real^3->bool`) THEN
   MP_TAC(ISPECL [`s:real^3->bool`; `jj:real^3->bool`] SPHERE_SPLIT) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `e1:real^3->bool` (X_CHOOSE_THEN `e2:real^3->bool`
     STRIP_ASSUME_TAC)) THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`CARD {k | k IN gg /\ k SUBSET (e1:real^3->bool)}`;
@@ -3189,14 +3189,14 @@ let MOI_S3C2_CENTRAL_EXISTS = prove
       REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `vec 0:real^2` THEN CONJ_TAC THENL
        [CONV_TAC SYM_CONV THEN MATCH_MP_TAC CLOSEST_POINT_SELF THEN
         REWRITE_TAC[CENTRE_IN_CBALL] THEN REAL_ARITH_TAC;
-        ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]];
+        ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]];
       REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `basis 1:real^2` THEN
       SUBGOAL_THEN `norm(basis 1:real^2) = &1` ASSUME_TAC THENL
        [SIMP_TAC[NORM_BASIS; DIMINDEX_2; ARITH]; ALL_TAC] THEN
       CONJ_TAC THENL
        [CONV_TAC SYM_CONV THEN MATCH_MP_TAC CLOSEST_POINT_SELF THEN
         ASM_REWRITE_TAC[IN_CBALL_0; REAL_LE_REFL];
-        ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]];
+        ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]];
       REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE] THEN
       X_GEN_TAC `jj:real^3->bool` THEN DISCH_TAC THEN X_GEN_TAC `u:real^2` THEN DISCH_TAC THEN
       USE_THEN "uf" (MP_TAC o SPEC `u:real^2`) THEN ASM_SIMP_TAC[]];
@@ -3326,7 +3326,7 @@ let MOI_S3C2_SURGERY_STEP = prove
     UNDISCH_TAC `(jj:real^3->bool) IN gg` THEN SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `~(jj0:real^3->bool = jj1)` ASSUME_TAC THENL
-   [DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [DISCH_THEN SUBST_ALL_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `dd INTER s = (jj1:real^3->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
      [SUBGOAL_THEN `(dd:real^3->bool) INTER s = dd INTER UNIONS gg` SUBST1_TAC THENL
@@ -3397,7 +3397,7 @@ let MOI_S3C2_SURGERY_STEP = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `!jj:real^3->bool. jj IN gg DELETE jj1 ==> DISJOINT jj dd`
   ASSUME_TAC THENL
-   [REWRITE_TAC[IN_DELETE] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[IN_DELETE] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(SPECL [`di UNION dd:real^3->bool`; `dd:real^3->bool`; `jj1:real^3->bool`;
                 `e:real^3->bool`; `UNIONS (gg DELETE (jj1:real^3->bool))`; `ball(p:real^3,d)`]
     (MP MOI_S3C2_SPHERE_PUSH (ASSUME MOI_S3C2_DISK_CHART))) THEN
@@ -3548,7 +3548,7 @@ let MOI_S3C2_SPHERE_INDUCT = prove
   REWRITE_TAC[EXISTS_IN_IMAGE; FORALL_IN_IMAGE] THEN
   DISCH_THEN(X_CHOOSE_THEN `jj1:real^3->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(jj1:real^3->bool) IN gg /\ ~moi_s3c2_central gz jj1` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
+   [ASM_SMT_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `!jj:real^3->bool. jj IN gg /\ ~(jj = jj1)
                   ==> DISJOINT jj (moi_s3c2_disk fz gz jj1)`
   ASSUME_TAC THENL

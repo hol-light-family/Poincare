@@ -577,12 +577,12 @@ let MFDR_DIFFEO_CHART_REP = prove
                   (!y. y IN W' ==> (f':B->A) y IN W)` STRIP_ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM; o_THM; IN_INTER] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     SUBGOAL_THEN `(!x. x IN W ==> (f:A->B) x IN W') /\
                   (!y. y IN W' ==> (f':B->A) y IN W)` STRIP_ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM; o_THM; IN_INTER] THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM; o_THM; IN_INTER] THEN
     REPEAT STRIP_TAC THEN ASM_SIMP_TAC[] THEN ASM SET_TAC[];
     REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM; o_THM; IN_INTER] THEN
@@ -825,7 +825,7 @@ let MFDR_METRIC_FIELD_LOCAL = prove
     MESON_TAC[metric_field];
     X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `y:real^N`) THEN ASM_REWRITE_TAC[] THEN
-    MESON_TAC[metric_field]]);;
+    SMT_TAC[metric_field]]);;
 
 let RIEMANNIAN_METRIC_PULLBACK = prove
  (`!top atlas top' atlas' (f:A->B) f' (g':B->real^N^N).
@@ -870,7 +870,7 @@ let RIEMANNIAN_METRIC_PULLBACK = prove
   EXISTS_TAC `IMAGE (phi:A->real^N)
                 {z | z IN U INTER topspace top /\ (f:A->B) z IN V}` THEN
   REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on];
+   [ASM_SMT_TAC[diffeomorphism_on];
     REWRITE_TAC[IN_IMAGE; IN_ELIM_THM; IN_INTER] THEN EXISTS_TAC `x:A` THEN
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
@@ -884,8 +884,8 @@ let RIEMANNIAN_METRIC_PULLBACK = prove
       `(phi:A->real^N) o (f':B->A) o chart_inv (V:B->bool,psi:B->real^N)`] THEN
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (psi:B->real^N) V` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[riemannian_metric; FST; SND]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[riemannian_metric; FST; SND]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     SET_TAC[];
     REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM; IN_INTER] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC MFD_PULLBACK_METRIC_LOCAL THEN
@@ -976,13 +976,13 @@ let MFDR_ISOMETRY_REP = prove
     `IMAGE (psi:B->real^N) {y | y IN V INTER topspace top' /\ (f':B->A) y IN U}`;
     `(phi:A->real^N) o (f':B->A) o chart_inv (V:B->bool,psi:B->real^N)`] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[diffeomorphism_on];
+   [ASM_SMT_TAC[diffeomorphism_on];
     REWRITE_TAC[IN_IMAGE; IN_ELIM_THM; IN_INTER] THEN EXISTS_TAC `x:A` THEN
     ASM_REWRITE_TAC[];
     MATCH_MP_TAC METRIC_FIELD_SUBSET THEN
     EXISTS_TAC `IMAGE (psi:B->real^N) V` THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[riemannian_metric; FST; SND]; ALL_TAC] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[diffeomorphism_on]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[riemannian_metric; FST; SND]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_SMT_TAC[diffeomorphism_on]; ALL_TAC] THEN
     SET_TAC[];
     REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM; IN_INTER] THEN
     REPEAT STRIP_TAC THEN
@@ -991,7 +991,7 @@ let MFDR_ISOMETRY_REP = prove
       check (fun th -> can (find_term (fun t -> is_const t &&
                          fst(dest_const t) = "mpullback")) (concl th))) THEN
     ASM_REWRITE_TAC[FST; SND] THEN DISCH_THEN MATCH_MP_TAC THEN
-    REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN ASM_SMT_TAC[];
     REWRITE_TAC[o_THM] THEN ASM_SIMP_TAC[]]);;
 
 let MFD_ISOMETRY_SCALAR = prove
@@ -1111,7 +1111,7 @@ let MFD_ISOMETRY_SECTIONAL_CONST = prove
     ALL_TAC] THEN
   W(fun (_,w) -> MP_TAC(ISPECL [`D:real^N->real^N`; `{vec 0:real^N,u,v}`]
                                COLLINEAR_LINEAR_IMAGE_EQ)) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)

@@ -1058,7 +1058,7 @@ let HMRM_KA_YOUNG_CORE = prove
   EXISTS_TAC `(&4 * M1 * c0) * drop(integral (:real^2) (\x. lift((g:real^2->real) x))) +
               drop(integral (:real^2) (\x. lift(g x)))` THEN
   CONJ_TAC THENL
-   [MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[REAL_LE_TRANS];
+   [MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[REAL_LE_TRANS];
     EXPAND_TAC "c0" THEN REAL_ARITH_TAC]);;
 
 (* The variable-radius Young inequality: for h >= 0 with Lipschitz constant *)
@@ -1249,7 +1249,7 @@ let HMRM_L2SQ_CONV = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `(g:real^N->real^K) IN lspace a (&2) /\ !n. (f:num->real^N->real^K) n IN lspace a (&2)`
   STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[LSPACE_SUBSET]; ALL_TAC] THEN
+   [ASM_SMT_TAC[LSPACE_SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!n. (\x. (f:num->real^N->real^K) n x - g x) IN lspace k (&2) /\
         (\x. f n x - g x) IN lspace a (&2)`
@@ -1494,7 +1494,7 @@ let HMRM_VR_W12_LOC = prove
   STRIP_TAC THEN
   ABBREV_TAC `u0 = \x:real^2. if x IN s then (u:real^2->real^K) x else vec 0` THEN
   SUBGOAL_THEN `(u:real^2->real^K) IN lspace s (&2)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[wan_w12]; ALL_TAC] THEN
+   [ASM_SMT_TAC[wan_w12]; ALL_TAC] THEN
   SUBGOAL_THEN `(u0:real^2->real^K) IN lspace (:real^2) (&2)` ASSUME_TAC THENL
    [EXPAND_TAC "u0" THEN ASM_SIMP_TAC[WAN_LSPACE_RESTRICT_UNIV; REAL_ARITH `&0 < &2`];
     ALL_TAC] THEN
@@ -1507,7 +1507,7 @@ let HMRM_VR_W12_LOC = prove
    [SUBGOAL_THEN `(A:real^2->bool) SUBSET k` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[LEBESGUE_MEASURABLE_OPEN] THEN
-    ASM_MESON_TAC[BOUNDED_SUBSET; COMPACT_IMP_BOUNDED];
+    ASM_SMT_TAC[BOUNDED_SUBSET; COMPACT_IMP_BOUNDED];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`s:real^2->bool`; `u:real^2->real^K`; `\i. wan_wd s i (u:real^2->real^K)`;
                  `k:real^2->bool`] WAN_W12_LOCAL_APPROX) THEN
@@ -1530,7 +1530,7 @@ let HMRM_VR_W12_LOC = prove
     REWRITE_TAC[OPEN_UNIV] THEN ANTS_TAC THENL
      [USE_THEN "wt" (MP_TAC o SPEC `n:num`) THEN REWRITE_TAC[wan_vtest; SUBSET_UNIV] THEN
       MESON_TAC[];
-      MESON_TAC[wan_w12]];
+      SMT_TAC[wan_w12]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!n. (\z. (w:num->real^2->real^K) n z - u0 z) IN lspace (:real^2) (&2)`
@@ -1615,7 +1615,7 @@ let HMRM_VR_W12_LOC = prove
       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `&0 < h(x:real^2)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[REAL_LT_LE]; ALL_TAC] THEN
+     [ASM_SMT_TAC[REAL_LT_LE]; ALL_TAC] THEN
     MATCH_MP_TAC HMRM_LIM_FROM_SQ THEN
     MAP_EVERY EXISTS_TAC
      [`Bm * inv(h(x:real^2)) pow 2`;
@@ -1795,7 +1795,7 @@ let HMRM_VR_W12_LOC = prove
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
     MATCH_MP_TAC HMRM_CONT_LSPACE2 THEN EXISTS_TAC `kw:real^2->bool` THEN
     ASM_SIMP_TAC[LEBESGUE_MEASURABLE_COMPACT; SUBSET_REFL] THEN
-    ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+    ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
     ALL_TAC] THEN
   (* the energy of M_n on A *)
   SUBGOAL_THEN
@@ -1842,14 +1842,14 @@ let HMRM_VR_W12_LOC = prove
     (LABEL_TAC "PL") THENL
      [GEN_TAC THEN MATCH_MP_TAC HMRM_CONT_LSPACE2 THEN
       EXISTS_TAC `k:real^2->bool` THEN ASM_REWRITE_TAC[] THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`A:real^2->bool`; `hmrm_vr h ((w:num->real^2->real^K) n)`]
       (REWRITE_RULE[WAN_W12_C1_STATEMENT] (ISPECL [`(:2)`; `(:K)`] WAN_W12_C1))) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[DIMINDEX_2] THEN REPEAT CONJ_TAC THENL
        [MATCH_MP_TAC CONTINUOUSLY_DIFFERENTIABLE_SUBSET THEN EXISTS_TAC `(:real^2)` THEN
-        ASM_MESON_TAC[smooth_map_on; SUBSET_UNIV];
+        ASM_SMT_TAC[smooth_map_on; SUBSET_UNIV];
         MATCH_MP_TAC HMRM_CONT_LSPACE2 THEN EXISTS_TAC `k:real^2->bool` THEN
         ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
         EXISTS_TAC `(:real^2)` THEN ASM_SIMP_TAC[HMRM_SMOOTH_CONT; SUBSET_UNIV]];
@@ -1883,7 +1883,7 @@ let HMRM_VR_W12_LOC = prove
                   drop(integral (:real^2) (\x. lift(G x))) <=
                   Cy * drop(integral A' (\z. lift((en:real^2->real) z)))`
     STRIP_ASSUME_TAC THENL
-     [EXPAND_TAC "G" THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+     [EXPAND_TAC "G" THEN ASM_SMT_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(\x. lift((G:real^2->real) x)) integrable_on A` ASSUME_TAC THENL
      [MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE THEN
       MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
@@ -2140,7 +2140,7 @@ let HMRM_DIR_RESTRICT = prove
   SUBGOAL_THEN `wan_wd t 1 (u:real^2->real^K) x = wan_wd s 1 u x /\
                 wan_wd t 2 (u:real^2->real^K) x = wan_wd s 2 u x`
   (fun th -> REWRITE_TAC[th]) THEN
-  ASM_MESON_TAC[]);;
+  ASM_SMT_TAC[]);;
 
 (* The mollification at a point with h x > 0 is close to S.                *)
 

@@ -195,7 +195,7 @@ let CMPN_PIECE = prove
                 (real_interval[a,b])`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `e:real` THEN
   SUBGOAL_THEN `mfd_field_diff atlas (gamma:real->A) (Y:real->real^N) J` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_jacobi]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_jacobi]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`; `Y:real->real^N`;
                  `Y:real->real^N`; `a:real`; `b:real`] CMPS_JACOBI_PAIR_FTC) THEN

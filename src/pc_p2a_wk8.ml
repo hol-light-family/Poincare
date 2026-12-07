@@ -392,7 +392,7 @@ let P2AW_CFAM_TAYLOR_GEN = prove
     REWRITE_TAC[FORALL_LIFT; IN_INTERVAL_1; LIFT_DROP] THEN X_GEN_TAC `s:real` THEN
     STRIP_TAC THEN MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
     MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE THEN
-    EXISTS_TAC `(A:real^1->real^N)(lift s)` THEN ASM_MESON_TAC[];
+    EXISTS_TAC `(A:real^1->real^N)(lift s)` THEN ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!s. s1 <= s /\ s <= sb
@@ -402,7 +402,7 @@ let P2AW_CFAM_TAYLOR_GEN = prove
    [REPEAT STRIP_TAC THEN
     FIRST_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET] o check (fun th ->
       concl th = `K0 SUBSET interval(lift ta,lift tb) PCROSS (U:real^N->bool)`)) THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`U:real^N->bool`; `ta:real`; `tb:real`; `Gt:real->real^N->real^N^N`; `tt:real`;
                  `y:real^1->real^N`; `A:real^1->real^N`; `s1:real`; `sb:real`; `w:real^N`;
@@ -951,7 +951,7 @@ let P2AW_FLOW_CMP_L = prove
   ABBREV_TAC `V = p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3)` THEN
   SUBGOAL_THEN `p2a_adm (V:(real->A topology)#(real->((A->bool)#(A->real^3))->bool)#
                            (real->A->real^3^3)) b p tau gamma`
-  ASSUME_TAC THENL [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
   ABBREV_TAC `sp = sb - k * (sb - sa)` THEN
   SUBGOAL_THEN `sp < sb /\ sb pow 2 < b - a /\ sb < sqrt(b - a) /\ sp pow 2 < sb pow 2`
   STRIP_ASSUME_TAC THENL
@@ -1079,7 +1079,7 @@ let P2AW_FLOW_CMP_L = prove
                  `sb pow 2`; `sp pow 2`] P2A_SEG_GLUE) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[p2a_min];
+     [ASM_SMT_TAC[p2a_min];
       SIMP_TAC[];
       X_GEN_TAC `t:real` THEN DISCH_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN
       SUBGOAL_THEN `t = sp pow 2` SUBST1_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1162,8 +1162,8 @@ let P2AW_FLOW_PT_LBAR = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_MESON_TAC[p2a_adm]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < tau` ASSUME_TAC THENL [ASM_SMT_TAC[p2a_adm]; ALL_TAC] THEN
   SUBGOAL_THEN `sa pow 2 < sb pow 2 /\ sb pow 2 < s3 pow 2 /\ &0 < sa pow 2 /\
                 sqrt(sb pow 2) = sb /\ sqrt(sa pow 2) = sa`
   STRIP_ASSUME_TAC THENL
@@ -1417,7 +1417,7 @@ let P2AW_FLOW_PT_LOWER = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
   SUBGOAL_THEN `?ep. &0 < ep /\
                      !t. &0 <= t /\ t <= tau /\ abs(t - s) < ep ==> (gamma:real->A) t IN U`
   STRIP_ASSUME_TAC THENL
@@ -1466,7 +1466,7 @@ let P2AW_FLOW_PT_LOWER = prove
    [MATCH_MP_TAC P2A_MIN_RESTRICT_GEN THEN EXISTS_TAC `tau:real` THEN ASM_REWRITE_TAC[] THEN
     ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
-  SUBGOAL_THEN `sqrt t3 = s3` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `sqrt t3 = s3` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`; `a:real`; `b:real`;
                  `g:real->A->real^3^3`; `p:A`; `t3:real`; `gamma:real->A`; `U:A->bool`;
                  `phi:A->real^3`; `s0:real`] P2AW_FLOW_MIN_CHART) THEN
@@ -1763,7 +1763,7 @@ let P2AW_FL9_POINT = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP P2AW_FLOW_FACTS) THEN
   SUBGOAL_THEN `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b]) (g:real->A->real^3^3))
                         b p tau gamma` ASSUME_TAC THENL
-   [ASM_MESON_TAC[p2a_min]; ALL_TAC] THEN
+   [ASM_SMT_TAC[p2a_min]; ALL_TAC] THEN
   SUBGOAL_THEN `(gamma:real->A) s IN topspace top` ASSUME_TAC THENL
    [UNDISCH_TAC `p2a_adm (p2a_flow_view (top,atlas) (real_interval[a,b])
                     (g:real->A->real^3^3)) b p tau gamma` THEN

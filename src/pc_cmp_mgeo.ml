@@ -309,7 +309,7 @@ let CMPS_CORNER = prove
    [USE_THEN "aex" (MP_TAC o SPEC `&1`) THEN USE_THEN "bex" (MP_TAC o SPEC `t:real`) THEN
     ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
     REWRITE_TAC[REAL_POS; REAL_LE_REFL; VECTOR_MUL_LID] THEN STRIP_TAC THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `(beta:real->A) t IN topspace top` ASSUME_TAC THENL
    [MATCH_MP_TAC GEOL_GEODESIC_IN_TOPSPACE THEN
@@ -787,7 +787,7 @@ let CMPS_SFIELD_CONG = prove
   X_GEN_TAC `c:(A->bool)#(A->real^N)` THEN DISCH_TAC THEN
   SUBGOAL_THEN `{lift t | t IN J /\ (gamma':real->A) t IN FST (c:(A->bool)#(A->real^N))} =
                 {lift t | t IN J /\ (gamma:real->A) t IN FST c}` SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC SMOOTH_MAP_ON_EQ THEN
   EXISTS_TAC `\s. mfd_field_rep atlas (gamma:real->A) (X:real->real^N) c (drop s)` THEN
   CONJ_TAC THENL
@@ -853,7 +853,7 @@ let CMPS_FFIELD_SLICE = prove
     X_GEN_TAC `y:real^1` THEN EQ_TAC THENL
      [STRIP_TAC THEN MAP_EVERY EXISTS_TAC [`&0`; `t:real`] THEN ASM_REWRITE_TAC[];
       REWRITE_TAC[LIFT_EQ] THEN STRIP_TAC THEN EXISTS_TAC `t:real` THEN
-      ASM_MESON_TAC[]];
+      ASM_SMT_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `open {y | pastecart (lift(&0)) (y:real^1) IN TS}` ASSUME_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_OPEN_PREIMAGE_UNIV THEN ASM_REWRITE_TAC[] THEN
@@ -1232,7 +1232,7 @@ let CMPS_FIRST_PIECE = prove
                 (real_interval[&0,sc])`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `e:real` THEN
   SUBGOAL_THEN `mfd_field_diff atlas (gamma:real->A) (Y:real->real^N) J` ASSUME_TAC THENL
-   [ASM_MESON_TAC[mfd_jacobi]; ALL_TAC] THEN
+   [ASM_SMT_TAC[mfd_jacobi]; ALL_TAC] THEN
   MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^N))->bool`;
                  `g:A->real^N^N`; `gamma:real->A`; `J:real->bool`; `Y:real->real^N`;
                  `Y:real->real^N`; `&0`; `sc:real`] CMPS_JACOBI_PAIR_FTC) THEN

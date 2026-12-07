@@ -1086,13 +1086,13 @@ let PDE_FT_COMPLETE_1 = prove
     STRIP_TAC THEN FIRST_ASSUM(ASSUME_TAC o MATCH_MP PDE_FT_EMB_EQ) THEN
     SUBGOAL_THEN `y1:real^N = y + (y1 - y)` SUBST1_TAC THENL
      [VECTOR_ARITH_TAC;
-      MATCH_MP_TAC PDE_ZPER_INTEGER THEN ASM_MESON_TAC[pde_zlat]];
+      MATCH_MP_TAC PDE_ZPER_INTEGER THEN ASM_SMT_TAC[pde_zlat]];
     ALL_TAC] THEN
   SUBGOAL_THEN `(lift o ft) continuous_on (ss:real^(N,N)finite_sum->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC CONTINUOUS_FROM_CLOSED_GRAPH THEN
     EXISTS_TAC `IMAGE (f:real^N->real^1) kk` THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       EXPAND_TAC "ss" THEN
       REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; o_THM] THEN
       ASM_SIMP_TAC[LIFT_DROP] THEN ASM SET_TAC[];
@@ -1102,7 +1102,7 @@ let PDE_FT_COMPLETE_1 = prove
       SUBST1_TAC THENL
        [EXPAND_TAC "ss" THEN
         REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_IMAGE; o_THM] THEN
-        ASM_MESON_TAC[LIFT_DROP];
+        ASM_SMT_TAC[LIFT_DROP];
         ALL_TAC] THEN
       MATCH_MP_TAC COMPACT_IMP_CLOSED THEN MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CONTINUOUS_ON_PASTECART THEN
@@ -1118,7 +1118,7 @@ let PDE_FT_COMPLETE_1 = prove
                    `e:real`] STONE_WEIERSTRASS_REAL_POLYNOMIAL_FUNCTION) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[REAL_CONTINUOUS_CONTINUOUS1] THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN];
+      ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `g:real^(N,N)finite_sum->real` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `\y:real^N. g(pde_temb y):real` THEN
@@ -1132,7 +1132,7 @@ let PDE_FT_COMPLETE_1 = prove
    [MP_TAC(ISPEC `IMAGE (f:real^N->real^1) kk` COMPACT_IMP_BOUNDED) THEN
     ANTS_TAC THENL
      [MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       REWRITE_TAC[BOUNDED_POS; FORALL_IN_IMAGE]];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1176,9 +1176,9 @@ let PDE_FT_COMPLETE_1 = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `!y:real^N. y IN kk ==> (f:real^N->real^1) y = vec 0` ASSUME_TAC THENL
    [EXPAND_TAC "kk" THEN MATCH_MP_TAC PDE_FT_SQ_INTEGRAL_ZERO THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
-  ASM_MESON_TAC[PDE_FT_PER_REDUCE]);;
+  ASM_SMT_TAC[PDE_FT_PER_REDUCE]);;
 
 let PDE_FT_FC_COMPONENT = prove
  (`!(f:real^N->real^K) k i.
@@ -1313,7 +1313,7 @@ let PDE_FT_MTEST = prove
     ASM_SIMP_TAC[GSYM HAS_INTEGRAL_INTEGRAL; INTEGRABLE_SUB] THEN CONJ_TAC THENL
      [MATCH_MP_TAC REAL_LE_DIV THEN
       MP_TAC(ISPECL [`a:real^M`; `c:real^M`] CONTENT_POS_LE) THEN ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[REAL_LT_IMP_LE]];
+      ASM_SMT_TAC[REAL_LT_IMP_LE]];
     MP_TAC(ISPECL [`a:real^M`; `c:real^M`] CONTENT_POS_LE) THEN
     ABBREV_TAC `ct = content(interval[a:real^M,c])` THEN DISCH_TAC THEN
     ASM_SIMP_TAC[REAL_FIELD `&0 <= ct ==> e / (ct + &1) * ct = e * ct / (ct + &1)`] THEN
@@ -1772,7 +1772,7 @@ let PDE_HEAT_PROD_PARTIAL = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(\w. (P:real->real^K)(drop w)) differentiable
                 (at (fstcart(z:real^(1,N)finite_sum)))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
   MP_TAC(ISPECL [`i:num`; `\z:real^(1,N)finite_sum. lift((c:real^N->real)(sndcart z))`;
                  `\z:real^(1,N)finite_sum. (P:real->real^K)(drop(fstcart z))`;
                  `z:real^(1,N)finite_sum`] PARTIAL_DERIVATIVE_MUL) THEN
@@ -1832,7 +1832,7 @@ let PDE_HEAT_TERM_PARTIAL = prove
                 (at (fstcart(z:real^(1,N)finite_sum))) /\
                 (\w. (Q:real->real^K)(drop w)) differentiable
                 (at (fstcart(z:real^(1,N)finite_sum)))` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
+   [ASM_SMT_TAC[differentiable; has_vector_derivative]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`i:num`;
     `\z:real^(1,N)finite_sum. cos(&2 * pi * ((k:real^N) dot sndcart z)) %
@@ -1978,8 +1978,8 @@ let PDE_HEAT_TERM_ITERATED = prove
     MAP_EVERY EXISTS_TAC [`SUC i`; `c1:real`; `c2:real`; `sw:bool`] THEN
     ASM_REWRITE_TAC[LE_SUC] THEN
     REPEAT CONJ_TAC THENL
-     [ASM_MESON_TAC[REAL_LE_TRANS];
-      ASM_MESON_TAC[REAL_LE_TRANS];
+     [ASM_SMT_TAC[REAL_LE_TRANS];
+      ASM_SMT_TAC[REAL_LE_TRANS];
       X_GEN_TAC `w0:real^(1,N)finite_sum` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
       MAP_EVERY EXPAND_TAC ["X"; "Y"] THEN REWRITE_TAC[]];
     ALL_TAC] THEN

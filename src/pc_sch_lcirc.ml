@@ -696,7 +696,7 @@ let SCH4N_BOX_TANGENT = prove
   SUBGOAL_THEN `((P:real^2->real^2) o sch4n_box V N c z0 o (\t:real^1. (w:real^2) + drop t % basis 2)
                  has_vector_derivative vec 0) (at (vec 0))` ASSUME_TAC THENL
    [SUBGOAL_THEN `vec 0:real^2 = (L:real^2->real^2)((D:real^2->real^2)(basis 2))` SUBST1_TAC THENL
-     [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[LINEAR_0]; ALL_TAC] THEN
+     [ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[LINEAR_0]; ALL_TAC] THEN
     MATCH_MP_TAC SCH5_CHAIN_VECTOR THEN CONJ_TAC THENL
      [MATCH_MP_TAC SCH5_CHAIN_VECTOR THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[DROP_VEC; VECTOR_MUL_LZERO; VECTOR_ADD_RID] THEN ASM_REWRITE_TAC[];
@@ -856,7 +856,7 @@ let SCH4N_LOCAL_ARC = prove
     DISCH_THEN(ASSUME_TAC o MATCH_MP (REAL_ARITH `a = &0 /\ a = b ==> b = &0`)) THEN
     EXISTS_TAC `(w:real^2)$2` THEN CONJ_TAC THENL
      [MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC `norm(w:real^2)` THEN
-      REWRITE_TAC[COMPONENT_LE_NORM] THEN ASM_MESON_TAC[IN_BALL_0];
+      REWRITE_TAC[COMPONENT_LE_NORM] THEN ASM_SMT_TAC[IN_BALL_0];
       ALL_TAC] THEN
     SUBGOAL_THEN `(w:real^2) = w$2 % basis 2` (fun th ->
       GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [th]) THENL
@@ -878,7 +878,7 @@ let SCH4N_LOCAL_ARC = prove
       MP_TAC(ASSUME `!x:real^2. x IN T0 ==> binv(sch4n_box (V:real^2->real^2) N (&1) q x) = x`) THEN
       MP_TAC(ASSUME `(u % basis 2:real^2) IN T0`) THEN MP_TAC(ASSUME `(u' % basis 2:real^2) IN T0`) THEN
       USE_THEN "B2" (fun th -> MP_TAC(SPEC `u:real` th) THEN MP_TAC(SPEC `u':real` th)) THEN
-      MESON_TAC[];
+      SMT_TAC[];
       ALL_TAC] THEN
     DISCH_THEN(MP_TAC o AP_TERM `\x:real^2. x$2`) THEN
     SIMP_TAC[VECTOR_MUL_COMPONENT; BASIS_COMPONENT; DIMINDEX_2; ARITH; REAL_MUL_RID]]);;
@@ -1122,7 +1122,7 @@ let SCH4N_PERIODIC = prove
     MP_TAC(REAL_ARITH `t' < t \/ t < t' \/ t = t'`) THEN STRIP_TAC THENL
      [EXISTS_TAC `t - t':real`;
       EXISTS_TAC `t' - t:real`;
-      ASM_MESON_TAC[]] THEN
+      ASM_SMT_TAC[]] THEN
     (SUBGOAL_THEN `ode_vf_flow (V:real^2->real^2) (:real^2) (lift(t - t')) p = p /\
                    ode_vf_flow V (:real^2) (lift(t' - t)) p = p` STRIP_ASSUME_TAC THENL
       [CONJ_TAC THENL
@@ -1422,7 +1422,7 @@ let SCH4N_FMAP_INJ = prove
   SUBGOAL_THEN `norm(x:real^2) = norm(y:real^2)` ASSUME_TAC THENL
    [SUBGOAL_THEN `log(norm(x:real^2)) = log(norm(y:real^2))` MP_TAC THENL
      [MATCH_MP_TAC(REAL_FIELD `&0 < e /\ e * a = e * b ==> a = b`) THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
     MATCH_MP_TAC(TAUT `(p <=> q) ==> p ==> q`) THEN MATCH_MP_TAC LOG_INJ THEN
     ASM_REAL_ARITH_TAC;

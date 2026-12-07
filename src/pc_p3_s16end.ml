@@ -860,7 +860,7 @@ let P3N_HAM_VAR = prove
                       ==> (Gc:real->real^N->real^N^N) (t + &n * L) = Gs n t`
   (LABEL_TAC "win") THENL
    [REPEAT STRIP_TAC THEN EXPAND_TAC "Gc" THEN MATCH_MP_TAC P2CH_WIN THEN
-    ASM_MESON_TAC[];
+    ASM_SMT_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `!n b. &0 < b /\ b <= (en:num->real) n
                       ==> lricci_flow V (&n * L) (b + &n * L) (Gc:real->real^N->real^N^N)`
@@ -917,7 +917,7 @@ let P3N_HAM_VAR = prove
                                              (sndcart w))`] THEN
       REPEAT CONJ_TAC THENL
        [REWRITE_TAC[IN_ELIM_THM; IN_UNIV] THEN EXISTS_TAC `n:num` THEN REWRITE_TAC[];
-        REWRITE_TAC[REAL_ARITH `(t + n) - n:real = t`] THEN ASM_MESON_TAC[];
+        REWRITE_TAC[REAL_ARITH `(t + n) - n:real = t`] THEN ASM_SMT_TAC[];
         ASM_REAL_ARITH_TAC;
         ASM_REAL_ARITH_TAC;
         ASM_REAL_ARITH_TAC;

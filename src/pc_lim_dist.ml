@@ -99,7 +99,7 @@ let LIM_DIST_COMPARE = prove
   REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
   DISCH_THEN STRIP_ASSUME_TAC THEN DISCH_THEN STRIP_ASSUME_TAC THEN
   SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) y z` ASSUME_TAC THENL
-   [ASM_MESON_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]; ALL_TAC] THEN
+   [ASM_SMT_TAC[MFD_JOINABLE_SYM; MFD_JOINABLE_TRANS]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 <= d /\ d < &2 * D0` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "d" THEN CONJ_TAC THENL
      [MATCH_MP_TAC MFD_DIST_POS_LE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -149,11 +149,11 @@ let LIM_DIST_COMPARE = prove
         can (find_term (fun t -> is_const t && fst(dest_const t) = "mfd_ball")) (concl th))) THEN
       REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
       SUBGOAL_THEN `mfd_joinable (top,atlas:((A->bool)#(A->real^3))->bool) x0 w` ASSUME_TAC THENL
-       [ASM_MESON_TAC[MFD_JOINABLE_TRANS]; ASM_REWRITE_TAC[]] THEN
+       [ASM_SMT_TAC[MFD_JOINABLE_TRANS]; ASM_REWRITE_TAC[]] THEN
       MP_TAC(ISPECL [`top:A topology`; `atlas:((A->bool)#(A->real^3))->bool`;
                      `g:A->real^3^3`; `x0:A`; `y:A`; `w:A`] MFD_DIST_TRIANGLE) THEN
       ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-      ASM_MESON_TAC[];
+      ASM_SMT_TAC[];
       REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `mfd_joinable (top',atlas':((B->bool)#(B->real^3))->bool) ((psi:A->B) y) (psi z)`
@@ -278,7 +278,7 @@ let LIM_DIST = prove
   (LABEL_TAC "inK") THENL
    [X_GEN_TAC `y:B` THEN DISCH_TAC THEN REWRITE_TAC[mfd_ball; IN_ELIM_THM] THEN
     ASM_SIMP_TAC[] THEN MATCH_MP_TAC MFD_JOINABLE_CONNECTED THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET];
+    ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; SUBSET];
     ALL_TAC] THEN
   ABBREV_TAC `Kc = mfd_cball (top,atlas) ((g:real->B->real^3^3) s) xl (&10 * (D0 + &1) + &1)` THEN
   SUBGOAL_THEN `compact_in top (Kc:B->bool)` ASSUME_TAC THENL
