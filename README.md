@@ -13,6 +13,8 @@ together with Moise's theorem that every topological 3-manifold has a smooth str
 for the classical topological form. Every closed, simply connected 3-manifold is homeomorphic to the 3-sphere,
 and every closed, simply connected smooth 3-manifold is diffeomorphic to it.
 
+<a href="https://hol-light.github.io/benchmark-results/"><img src="https://img.shields.io/badge/hol%20light%20benchmark-8A2BE2" alt="Proofs are continuously checked by HOL Light Benchmarks" /></a>
+
 ## Main theorems
 
 Each theorem below is proved with no hypotheses, using only HOL Light's three standard axioms (`ETA_AX`,
